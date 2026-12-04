@@ -230,3 +230,14 @@ def test_runway_and_tags():
     assert growth.runway_days(conf, 14, 0, 0) == 0             # no episode left -> 0 days
     t = growth.tag("Goat wants the high leaves. You want shortcuts.", "short", 12)
     assert t["animal"] == "goat" and t["style"] == "roast"
+
+
+def test_fit_description_stays_under_youtube_limit():
+    from production import packaging
+    chapters = "\n".join(f"{i}:00 Round {i} - " + "A very long animal description here " * 3 for i in range(45))
+    credits = "\n".join(f"- Video by Person{i} on Pexels (https://www.pexels.com/video/some-long-slug-{i}/)" for i in range(43))
+    body = f"intro\n\nChapters:\n{chapters}\n\nClip credits:\n{credits}\n\nMusic credits:\n- \"Song\" by Artist (CC-BY)\n\nPinned comment: hi"
+    out = packaging.fit_description(body)
+    assert len(out.encode()) <= 4900
+    assert "Music credits:" in out and "CC-BY" in out        # attribution is never dropped
+    assert "0:00 Round 0" in out and "44:00 Round 44" in out  # every chapter timestamp survives

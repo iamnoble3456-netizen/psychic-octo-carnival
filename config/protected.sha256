@@ -24,7 +24,7 @@
  "production/bgm.py": "c8124fd0d461367d702abc475adec9ca49002472a78f5d14527ba64b4717fab4",
  "production/bumpers.py": "a7ee1bc06a6a60a6eba39468d8839886ef5616637c46b57c038a8b35bdf19ad8",
  "production/director.py": "965b409b83b34926667d582b1a9a87ae69d1bf43175de35320370efe9ec8cce1",
- "production/packaging.py": "390faad4e16779bc17df6c7a803224c8da4c2e906b20dd7e579c753b3d8b1a7c",
+ "production/packaging.py": "7c3f71191c4d21a27e4a098ebfafead5fa15e6ee6aa37d6bff1ea5a294d2caed",
  "production/render.py": "e7b8b40f1a0f489def3d2636b16406cde040ed0dddf5b816a0efc022c2b04552",
  "production/sfx.py": "06218dcee4140bf52c94b207b76c8946a6a8d57559a79e7c608f9c4382f5dde4",
  "production/shorts.py": "3d522d383a71706e17c080db4ed544fdde8746eda87ff2f3d1e6904bd6c4939c",
@@ -41,5 +41,5 @@
  "review/omni_worker.py": "81a4743694f49949fd6a2d5fcc779384fe583abfe91dbb5436e22dd0d65b843c",
  "review/watcher.py": "93e026ac83fb53dd899a96fc8685b4689395f7065d015b6da95ff8d6b8cf1422",
  "tests/test_core.py": "f4e214c33b7d42c2dd32559f767053e31bd50c00fd63b7dd406197763389b1c2",
- "tests/test_new.py": "ed74aa40059369a5ce898ab2db54bfd533c7ed7f592a2a7e8f5a6f1c633db402"
+ "tests/test_new.py": "3799e67c17ba3d97fd96584b09df33aef4498e92b8459d2454038b3ebb16bb10"
 }

@@ -208,8 +208,32 @@ def package(kind: str, folder: Path, clip_ids: list[int]) -> dict:
             body = "About this channel: " + ch["pitch"] + chr(10) + " ".join(ch["hashtags"]) + chr(10) + chr(10) + body
         if "Pinned comment:" not in body:
             body += "\n\nPinned comment (post this first):\n" + pinned + "\n\nTags: " + ", ".join(tags) + "\n"
-        d.write_text(body, encoding="utf-8")
+        d.write_text(fit_description(body), encoding="utf-8")
     return pkg
+
+
+def fit_description(body: str, limit: int = 4900) -> str:
+    """YouTube allows 5000 bytes. Long episodes overflow with 40+ full-URL credits: compact them to 'creator (site)' lists.
+    Music credits (CC-BY attribution) are never shortened."""
+    import re
+    if len(body.encode("utf-8")) <= limit or "Clip credits:" not in body:
+        return body
+    head, rest = body.split("Clip credits:", 1)
+    sep = "\n\nMusic credits:"
+    block, tail = rest.split(sep, 1) if sep in rest else (rest, "")
+    names = []
+    for ln in block.splitlines():
+        m = re.match(r"- Video by (.+?) on (\w+)", ln)
+        if m and f"{m[1]} ({m[2]})" not in names:
+            names.append(f"{m[1]} ({m[2]})")
+    out = head + "Clip credits (Pexels/Pixabay, free licence): " + ", ".join(names)
+    if tail:
+        out += sep + tail
+    for width in (40, 30, 22):   # still too long: shorten the chapter titles (timestamps stay exact)
+        if len(out.encode("utf-8")) <= limit:
+            break
+        out = re.sub(r"^(\d+:\d\d .+? - )(.+)$", lambda m: m[1] + m[2][:width].rstrip(" ,.-"), out, flags=re.M)
+    return out
 
 
 def repackage(folder: str) -> dict:
