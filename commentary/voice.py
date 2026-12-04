@@ -99,8 +99,8 @@ def voice_lines(lines: list, vdir: Path, cut_len: float, windows=()) -> tuple[li
         if words > MAX_WORDS:
             problems.append(f"line {i} ({ln['kind']}) has {words} words (max {MAX_WORDS}): shorten it")
         nxt = lines[i + 1]["start"] if i + 1 < len(lines) else cut_len
-        d = synth(ln["text"], vdir / f"line{i}.wav")
-        sp = S.KOKORO_SPEED
+        sp = S.KOKORO_SPEED_KIND.get(ln.get("kind", ""), S.KOKORO_SPEED)
+        d = synth(ln["text"], vdir / f"line{i}.wav", sp)
         while S.VOICE_BACKEND == "kokoro" and ln["start"] + d > nxt - 0.15 and sp < 1.35:  # speak a bit faster before giving up
             sp = round(sp + 0.08, 2)
             d = synth(ln["text"], vdir / f"line{i}.wav", sp)
@@ -131,6 +131,7 @@ def voice_clip(clip_id: int) -> list[str]:
     cues, sfx_problems = sfx.resolve(res.get("sfx", []), cut_len, lines)
     problems += sfx_problems
     (vdir / "voiced.json").write_text(json.dumps({"clip_id": clip_id, "lines": lines, "sfx": cues}, indent=2), encoding="utf-8")
+    (vdir / "voiced_orig.json").unlink(missing_ok=True)   # fresh voicing: the tight-edit baseline is the new file
     c = store.conn()
     if problems:
         for p in problems:

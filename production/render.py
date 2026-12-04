@@ -36,8 +36,15 @@ def has_audio(p: str) -> bool:
     return bool(r.stdout.strip())
 
 
+def _size(path) -> tuple[int, int]:
+    r = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height", "-of", "csv=p=0",
+                        str(path)], capture_output=True, text=True).stdout.strip().split(",")
+    return int(r[0]), int(r[1])
+
+
 def render_segment(src: str, start: float, dur: float, lines: list, rdir: Path, layout: str = "wide",
-                   loop: bool = False, sfx: list | None = None, audio: str = "duck", orig_db: float = 0.0) -> Path:
+                   loop: bool = False, sfx: list | None = None, audio: str = "duck", orig_db: float = 0.0,
+                   tight: bool = False, events: list | None = None) -> Path:
     """lines: [{start, duration, text}] with voice wavs rdir/line{i}.wav. sfx: resolved cues from production/sfx.py.
     Output rdir/<layout name>. audio="keep": the clip's own laughter/animal/human sound stays prominent (louder, only lightly ducked
     under the voice) for formats such as rankings; "duck" is the default comedy mix."""
@@ -46,10 +53,22 @@ def render_segment(src: str, start: float, dur: float, lines: list, rdir: Path, 
     name = L["name"].replace(".mp4", "_keep.mp4") if keep else L["name"]
     L = LAYOUTS[layout]
     rdir.mkdir(parents=True, exist_ok=True)
+    plan = cut_parts = None
+    src_dur = dur
+    if tight:   # cut dead time, change framing at every cut (production/framing.py)
+        from production import framing
+        prof = framing.probe_motion(src, start, dur)
+        plan = framing.edit_plan(lines, dur, prof, events)
+        cut_parts = framing.split_for_cuts(plan["keep"], [l["start"] for l in plan["lines"]])
+        focus = prof.get("focus", (0.5, 0.5))
+        lines, orig_dur, dur = plan["lines"], dur, plan["dur"]
+        sfx = [dict(c, t=m) for c in (sfx or []) if (m := framing.map_time(plan["keep"], c["t"])) is not None]
+        (rdir / ("edit_" + L["name"] + ".json")).write_text(json.dumps({"lines": lines, "dur": dur, "saved": plan["saved"], "parts": cut_parts,
+                                                                       "keep": plan["keep"], "sfx": sfx}), encoding="utf-8")
     write_ass(lines, rdir / L["ass"], layout)
     n = len(lines)
     sfx = sfx or []
-    inputs = (["-stream_loop", "-1"] if loop else []) + ["-ss", f"{start}", "-t", f"{dur}", "-i", str(Path(src).resolve())]
+    inputs = (["-stream_loop", "-1"] if loop else []) + ["-ss", f"{start}", "-t", f"{src_dur}", "-i", str(Path(src).resolve())]
     for i in range(n):
         inputs += ["-i", f"line{i}.wav"]
     for c in sfx:
@@ -62,7 +81,14 @@ def render_segment(src: str, start: float, dur: float, lines: list, rdir: Path, 
     parts.append(f"{''.join(labels)}amix=inputs={n}:normalize=0:duration=longest,atrim=0:{dur},asetpts=N/SR/TB,loudnorm=I=-16:TP=-2,aresample=48000[voice]")
     parts.append("[voice]asplit=2[vkey][vout]")
     if has_audio(src):
-        parts.append(f"[0:a]aresample=48000,atrim=0:{dur},asetpts=N/SR/TB,loudnorm=I={-20 if keep else -27}:TP=-3:LRA=11,volume={orig_db}dB,aresample=48000[a1]")
+        a_in = "[0:a]"
+        if tight:
+            kp = plan["keep"]
+            parts.append(f"[0:a]asplit={len(kp)}" + "".join(f"[ak{k}]" for k in range(len(kp))))
+            parts += [f"[ak{k}]atrim={a}:{b},asetpts=PTS-STARTPTS[ac{k}]" for k, (a, b) in enumerate(kp)]
+            parts.append("".join(f"[ac{k}]" for k in range(len(kp))) + f"concat=n={len(kp)}:v=0:a=1[acut]")
+            a_in = "[acut]"
+        parts.append(f"{a_in}aresample=48000,atrim=0:{dur},asetpts=N/SR/TB,loudnorm=I={-20 if keep else -27}:TP=-3:LRA=11,volume={orig_db}dB,aresample=48000[a1]")
     else:
         parts.append(f"anullsrc=r=48000:cl=stereo,atrim=0:{dur}[a1]")
     parts.append("[a1][vkey]sidechaincompress=threshold=0.06:ratio=2.5:attack=30:release=400[a1d]" if keep else
@@ -76,10 +102,25 @@ def render_segment(src: str, start: float, dur: float, lines: list, rdir: Path, 
         k += 1
     parts.append(f"{mix_in}amix=inputs={k}:normalize=0:duration=first,alimiter=limit=0.9:level=0,aresample=48000[aout]")
     w, h = L["w"], L["h"]
-    parts.append("[0:v]split=2[bgsrc][fgsrc]")
-    parts.append(f"[bgsrc]scale={w}:{h}:force_original_aspect_ratio=increase,crop={w}:{h},boxblur={L['blur']}:5,eq=brightness=-0.08[bgv]")
-    parts.append(f"[fgsrc]scale={w}:{h}:force_original_aspect_ratio=decrease,setsar=1[fgv]")
-    parts.append(f"[bgv][fgv]overlay=(W-w)/2:(H-h)/2,subtitles={L['ass']}[vout2]")
+    if tight:
+        from production import framing
+        sw, sh = _size(src)
+        fw, fh = framing.box_for(sw, sh, w, h)
+        parts_t = cut_parts
+        k = len(parts_t)
+        parts.append(f"[0:v]split={k}" + "".join(f"[t{i}]" for i in range(k)))
+        for i, (a, b, _t0) in enumerate(parts_t):
+            cw, ch, cx0, cy0 = framing.crop_rect(sw, sh, fw, fh, framing.zoom_for(i), focus[0], focus[1])
+            parts.append(f"[t{i}]trim={a}:{b},setpts=PTS-STARTPTS,fps=30,split=2[b{i}][f{i}]")
+            parts.append(f"[b{i}]scale={w}:{h}:force_original_aspect_ratio=increase,crop={w}:{h},boxblur={L['blur']}:5,eq=brightness=-0.08[bg{i}]")
+            parts.append(f"[f{i}]crop={cw}:{ch}:{cx0}:{cy0},scale={fw}:{fh},setsar=1[fg{i}]")
+            parts.append(f"[bg{i}][fg{i}]overlay=(W-w)/2:(H-h)/2[c{i}]")
+        parts.append("".join(f"[c{i}]" for i in range(k)) + f"concat=n={k}:v=1:a=0,subtitles={L['ass']}[vout2]")
+    else:
+        parts.append("[0:v]split=2[bgsrc][fgsrc]")
+        parts.append(f"[bgsrc]scale={w}:{h}:force_original_aspect_ratio=increase,crop={w}:{h},boxblur={L['blur']}:5,eq=brightness=-0.08[bgv]")
+        parts.append(f"[fgsrc]scale={w}:{h}:force_original_aspect_ratio=decrease,setsar=1[fgv]")
+        parts.append(f"[bgv][fgv]overlay=(W-w)/2:(H-h)/2,subtitles={L['ass']}[vout2]")
     out = rdir / name
     out.unlink(missing_ok=True)
     cmd = ["ffmpeg", "-y", *inputs, "-filter_complex", ";".join(parts), "-map", "[vout2]", "-map", "[aout]",
@@ -92,14 +133,27 @@ def render_segment(src: str, start: float, dur: float, lines: list, rdir: Path, 
     return out
 
 
-def render_clip(clip_id: int, layout: str = "wide", audio: str = "duck", orig_db: float = 0.0) -> Path:
+def render_clip(clip_id: int, layout: str = "wide", audio: str = "duck", orig_db: float = 0.0, tight: bool | None = None) -> Path:
+    """Render one analysed+voiced clip. tight (default settings.TIGHT_EDIT): cut dead time, punch in, re-frame at each cut; the edited
+    line timing is written to voiced.json (the untouched voicing is kept in voiced_orig.json and is always the starting point)."""
     c = store.conn()
+    tight = S.TIGHT_EDIT if tight is None else tight
     clip = c.execute("SELECT * FROM clips WHERE id=?", (clip_id,)).fetchone()
     rdir = S.WORK / "render" / f"{clip_id:04d}"
-    voiced = json.loads((rdir / "voiced.json").read_text(encoding="utf-8"))
-    cut = json.loads((S.TASKS_DONE / f"{clip_id:04d}_analyze" / "result.json").read_text(encoding="utf-8"))["best_cut"]
+    vj, orig = rdir / "voiced.json", rdir / "voiced_orig.json"
+    if tight and not orig.exists():
+        orig.write_text(vj.read_text(encoding="utf-8"), encoding="utf-8")
+    voiced = json.loads((orig if orig.exists() else vj).read_text(encoding="utf-8"))
+    ana = json.loads((S.TASKS_DONE / f"{clip_id:04d}_analyze" / "result.json").read_text(encoding="utf-8"))
+    cut = ana["best_cut"]
+    evs = [e["t"] - cut["start"] for e in ana.get("events", []) if e.get("t") is not None]
+    sfx_cues = voiced.get("sfx", [])
     out = render_segment(clip["path"], cut["start"], cut["end"] - cut["start"], voiced["lines"], rdir, layout,
-                         sfx=voiced.get("sfx", []), audio=audio, orig_db=orig_db)
+                         sfx=sfx_cues, audio=audio, orig_db=orig_db, tight=tight, events=evs)
+    if tight:
+        ed = json.loads((rdir / ("edit_" + LAYOUTS[layout]["name"] + ".json")).read_text(encoding="utf-8"))
+        voiced_new = dict(voiced, lines=ed["lines"], sfx=ed["sfx"])
+        vj.write_text(json.dumps(voiced_new, indent=2), encoding="utf-8")
     if layout == "wide" and audio == "duck":
         store.set_state(c, clip_id, "RENDERED")
     return out

@@ -75,3 +75,5 @@ Music loudness is `BGM_GAIN` in `config/settings.py` (default 0.82).
 
 Voice: Kokoro local (`VOICE_BACKEND`, `KOKORO_VOICE` in settings); Piper is the fallback. Watcher/ears: `skills/watch-review.md`.
 Secrets live in env (User scope is read via registry fallback) or `config/secrets/` (git-ignored); never print them.
+
+Tight edits: `render_clip` cuts dead time and re-frames at each cut by default (`settings.TIGHT_EDIT`, `production/framing.py`); write lines for the necessary moment only. Voice speed is per line kind (`KOKORO_SPEED_KIND`). Re-render old clips with `cli.py render <id> --layout short|wide`.

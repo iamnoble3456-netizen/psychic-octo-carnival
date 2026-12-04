@@ -70,6 +70,8 @@ BGM_GAIN = 0.82
 VOICE_BACKEND = "kokoro"
 KOKORO_VOICE = "am_michael"   # others to audition: am_puck (playful), bm_george (dry British), am_liam
 KOKORO_SPEED = 1.1
+KOKORO_SPEED_KIND = {"setup": 1.18, "reaction": 1.24, "closing": 1.04}   # quick set-ups, slower closer so the punchline lands
+TIGHT_EDIT = True   # render_clip cuts dead time and changes framing at every cut (production/framing.py)
 # Gemini long-video miner caps
 GEMINI_MODEL = "gemini-3.8-flash"
 MINER_MAX_MIN_PER_DAY = 60
