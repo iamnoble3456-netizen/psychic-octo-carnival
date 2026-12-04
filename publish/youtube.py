@@ -1,0 +1,78 @@
+"""YouTube upload via Data API v3 (OAuth Desktop client in config/secrets/client_secret.json).
+Uploads PRIVATE with status.publishAt (YouTube flips it public at that time) — only ever called for posts a human approved.
+Secrets are never printed. First run: `cli.py auth` opens a browser for consent and saves config/secrets/token.json."""
+import json
+from datetime import timezone
+from pathlib import Path
+
+from config import settings as S
+
+SECRETS = S.ROOT / "config" / "secrets"
+CLIENT = SECRETS / "client_secret.json"
+TOKEN = SECRETS / "token.json"
+SCOPES = ["https://www.googleapis.com/auth/youtube.upload", "https://www.googleapis.com/auth/youtube.force-ssl"]
+CATEGORY_COMEDY = "23"
+
+
+def credentials():
+    from google.auth.transport.requests import Request
+    from google.oauth2.credentials import Credentials
+    from google_auth_oauthlib.flow import InstalledAppFlow
+    creds = Credentials.from_authorized_user_file(str(TOKEN), SCOPES) if TOKEN.exists() else None
+    if creds and creds.valid:
+        return creds
+    if creds and creds.expired and creds.refresh_token:
+        creds.refresh(Request())
+    else:
+        if not CLIENT.exists():
+            raise SystemExit("missing config/secrets/client_secret.json")
+        creds = InstalledAppFlow.from_client_secrets_file(str(CLIENT), SCOPES).run_local_server(port=0, open_browser=True)
+    TOKEN.write_text(creds.to_json(), encoding="utf-8")
+    return creds
+
+
+def preflight(folder: Path, meta: dict) -> list[str]:
+    """Hard limits from YouTube so a bad payload never reaches the API."""
+    errs = []
+    if len(meta["title"]) > 100:
+        errs.append("title > 100 chars")
+    desc = (folder / "description.txt").read_text(encoding="utf-8")
+    if len(desc.encode("utf-8")) > 5000:
+        errs.append("description > 5000 bytes")
+    if len(",".join(meta["tags"])) > 500:
+        errs.append("tags > 500 chars")
+    for f in ("episode.mp4" if meta["kind"] == "episode" else "short.mp4", "thumbnail.jpg"):
+        if not (folder / f).exists():
+            errs.append(f"missing {f}")
+    if "<" in meta["title"] or ">" in meta["title"]:
+        errs.append("title contains < or >")
+    return errs
+
+
+def upload(folder: str, meta: dict, publish_at) -> str:
+    """Returns the YouTube video id. publish_at: aware datetime (scheduled public time)."""
+    from googleapiclient.discovery import build
+    from googleapiclient.http import MediaFileUpload
+    f = Path(folder)
+    errs = preflight(f, meta)
+    if errs:
+        raise SystemExit("preflight failed: " + "; ".join(errs))
+    yt = build("youtube", "v3", credentials=credentials(), cache_discovery=False)
+    desc = (f / "description.txt").read_text(encoding="utf-8")
+    body = {
+        "snippet": {"title": meta["title"], "description": desc, "tags": meta["tags"], "categoryId": CATEGORY_COMEDY,
+                    "defaultLanguage": "en"},
+        "status": {"privacyStatus": "private", "publishAt": publish_at.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.000Z"),
+                   "selfDeclaredMadeForKids": False, "embeddable": True},
+    }
+    video = f / ("episode.mp4" if meta["kind"] == "episode" else "short.mp4")
+    req = yt.videos().insert(part="snippet,status", body=body, media_body=MediaFileUpload(str(video), chunksize=8 * 1024 * 1024, resumable=True))
+    resp = None
+    while resp is None:
+        _, resp = req.next_chunk()
+    vid = resp["id"]
+    try:
+        yt.thumbnails().set(videoId=vid, media_body=MediaFileUpload(str(f / "thumbnail.jpg"))).execute()
+    except Exception as e:  # thumbnails need a verified channel; don't lose the upload over it
+        print("thumbnail not set:", str(e)[:160])
+    return vid

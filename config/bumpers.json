@@ -1,0 +1,26 @@
+{
+  "hook": {
+    "clip_id": 39, "start": 0.0, "dur": 5.8, "loop": false,
+    "lines": [
+      {"kind": "setup", "start": 0.3, "text": "This goat knows your secret."},
+      {"kind": "reaction", "start": 2.6, "text": "Stay till the end. If you dare."}
+    ]
+  },
+  "cta": {
+    "clip_id": 20, "start": 0.0, "dur": 11.0, "loop": true,
+    "lines": [
+      {"kind": "setup", "start": 0.3, "text": "That's the show."},
+      {"kind": "reaction", "start": 2.0, "text": "If you laughed, smash that like button."},
+      {"kind": "reaction", "start": 4.9, "text": "Comment which animal is you. I'm judging."},
+      {"kind": "closing", "start": 8.0, "text": "Subscribe, or the goat tells everyone."}
+    ]
+  },
+  "short_cta": {
+    "clip_id": 20, "start": 0.0, "dur": 7.0, "loop": true,
+    "lines": [
+      {"kind": "setup", "start": 0.3, "text": "Like if you laughed."},
+      {"kind": "closing", "start": 2.2, "text": "Follow, or the goat tells everyone."},
+      {"kind": "closing", "start": 5.0, "text": "Comment: which animal are you?"}
+    ]
+  }
+}

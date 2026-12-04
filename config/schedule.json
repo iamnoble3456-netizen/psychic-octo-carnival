@@ -1,0 +1,7 @@
+{
+  "_comment": "Posting plan. Times are LOCAL time of this PC. All caps are HARD limits enforced by publish/queue.py. Raise numbers deliberately.",
+  "long":  {"days": ["Tue", "Fri"], "time": "18:00"},
+  "short": {"times": ["12:30"], "max_per_day": 2},
+  "caps": {"max_long_per_day": 1, "max_uploads_per_day": 3, "min_gap_hours_same_kind": 6,
+           "clip_reuse_days": 30, "min_lead_hours": 24, "horizon_days": 28}
+}

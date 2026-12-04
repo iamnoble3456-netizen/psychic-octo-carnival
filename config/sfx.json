@@ -1,0 +1,5 @@
+{
+  "boing": {"file": "work/audio/sfx/boing2-wav-277290.mp3", "gain_db": -8, "use": "springy jump, bounce, surprise"},
+  "boing_twang": {"file": "work/audio/sfx/Jaw-Harp-Boing-882273.mp3", "gain_db": -8, "use": "wobbly reaction, awkward stop"},
+  "rimshot": {"file": "work/audio/sfx/Baddum-Tish-Comedy-Rimshots-classic-rim-shot-wav-271208.mp3", "gain_db": -9, "use": "after a punchline, the very end"}
+}

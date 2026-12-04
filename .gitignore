@@ -1,0 +1,16 @@
+config/secrets/
+work/
+logs/
+.venv/
+*.ears.wav
+
+.venv-omni/
+__pycache__/
+*.pyc
+.pytest_cache/
+work/_backups/
+*.zip
+config/secrets/
+.env
+*.tmp.*
+qc/qc_report.json
