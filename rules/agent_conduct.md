@@ -28,7 +28,8 @@ Stop. Do not "fix forward" with more edits. Run `cli.py doctor` (it lists change
 - Models hallucinate sounds on silent audio: sound claims need a measured level rise (`review/omni.py`).
 - A line may not overlap speech with an SFX cue; max 3 cues per clip.
 
-## Git (this folder is a repository)
-- After a verified code/skill/rule change: `git add -A` then `git commit -m "<what and why>"`. Only code, config, skills, rules, docs and tests are tracked; `work/`, secrets, venvs and logs are ignored on purpose.
+## Git (this folder is a repository, remote: github.com/iamnoble3456-netizen/psychic-octo-carnival, PUBLIC)
+- **ASK THE HUMAN BEFORE EVERY COMMIT AND EVERY PUSH.** Show `git status --short` and a one-line summary, wait for a clear yes, then commit and push together. Never commit or push on your own, even after a verified change. Approval for one commit does not cover the next.
+- Only code, config, skills, rules, docs and tests are tracked; `work/`, secrets, venvs and logs are ignored on purpose. The repo is PUBLIC: before asking, run `git status` and `git diff --stat` and make sure no key, token, client secret, personal email or video is in it.
 - To undo a bad change: `git diff` to see it, then `git restore <file>` for that one file (or `git checkout <commit> -- <file>`). Never run `git reset --hard`, `git clean`, `git push --force`, or delete `.git`.
-- Never commit secrets; check `git status` first. There is no remote: copy the folder's `.git` and `work/_backups` somewhere else occasionally.
+- `work/_backups` (database, jokes) is not in git: copy it somewhere safe occasionally.
