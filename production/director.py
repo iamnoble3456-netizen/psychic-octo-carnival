@@ -7,7 +7,7 @@ from pathlib import Path
 
 from config import settings as S
 from db import store
-from production import bgm, bumpers, packaging
+from production import bgm, bumpers, formats, packaging, render
 from qc import inspector
 
 
@@ -17,7 +17,18 @@ def _dur(p: Path) -> float:
     return float(r.stdout.strip())
 
 
-def load_candidates(c, exclude=()):
+def used_in_posts(c, kind: str) -> set[int]:
+    """Clip ids already inside a queued/posted video of this kind (so a new episode/Short never repeats them)."""
+    used = set()
+    q, args = ("SELECT clip_ids FROM posts WHERE state!='FAILED'", ()) if kind == "any" else         ("SELECT clip_ids FROM posts WHERE kind=? AND state!='FAILED'", (kind,))
+    for r in c.execute(q, args):
+        used |= set(json.loads(r["clip_ids"]))
+    return used
+
+
+def load_candidates(c, exclude=(), kind: str | None = None):
+    if kind:
+        exclude = set(exclude) | used_in_posts(c, kind)
     out = []
     for r in c.execute("SELECT * FROM clips WHERE state IN ('QC_PASSED','EPISODE_ASSEMBLED') ORDER BY id"):
         if r["id"] in exclude:
@@ -105,19 +116,42 @@ def _raw_audio_check(raw: Path, name: str):
         raise SystemExit("raw audio dropout: " + iss[0]["detail"])
 
 
-def assemble(max_clips: int | None = None) -> str:
+def _novelty(c, folder: Path, clip_ids: list[int], timeline: list[dict], skip_reuse: bool = False):
+    """Save every spoken line (hook/CTA included) for future repeat checks; refuse a build that repeats clips or the hook."""
+    from production import novelty
+    texts = [t["text"] for t in timeline]
+    (folder / "lines.json").write_text(json.dumps({"lines": texts}, indent=1), encoding="utf-8")
+    res = novelty.check(c, [] if skip_reuse else clip_ids, texts, hook=texts[0] if texts else "", folder=str(folder))
+    for w in res["warn"]:
+        print("  [novelty warn]", w)
+    if res["fail"]:
+        raise SystemExit("novelty FAIL: " + "; ".join(res["fail"]))
+
+
+def assemble(max_clips: int | None = None, rebuild: bool = False, brief: dict | None = None) -> str:
     c = store.conn()
     reserved = bumpers.reserved_clip_ids()
-    clips = load_candidates(c, exclude=reserved)
+    clips = load_candidates(c, exclude=reserved, kind=None if rebuild else "any")
     if not clips:
         raise SystemExit("no QC_PASSED clips to assemble")
+    fmt = formats.load((brief or {}).get("format"))
+    pol = formats.audio_policy(brief or {}, fmt)
+    if (brief or {}).get("clips"):   # the human/agent named the clips
+        want = [int(i) for i in brief["clips"]]
+        clips = [x for x in clips if x["row"]["id"] in want]
+    max_clips = max_clips or ((brief.get("max_clips") or fmt["max_clips"]) if brief else None)
     if max_clips:   # smaller episodes: keep the best-scoring clips only
         clips = sorted(clips, key=lambda x: -x["score"])[:max_clips]
-    order = arrange(clips)
+    order = formats.order(clips, fmt, brief or {}, arrange)
     edir = S.WORK / "episodes" / f"ep_{int(time.time())}"
     edir.mkdir(parents=True, exist_ok=True)
-    hook, cta = bumpers.build("hook"), bumpers.build("cta")
-    files = [hook] + [S.WORK / "render" / f"{x['row']['id']:04d}" / "clip.mp4" for x in order] + [cta]
+    brief = brief or {}
+    hook_b = bumpers.build("hook", lines=brief.get("hook_lines"))
+    cta_b = bumpers.build("cta", lines=brief.get("cta_lines"))
+    (edir / "bumpers_used.json").write_text(json.dumps({"hook": {k: hook_b[k] for k in ("idx", "clip_id", "first_line")},
+                                                        "cta": {k: cta_b[k] for k in ("idx", "clip_id", "first_line")}}, indent=1), encoding="utf-8")
+    files = [hook_b["path"]] + [S.WORK / "render" / f"{x['row']['id']:04d}" / "clip.mp4" if pol["original"] == "duck"
+                                 else render.render_clip(x["row"]["id"], "wide", audio="keep", orig_db=pol.get("orig_db", 0)) for x in order] + [cta_b["path"]]
     for f in files:
         if not f.exists() or f.stat().st_size < 10_000:
             raise SystemExit(f"missing/empty segment: {f}")
@@ -125,14 +159,20 @@ def assemble(max_clips: int | None = None) -> str:
     lst = concat(files, raw)
     _raw_audio_check(raw, f"episode:{edir.name}")
     seg_durs = [_dur(f) for f in files]
+    if fmt["cards"] != "none":   # on-screen rank / contender cards, timed from the real segment durations
+        starts = [sum(seg_durs[:i + 1]) for i in range(len(order))]
+        cards = formats.make_cards(fmt["cards"], starts, seg_durs[1:-1], [formats.score_of(x, brief or {}) for x in order])
+        raw_c = render.burn_cards(raw, cards, edir / "raw_cards.mp4")
+        raw_c.replace(raw)
     total = _dur(raw)
     # voice timeline (episode-relative) + chapters, from real segment durations
     timeline, chapters, attrs, t = [], [], [], 0.0
-    names = ["Hook"] + [_label(i, len(order)) for i in range(len(order))] + ["Outro"]
-    segs = [("hook", json.loads((S.WORK / "render" / "_hook" / "voiced.json").read_text(encoding="utf-8"))["lines"])]
+    names = ["Hook"] + ([formats.card_text("rank", i, len(order)) for i in range(len(order))] if fmt["order"] == "countdown"
+                        else [_label(i, len(order)) for i in range(len(order))]) + ["Verdict" if fmt["order"] == "countdown" else "Outro"]
+    segs = [("hook", hook_b["lines"])]
     segs += [(x["row"]["id"], json.loads((S.WORK / "render" / f"{x['row']['id']:04d}" / "voiced.json").read_text(encoding="utf-8"))["lines"])
              for x in order]
-    segs.append(("cta", json.loads((S.WORK / "render" / "_cta" / "voiced.json").read_text(encoding="utf-8"))["lines"]))
+    segs.append(("cta", cta_b["lines"]))
     for i, (sid, lines) in enumerate(segs):
         m, s = divmod(int(t), 60)
         title = "Stop Scrolling opener" if i == 0 else "Thanks for watching" if i == len(segs) - 1 else order[i - 1]["summary"][:55]
@@ -144,15 +184,21 @@ def assemble(max_clips: int | None = None) -> str:
         t += seg_durs[i]
     # also credit the bumper source clips
     c2 = store.conn()
-    for cid in sorted(reserved):
+    for cid in sorted({hook_b["clip_id"], cta_b["clip_id"]}):
         a = c2.execute("SELECT attribution FROM clips WHERE id=?", (cid,)).fetchone()["attribution"]
         if a not in attrs:
             attrs.append(a)
     bed = edir / "bed.wav"
-    used = bgm.make_bed(total, bed)
+    used = bgm.make_bed(total, bed, bgm.tracks_matching(pol.get("music_tracks")))
     final = edir / "episode.mp4"
-    bgm.mix_under(raw, bed, final)
-    music = bgm.attributions(used)
+    bgm.mix_under(raw, bed, final, gain=pol["music_gain"])
+    if pol["music"] != "none":
+        bgm.record(used, str(edir))
+    music = bgm.attributions(used) if pol["music"] != "none" else []
+    if brief and brief.get("title") and not (edir / "packaging_override.json").exists():
+        (edir / "packaging_override.json").write_text(json.dumps({"title": brief["title"].format(n=len(order))}), encoding="utf-8")
+    elif fmt.get("title") and not (edir / "packaging_override.json").exists():
+        (edir / "packaging_override.json").write_text(json.dumps({"title": fmt["title"].format(n=len(order))}), encoding="utf-8")
     desc = ("STOP SCROLLING - animals, roasting you.\n\nChapters:\n" + "\n".join(chapters) +
             "\n\nLike if you got roasted. Comment which animal is you. Subscribe or the goat tells everyone.\n"
             "\nClip credits:\n" + "\n".join("- " + a for a in attrs) +
@@ -162,11 +208,15 @@ def assemble(max_clips: int | None = None) -> str:
     (edir / "episode.json").write_text(json.dumps(
         {"clips": [x["row"]["id"] for x in order], "segments": len(files), "duration": total,
          "privacy": "UNLISTED"}, indent=2), encoding="utf-8")
-    issues = inspector.qc_final(final, total, f"episode:{edir.name}", timeline, len(files), segments_found)
+    _novelty(c, edir, [x["row"]["id"] for x in order], timeline, rebuild)
+    issues = inspector.qc_final(final, total, f"episode:{edir.name}", timeline, len(files), segments_found,
+                               silence_sev="warn" if pol["music"] == "none" else "fail", min_sec=fmt.get("min_sec", 300))   # no music requested: quiet stretches are a warning
     pkg = packaging.package("episode", edir, [x["row"]["id"] for x in order])
     print(f"title: {pkg['title']}  thumbnail: {edir / 'thumbnail.jpg'}")
     for x in order:
         store.set_state(c, x["row"]["id"], "EPISODE_ASSEMBLED", edir.name)
+    bumpers.record("hook", hook_b["idx"], str(edir))
+    bumpers.record("cta", cta_b["idx"], str(edir))
     fails = [i for i in issues if i["severity"] == "fail"]
     print(f"segments={len(files)} duration={total:.0f}s fails={len(fails)} warns={len(issues) - len(fails)}")
     for i in issues:

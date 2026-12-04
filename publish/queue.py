@@ -88,7 +88,7 @@ def violations(existing: list[dict], kind: str, dt: datetime, clips: list[int], 
     if any(e["kind"] == kind and abs(e["dt"] - dt) < gap for e in existing):
         why.append("min_gap_same_kind")
     win = timedelta(days=caps["clip_reuse_days"])
-    if any(e["kind"] == kind and abs(e["dt"] - dt) < win and set(e["clips"]) & set(clips) for e in existing):
+    if any(abs(e["dt"] - dt) < win and set(e["clips"]) & set(clips) for e in existing):   # any kind: Shorts never repeat episode clips
         why.append("clip_reuse")
     if kind == "short":  # teaser rule: never before the episode that contains its clips
         for e in existing:

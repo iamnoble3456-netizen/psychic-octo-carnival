@@ -44,7 +44,7 @@ def voice_slots(path: Path, timeline: list[dict], offset: float = 0.0) -> list[d
     return issues
 
 
-def inspect_file(path: Path, expect_dur: float | None = None, silence: bool = True) -> list[dict]:
+def inspect_file(path: Path, expect_dur: float | None = None, silence: bool = True, silence_sev: str = "fail") -> list[dict]:
     issues = []
     err = _ff(["-i", str(path), "-vf", "blackdetect=d=0.5:pix_th=0.10", "-af",
                "silencedetect=n=-50dB:d=0.7,ebur128=peak=true", "-f", "null", "-"])
@@ -52,7 +52,7 @@ def inspect_file(path: Path, expect_dur: float | None = None, silence: bool = Tr
         issues.append({"check": "black_frames", "severity": "warn", "detail": f"{m[1]}s-{m[2]}s"})
     if silence:
         for m in re.finditer(r"silence_start: ([\d.]+)", err):
-            issues.append({"check": "audio_gap", "severity": "fail", "detail": f"silence from {m[1]}s (music/voice dropped out)"})
+            issues.append({"check": "audio_gap", "severity": silence_sev, "detail": f"silence from {m[1]}s (music/voice dropped out)"})
     pk = re.findall(r"Peak:\s+(-?[\d.]+) dBFS", err)
     if pk and float(pk[-1]) > -0.5:
         issues.append({"check": "clipping", "severity": "fail", "detail": f"true peak {pk[-1]} dBFS"})
@@ -101,9 +101,9 @@ def qc_clip(clip_id: int) -> list[dict]:
 
 
 def qc_final(path: Path, expect_dur: float, name: str, timeline: list[dict], expect_segments: int,
-             segments_found: int, max_sec: float | None = None) -> list[dict]:
+             segments_found: int, max_sec: float | None = None, silence_sev: str = "fail", min_sec: float | None = None) -> list[dict]:
     """Final episode/short check: nothing skipped, nothing padded, voice present everywhere, music never stops."""
-    issues = inspect_file(path, expect_dur, silence=True)
+    issues = inspect_file(path, expect_dur, silence=True, silence_sev=silence_sev)
     if segments_found != expect_segments:
         issues.append({"check": "skipped_segments", "severity": "fail",
                        "detail": f"{segments_found} segments in file list, expected {expect_segments}"})
@@ -112,7 +112,10 @@ def qc_final(path: Path, expect_dur: float, name: str, timeline: list[dict], exp
     issues += ears.check(path, timeline)  # Whisper-back: is every line actually audible and intelligible?
     if max_sec and expect_dur > max_sec:
         issues.append({"check": "too_long", "severity": "fail", "detail": f"{expect_dur:.1f}s > {max_sec}s"})
-    if expect_dur < S.EPISODE_MIN_SEC and not max_sec:
+    if min_sec and expect_dur < min_sec and not max_sec:
+        issues.append({"check": "too_short_for_long_video", "severity": "fail",
+                       "detail": f"{expect_dur:.0f}s < {min_sec:.0f}s: add about {int((min_sec - expect_dur) // 12) + 1} more clips before this can ship"})
+    elif expect_dur < S.EPISODE_MIN_SEC and not max_sec:
         issues.append({"check": "pacing", "severity": "warn", "detail": f"{expect_dur:.0f}s is short for a long video"})
     _record(name, issues)
     return issues

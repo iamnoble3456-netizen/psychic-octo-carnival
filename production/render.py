@@ -37,9 +37,13 @@ def has_audio(p: str) -> bool:
 
 
 def render_segment(src: str, start: float, dur: float, lines: list, rdir: Path, layout: str = "wide",
-                   loop: bool = False, sfx: list | None = None) -> Path:
+                   loop: bool = False, sfx: list | None = None, audio: str = "duck", orig_db: float = 0.0) -> Path:
     """lines: [{start, duration, text}] with voice wavs rdir/line{i}.wav. sfx: resolved cues from production/sfx.py.
-    Output rdir/<layout name>."""
+    Output rdir/<layout name>. audio="keep": the clip's own laughter/animal/human sound stays prominent (louder, only lightly ducked
+    under the voice) for formats such as rankings; "duck" is the default comedy mix."""
+    L = LAYOUTS[layout]
+    keep = audio == "keep"
+    name = L["name"].replace(".mp4", "_keep.mp4") if keep else L["name"]
     L = LAYOUTS[layout]
     rdir.mkdir(parents=True, exist_ok=True)
     write_ass(lines, rdir / L["ass"], layout)
@@ -58,10 +62,11 @@ def render_segment(src: str, start: float, dur: float, lines: list, rdir: Path, 
     parts.append(f"{''.join(labels)}amix=inputs={n}:normalize=0:duration=longest,atrim=0:{dur},asetpts=N/SR/TB,loudnorm=I=-16:TP=-2,aresample=48000[voice]")
     parts.append("[voice]asplit=2[vkey][vout]")
     if has_audio(src):
-        parts.append(f"[0:a]aresample=48000,atrim=0:{dur},asetpts=N/SR/TB,loudnorm=I=-27:TP=-3:LRA=11,aresample=48000[a1]")
+        parts.append(f"[0:a]aresample=48000,atrim=0:{dur},asetpts=N/SR/TB,loudnorm=I={-20 if keep else -27}:TP=-3:LRA=11,volume={orig_db}dB,aresample=48000[a1]")
     else:
         parts.append(f"anullsrc=r=48000:cl=stereo,atrim=0:{dur}[a1]")
-    parts.append("[a1][vkey]sidechaincompress=threshold=0.03:ratio=8:attack=20:release=300[a1d]")
+    parts.append("[a1][vkey]sidechaincompress=threshold=0.06:ratio=2.5:attack=30:release=400[a1d]" if keep else
+                 "[a1][vkey]sidechaincompress=threshold=0.03:ratio=8:attack=20:release=300[a1d]")
     mix_in, k = "[a1d][vout]", 2
     for j, c in enumerate(sfx):   # effects sit above the ducked original, never ducked by voice (cues avoid speech)
         ms = int(c["t"] * 1000)
@@ -75,11 +80,11 @@ def render_segment(src: str, start: float, dur: float, lines: list, rdir: Path, 
     parts.append(f"[bgsrc]scale={w}:{h}:force_original_aspect_ratio=increase,crop={w}:{h},boxblur={L['blur']}:5,eq=brightness=-0.08[bgv]")
     parts.append(f"[fgsrc]scale={w}:{h}:force_original_aspect_ratio=decrease,setsar=1[fgv]")
     parts.append(f"[bgv][fgv]overlay=(W-w)/2:(H-h)/2,subtitles={L['ass']}[vout2]")
-    out = rdir / L["name"]
+    out = rdir / name
     out.unlink(missing_ok=True)
     cmd = ["ffmpeg", "-y", *inputs, "-filter_complex", ";".join(parts), "-map", "[vout2]", "-map", "[aout]",
            "-c:v", "h264_nvenc", "-preset", "p5", "-cq", "23", "-r", "30", "-c:a", "aac", "-ar", "48000", "-b:a", "192k",
-           "-t", f"{dur}", "-movflags", "+faststart", L["name"]]
+           "-t", f"{dur}", "-movflags", "+faststart", name]
     r = subprocess.run(cmd, cwd=rdir, capture_output=True, text=True, encoding="utf-8", errors="replace")
     if r.returncode or not out.exists():
         store.agent_inbox("render_failed", r.stderr[-500:], where=str(rdir))
@@ -87,14 +92,35 @@ def render_segment(src: str, start: float, dur: float, lines: list, rdir: Path, 
     return out
 
 
-def render_clip(clip_id: int, layout: str = "wide") -> Path:
+def render_clip(clip_id: int, layout: str = "wide", audio: str = "duck", orig_db: float = 0.0) -> Path:
     c = store.conn()
     clip = c.execute("SELECT * FROM clips WHERE id=?", (clip_id,)).fetchone()
     rdir = S.WORK / "render" / f"{clip_id:04d}"
     voiced = json.loads((rdir / "voiced.json").read_text(encoding="utf-8"))
     cut = json.loads((S.TASKS_DONE / f"{clip_id:04d}_analyze" / "result.json").read_text(encoding="utf-8"))["best_cut"]
     out = render_segment(clip["path"], cut["start"], cut["end"] - cut["start"], voiced["lines"], rdir, layout,
-                         sfx=voiced.get("sfx", []))
-    if layout == "wide":
+                         sfx=voiced.get("sfx", []), audio=audio, orig_db=orig_db)
+    if layout == "wide" and audio == "duck":
         store.set_state(c, clip_id, "RENDERED")
+    return out
+
+
+def burn_cards(src: Path, cards: list[dict], out: Path, layout: str = "wide") -> Path:
+    """Burn on-screen cards (e.g. '#3 - 7/10') over a finished video. cards: [{start, dur, text}], top of frame. Audio is copied."""
+    L = LAYOUTS[layout]
+    ass = out.with_suffix(".cards.ass")
+    nl = chr(10)
+    head = nl.join([
+        "[Script Info]", "ScriptType: v4.00+", f"PlayResX: {L['w']}", f"PlayResY: {L['h']}", "", "[V4+ Styles]",
+        "Format: Name,Fontname,Fontsize,PrimaryColour,OutlineColour,BackColour,Bold,BorderStyle,Outline,Shadow,Alignment,MarginL,MarginR,MarginV",
+        f"Style: Card,Arial,{int(L['font'] * 0.9)},&H0000E5FF,&H00000000,&HC0000000,1,3,10,0,8,60,60,{int(L['h'] * 0.06)}", "",
+        "[Events]", "Format: Layer,Start,End,Style,Text", ""])
+    ass.write_text(head + "".join(f"Dialogue: 0,{_ts(c['start'])},{_ts(c['start'] + c['dur'])},Card,{c['text']}{nl}" for c in cards), encoding="utf-8")
+    out.unlink(missing_ok=True)
+    r = subprocess.run(["ffmpeg", "-y", "-i", str(src.resolve()), "-vf", f"subtitles={ass.name}", "-c:v", "h264_nvenc", "-preset", "p5",
+                        "-cq", "23", "-r", "30", "-c:a", "copy", "-movflags", "+faststart", out.name], cwd=out.parent, capture_output=True,
+                       text=True, encoding="utf-8", errors="replace")
+    ass.unlink(missing_ok=True)
+    if r.returncode or not out.exists():
+        raise SystemExit("burn cards failed:" + nl + r.stderr[-600:])
     return out

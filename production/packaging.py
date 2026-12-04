@@ -51,7 +51,15 @@ def _font(size):
 
 
 def _analysis(cid):
-    return json.loads((S.TASKS_DONE / f"{cid:04d}_analyze" / "result.json").read_text(encoding="utf-8"))
+    p = S.TASKS_DONE / f"{cid:04d}_analyze" / "result.json"
+    if p.exists():
+        return json.loads(p.read_text(encoding="utf-8"))
+    for n in bumpers.KINDS:   # bumper-only clips are never analysed: use a frame from the middle of their window
+        for v in bumpers.pool(n):
+            if v["clip_id"] == cid:
+                return {"best_cut": {"start": v["start"] + 1, "end": v["start"] + v["dur"]}, "events": [], "category": "bumper",
+                        "summary": "A funny animal from the opening.", "funny_score": 0}
+    raise FileNotFoundError(p)
 
 
 def _best_frame_time(a):
@@ -150,6 +158,18 @@ def _tags(cats):
     return (animals + base)[:25]
 
 
+def _used_hook(folder: Path) -> dict:
+    """The hook variant actually used in this video (bumpers_used.json); falls back to the configured one."""
+    p = Path(folder) / "bumpers_used.json"
+    if p.exists():
+        h = json.loads(p.read_text(encoding="utf-8")).get("hook")
+        if h:
+            return h
+    hk = bumpers.config()["hook"]
+    first = hk["lines"][0]
+    return {"clip_id": hk["clip_id"], "first_line": first["text"] if isinstance(first, dict) else first}
+
+
 def package(kind: str, folder: Path, clip_ids: list[int]) -> dict:
     """kind: 'episode' | 'short'. Writes thumbnail.jpg, thumbnail_prompt.txt, packaging.json into `folder`."""
     folder = Path(folder)
@@ -159,7 +179,7 @@ def package(kind: str, folder: Path, clip_ids: list[int]) -> dict:
     analyses = {cid: _analysis(cid) for cid in clip_ids}
     best = max(clip_ids, key=lambda i: analyses[i]["funny_score"])
     if kind == "episode" and not ov.get("thumb_clip"):
-        best = bumpers.config()["hook"]["clip_id"]  # thumbnail text comes from the hook, so show the hook's animal
+        best = _used_hook(folder)["clip_id"]  # thumbnail text comes from the hook, so show the hook's animal
     elif ov.get("thumb_clip"):
         best = int(ov["thumb_clip"])
     analyses.setdefault(best, _analysis(best))

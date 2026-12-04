@@ -1,0 +1,407 @@
+{
+ "hook": [
+  {
+   "clip_id": 39,
+   "start": 0.0,
+   "dur": 5.8,
+   "loop": false,
+   "lines": [
+    {
+     "kind": "setup",
+     "start": 0.3,
+     "text": "This goat knows your secret."
+    },
+    {
+     "kind": "reaction",
+     "start": 2.6,
+     "text": "Stay till the end. If you dare."
+    }
+   ]
+  },
+  {
+   "clip_id": 54,
+   "start": 2,
+   "dur": 6.0,
+   "loop": false,
+   "lines": [
+    {
+     "kind": "setup",
+     "start": 0.3,
+     "text": "This hamster has been running since Monday."
+    },
+    {
+     "kind": "reaction",
+     "start": 3.0,
+     "text": "You, meanwhile, are scrolling."
+    }
+   ]
+  },
+  {
+   "clip_id": 99,
+   "start": 4,
+   "dur": 6.0,
+   "loop": false,
+   "lines": [
+    {
+     "kind": "setup",
+     "start": 0.3,
+     "text": "This panda has seen your search history."
+    },
+    {
+     "kind": "reaction",
+     "start": 3.0,
+     "text": "Don't blink."
+    }
+   ]
+  },
+  {
+   "clip_id": 54,
+   "start": 20,
+   "dur": 6.0,
+   "loop": false,
+   "lines": [
+    {
+     "kind": "setup",
+     "start": 0.3,
+     "text": "Running nowhere fast. Sound familiar?"
+    },
+    {
+     "kind": "reaction",
+     "start": 3.0,
+     "text": "Stay for the roast."
+    }
+   ]
+  },
+  {
+   "clip_id": 99,
+   "start": 18,
+   "dur": 6.0,
+   "loop": false,
+   "lines": [
+    {
+     "kind": "setup",
+     "start": 0.3,
+     "text": "Today's lesson: eat calmly."
+    },
+    {
+     "kind": "reaction",
+     "start": 3.0,
+     "text": "You will fail. Keep watching."
+    }
+   ]
+  },
+  {
+   "clip_id": 39,
+   "start": 0,
+   "dur": 5.8,
+   "loop": false,
+   "lines": [
+    {
+     "kind": "setup",
+     "start": 0.3,
+     "text": "Today, the animals review you."
+    },
+    {
+     "kind": "reaction",
+     "start": 2.7,
+     "text": "Your score is not great."
+    }
+   ]
+  },
+  {
+   "clip_id": 54,
+   "start": 30,
+   "dur": 6.0,
+   "loop": false,
+   "lines": [
+    {
+     "kind": "setup",
+     "start": 0.3,
+     "text": "Warning: these animals judge you."
+    },
+    {
+     "kind": "reaction",
+     "start": 3.0,
+     "text": "Five minutes. No scrolling."
+    }
+   ]
+  },
+  {
+   "clip_id": 99,
+   "start": 28,
+   "dur": 6.0,
+   "loop": false,
+   "lines": [
+    {
+     "kind": "setup",
+     "start": 0.3,
+     "text": "Pandas don't hurry. You always do."
+    },
+    {
+     "kind": "reaction",
+     "start": 3.0,
+     "text": "Let's fix that, gently."
+    }
+   ]
+  }
+ ],
+ "cta": [
+  {
+   "clip_id": 20,
+   "start": 0.0,
+   "dur": 11.0,
+   "loop": true,
+   "lines": [
+    {
+     "kind": "setup",
+     "start": 0.3,
+     "text": "That's the show."
+    },
+    {
+     "kind": "reaction",
+     "start": 2.0,
+     "text": "If you laughed, smash that like button."
+    },
+    {
+     "kind": "reaction",
+     "start": 4.9,
+     "text": "Comment which animal is you. I'm judging."
+    },
+    {
+     "kind": "closing",
+     "start": 8.0,
+     "text": "Subscribe, or the goat tells everyone."
+    }
+   ]
+  },
+  {
+   "clip_id": 54,
+   "start": 5,
+   "dur": 10.5,
+   "loop": true,
+   "lines": [
+    {
+     "kind": "setup",
+     "start": 0.3,
+     "text": "That's all. The hamster is still running."
+    },
+    {
+     "kind": "reaction",
+     "start": 2.4,
+     "text": "Like if you laughed. Or felt seen."
+    },
+    {
+     "kind": "reaction",
+     "start": 5.0,
+     "text": "Comment which animal you are. Be honest."
+    },
+    {
+     "kind": "closing",
+     "start": 7.8,
+     "text": "Subscribe. The panda is taking notes."
+    }
+   ]
+  },
+  {
+   "clip_id": 99,
+   "start": 10,
+   "dur": 10.5,
+   "loop": true,
+   "lines": [
+    {
+     "kind": "setup",
+     "start": 0.3,
+     "text": "Show's over. The panda finished lunch."
+    },
+    {
+     "kind": "reaction",
+     "start": 2.4,
+     "text": "Hit like if that hurt a little."
+    },
+    {
+     "kind": "reaction",
+     "start": 5.0,
+     "text": "Tell me your animal in the comments."
+    },
+    {
+     "kind": "closing",
+     "start": 7.8,
+     "text": "Subscribe, before the hamster talks."
+    }
+   ]
+  },
+  {
+   "clip_id": 39,
+   "start": 0,
+   "dur": 10.5,
+   "loop": true,
+   "lines": [
+    {
+     "kind": "setup",
+     "start": 0.3,
+     "text": "Roast complete. You survived."
+    },
+    {
+     "kind": "reaction",
+     "start": 2.4,
+     "text": "Like it if you enjoyed being judged."
+    },
+    {
+     "kind": "reaction",
+     "start": 5.0,
+     "text": "Comment your spirit animal. No cheating."
+    },
+    {
+     "kind": "closing",
+     "start": 7.8,
+     "text": "Subscribe. The goat remembers."
+    }
+   ]
+  },
+  {
+   "clip_id": 54,
+   "start": 22,
+   "dur": 10.5,
+   "loop": true,
+   "lines": [
+    {
+     "kind": "setup",
+     "start": 0.3,
+     "text": "Thanks for watching. Mostly for you."
+    },
+    {
+     "kind": "reaction",
+     "start": 2.4,
+     "text": "Smash like. The hamster demands it."
+    },
+    {
+     "kind": "reaction",
+     "start": 5.0,
+     "text": "Comment your animal. I'm keeping score."
+    },
+    {
+     "kind": "closing",
+     "start": 7.8,
+     "text": "Subscribe for more roasting."
+    }
+   ]
+  }
+ ],
+ "short_cta": [
+  {
+   "clip_id": 20,
+   "start": 0.0,
+   "dur": 7.0,
+   "loop": true,
+   "lines": [
+    {
+     "kind": "setup",
+     "start": 0.3,
+     "text": "Like if you laughed."
+    },
+    {
+     "kind": "closing",
+     "start": 2.2,
+     "text": "Follow, or the goat tells everyone."
+    },
+    {
+     "kind": "closing",
+     "start": 5.0,
+     "text": "Comment: which animal are you?"
+    }
+   ]
+  },
+  {
+   "clip_id": 54,
+   "start": 8,
+   "dur": 7.0,
+   "loop": true,
+   "lines": [
+    {
+     "kind": "setup",
+     "start": 0.3,
+     "text": "Liked it? Tap like."
+    },
+    {
+     "kind": "closing",
+     "start": 2.3,
+     "text": "Follow. The hamster says so."
+    },
+    {
+     "kind": "closing",
+     "start": 4.8,
+     "text": "Which animal are you? Comment."
+    }
+   ]
+  },
+  {
+   "clip_id": 99,
+   "start": 12,
+   "dur": 7.0,
+   "loop": true,
+   "lines": [
+    {
+     "kind": "setup",
+     "start": 0.3,
+     "text": "That's the roast."
+    },
+    {
+     "kind": "closing",
+     "start": 2.3,
+     "text": "Follow for tomorrow's judging."
+    },
+    {
+     "kind": "closing",
+     "start": 4.8,
+     "text": "Comment your animal. Honestly."
+    }
+   ]
+  },
+  {
+   "clip_id": 39,
+   "start": 0,
+   "dur": 7.0,
+   "loop": true,
+   "lines": [
+    {
+     "kind": "setup",
+     "start": 0.3,
+     "text": "Did that sting? Good."
+    },
+    {
+     "kind": "closing",
+     "start": 2.3,
+     "text": "Follow, and I'll be nicer. Maybe."
+    },
+    {
+     "kind": "closing",
+     "start": 4.8,
+     "text": "Comment your spirit animal."
+    }
+   ]
+  },
+  {
+   "clip_id": 54,
+   "start": 26,
+   "dur": 7.0,
+   "loop": true,
+   "lines": [
+    {
+     "kind": "setup",
+     "start": 0.3,
+     "text": "Tap like, you coward."
+    },
+    {
+     "kind": "closing",
+     "start": 2.3,
+     "text": "Follow. More animals, more roasting."
+    },
+    {
+     "kind": "closing",
+     "start": 4.8,
+     "text": "Tell me your animal below."
+    }
+   ]
+  }
+ ]
+}

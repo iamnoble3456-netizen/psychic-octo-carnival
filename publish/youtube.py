@@ -69,10 +69,21 @@ def upload(folder: str, meta: dict, publish_at) -> str:
     if publish_at is None:   # publish immediately (only when the human asked for "now" in chat)
         body["status"] = {"privacyStatus": "public", "selfDeclaredMadeForKids": False, "embeddable": True}
     video = f / ("episode.mp4" if meta["kind"] == "episode" else "short.mp4")
-    req = yt.videos().insert(part="snippet,status", body=body, media_body=MediaFileUpload(str(video), chunksize=8 * 1024 * 1024, resumable=True))
-    resp = None
+    req = yt.videos().insert(part="snippet,status", body=body, media_body=MediaFileUpload(str(video), chunksize=4 * 1024 * 1024, resumable=True))
+    resp, fails = None, 0
+    import socket
+    import time
+    socket.setdefaulttimeout(300)   # slow home uplinks: do not give up on a 5 minute write
     while resp is None:
-        _, resp = req.next_chunk()
+        try:
+            _, resp = req.next_chunk()
+            fails = 0
+        except (TimeoutError, socket.timeout, ConnectionError, OSError) as e:   # resumable upload: retry the same chunk
+            fails += 1
+            if fails > 15:
+                raise
+            print(f"upload hiccup ({type(e).__name__}), retry {fails}/15", flush=True)
+            time.sleep(min(60, 5 * fails))
     vid = resp["id"]
     try:
         yt.thumbnails().set(videoId=vid, media_body=MediaFileUpload(str(f / "thumbnail.jpg"))).execute()

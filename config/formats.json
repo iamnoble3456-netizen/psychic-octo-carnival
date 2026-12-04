@@ -1,0 +1,61 @@
+{
+ "roast": {
+  "order": "arrange",
+  "cards": "none",
+  "max_clips": 15,
+  "audio": {
+   "original": "duck",
+   "orig_db": 0,
+   "music": "default"
+  },
+  "rules": "rules/comedy_style.md"
+ },
+ "ranking": {
+  "order": "countdown",
+  "cards": "rank",
+  "max_clips": 8,
+  "audio": {
+   "original": "keep",
+   "orig_db": 0,
+   "music": "low"
+  },
+  "title": "Ranking {n} Funny Animals From Worst To Best | STOP SCROLLING",
+  "rules": "rules/formats/ranking.md"
+ },
+ "compare": {
+  "order": "arrange",
+  "cards": "letter",
+  "max_clips": 6,
+  "audio": {
+   "original": "keep",
+   "orig_db": 0,
+   "music": "low"
+  },
+  "title": "{n} Animals Head To Head: You Pick The Winner | STOP SCROLLING",
+  "rules": "rules/formats/compare.md"
+ },
+ "funny": {
+  "order": "arrange",
+  "cards": "none",
+  "max_clips": 12,
+  "audio": {
+   "original": "keep",
+   "orig_db": 0,
+   "music": "low"
+  },
+  "rules": "rules/formats/funny.md"
+ },
+ "commentary": {
+  "order": "arrange",
+  "cards": "none",
+  "max_clips": 30,
+  "min_sec": 300,
+  "audio": {
+   "original": "duck",
+   "orig_db": 0,
+   "music": "default"
+  },
+  "title": "{n} Animals That Roast YOU (Commentary) | STOP SCROLLING",
+  "rules": "rules/formats/commentary_voice.md"
+ }
+}

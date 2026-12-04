@@ -10,44 +10,67 @@ from config import settings as S
 from db import store
 from ingestion import rights_gate
 from ingestion.common import UA, download, probe_duration, slug
+from ingestion import queries
 
 
-def pexels(query, n=5):
+def _known(source: str, source_id: str) -> bool:
+    return store.conn().execute("SELECT 1 FROM clips WHERE source=? AND source_id=?", (source, source_id)).fetchone() is not None
+
+
+def pexels(query, n=5, page=1, portrait=False):
+    """Yields up to n NEW usable results: already-known ids, short/long, low-res and people/brand results are skipped before download."""
     k = S.key("pexels")
     if not k:
         return
-    r = requests.get("https://api.pexels.com/videos/search", headers={"Authorization": k, **UA},
-                     params={"query": query, "per_page": n, "size": "medium"}, timeout=30)
+    params = {"query": query, "per_page": min(40, max(n * 4, 10)), "page": page, "size": "medium"}
+    if portrait:
+        params["orientation"] = "portrait"
+    r = requests.get("https://api.pexels.com/videos/search", headers={"Authorization": k, **UA}, params=params, timeout=30)
     r.raise_for_status()
+    got = 0
     for v in r.json().get("videos", []):
+        if got >= n:
+            break
+        slug_text = v["url"].rstrip("/").rsplit("/", 1)[-1]
+        ok, _ = queries.ok_meta(v.get("duration"), v.get("height") if not portrait else v.get("width"), slug_text)
+        if not ok or _known("pexels", str(v["id"])):
+            continue
         files = sorted([f for f in v["video_files"] if f["file_type"] == "video/mp4"],
                        key=lambda f: abs((f.get("height") or 0) - 1080))
         if not files:
             continue
+        got += 1
         yield dict(source="pexels", source_id=str(v["id"]), title=f"pexels {query} {v['id']}",
                    creator=v["user"]["name"], url=v["url"], license="pexels",
                    attribution=f"Video by {v['user']['name']} on Pexels ({v['url']})",
                    download_url=files[0]["link"])
 
 
-def pixabay(query, n=5):
+def pixabay(query, n=5, page=1, portrait=False):
     k = S.key("pixabay")
     if not k:
         return
     r = requests.get("https://pixabay.com/api/videos/", headers=UA,
-                     params={"key": k, "q": query, "per_page": max(3, n)}, timeout=30)
+                     params={"key": k, "q": query, "per_page": min(50, max(n * 4, 10)), "page": page}, timeout=30)
     r.raise_for_status()
-    for v in r.json().get("hits", [])[:n]:
+    got = 0
+    for v in r.json().get("hits", []):
+        if got >= n:
+            break
         vs = v["videos"]
-        link = (vs.get("large") or vs.get("medium") or vs.get("small"))["url"]
-        if not link:
+        best = vs.get("large") or vs.get("medium") or vs.get("small")
+        if not best or not best.get("url"):
             continue
+        ok, _ = queries.ok_meta(v.get("duration"), best.get("height") or None, v.get("tags", ""), min_height=720 if not vs.get("large", {}).get("url") else 1080)
+        if not ok or _known("pixabay", str(v["id"])):
+            continue
+        got += 1
         yield dict(source="pixabay", source_id=str(v["id"]), title=f"pixabay {query} {v['id']}",
                    creator=v["user"], url=v["pageURL"], license="pixabay",
-                   attribution=f"Video by {v['user']} on Pixabay ({v['pageURL']})", download_url=link)
+                   attribution=f"Video by {v['user']} on Pixabay ({v['pageURL']})", download_url=best["url"])
 
 
-def archive(query, n=5):
+def archive(query, n=5, page=1, portrait=False):
     """Internet Archive (no key). Public-domain / CC0 / CC-BY only."""
     q = (f'({query}) AND mediatype:movies AND '
          'licenseurl:*creativecommons*')
@@ -81,7 +104,7 @@ def archive(query, n=5):
                    download_url=f"https://archive.org/download/{ident}/{mp4[0]['name']}")
 
 
-def youtube_cc(query, n=3):
+def youtube_cc(query, n=3, page=1, portrait=False):
     """Discover CC-BY videos via Data API, download via yt-dlp. Always lands in RIGHTS_HOLD."""
     k = S.key("youtube")
     if not k:

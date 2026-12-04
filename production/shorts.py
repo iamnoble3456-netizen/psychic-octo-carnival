@@ -12,9 +12,9 @@ from qc import inspector
 def plan(count: int = 3, per_short_sec: float = 50.0):
     """Greedy: best-scoring clips first, packed into shorts <= per_short_sec of clip time (CTA added on top)."""
     c = store.conn()
-    cands = sorted(director.load_candidates(c, exclude=bumpers.reserved_clip_ids()), key=lambda x: -x["score"])
+    cands = sorted(director.load_candidates(c, exclude=bumpers.reserved_clip_ids(), kind="any"), key=lambda x: -x["score"])
     shorts = []
-    cta_len = bumpers.config()["short_cta"]["dur"]
+    cta_len = max(v["dur"] for v in bumpers.pool("short_cta"))
     budget = min(per_short_sec, S.SHORT_MAX_SEC - cta_len - 1)
     pool = list(cands)
     for _ in range(count):
@@ -27,14 +27,15 @@ def plan(count: int = 3, per_short_sec: float = 50.0):
     return shorts
 
 
-def make_short(clips: list[dict], name: str | None = None) -> str:
+def make_short(clips: list[dict], name: str | None = None, brief: dict | None = None) -> str:
     """clips: director candidates in play order."""
     c = store.conn()
     name = name or f"short_{int(time.time())}"
     sdir = S.WORK / "shorts" / name
     sdir.mkdir(parents=True, exist_ok=True)
     files, timeline, t = [], [], 0.0
-    cta = bumpers.build("short_cta", layout="short")
+    cta_b = bumpers.build("short_cta", layout="short", lines=(brief or {}).get("cta_lines"))
+    cta = cta_b["path"]
     for cl in clips:
         files.append(render.render_clip(cl["row"]["id"], layout="short"))
     files.append(cta)
@@ -44,7 +45,7 @@ def make_short(clips: list[dict], name: str | None = None) -> str:
     durs = [director._dur(f) for f in files]
     total = sum(durs)
     segs = [json.loads((S.WORK / "render" / f"{cl['row']['id']:04d}" / "voiced.json").read_text(encoding="utf-8"))["lines"] for cl in clips]
-    segs.append(json.loads((S.WORK / "render" / "_short_cta" / "voiced.json").read_text(encoding="utf-8"))["lines"])
+    segs.append(cta_b["lines"])
     for i, lines in enumerate(segs):
         for l in lines:
             timeline.append({"start": t + l["start"], "duration": l["duration"], "text": l["text"]})
@@ -56,19 +57,22 @@ def make_short(clips: list[dict], name: str | None = None) -> str:
     first = segs[0][0]["text"]
     title = f"{first} #Shorts"
     attrs = [cl["row"]["attribution"] for cl in clips]
-    for cid in sorted(bumpers.reserved_clip_ids()):
-        a = store.conn().execute("SELECT attribution FROM clips WHERE id=?", (cid,)).fetchone()["attribution"]
-        if a not in attrs and cid == bumpers.config()["short_cta"]["clip_id"]:
-            attrs.append(a)
+    a = store.conn().execute("SELECT attribution FROM clips WHERE id=?", (cta_b["clip_id"],)).fetchone()["attribution"]
+    if a not in attrs:
+        attrs.append(a)
+    (sdir / "bumpers_used.json").write_text(json.dumps({"short_cta": {k: cta_b[k] for k in ("idx", "clip_id", "first_line")}}, indent=1), encoding="utf-8")
+    bgm.record(used, str(sdir))
     music = bgm.attributions(used)
     (sdir / "description.txt").write_text(
         f"{title}\n\nLike if you got roasted. Comment which animal is you. Follow for more.\n#Shorts #animals #funny\n\n"
         "Clip credits:\n" + "\n".join("- " + a for a in attrs) +
         ("\n\nMusic credits:\n" + "\n".join("- " + a for a in music) if music else ""), encoding="utf-8")
     segments_found = sum(1 for ln in lst.read_text(encoding="utf-8").splitlines() if ln.startswith("file "))
+    director._novelty(c, sdir, [cl["row"]["id"] for cl in clips], timeline)
     issues = inspector.qc_final(final, total, f"short:{name}", timeline, len(files), segments_found, max_sec=S.SHORT_MAX_SEC)
     (sdir / "short.json").write_text(json.dumps({"title": title, "clips": [cl["row"]["id"] for cl in clips],
                                                  "duration": total, "privacy": "UNLISTED"}, indent=2), encoding="utf-8")
+    bumpers.record("short_cta", cta_b["idx"], str(sdir))
     pkg = packaging.package("short", sdir, [cl["row"]["id"] for cl in clips])
     fails = [i for i in issues if i["severity"] == "fail"]
     print(f"{name}: title='{pkg['title']}' {total:.1f}s, clips={[cl['row']['id'] for cl in clips]}, fails={len(fails)}")

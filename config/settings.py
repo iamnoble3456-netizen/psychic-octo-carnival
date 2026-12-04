@@ -44,7 +44,7 @@ MAX_CLIP_SEC = 120
 MAX_DOWNLOAD_MB = 150
 
 # Daily download caps per source (politeness / quota)
-DAILY_CAPS = {"archive": 30, "pexels": 40, "pixabay": 40, "youtube": 15, "coverr": 20}
+DAILY_CAPS = {"archive": 30, "pexels": 40, "pixabay": 40, "youtube": 80, "coverr": 20}
 
 # Episode targets
 EPISODE_MIN_SEC = 180   # long-form just needs to clearly be a long video; length is not a priority

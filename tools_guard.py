@@ -15,7 +15,7 @@ from config import settings as S
 ROOT = S.ROOT
 SEAL = ROOT / "config" / "protected.sha256"
 # Code and config whose silent change could break videos or posting. Skills/rules/docs are NOT sealed (they are meant to evolve).
-PROTECTED = ["cli.py", "config/settings.py", "config/schedule.json", "config/channel.json", "config/sfx.json", "config/bumpers.json",
+PROTECTED = ["cli.py", "config/settings.py", "config/schedule.json", "config/channel.json", "config/sfx.json", "config/bumpers.json", "config/bumper_pool.json", "config/formats.json",
              "production/*.py", "qc/*.py", "publish/*.py", "commentary/*.py", "audio/*.py", "db/*.py", "ingestion/*.py",
              "review/*.py", "prep/*.py", "tests/*.py"]
 BACKUP_GLOBS = PROTECTED + ["skills/*.md", "rules/*.md", "AGENTS.md", "CLAUDE.md", "CHANGELOG.md", "work/stopscroll.db",
@@ -108,7 +108,7 @@ def doctor(run_tests: bool = False) -> int:
         add("PASS" if n else "WARN", f"database opens ({n} clips)", "")
     except Exception as e:
         add("FAIL", f"database: {e}", "restore work/stopscroll.db from work/_backups (see skills/run-pipeline.md)")
-    for f in ("config/channel.json", "config/schedule.json", "config/sfx.json", "config/bumpers.json"):
+    for f in ("config/channel.json", "config/schedule.json", "config/sfx.json", "config/bumpers.json", "config/bumper_pool.json", "config/formats.json"):
         try:
             json.loads((ROOT / f).read_text(encoding="utf-8"))
             add("PASS", f"{f} is valid JSON")
@@ -132,6 +132,13 @@ def doctor(run_tests: bool = False) -> int:
             "ingest + prep + write jokes for ~15 more clips (skills/run-pipeline.md section A-B)")
     except Exception:
         pass
+    try:
+        from production import bumpers
+        small = {n: len(bumpers.pool(n)) for n in bumpers.KINDS if len(bumpers.pool(n)) < 5}
+        add("PASS" if not small else "WARN", "bumper pool has >= 5 variants per kind" + (f" (short: {small})" if small else ""),
+            "add variants to config/bumper_pool.json so intros/outros do not repeat")
+    except Exception as e:
+        add("FAIL", f"bumper pool: {e}", "restore config/bumper_pool.json from work/_backups")
     ch, ms, new = drift()
     if not SEAL.exists():
         add("WARN", "no integrity seal yet", ".venv\\Scripts\\python cli.py seal")

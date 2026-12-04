@@ -55,9 +55,42 @@ def _wav(p: Path) -> Path:
     return out
 
 
-def make_bed(duration: float, out: Path) -> list[Path]:
-    """Concatenate tracks (repeating) to cover `duration`, with fade in/out. Returns tracks used."""
-    ts = tracks()
+def order_tracks(ts: list, history: list[str]) -> list:
+    """Never-used tracks first (best score first, as `tracks()` sorted them), then least recently used.
+    `history` = track file names used so far, oldest to newest. Stable, so equal ones keep their score order."""
+    last = {n: k for k, n in enumerate(history)}
+    return sorted(ts, key=lambda pd: last.get(pd[0].name, -1))
+
+
+def history() -> list[str]:
+    from db import store
+    return [r["track"] for r in store.conn().execute("SELECT track FROM bgm_history ORDER BY id")]
+
+
+def record(used: list[Path], folder: str):
+    import time
+    from db import store
+    c = store.conn()
+    for p in used:
+        c.execute("INSERT INTO bgm_history(track,folder,ts) VALUES(?,?,?)", (p.name, str(folder), time.time()))
+    c.commit()
+
+
+def tracks_matching(names: list[str] | None) -> list | None:
+    """Tracks whose file name contains any of `names` (a brief's music request, e.g. ['rain']); None = no request."""
+    if not names:
+        return None
+    ts = [(p, d) for p, d in tracks() if any(n.lower() in p.name.lower() for n in names)]
+    if not ts:
+        raise SystemExit(f"no music track matches {names}: fetch some first (cli.py audio '<query>' --kind bgm)")
+    return ts
+
+
+def make_bed(duration: float, out: Path, tracks_override: list | None = None) -> list[Path]:
+    """Concatenate tracks (repeating) to cover `duration`, with fade in/out. Returns tracks used.
+    Track order rotates (least recently used first) so consecutive videos do not open on the same song;
+    `tracks_override` = [(Path, dur)] lets a brief pick the music."""
+    ts = order_tracks(tracks_override or tracks(), history())
     if not ts:
         raise SystemExit("no valid BGM tracks in work/audio/bgm (run: cli.py audio ... --kind bgm)")
     seq, total, i = [], 0.0, 0

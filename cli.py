@@ -9,18 +9,42 @@ from ingestion import sources
 
 
 def cmd_ingest(a):
+    from ingestion import queries
     c = store.conn()
+    if a.plan or not a.query:
+        titles = [r["title"] or "" for r in c.execute("SELECT title FROM clips WHERE state NOT IN ('REJECTED')")]
+        print("next best queries (least-represented species first):")
+        for q, why in queries.plan_queries(titles, queries.done_pairs(c), k=a.n if a.plan else 8):
+            print(f"  {q:<28}  ({why})")
+        return
     names = list(sources.ADAPTERS) if a.source == "all" else [a.source]
     for name in names:
+        found = new = ver = held = 0
         try:
-            for cand in sources.ADAPTERS[name](a.query, a.n):
+            for cand in sources.ADAPTERS[name](a.query, a.n, page=a.page, portrait=a.portrait):
+                found += 1
                 try:
                     cid, res = sources.fetch(c, cand)
                 except Exception as e:  # keep going on one bad clip
                     cid, res = None, f"error: {e}"
+                new += res in ("RIGHTS_VERIFIED", "RIGHTS_HOLD")
+                ver += res == "RIGHTS_VERIFIED"
+                held += res == "RIGHTS_HOLD"
                 print(f"[{name}] {cand['title'][:60]!r} -> id={cid} {res}")
         except Exception as e:
             print(f"[{name}] source failed: {e}")
+        queries.log(c, name, a.query, a.page, found, new, ver, held)
+
+
+def cmd_triage(a):
+    """Cheap measurements before the human-judgement step: too short, near-static, people/brand words. Prints keep/reject."""
+    from ingestion import queries
+    c = store.conn()
+    rows = [c.execute("SELECT * FROM clips WHERE id=?", (i,)).fetchone() for i in a.ids] if a.ids else \
+        c.execute("SELECT * FROM clips WHERE state='RIGHTS_VERIFIED' ORDER BY id").fetchall()
+    for r in rows:
+        verdict, why = queries.triage(r)
+        print(f"#{r['id']:<4}{verdict:<7}{r['duration']:>6.1f}s  {why:<28} {r['title'][:50]}")
 
 
 def cmd_status(a):
@@ -34,6 +58,9 @@ def cmd_status(a):
         print(f"content runway: ~{d:.0f} days at the current level {info}")
     except Exception:
         pass
+    from ingestion import queries
+    for y in queries.yield_by_source(c):
+        print(f"  ingest yield {y['source']:<8} queries={y['q']} found={y['found']} kept={y['new']} verified={y['ver']} held={y['held']} verified_share={y['verified_share']}")
     for r in c.execute("SELECT id,source,state,round(duration,1) d,title FROM clips ORDER BY id DESC LIMIT 15"):
         print(f"  #{r['id']:<3}{r['source']:<8}{r['state']:<16}{r['d']}s  {r['title'][:50]}")
 
@@ -196,6 +223,15 @@ def cmd_ship(a):
             print("skip (QC not passed):", f.name); continue
         if not (f / "packaging.json").exists():
             print("skip (no packaging):", f.name); continue
+        from production import novelty
+        info = json.loads((f / ("episode.json" if f.name.startswith("ep_") else "short.json")).read_text(encoding="utf-8"))
+        lj = f / "lines.json"
+        nov = novelty.check(store.conn(), info["clips"], json.loads(lj.read_text(encoding="utf-8"))["lines"] if lj.exists() else [],
+                            folder=str(f))
+        for w in nov["warn"]:
+            print("  [novelty warn]", f.name, w)
+        if nov["fail"]:
+            print("skip (NOT UNIQUE):", f.name, "; ".join(nov["fail"])); continue
         if a.dry_run:
             print("would queue + approve + schedule + upload:", f.name); continue   # a dry run changes nothing
         row = next((r for r in queue.rows() if Path(r["folder"]).name == f.name), None)
@@ -335,9 +371,33 @@ def cmd_listen(a):
             print(f"   dropped (not measurable): t={s.get('t')} {s.get('what')}")
 
 
+def cmd_make(a):
+    """Build a video from a brief (format, clips, audio policy, hook/CTA lines). No brief = the default roast episode."""
+    from production import director, formats
+    brief = formats.load_brief(a.brief)
+    if a.format:
+        brief["format"] = a.format
+    print("episode:", director.assemble(max_clips=a.max_clips, brief=brief or None))
+
+
+def cmd_trending(a):
+    """Read-only discovery of worldwide trending / forgotten-viral shorts; --fetch downloads chosen ids into RIGHTS_HOLD."""
+    from ingestion import trending
+    if a.fetch:
+        c = store.conn()
+        cands = trending.cached()
+        for vid in a.fetch:
+            cand = cands.get(vid) or {"id": vid, "title": vid, "channel": "unknown", "url": f"https://www.youtube.com/watch?v={vid}", "license": ""}
+            cid, res = trending.to_hold(c, cand)
+            print(vid, "->", (cid, res), trending.screen(c, cid) if (a.screen and cid and res == "RIGHTS_HOLD") else "")
+        return
+    for x in trending.discover(a.regions or None, a.per, raw_only=not a.any, charts=not a.no_charts):
+        print(f"{x['id']}  {x['views']:>10,} views  {x['age_days']:>5}d  {x['per_day']:>9,}/day  {x['seconds']:>2}s  {x['region']:<6} {x['why']:<20} {x['title'][:55]}")
+
+
 def cmd_assemble(a):
     from production import director
-    print("episode:", director.assemble(max_clips=a.max_clips))
+    print("episode:", director.assemble(max_clips=a.max_clips, rebuild=a.rebuild))
 
 
 def cmd_metrics(a):
@@ -390,7 +450,10 @@ def cmd_level(a):
 def main():
     p = argparse.ArgumentParser(prog="stopscroll")
     sp = p.add_subparsers(dest="cmd", required=True)
-    i = sp.add_parser("ingest"); i.add_argument("query"); i.add_argument("--source", default="all", choices=["all", *sources.ADAPTERS]); i.add_argument("-n", type=int, default=2); i.set_defaults(f=cmd_ingest)
+    i = sp.add_parser("ingest"); i.add_argument("query", nargs="?", default=""); i.add_argument("--source", default="all", choices=["all", *sources.ADAPTERS]); i.add_argument("-n", type=int, default=2); i.add_argument("--page", type=int, default=1); i.add_argument("--portrait", action="store_true"); i.add_argument("--plan", action="store_true", help="print the next best queries"); i.set_defaults(f=cmd_ingest)
+    mk = sp.add_parser("make"); mk.add_argument("--brief"); mk.add_argument("--format"); mk.add_argument("--max-clips", type=int, default=None); mk.set_defaults(f=cmd_make)
+    tr = sp.add_parser("trending"); tr.add_argument("--regions", nargs="*"); tr.add_argument("--per", type=int, default=5); tr.add_argument("--fetch", nargs="*", help="video ids to download into RIGHTS_HOLD"); tr.add_argument("--no-charts", action="store_true", help="skip the trending charts, search raw-footage queries only"); tr.add_argument("--any", action="store_true", help="include edited/captioned videos (default: raw only)"); tr.add_argument("--screen", action="store_true", help="after --fetch, reject clips with burned-in text/watermarks"); tr.set_defaults(f=cmd_trending)
+    tg = sp.add_parser("triage"); tg.add_argument("ids", type=int, nargs="*"); tg.set_defaults(f=cmd_triage)
     sp.add_parser("status").set_defaults(f=cmd_status)
     r = sp.add_parser("release"); r.add_argument("id", type=int); r.set_defaults(f=cmd_release)
     pr = sp.add_parser("prep"); pr.add_argument("id", type=int); pr.set_defaults(f=cmd_prep)
@@ -402,7 +465,7 @@ def main():
     sh = sp.add_parser("shorts"); sh.add_argument("--count", type=int, default=3); sh.add_argument("--clips", type=int, nargs="*"); sh.set_defaults(f=cmd_shorts)
     au = sp.add_parser("audio"); au.add_argument("query"); au.add_argument("--kind", default="sfx", choices=["sfx", "bgm"]); au.add_argument("--source", default="freesound", choices=["freesound", "jamendo"]); au.add_argument("-n", type=int, default=3); au.set_defaults(f=cmd_audio)
     q = sp.add_parser("qc"); q.add_argument("id", type=int); q.set_defaults(f=cmd_qc)
-    asm = sp.add_parser("assemble"); asm.add_argument("--max-clips", type=int, default=None); asm.set_defaults(f=cmd_assemble)
+    asm = sp.add_parser("assemble"); asm.add_argument("--max-clips", type=int, default=None); asm.add_argument("--rebuild", action="store_true", help="include clips already in a queued episode"); asm.set_defaults(f=cmd_assemble)
     qq = sp.add_parser("queue"); qq.add_argument("action", nargs="?", default="list", choices=["list", "add"]); qq.add_argument("args", nargs="*"); qq.set_defaults(f=cmd_queue)
     ap = sp.add_parser("approve"); ap.add_argument("ids", type=int, nargs="+"); ap.set_defaults(f=cmd_approve)
     sc = sp.add_parser("schedule"); sc.add_argument("--dry-run", action="store_true"); sc.set_defaults(f=cmd_schedule)

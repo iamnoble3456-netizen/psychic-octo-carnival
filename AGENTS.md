@@ -31,6 +31,8 @@ Rebuild the environment from `requirements.txt` if `.venv` is lost. `_oneoff_scr
 
 Growth: `cli.py metrics | report | level [N] | publish-now | ship`, `assemble --max-clips N`, `auth --analytics` — see `skills/growth.md`. Also: `cli.py doctor [--tests]` health check, `cli.py seal` integrity manifest, `cli.py backup` zip of code/config/db/jokes (keeps 10), `cli.py listen` omni watcher. Sound effects: `sfx` cues in the write result (see `skills/write-comedy.md`). Voice is Kokoro (Piper only as fallback).
 
+Uniqueness and formats: `production/novelty.py` blocks any clip reuse across episodes AND Shorts and warns on repeated lines (read every `[novelty warn]`). Intros/outros rotate from `config/bumper_pool.json`, music rotates least-recently-used. Smarter sourcing: `cli.py ingest --plan | "<q>" [--page N] [--portrait]`, `cli.py triage [ids]`, yield per source in `cli.py status`. Prompt-driven videos: `cli.py make --brief brief.json` (formats ranking/compare/funny/roast, audio policy, viewer talk) - read `skills/formats.md`. `cli.py trending [--no-charts] [--fetch ids] [--screen]` pulls RAW-footage candidates (no captions/overlays, NEVER anything India-related) into RIGHTS_HOLD only.
+
 ## Hard rules (never break)
 - Never release RIGHTS_HOLD clips, never set a video PUBLIC, never put keys in files/logs. Keys live in environment variables only.
 - Never invent facts about a clip: only describe what you actually see in the frames / hear in the transcript.

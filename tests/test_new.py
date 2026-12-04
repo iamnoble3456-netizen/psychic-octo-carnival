@@ -241,3 +241,173 @@ def test_fit_description_stays_under_youtube_limit():
     assert len(out.encode()) <= 4900
     assert "Music credits:" in out and "CC-BY" in out        # attribution is never dropped
     assert "0:00 Round 0" in out and "44:00 Round 44" in out  # every chapter timestamp survives
+
+
+def test_new_episodes_skip_clips_already_posted(tmp_path, monkeypatch):
+    import json as _j
+    import sqlite3
+    c = sqlite3.connect(":memory:")
+    c.row_factory = sqlite3.Row
+    c.execute("CREATE TABLE posts(kind TEXT, clip_ids TEXT, state TEXT)")
+    c.executemany("INSERT INTO posts VALUES(?,?,?)", [("episode", _j.dumps([1, 2]), "SCHEDULED"), ("episode", _j.dumps([3]), "FAILED"),
+                                                      ("short", _j.dumps([9]), "POSTED")])
+    assert director.used_in_posts(c, "episode") == {1, 2}          # FAILED posts do not block reuse
+    assert director.used_in_posts(c, "short") == {9}
+
+
+# ---------------- novelty guard, bumper + music rotation ----------------
+def _posts_db(rows):
+    import json as _j
+    import sqlite3
+    c = sqlite3.connect(":memory:")
+    c.row_factory = sqlite3.Row
+    c.execute("CREATE TABLE posts(id INTEGER PRIMARY KEY, kind TEXT, folder TEXT, title TEXT, clip_ids TEXT, state TEXT, scheduled_at TEXT)")
+    for i, (kind, folder, title, clips, state) in enumerate(rows, 1):
+        c.execute("INSERT INTO posts VALUES(?,?,?,?,?,?,NULL)", (i, kind, folder, title, _j.dumps(clips), state))
+    return c
+
+
+def test_used_in_posts_any_kind():
+    c = _posts_db([("episode", "e1", "t", [1, 2], "SCHEDULED"), ("short", "s1", "t", [9], "POSTED"), ("short", "s2", "t", [5], "FAILED")])
+    assert director.used_in_posts(c, "any") == {1, 2, 9}
+
+
+def test_novelty_blocks_clip_reuse_across_kinds(tmp_path):
+    from production import novelty
+    c = _posts_db([("episode", str(tmp_path / "e1"), "Ep one", [1, 2, 3], "POSTED")])
+    res = novelty.check(c, [3, 4], ["fresh line here today"], folder=str(tmp_path / "s_new"), window_days=30)
+    assert res["fail"] and "[3]" in res["fail"][0]
+    assert not novelty.check(c, [4, 5], ["fresh line here today"], folder=str(tmp_path / "s_new"), window_days=30)["fail"]
+    # a video never conflicts with itself
+    assert not novelty.check(c, [3], [], folder=str(tmp_path / "e1"), window_days=30)["fail"]
+
+
+def test_novelty_flags_repeated_lines_and_hook(tmp_path):
+    import json as _j
+    from production import novelty
+    f = tmp_path / "e1"
+    f.mkdir()
+    (f / "lines.json").write_text(_j.dumps({"lines": ["This goat knows your secret.", "Subscribe, or the goat tells everyone."]}))
+    c = _posts_db([("episode", str(f), "Ep one", [1], "POSTED")])
+    res = novelty.check(c, [], ["This goat knows your secret."], hook="This goat knows your secret.", folder="other", window_days=30)
+    assert res["fail"] and "hook identical" in res["fail"][0]
+    w = novelty.check(c, [], ["Honestly, subscribe, or the goat tells everyone."], folder="other", window_days=30)["warn"]
+    assert w                                    # a 4-word run is shared with an earlier video
+    assert not novelty.check(c, [], ["Totally different words appear here."], folder="other", window_days=30)["warn"]
+
+
+def test_bumper_rotation_never_repeats_before_pool_exhausted():
+    from production import bumpers
+    hist, seen = [], []
+    for _ in range(8):
+        i = bumpers.order_by_recency(8, hist)[0]
+        seen.append(i)
+        hist.append(i)
+    assert sorted(seen) == list(range(8))
+    # after a full cycle the least recently used comes back first
+    assert bumpers.order_by_recency(8, hist)[0] == seen[0]
+
+
+def test_bumper_pool_valid():
+    from production import bumpers
+    for n in bumpers.KINDS:
+        p = bumpers.pool(n)
+        assert len(p) >= 5
+        texts = [v["lines"][0]["text"] for v in p]
+        assert len(set(texts)) == len(texts)          # every variant opens differently
+
+
+def test_music_rotation_changes_opening_track():
+    from production import bgm
+    ts = [(Path(f"t{i}.mp3"), 100.0) for i in range(5)]
+    first = bgm.order_tracks(ts, [])[0][0].name
+    second = bgm.order_tracks(ts, [first])[0][0].name
+    assert first != second
+    assert bgm.order_tracks(ts, ["t0.mp3", "t1.mp3", "t2.mp3", "t3.mp3", "t4.mp3"])[0][0].name == "t0.mp3"
+
+
+# ---------------- formats, sourcing, trending ----------------
+def _cand(i, score):
+    return {"row": {"id": i}, "score": score, "cat": "x", "dur": 5, "summary": "s"}
+
+
+def test_ranking_order_counts_down_to_winner():
+    from production import formats
+    fmt = formats.load("ranking")
+    out = formats.order([_cand(1, 9), _cand(2, 3), _cand(3, 6)], fmt, {}, lambda c: c)
+    assert [x["row"]["id"] for x in out] == [2, 3, 1]                      # worst first, best last
+    out = formats.order([_cand(1, 9), _cand(2, 3)], fmt, {"ranking": {"scores": {"1": 1}}}, lambda c: c)
+    assert [x["row"]["id"] for x in out] == [1, 2]                         # the brief's own score wins
+
+
+def test_cards_and_audio_policy():
+    from production import formats
+    assert formats.card_text("rank", 0, 3, 4.5) == "#3  4.5/10" and formats.card_text("rank", 2, 3) == "#1"
+    cards = formats.make_cards("rank", [5.0, 12.0], [4.0, 9.0], [3, 8])
+    assert [c["text"] for c in cards] == ["#2  3/10", "#1  8/10"] and cards[0]["dur"] == 3.5
+    assert formats.make_cards("none", [1.0], [3.0], [5]) == []
+    a = formats.audio_policy({"audio": {"music": "none"}}, formats.load("ranking"))
+    assert a["original"] == "keep" and a["music_gain"] == 0
+    assert formats.audio_policy({}, formats.load("roast"))["original"] == "duck"        # default untouched
+    with pytest.raises(SystemExit):
+        formats.audio_policy({"audio": {"music": "loud"}}, formats.load("roast"))
+
+
+def test_source_prefilter_and_query_plan():
+    from ingestion import queries
+    assert queries.ok_meta(12, 1080, "a-goat-on-a-hill")[0]
+    assert not queries.ok_meta(3, 1080, "goat")[0]                            # too short
+    assert not queries.ok_meta(12, 720, "goat")[0]                            # low resolution
+    assert not queries.ok_meta(12, 1080, "a-woman-feeding-a-goat")[0]         # people
+    assert queries.ok_meta(12, 1080, "a-german-goat")[0]                      # 'man' inside a word is fine
+    assert queries.species_of("pexels cute rabbit 123") == "rabbit"
+    plan = queries.plan_queries(["pexels goat funny 1"] * 5 + ["pexels duck x 2"], {("fox", "funny")}, k=3)
+    assert plan[0][0].split()[0] != "goat" and not any(q.startswith("fox funny") for q, _ in plan)
+
+
+def test_yield_by_source():
+    import sqlite3
+    from ingestion import queries
+    c = sqlite3.connect(":memory:")
+    c.row_factory = sqlite3.Row
+    c.execute("CREATE TABLE ingest_log(id INTEGER PRIMARY KEY, ts REAL, source TEXT, query TEXT, page INTEGER, found INTEGER, new INTEGER, verified INTEGER, held INTEGER)")
+    queries.log(c, "pexels", "fox funny", 1, 4, 4, 4, 0)
+    queries.log(c, "youtube", "fox funny", 1, 2, 2, 0, 2)
+    y = {r["source"]: r for r in queries.yield_by_source(c)}
+    assert y["pexels"]["verified_share"] == 1.0 and y["youtube"]["verified_share"] == 0.0
+    assert ("fox", "funny") in queries.done_pairs(c)
+
+
+def test_trending_helpers():
+    from datetime import datetime, timezone
+    from ingestion import trending
+    assert trending.iso_seconds("PT1M5S") == 65 and trending.iso_seconds("PT45S") == 45
+    age, per_day = trending.velocity(1000, "2026-12-01T00:00:00Z", datetime(2026, 12, 3, tzinfo=timezone.utc))
+    assert round(age) == 2 and round(per_day) == 500
+
+
+def test_keep_audio_mode_keeps_original_sound_louder(tmp_path):
+    from production import render
+    src = tmp_path / "src.mp4"
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "lavfi", "-i", "color=c=blue:s=320x180:d=4", "-f", "lavfi", "-i",
+                    "sine=frequency=440:duration=4", "-c:v", "libx264", "-pix_fmt", "yuv420p", "-c:a", "aac", "-shortest", str(src)], check=True)
+    rd = tmp_path / "r"
+    rd.mkdir()
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "lavfi", "-i", "sine=frequency=200:duration=0.8", "-ar", "24000", str(rd / "line0.wav")], check=True)
+    lines = [{"start": 0.2, "duration": 0.8, "text": "hi"}]
+    duck = render.render_segment(str(src), 0, 4, lines, rd, "wide")
+    keep = render.render_segment(str(src), 0, 4, lines, rd, "wide", audio="keep")
+    assert keep.name.endswith("_keep.mp4") and keep != duck and duck.exists()
+    def mean(p):
+        e = inspector._ff(["-ss", "2.0", "-t", "1.5", "-i", str(p), "-vn", "-af", "volumedetect", "-f", "null", "-"])
+        return float(e.split("mean_volume:")[1].split("dB")[0])
+    assert mean(keep) > mean(duck) + 4          # the clip's own sound stays clearly audible
+
+
+def test_india_ban_and_raw_filter():
+    from ingestion import trending as t
+    assert t.is_indian("Funny bhai video") and t.is_indian("x", country="IN") and t.is_indian("नमस्ते")
+    assert t.is_indian("clip", lang="hi") and t.is_indian("Delhi street fail") and t.is_indian("x", channel="Desi Vines")
+    assert not t.is_indian("Raccoon breaks into a kitchen", "caught on security camera", ["funny"], "Local News 4", "US", "en")
+    assert "IN" not in t.REGIONS
+    assert t.looks_edited("POV: your boss 💀 #funny #fyp") and not t.looks_edited("Doorbell camera catches a delivery mishap")

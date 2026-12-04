@@ -23,6 +23,10 @@ CREATE TABLE IF NOT EXISTS metrics(
   id INTEGER PRIMARY KEY AUTOINCREMENT, post_id INTEGER, taken_at TEXT, views INTEGER, likes INTEGER, comments INTEGER,
   avg_view_pct REAL, avg_view_sec REAL, subs_gained INTEGER
 );
+CREATE TABLE IF NOT EXISTS bumper_history(id INTEGER PRIMARY KEY AUTOINCREMENT, kind TEXT, idx INTEGER, folder TEXT, ts REAL);
+CREATE TABLE IF NOT EXISTS bgm_history(id INTEGER PRIMARY KEY AUTOINCREMENT, track TEXT, folder TEXT, ts REAL);
+CREATE TABLE IF NOT EXISTS ingest_log(id INTEGER PRIMARY KEY AUTOINCREMENT, ts REAL, source TEXT, query TEXT, page INTEGER,
+  found INTEGER, new INTEGER, verified INTEGER, held INTEGER);
 CREATE TABLE IF NOT EXISTS posts(
   id INTEGER PRIMARY KEY AUTOINCREMENT, kind TEXT, folder TEXT UNIQUE, title TEXT, clip_ids TEXT,
   state TEXT DEFAULT 'DRAFT', scheduled_at TEXT, youtube_id TEXT, error TEXT, created REAL, updated REAL
