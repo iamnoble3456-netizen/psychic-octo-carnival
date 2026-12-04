@@ -105,12 +105,14 @@ def _raw_audio_check(raw: Path, name: str):
         raise SystemExit("raw audio dropout: " + iss[0]["detail"])
 
 
-def assemble() -> str:
+def assemble(max_clips: int | None = None) -> str:
     c = store.conn()
     reserved = bumpers.reserved_clip_ids()
     clips = load_candidates(c, exclude=reserved)
     if not clips:
         raise SystemExit("no QC_PASSED clips to assemble")
+    if max_clips:   # smaller episodes: keep the best-scoring clips only
+        clips = sorted(clips, key=lambda x: -x["score"])[:max_clips]
     order = arrange(clips)
     edir = S.WORK / "episodes" / f"ep_{int(time.time())}"
     edir.mkdir(parents=True, exist_ok=True)

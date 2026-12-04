@@ -24,9 +24,15 @@ For each clip that is RIGHTS_VERIFIED:
 - Shorts: `cli.py shorts --count 3` -> `work/shorts/short_<ts>/`, each `fails=0`.
 - `cli.py clean --keep 3` to tidy old folders.
 
-## D. Publish (human in the loop)
-1. `cli.py queue add <folder>` (queue shows DRAFT). 2. The HUMAN listens/watches, then says approve. 3. `cli.py approve <id>`. 4. `cli.py schedule --dry-run`, show the human, then `cli.py schedule`. 5. First time only: human runs `cli.py auth` (browser login). 6. `cli.py post --dry-run`, show, then `cli.py post` on the human's yes. If YouTube refuses (private-lock), use `cli.py export-queue` for manual upload. Details: `skills/publish.md`.
-The scheduler's caps (1 long/day, 3 uploads/day, 6 h gap, 30-day clip reuse) are hard limits. Never edit `config/schedule.json` to post more without the human asking.
+## D. Publish (the human only says "approve" in chat; you do the rest)
+1. Tell the human what is ready (episode title + shorts, QC results) and ask for approval. Do nothing until they write "approve" (or "approved"/"yes post it") in chat.
+2. On approval run `cli.py ship --dry-run` (shows the planned calendar, changes nothing), then `cli.py ship`. It queues, approves, schedules within the caps, and uploads each video as PRIVATE with a scheduled public time, plus the thumbnail. Report each result (id, time) back to the human.
+3. If it says "YouTube login missing": the human runs `cli.py auth` once (browser sign-in), then you re-run `ship`.
+4. If YouTube refuses the upload (private-lock/quota), run `cli.py export-queue` and give the human the checklist. Details: `skills/publish.md`.
+Never ship without that chat approval, never change `config/schedule.json` caps to post more, never release a RIGHTS_HOLD clip.
+
+## D2. Weekly growth check
+Once a week follow `skills/growth.md` (`cli.py metrics`, `cli.py report`, tell the human, level change only on "approve").
 
 ## E. After any change you made
 `cli.py doctor --tests`; if you changed protected files on purpose, `cli.py seal`, then ASK the human before any `git commit`/push (see rules/agent_conduct.md); add a dated line to `CHANGELOG.md`.

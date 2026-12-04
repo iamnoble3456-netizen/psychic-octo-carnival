@@ -38,7 +38,7 @@ def _bump(mins: float):
     LOG.write_text(json.dumps(d), encoding="utf-8")
 
 
-def mine(video: str, license: str, attribution: str, url: str, creator: str = "unknown", n: int = 6, max_len: int = 15):
+def mine(video: str, license: str, attribution: str, url: str, creator: str = "unknown", n: int = 6, max_len: int = 15, probe: bool = False):
     key = S.key("gemini")
     if not key:
         raise SystemExit("GEMINI_API_KEY not set")
@@ -52,14 +52,23 @@ def mine(video: str, license: str, attribution: str, url: str, creator: str = "u
     while f.state and f.state.name == "PROCESSING":
         time.sleep(5)
         f = client.files.get(name=f.name)
-    resp = client.models.generate_content(model=S.GEMINI_MODEL, contents=[f, PROMPT.format(n=n, max_len=max_len)],
-                                          config={"response_mime_type": "application/json", "temperature": 0.2})
+    for attempt in range(5):   # 503 "high demand" is transient: back off and retry
+        try:
+            resp = client.models.generate_content(model=S.GEMINI_MODEL, contents=[f, PROMPT.format(n=n, max_len=max_len)],
+                                                  config={"response_mime_type": "application/json", "temperature": 0.2})
+            break
+        except Exception as e:
+            if attempt == 4 or not any(c in str(e) for c in ("503", "429", "UNAVAILABLE")):
+                raise
+            time.sleep(15 * (attempt + 1))
     try:
         client.files.delete(name=f.name)
     except Exception:
         pass
     _bump(mins)
     hl = json.loads(resp.text)["highlights"]
+    if probe:   # test mode: show what Gemini found, cut and register nothing
+        return [(0, "probe", f"{h['start']}-{h['end']} {h['what']}") for h in hl[:n]]
     c = store.conn()
     out = []
     for i, h in enumerate(hl[:n]):

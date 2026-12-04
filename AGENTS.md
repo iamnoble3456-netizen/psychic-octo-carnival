@@ -29,7 +29,7 @@ Rebuild the environment from `requirements.txt` if `.venv` is lost. `_oneoff_scr
 | `cli.py assemble` | director arranges all QC_PASSED clips into an episode in `work/episodes/` (UNLISTED draft + description) |
 | `cli.py status` | state summary |
 
-Also: `cli.py doctor [--tests]` health check, `cli.py seal` integrity manifest, `cli.py backup` zip of code/config/db/jokes (keeps 10), `cli.py listen` omni watcher. Sound effects: `sfx` cues in the write result (see `skills/write-comedy.md`). Voice is Kokoro (Piper only as fallback).
+Growth: `cli.py metrics | report | level [N] | publish-now | ship`, `assemble --max-clips N`, `auth --analytics` — see `skills/growth.md`. Also: `cli.py doctor [--tests]` health check, `cli.py seal` integrity manifest, `cli.py backup` zip of code/config/db/jokes (keeps 10), `cli.py listen` omni watcher. Sound effects: `sfx` cues in the write result (see `skills/write-comedy.md`). Voice is Kokoro (Piper only as fallback).
 
 ## Hard rules (never break)
 - Never release RIGHTS_HOLD clips, never set a video PUBLIC, never put keys in files/logs. Keys live in environment variables only.

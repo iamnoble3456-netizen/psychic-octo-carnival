@@ -11,22 +11,23 @@ SECRETS = S.ROOT / "config" / "secrets"
 CLIENT = SECRETS / "client_secret.json"
 TOKEN = SECRETS / "token.json"
 SCOPES = ["https://www.googleapis.com/auth/youtube.upload", "https://www.googleapis.com/auth/youtube.force-ssl"]
+ANALYTICS_SCOPE = "https://www.googleapis.com/auth/yt-analytics.readonly"   # optional: retention + subscribers (cli.py auth --analytics)
 CATEGORY_COMEDY = "23"
 
 
-def credentials():
+def credentials(analytics: bool = False):
     from google.auth.transport.requests import Request
     from google.oauth2.credentials import Credentials
     from google_auth_oauthlib.flow import InstalledAppFlow
-    creds = Credentials.from_authorized_user_file(str(TOKEN), SCOPES) if TOKEN.exists() else None
-    if creds and creds.valid:
+    creds = Credentials.from_authorized_user_file(str(TOKEN)) if TOKEN.exists() else None
+    if creds and creds.valid and (not analytics or creds.has_scopes([ANALYTICS_SCOPE])):
         return creds
-    if creds and creds.expired and creds.refresh_token:
+    if creds and creds.expired and creds.refresh_token and (not analytics or creds.has_scopes([ANALYTICS_SCOPE])):
         creds.refresh(Request())
     else:
         if not CLIENT.exists():
             raise SystemExit("missing config/secrets/client_secret.json")
-        creds = InstalledAppFlow.from_client_secrets_file(str(CLIENT), SCOPES).run_local_server(port=0, open_browser=True)
+        creds = InstalledAppFlow.from_client_secrets_file(str(CLIENT), SCOPES + ([ANALYTICS_SCOPE] if analytics else [])).run_local_server(port=0, open_browser=True)
     TOKEN.write_text(creds.to_json(), encoding="utf-8")
     return creds
 
@@ -62,9 +63,11 @@ def upload(folder: str, meta: dict, publish_at) -> str:
     body = {
         "snippet": {"title": meta["title"], "description": desc, "tags": meta["tags"], "categoryId": CATEGORY_COMEDY,
                     "defaultLanguage": "en"},
-        "status": {"privacyStatus": "private", "publishAt": publish_at.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.000Z"),
+        "status": {"privacyStatus": "private", "publishAt": publish_at.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.000Z") if publish_at else None,
                    "selfDeclaredMadeForKids": False, "embeddable": True},
     }
+    if publish_at is None:   # publish immediately (only when the human asked for "now" in chat)
+        body["status"] = {"privacyStatus": "public", "selfDeclaredMadeForKids": False, "embeddable": True}
     video = f / ("episode.mp4" if meta["kind"] == "episode" else "short.mp4")
     req = yt.videos().insert(part="snippet,status", body=body, media_body=MediaFileUpload(str(video), chunksize=8 * 1024 * 1024, resumable=True))
     resp = None

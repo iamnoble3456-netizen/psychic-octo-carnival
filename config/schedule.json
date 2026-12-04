@@ -1,5 +1,11 @@
 {
-  "_comment": "Posting plan. Times are LOCAL time of this PC. All caps are HARD limits enforced by publish/queue.py. Raise numbers deliberately.",
+  "_comment": "Posting plan. Times are LOCAL time of this PC. `caps` are HARD ceilings enforced by publish/queue.py and never change with the level. The active level is changed ONLY after the human writes 'approve' in chat (cli.py level N). See skills/growth.md.",
+  "level": 1,
+  "levels": {
+    "1": {"name": "Steady", "short_times": ["12:30"],          "long_days": ["Tue", "Fri"]},
+    "2": {"name": "Scale",  "short_times": ["12:30", "18:30"], "long_days": ["Tue", "Fri"]},
+    "3": {"name": "Max",    "short_times": ["12:30", "18:30"], "long_days": ["Tue", "Fri", "Sun"]}
+  },
   "long":  {"days": ["Tue", "Fri"], "time": "18:00"},
   "short": {"times": ["12:30"], "max_per_day": 2},
   "caps": {"max_long_per_day": 1, "max_uploads_per_day": 3, "min_gap_hours_same_kind": 6,

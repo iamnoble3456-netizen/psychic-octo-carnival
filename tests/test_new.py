@@ -163,3 +163,70 @@ def test_seal_detects_change_and_backup_has_code(tmp_path, monkeypatch):
     z = tools_guard.backup(keep=2)
     import zipfile
     assert "production/x.py" in zipfile.ZipFile(z).namelist()
+
+
+# ---------- growth levels + evaluation ----------
+LEVELS = {"1": {"name": "Steady", "short_times": ["12:30"], "long_days": ["Tue", "Fri"]},
+          "2": {"name": "Scale", "short_times": ["12:30", "18:30"], "long_days": ["Tue", "Fri"]},
+          "3": {"name": "Max", "short_times": ["12:30", "18:30"], "long_days": ["Tue", "Fri", "Sun"]}}
+
+
+@pytest.mark.parametrize("lvl", [1, 2, 3])
+def test_every_level_respects_hard_caps(lvl):
+    conf = dict(CONF, level=lvl, levels=LEVELS)
+    conf = queue.resolve_level(conf)
+    now = dt(2026, 12, 3, 9, 0)
+    pend = [{"id": i, "kind": "short", "clips": [i]} for i in range(1, 60)]
+    pend += [{"id": 100 + i, "kind": "episode", "clips": [500 + i]} for i in range(12)]
+    placed = [(p, d) for p, d, _ in queue.plan([], pend, now, conf) if d]
+    by_day = {}
+    for pid, d in placed:
+        by_day.setdefault(d.date(), []).append(pid)
+    assert all(len(v) <= 3 for v in by_day.values())
+    assert all(sum(p >= 100 for p in v) <= 1 for v in by_day.values())
+    assert all(sum(p < 100 for p in v) <= 2 for v in by_day.values())
+
+
+def test_level_changes_times_not_caps():
+    c1 = queue.resolve_level(dict(CONF, level=1, levels=LEVELS))
+    c3 = queue.resolve_level(dict(CONF, level=3, levels=LEVELS))
+    assert c1["short"]["times"] == ["12:30"] and c3["short"]["times"] == ["12:30", "18:30"]
+    assert c3["long"]["days"] == ["Tue", "Fri", "Sun"]
+    assert c1["caps"] == c3["caps"]
+
+
+def _posts(now, pct, views_w1=100, views_w2=100, likes=0.05, comments=0.004, n=4):
+    out = []
+    for wk, v in ((1, views_w1), (0, views_w2)):
+        for i in range(n):
+            out.append({"kind": "short", "published": now - timedelta(days=3.5 + 7 * wk, hours=i), "views": v + i,
+                        "likes": int((v + i) * likes), "comments": int((v + i) * comments), "avg_view_pct": pct, "subs_gained": 2})
+    return out
+
+
+def test_growth_promote_hold_demote_and_guards():
+    from publish import growth
+    now = dt(2026, 12, 20, 12, 0)
+    good = _posts(now, 80)
+    for i in (0, 1, -1, -2):                                       # 2 outliers per week so >=30 % beat the median 1.5x
+        good[i]["views"] = 900
+        good[i]["likes"], good[i]["comments"] = 45, 4
+    assert growth.evaluate(good, 1, 20, now)["recommendation"] == "promote"
+    assert growth.evaluate(good, 3, 20, now)["recommendation"] == "hold"           # already at max level
+    assert growth.evaluate(_posts(now, 55), 1, 20, now)["recommendation"] == "hold"
+    bad = _posts(now, 40, views_w1=200, views_w2=80)
+    assert growth.evaluate(bad, 2, 20, now)["recommendation"] == "demote"
+    assert growth.evaluate(bad, 1, 20, now)["recommendation"] == "hold"            # cannot go below level 1
+    assert growth.evaluate(good[:3], 1, 20, now)["recommendation"] == "insufficient_data"
+    assert growth.evaluate(good, 2, 3, now)["recommendation"] == "demote"          # supply guard overrides engagement
+    nodata = [dict(p, avg_view_pct=None) for p in good]
+    assert growth.evaluate(nodata, 1, 20, now)["recommendation"] == "hold"
+
+
+def test_runway_and_tags():
+    from publish import growth
+    conf = queue.resolve_level(dict(CONF, level=1, levels=LEVELS))
+    assert growth.runway_days(conf, 14, 4, 0) == 14            # 14 Shorts at 1/day, 4 episodes at 2/week -> Shorts run out first
+    assert growth.runway_days(conf, 14, 0, 0) == 0             # no episode left -> 0 days
+    t = growth.tag("Goat wants the high leaves. You want shortcuts.", "short", 12)
+    assert t["animal"] == "goat" and t["style"] == "roast"

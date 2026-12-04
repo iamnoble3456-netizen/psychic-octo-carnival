@@ -28,6 +28,12 @@ def cmd_status(a):
     print("clips by state:")
     for r in c.execute("SELECT state, COUNT(*) n FROM clips GROUP BY state"):
         print(f"  {r['state']:<18}{r['n']}")
+    try:
+        from publish import queue
+        d, info = queue.supply_days()
+        print(f"content runway: ~{d:.0f} days at the current level {info}")
+    except Exception:
+        pass
     for r in c.execute("SELECT id,source,state,round(duration,1) d,title FROM clips ORDER BY id DESC LIMIT 15"):
         print(f"  #{r['id']:<3}{r['source']:<8}{r['state']:<16}{r['d']}s  {r['title'][:50]}")
 
@@ -167,9 +173,83 @@ def cmd_post(a):
             queue.set_state(r["id"], "FAILED", error=str(e)[:300]); print("FAILED", r["id"], str(e)[:200])
 
 
+def cmd_ship(a):
+    """After the human says 'approve' in chat: queue -> approve -> schedule -> upload, in one go (caps still enforced).
+    Default targets: the newest episode + the newest N shorts that passed QC and are not queued yet."""
+    import json
+    from pathlib import Path
+    from publish import queue, youtube
+    from qc import inspector
+    if not a.dry_run and not youtube.TOKEN.exists():
+        raise SystemExit("YouTube login missing: run cli.py auth first (human signs in once)")
+    rep = json.loads(inspector.REPORT.read_text(encoding="utf-8")) if inspector.REPORT.exists() else {}
+    if a.folders:
+        folders = [Path(f).resolve() for f in a.folders]
+    else:
+        eps = sorted((S.WORK / "episodes").glob("ep_*"))[-1:]
+        shs = sorted((S.WORK / "shorts").glob("short_*"))[-a.shorts:] if a.shorts else []
+        folders = eps + shs
+    ids = []
+    for f in folders:
+        key = ("episode:" if f.name.startswith("ep_") else "short:") + f.name
+        if not (rep.get(key) or {}).get("passed"):
+            print("skip (QC not passed):", f.name); continue
+        if not (f / "packaging.json").exists():
+            print("skip (no packaging):", f.name); continue
+        if a.dry_run:
+            print("would queue + approve + schedule + upload:", f.name); continue   # a dry run changes nothing
+        row = next((r for r in queue.rows() if Path(r["folder"]).name == f.name), None)
+        if row and row["state"] != "DRAFT":
+            print("already", row["state"], f.name); continue
+        ids.append(row["id"] if row else queue.add(str(f)))
+    for i in ids:
+        queue.approve(i)
+    if a.dry_run:
+        return
+    for line in queue.schedule(dry_run=a.dry_run):
+        print(line)
+    if a.dry_run:
+        return
+    a.ahead = a.ahead
+    cmd_post(a)
+
+
+def cmd_publish_now(a):
+    """Upload the given folders PUBLIC immediately. Only after the human says so in chat. Daily caps still apply."""
+    import json
+    from datetime import datetime
+    from pathlib import Path
+    from publish import queue, youtube
+    from qc import inspector
+    rep = json.loads(inspector.REPORT.read_text(encoding="utf-8")) if inspector.REPORT.exists() else {}
+    now = datetime.now().astimezone()
+    for f in [Path(x).resolve() for x in a.folders]:
+        key = ("episode:" if f.name.startswith("ep_") else "short:") + f.name
+        if not (rep.get(key) or {}).get("passed"):
+            print("skip (QC not passed):", f.name); continue
+        row = next((r for r in queue.rows() if Path(r["folder"]).name == f.name), None)
+        pid = row["id"] if row else queue.add(str(f))
+        clips = json.loads((f / ("episode.json" if f.name.startswith("ep_") else "short.json")).read_text(encoding="utf-8"))["clips"]
+        kind = "episode" if f.name.startswith("ep_") else "short"
+        why = queue.violations(queue._existing(), kind, now, clips, queue.cfg())
+        why = [w for w in why if w != "min_gap_same_kind" or not a.allow_gap]
+        if why:
+            print("NOT posted", f.name, "-", ", ".join(why)); continue
+        meta = json.loads((f / "packaging.json").read_text(encoding="utf-8"))
+        if a.dry_run:
+            print("would publish NOW:", meta["title"]); continue
+        queue.set_state(pid, "SCHEDULED", scheduled_at=now.isoformat())
+        try:
+            vid = youtube.upload(str(f), meta, None)
+            queue.set_state(pid, "POSTED", youtube_id=vid)
+            print("PUBLIC now:", meta["title"][:60], "https://youtu.be/" + vid)
+        except BaseException as e:
+            queue.set_state(pid, "FAILED", error=str(e)[:300]); print("FAILED", f.name, str(e)[:200])
+
+
 def cmd_auth(a):
     from publish import youtube
-    youtube.credentials(); print("YouTube authorized (token saved in config/secrets, not shown).")
+    youtube.credentials(analytics=a.analytics); print("YouTube authorized (token saved in config/secrets, not shown).")
 
 
 def cmd_export_queue(a):
@@ -225,7 +305,7 @@ def cmd_review_held(a):
 
 def cmd_mine(a):
     from ingestion import miner
-    for cid, state, what in miner.mine(a.video, a.license, a.attribution, a.url, n=a.n):
+    for cid, state, what in miner.mine(a.video, a.license, a.attribution, a.url, n=a.n, probe=a.probe):
         print(f"clip {cid} {state}: {what}")
 
 
@@ -257,7 +337,54 @@ def cmd_listen(a):
 
 def cmd_assemble(a):
     from production import director
-    print("episode:", director.assemble())
+    print("episode:", director.assemble(max_clips=a.max_clips))
+
+
+def cmd_metrics(a):
+    from publish import analytics
+    for line in analytics.pull():
+        print(line)
+
+
+def cmd_report(a):
+    """Weekly growth report + RECOMMENDATION only. Changing the level needs the human's 'approve' in chat."""
+    from datetime import datetime, timedelta
+    from publish import analytics, growth, queue
+    conf = queue.cfg()
+    lat = analytics.latest()
+    now = datetime.now().astimezone()
+    posts = []
+    for r in queue.rows(("POSTED",)):
+        m = lat.get(r["id"])
+        if not m or not r["scheduled_at"]:
+            continue
+        pub = datetime.fromisoformat(r["scheduled_at"])
+        if now - pub < timedelta(hours=72):
+            continue
+        posts.append({"kind": r["kind"], "published": pub, "title": r["title"], "views": m["views"], "likes": m["likes"], "comments": m["comments"],
+                      "avg_view_pct": m["avg_view_pct"], "subs_gained": m["subs_gained"], "tags": growth.tag(r["title"], r["kind"], pub.hour)})
+    days, info = queue.supply_days()
+    ev = growth.evaluate(posts, conf["level"], days, now)
+    path = growth.write_report(S.WORK / "reports" / f"week_{now:%Y%m%d}.md", conf["level"], ev, posts, days)
+    print(f"{ev['recommendation'].upper()}: " + "; ".join(ev["reasons"]))
+    print("report:", path, "| runway", f"{days:.0f} days", info)
+
+
+def cmd_level(a):
+    """Show the posting level, or set it. SET ONLY AFTER THE HUMAN WROTE 'approve' IN CHAT."""
+    import json
+    from publish import queue
+    raw = json.loads(queue.CFG_PATH.read_text(encoding="utf-8"))
+    if a.n is None:
+        lv = raw["levels"][str(raw["level"])]
+        c = queue.cfg()
+        print(f"level {raw['level']} ({lv['name']}): Shorts at {', '.join(c['short']['times'])} daily; long on {', '.join(c['long']['days'])} {c['long']['time']}")
+        return
+    if str(a.n) not in raw["levels"]:
+        raise SystemExit("level must be one of " + ", ".join(raw["levels"]))
+    raw["level"] = a.n
+    queue.CFG_PATH.write_text(json.dumps(raw, indent=2), encoding="utf-8")
+    print("level set to", a.n, "- run: cli.py schedule --dry-run")
 
 
 def main():
@@ -275,19 +402,24 @@ def main():
     sh = sp.add_parser("shorts"); sh.add_argument("--count", type=int, default=3); sh.add_argument("--clips", type=int, nargs="*"); sh.set_defaults(f=cmd_shorts)
     au = sp.add_parser("audio"); au.add_argument("query"); au.add_argument("--kind", default="sfx", choices=["sfx", "bgm"]); au.add_argument("--source", default="freesound", choices=["freesound", "jamendo"]); au.add_argument("-n", type=int, default=3); au.set_defaults(f=cmd_audio)
     q = sp.add_parser("qc"); q.add_argument("id", type=int); q.set_defaults(f=cmd_qc)
-    sp.add_parser("assemble").set_defaults(f=cmd_assemble)
+    asm = sp.add_parser("assemble"); asm.add_argument("--max-clips", type=int, default=None); asm.set_defaults(f=cmd_assemble)
     qq = sp.add_parser("queue"); qq.add_argument("action", nargs="?", default="list", choices=["list", "add"]); qq.add_argument("args", nargs="*"); qq.set_defaults(f=cmd_queue)
     ap = sp.add_parser("approve"); ap.add_argument("ids", type=int, nargs="+"); ap.set_defaults(f=cmd_approve)
     sc = sp.add_parser("schedule"); sc.add_argument("--dry-run", action="store_true"); sc.set_defaults(f=cmd_schedule)
     po = sp.add_parser("post"); po.add_argument("--ahead", type=int, default=7); po.add_argument("--dry-run", action="store_true"); po.set_defaults(f=cmd_post)
-    sp.add_parser("auth").set_defaults(f=cmd_auth)
+    au2 = sp.add_parser("auth"); au2.add_argument("--analytics", action="store_true"); au2.set_defaults(f=cmd_auth)
+    sp.add_parser("metrics").set_defaults(f=cmd_metrics)
+    sp.add_parser("report").set_defaults(f=cmd_report)
+    lv = sp.add_parser("level"); lv.add_argument("n", type=int, nargs="?"); lv.set_defaults(f=cmd_level)
+    pn = sp.add_parser("publish-now"); pn.add_argument("folders", nargs="+"); pn.add_argument("--dry-run", action="store_true"); pn.add_argument("--allow-gap", action="store_true"); pn.set_defaults(f=cmd_publish_now)
+    sh2 = sp.add_parser("ship"); sh2.add_argument("folders", nargs="*"); sh2.add_argument("--shorts", type=int, default=3); sh2.add_argument("--ahead", type=int, default=28); sh2.add_argument("--dry-run", action="store_true"); sh2.set_defaults(f=cmd_ship)
     sp.add_parser("export-queue").set_defaults(f=cmd_export_queue)
     dc = sp.add_parser("doctor"); dc.add_argument("--tests", action="store_true"); dc.set_defaults(f=cmd_doctor)
     sp.add_parser("seal").set_defaults(f=cmd_seal)
     sp.add_parser("backup").set_defaults(f=cmd_backup)
     cl = sp.add_parser("clean"); cl.add_argument("--keep", type=int, default=2); cl.set_defaults(f=cmd_clean)
     sp.add_parser("review-held").set_defaults(f=cmd_review_held)
-    mn = sp.add_parser("mine"); mn.add_argument("video"); mn.add_argument("--license", required=True); mn.add_argument("--attribution", required=True); mn.add_argument("--url", required=True); mn.add_argument("-n", type=int, default=6); mn.set_defaults(f=cmd_mine)
+    mn = sp.add_parser("mine"); mn.add_argument("video"); mn.add_argument("--license", required=True); mn.add_argument("--attribution", required=True); mn.add_argument("--url", required=True); mn.add_argument("-n", type=int, default=6); mn.add_argument("--probe", action="store_true"); mn.set_defaults(f=cmd_mine)
     wt = sp.add_parser("watch"); wt.add_argument("ids", type=int, nargs="*"); wt.set_defaults(f=cmd_watch)
     ls = sp.add_parser("listen"); ls.add_argument("ids", type=int, nargs="*"); ls.set_defaults(f=cmd_listen)
     pk = sp.add_parser("package"); pk.add_argument("folder"); pk.set_defaults(f=cmd_package)

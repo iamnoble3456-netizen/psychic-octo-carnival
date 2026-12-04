@@ -125,6 +125,13 @@ def doctor(run_tests: bool = False) -> int:
         pass
     add("PASS" if (ROOT / "config" / "secrets" / "client_secret.json").exists() else "WARN", "YouTube OAuth client_secret.json", "see skills/publish.md")
     add("PASS" if (ROOT / "config" / "secrets" / "token.json").exists() else "WARN", "YouTube login done (token.json)", ".venv\\Scripts\\python cli.py auth")
+    try:
+        from publish import queue
+        d, info = queue.supply_days()
+        add("PASS" if d >= 7 else "WARN", f"content runway ~{d:.0f} days at level {queue.cfg()['level']} ({info})",
+            "ingest + prep + write jokes for ~15 more clips (skills/run-pipeline.md section A-B)")
+    except Exception:
+        pass
     ch, ms, new = drift()
     if not SEAL.exists():
         add("WARN", "no integrity seal yet", ".venv\\Scripts\\python cli.py seal")

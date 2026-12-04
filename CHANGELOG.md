@@ -20,3 +20,5 @@
 
 ## Hand-off hardening
 - Added cli.py doctor/seal/backup (tools_guard.py), requirements.txt, rules/agent_conduct.md, skills/run-pipeline.md; moved one-off scripts to _oneoff_scripts/ and old logs to logs/old/.
+- cli.py ship (approve in chat -> queue/approve/schedule/upload), miner --probe + 503 retry; Gemini miner tested OK.
+- Growth loop: posting levels 1-3 in schedule.json, metrics table, publish/analytics.py + growth.py, cli metrics/report/level, assemble --max-clips, runway in status/doctor, skills/growth.md. 28 tests.

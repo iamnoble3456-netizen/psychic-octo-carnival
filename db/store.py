@@ -19,6 +19,10 @@ CREATE TABLE IF NOT EXISTS events(
   id INTEGER PRIMARY KEY AUTOINCREMENT, clip_id INTEGER, ts REAL, kind TEXT, detail TEXT
 );
 CREATE TABLE IF NOT EXISTS downloads(day TEXT, source TEXT, n INTEGER, PRIMARY KEY(day, source));
+CREATE TABLE IF NOT EXISTS metrics(
+  id INTEGER PRIMARY KEY AUTOINCREMENT, post_id INTEGER, taken_at TEXT, views INTEGER, likes INTEGER, comments INTEGER,
+  avg_view_pct REAL, avg_view_sec REAL, subs_gained INTEGER
+);
 CREATE TABLE IF NOT EXISTS posts(
   id INTEGER PRIMARY KEY AUTOINCREMENT, kind TEXT, folder TEXT UNIQUE, title TEXT, clip_ids TEXT,
   state TEXT DEFAULT 'DRAFT', scheduled_at TEXT, youtube_id TEXT, error TEXT, created REAL, updated REAL

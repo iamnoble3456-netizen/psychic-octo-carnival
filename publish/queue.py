@@ -13,8 +13,18 @@ CFG_PATH = S.ROOT / "config" / "schedule.json"
 DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
 
 
-def cfg() -> dict:
-    return json.loads(CFG_PATH.read_text(encoding="utf-8"))
+def resolve_level(conf: dict, level: int | None = None) -> dict:
+    """Overlay the active level's times/days on the base config. Hard caps are never touched by the level."""
+    conf = json.loads(json.dumps(conf))
+    lv = conf.get("levels", {}).get(str(level if level is not None else conf.get("level", 1)))
+    if lv:
+        conf["short"]["times"] = lv["short_times"]
+        conf["long"]["days"] = lv["long_days"]
+    return conf
+
+
+def cfg(level: int | None = None) -> dict:
+    return resolve_level(json.loads(CFG_PATH.read_text(encoding="utf-8")), level)
 
 
 def _now() -> datetime:
@@ -150,3 +160,14 @@ def schedule(dry_run=False) -> list[str]:
 def due_for_upload(ahead_days: int = 7) -> list[dict]:
     lim = _now() + timedelta(days=ahead_days)
     return [r for r in rows(("SCHEDULED",)) if not r["youtube_id"] and datetime.fromisoformat(r["scheduled_at"]) <= lim]
+
+
+def supply_days() -> tuple[float, dict]:
+    """Estimated days of content left at the active level (see growth.runway_days)."""
+    from publish import growth
+    c = store.conn()
+    unposted = [r for r in rows(("DRAFT", "APPROVED", "SCHEDULED")) if not r["youtube_id"]]
+    unused = c.execute("SELECT COUNT(*) n FROM clips WHERE state NOT IN ('REJECTED','RIGHTS_HOLD','EPISODE_ASSEMBLED')").fetchone()["n"]
+    info = {"unposted_shorts": sum(r["kind"] == "short" for r in unposted), "unposted_episodes": sum(r["kind"] == "episode" for r in unposted),
+            "unused_clips": unused}
+    return growth.runway_days(cfg(), info["unposted_shorts"], info["unposted_episodes"], unused), info
