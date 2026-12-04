@@ -29,7 +29,7 @@ For each clip that is RIGHTS_VERIFIED:
 The scheduler's caps (1 long/day, 3 uploads/day, 6 h gap, 30-day clip reuse) are hard limits. Never edit `config/schedule.json` to post more without the human asking.
 
 ## E. After any change you made
-`cli.py doctor --tests`; if you changed protected files on purpose, `cli.py seal`; add a dated line to `CHANGELOG.md`.
+`cli.py doctor --tests`; if you changed protected files on purpose, `cli.py seal`, then `git commit` (see rules/agent_conduct.md); add a dated line to `CHANGELOG.md`.
 
 ## Quick problem table
 | Symptom | Do |

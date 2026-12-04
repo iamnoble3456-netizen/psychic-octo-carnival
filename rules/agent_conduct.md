@@ -27,3 +27,8 @@ Stop. Do not "fix forward" with more edits. Run `cli.py doctor` (it lists change
 - AAC encoding overshoots: keep the final limiter at 0.7 (`production/bgm.py`) or true peak fails QC.
 - Models hallucinate sounds on silent audio: sound claims need a measured level rise (`review/omni.py`).
 - A line may not overlap speech with an SFX cue; max 3 cues per clip.
+
+## Git (this folder is a repository)
+- After a verified code/skill/rule change: `git add -A` then `git commit -m "<what and why>"`. Only code, config, skills, rules, docs and tests are tracked; `work/`, secrets, venvs and logs are ignored on purpose.
+- To undo a bad change: `git diff` to see it, then `git restore <file>` for that one file (or `git checkout <commit> -- <file>`). Never run `git reset --hard`, `git clean`, `git push --force`, or delete `.git`.
+- Never commit secrets; check `git status` first. There is no remote: copy the folder's `.git` and `work/_backups` somewhere else occasionally.
