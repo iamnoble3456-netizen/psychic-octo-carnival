@@ -2,6 +2,7 @@
 import argparse
 import json
 import sys
+from pathlib import Path
 
 from config import settings as S
 from db import store
@@ -380,6 +381,29 @@ def cmd_make(a):
     print("episode:", director.assemble(max_clips=a.max_clips, brief=brief or None))
 
 
+def cmd_niche(a):
+    """"I need 5 niche a" -> `niche a --count 5`: builds that many review videos of the named niche. Never queues or publishes."""
+    from production import niches
+    if a.key == "list":
+        for k, v in niches.all_niches().items():
+            print(f"niche {k}: {v['title']}")
+        return
+    cfg = niches.load(a.key)
+    mod = niches.builder(a.key)
+    if a.reset:
+        mod.reset(); print(f"niche {a.key}: used pairs/photos/hooks forgotten"); return
+    if a.count < 1 or a.count > 20:
+        raise SystemExit("--count must be 1-20")
+    plan = mod.plan_from(Path(a.like)) if a.like else None
+    res = mod.make(a.count, plan=plan)
+    print(f"niche {cfg['key']}: {len(res['videos'])} video(s) -> {res['summary']}")
+    for v in res["videos"]:
+        print(f"  {v['no']:02d} {v['status']:9s} {v.get('seconds', '-')} s  {v.get('title', v.get('why', ''))}")
+        for f in v.get("flags", []) + [f"QC FAIL: {d}" for d in v.get("qc_fails", [])]:
+            print(f"      check: {f}")
+    print("review only: nothing queued or published")
+
+
 def cmd_trending(a):
     """Read-only discovery of worldwide trending / forgotten-viral shorts; --fetch downloads chosen ids into RIGHTS_HOLD."""
     from ingestion import trending
@@ -452,6 +476,7 @@ def main():
     sp = p.add_subparsers(dest="cmd", required=True)
     i = sp.add_parser("ingest"); i.add_argument("query", nargs="?", default=""); i.add_argument("--source", default="all", choices=["all", *sources.ADAPTERS]); i.add_argument("-n", type=int, default=2); i.add_argument("--page", type=int, default=1); i.add_argument("--portrait", action="store_true"); i.add_argument("--plan", action="store_true", help="print the next best queries"); i.set_defaults(f=cmd_ingest)
     mk = sp.add_parser("make"); mk.add_argument("--brief"); mk.add_argument("--format"); mk.add_argument("--max-clips", type=int, default=None); mk.set_defaults(f=cmd_make)
+    nc = sp.add_parser("niche"); nc.add_argument("key", help="niche key (a) or list"); nc.add_argument("--count", type=int, default=1); nc.add_argument("--reset", action="store_true", help="forget used pairs/photos/hooks"); nc.add_argument("--like", help="rebuild the same pairs as an earlier day folder"); nc.set_defaults(f=cmd_niche)
     tr = sp.add_parser("trending"); tr.add_argument("--regions", nargs="*"); tr.add_argument("--per", type=int, default=5); tr.add_argument("--fetch", nargs="*", help="video ids to download into RIGHTS_HOLD"); tr.add_argument("--no-charts", action="store_true", help="skip the trending charts, search raw-footage queries only"); tr.add_argument("--any", action="store_true", help="include edited/captioned videos (default: raw only)"); tr.add_argument("--screen", action="store_true", help="after --fetch, reject clips with burned-in text/watermarks"); tr.set_defaults(f=cmd_trending)
     tg = sp.add_parser("triage"); tg.add_argument("ids", type=int, nargs="*"); tg.set_defaults(f=cmd_triage)
     sp.add_parser("status").set_defaults(f=cmd_status)

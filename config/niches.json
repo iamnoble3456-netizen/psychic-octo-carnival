@@ -1,0 +1,24 @@
+{
+ "a": {
+  "title": "What's the difference? - Einstein-style teacher on the classroom chalkboard",
+  "builder": "production.niche_a",
+  "pairs_per_video": 3,
+  "max_sec": 57.5,
+  "brand": "STOP SCROLLING",
+  "hooks": [
+   "You've mixed these up. Stop.",
+   "Everyone gets these wrong.",
+   "Pop quiz. Do not scroll.",
+   "Class is in session. Pay attention.",
+   "You have been saying this wrong.",
+   "Nobody ever taught you this.",
+   "Can you tell them apart? Doubtful.",
+   "The teacher is not happy with you.",
+   "Sit down. Today's lesson is serious.",
+   "Be honest. You guessed, didn't you?",
+   "This will be on the test.",
+   "You thought these were the same. Wrong."
+  ],
+  "skill": "skills/niche-a.md"
+ }
+}

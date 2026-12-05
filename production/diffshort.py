@@ -1,0 +1,735 @@
+"""'What's the difference' Shorts: white card, two labelled photos, a pointing stick-figure host, bold chunked captions, fast narration.
+Format per pair: "This is A. This is B. So what's the difference? A ... While B ..." (~8 s). 6 pairs fill a Short.
+Review-only build: writes work/review/<name>/ and never touches the queue. Photos must be licensed (Pexels etc.); credits are written."""
+import json
+import re
+import subprocess
+from pathlib import Path
+
+from commentary import voice
+from config import settings as S
+from production import bgm
+from qc import inspector
+
+W, H = 1080, 1920
+FONT = "C:/Windows/Fonts/ariblk.ttf"
+SPEED = 1.2
+GAP = 0.12
+PAIR_GAP = 0.3
+
+
+def article(word: str) -> str:
+    return "an" if word[0].lower() in "aeiou" else "a"
+
+
+def sentences(p: dict) -> list[dict]:
+    a, b = p["a"], p["b"]
+    return [dict(text=f"This is {article(a)} {a.lower()}.", show="a", pose="left"),
+            dict(text=f"This is {article(b)} {b.lower()}.", show="ab", pose="right"),
+            dict(text="So what's the difference?", show="ab", pose="shrug"),
+            dict(text=p["fact_a"], show="ab", pose="left"),
+            dict(text=p["fact_b"], show="ab", pose="right")]
+
+
+def chunks(text: str, max_words: int = 4) -> list[str]:
+    """Caption pieces of at most max_words, preferring to break after a comma."""
+    out, cur = [], []
+    for w in text.split():
+        cur.append(w)
+        if len(cur) >= max_words or w.endswith(","):
+            out.append(" ".join(cur)); cur = []
+    if cur:
+        if out and len(cur) == 1:
+            out[-1] += " " + cur[0]
+        else:
+            out.append(" ".join(cur))
+    return out
+
+
+def chunk_times(parts: list[str], dur: float) -> list[float]:
+    """Seconds each caption piece is on screen, proportional to its length, summing to dur."""
+    n = [max(len(x), 1) for x in parts]
+    return [dur * k / sum(n) for k in n]
+
+
+def _cover(img, size):
+    from PIL import Image
+    w, h = img.size
+    s = max(size / w, size / h)
+    img = img.resize((round(w * s), round(h * s)), Image.LANCZOS)
+    x, y = (img.width - size) // 2, (img.height - size) // 2
+    return img.crop((x, y, x + size, y + size))
+
+
+def mascot(pose: str):
+    """Our own stick-figure host (2x supersampled), pointing left / right or shrugging."""
+    from PIL import Image, ImageDraw
+    k = 2
+    im = Image.new("RGBA", (600 * k, 760 * k), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    lw = 9 * k
+
+    def line(pts):
+        d.line([(x * k, y * k) for x, y in pts], fill="black", width=lw, joint="curve")
+        for x, y in (pts[0], pts[-1]):
+            d.ellipse([x * k - lw / 2, y * k - lw / 2, x * k + lw / 2, y * k + lw / 2], fill="black")
+    flip = pose == "right"
+    X = (lambda x: 600 - x) if flip else (lambda x: x)
+    d.ellipse([X(300) * k - 78 * k, 70 * k - 0, X(300) * k + 78 * k, 226 * k], outline="black", width=lw, fill="white")
+    # smug face: half-lidded eyes, raised brow, smirk
+    for ex in (265, 335):
+        d.ellipse([X(ex) * k - 9 * k, 140 * k, X(ex) * k + 9 * k, 158 * k], fill="black")
+        line([(X(ex - 18), 134), (X(ex + 18), 134)])
+    line([(X(250), 118), (X(290), 112)])
+    mx0, mx1 = sorted((X(262), X(352)))
+    d.arc([mx0 * k, 170 * k, mx1 * k, 215 * k], 20, 160, fill="black", width=int(lw * 0.8))
+    line([(X(300), 226), (X(300), 520)])                                   # body
+    line([(X(300), 520), (X(232), 735)]); line([(X(300), 520), (X(368), 735)])   # legs
+    for fx in (222, 378):
+        d.ellipse([X(fx) * k - 38 * k, 722 * k, X(fx) * k + 38 * k, 756 * k], outline="black", width=int(lw * 0.8), fill="white")
+    if pose == "shrug":
+        line([(X(300), 280), (X(170), 360), (X(120), 330)]); line([(X(300), 280), (X(430), 360), (X(480), 330)])
+        for hx in (112, 488):
+            line([(X(hx), 322), (X(hx - 16 if hx < 300 else hx + 16), 296)])
+    else:
+        line([(X(300), 280), (X(150), 150)])                                # pointing arm (up and away, toward the photo)
+        line([(X(150), 150), (X(118), 112)])                                # finger
+        line([(X(300), 285), (X(400), 380), (X(468), 352)])                 # open palm
+        line([(X(468), 352), (X(486), 322)])
+    return im.resize((600, 760), Image.LANCZOS)
+
+
+def frame(p: dict, show: str, pose: str, caption: str, out: Path, brand: str):
+    from PIL import Image, ImageDraw, ImageFont
+    im = Image.new("RGB", (W, H), "white")
+    d = ImageDraw.Draw(im)
+    f_brand, f_lab, f_cap = (ImageFont.truetype(FONT, s) for s in (54, 60, 86))
+
+    def center(text, y, font, x0=0, x1=W):
+        tw = d.textlength(text, font=font)
+        d.text((x0 + (x1 - x0 - tw) / 2, y), text, font=font, fill="black")
+    center(brand, 56, f_brand)
+    size = 470
+    slots = [(50, "a")] + ([(560, "b")] if show == "ab" else [])
+    for x, which in slots:
+        center(p[which].upper(), 170, f_lab, x, x + size)
+        im.paste(_cover(Image.open(p[which + "_img"]).convert("RGB"), size), (x, 250))
+    # caption: wrap to the width, centred in the band under the photos
+    words, lines, cur = caption.upper().split(), [], ""
+    for w in words:
+        t = (cur + " " + w).strip()
+        if d.textlength(t, font=f_cap) > W - 100 and cur:
+            lines.append(cur); cur = w
+        else:
+            cur = t
+    lines.append(cur)
+    y = 800 + (2 - len(lines)) * 48
+    for ln in lines:
+        center(ln, y, f_cap); y += 104
+    m = mascot(pose)
+    im.paste(m, ((W - 600) // 2, 1080), m)
+    im.save(out)
+
+
+def build(name: str, pairs: list[dict], brand: str = "STOP SCROLLING", music_gain: float = 0.3, max_sec: float | None = None) -> dict:
+    """pairs: [{a, b, a_img, b_img, fact_a, fact_b, credits:[...]}]. Returns {path, seconds, qc, script}."""
+    out = S.WORK / "review" / name
+    (out / "frames").mkdir(parents=True, exist_ok=True)
+    import numpy as np
+    import soundfile as sf
+    audio, segs, script, t = [], [], [], 0.0
+    sr = 24000
+    n = 0
+    for pi, p in enumerate(pairs):
+        for si, s in enumerate(sentences(p)):
+            wav = out / f"v{pi}_{si}.wav"
+            dur = voice.synth(s["text"], wav, SPEED)
+            data, sr = sf.read(str(wav), dtype="float32")
+            parts = chunks(s["text"])
+            for part, ct in zip(parts, chunk_times(parts, dur)):
+                fp = out / "frames" / f"f{n:04d}.png"
+                frame(p, s["show"], s["pose"], part, fp, brand)
+                segs.append((fp, ct)); n += 1
+            gap = PAIR_GAP if si == 4 else GAP
+            audio += [data, np.zeros(int(sr * gap), dtype="float32")]
+            segs[-1] = (segs[-1][0], segs[-1][1] + gap)
+            script.append({"start": round(t, 2), "duration": round(dur, 2), "text": s["text"]})
+            t += dur + gap
+    total = t
+    if max_sec and total > max_sec:
+        raise SystemExit(f"too long: {total:.1f}s > {max_sec}s; use fewer pairs")
+    sf.write(str(out / "voice.wav"), np.concatenate(audio), sr)
+    lst = out / "frames.txt"
+    lst.write_text("".join(f"file '{fp.resolve().as_posix()}'\nduration {d:.3f}\n" for fp, d in segs) + f"file '{segs[-1][0].resolve().as_posix()}'\n", encoding="utf-8")
+    silent = out / "silent.mp4"
+    r = subprocess.run(["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", str(lst), "-vf", "fps=30,format=yuv420p", "-c:v", "h264_nvenc",
+                        "-preset", "p5", "-cq", "21", "-t", f"{total:.3f}", str(silent)], capture_output=True, text=True)
+    if r.returncode:
+        raise SystemExit(r.stderr[-600:])
+    raw = out / "raw.mp4"
+    r = subprocess.run(["ffmpeg", "-y", "-i", str(silent), "-i", str(out / "voice.wav"), "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac",
+                        "-ar", "48000", "-b:a", "192k", "-shortest", str(raw)], capture_output=True, text=True)
+    if r.returncode:
+        raise SystemExit(r.stderr[-600:])
+    final = out / "short.mp4"
+    bed = out / "bed.wav"
+    used = bgm.make_bed(total, bed)
+    bgm.mix_under(raw, bed, final, gain=music_gain)
+    issues = inspector.qc_final(final, total, f"diff:{name}", script, 1, 1, max_sec=S.SHORT_MAX_SEC)
+    credits = [c for p in pairs for c in p.get("credits", [])] + [x for x in bgm.attributions(used)]
+    (out / "script.json").write_text(json.dumps({"lines": [s["text"] for s in script], "timeline": script}, indent=1), encoding="utf-8")
+    (out / "credits.txt").write_text("\n".join(credits), encoding="utf-8")
+    return {"path": str(final), "seconds": round(total, 1), "qc": issues, "script": script}
+
+
+# ------------------------------------------------------------------ v2: attention-grabbing build (animated, hook, jokes, sfx)
+RED, YELLOW = (220, 30, 30), (255, 221, 0)
+FPS = 30
+KIND_SPEED = {"hook": 1.12, "setup": 1.22, "fact": 1.2, "joke": 1.04, "outro": 1.12}
+BELL_SEC = 1.3
+OUTRO = [("Okay class, that's all for today.", "wave"),                  # after the bell he holds the waving sign-off pose to the end
+         ("If you learned something, say present in the comments.", "wave"),
+         ("Subscribe, and come back tomorrow, or it's detention for everyone.", "wave")]
+
+
+from production.teacher import ease_out_back          # noqa: E402  (shared easing: photo pops, "?" bubble, teacher entrance)
+
+
+def timeline_v2(pairs: list[dict], hook: str, speeds=KIND_SPEED, outro: bool = False) -> list[dict]:
+    """Sentences with kind: hook, then per pair setup/setup/setup/fact/fact/joke. Durations are added by the caller (voice)."""
+    out = [dict(text=hook, kind="hook", show="ab", pose="shrug", pair=0)]
+    for pi, p in enumerate(pairs):
+        ss = sentences(p)
+        kinds = ["setup", "setup", "setup", "fact", "fact"]
+        for s, k in zip(ss, kinds):
+            out.append(dict(s, kind=k, pair=pi))
+        out.append(dict(text=p["joke"], kind="joke", show="ab", pose="shrug", pair=pi))
+    if outro:   # school bell first (silent item, the bell sound is mixed in), then the sign-off
+        out.append(dict(text="", kind="bell", show="", pose="idle", pair=-1, oi=0))
+        out += [dict(text=t, kind="outro", show="", pose=po, pair=-1, oi=i + 1) for i, (t, po) in enumerate(OUTRO)]
+    return out
+
+
+# ---- captions: at most 2 balanced lines, no orphan words, no rapid-fire splits
+CAP_W = 990
+CAP_SIZES = (84, 78, 72, 68, 64, 60)
+HOOK_SIZES = (100, 90, 80, 72, 66, 60)
+_WEAK_END = {"A", "AN", "THE", "OF", "TO", "IN", "AND", "OR", "WHILE", "IS", "ARE", "ON", "AT", "WITH", "BUT", "THAT", "THEY", "OUR", "FOR"}
+
+
+def _font_cached(size: int, _c={}):
+    from PIL import ImageFont
+    if size not in _c:
+        _c[size] = ImageFont.truetype(FONT, size)
+    return _c[size]
+
+
+def _tw(text: str, size: int) -> float:
+    return _font_cached(size).getlength(text)
+
+
+def _wrap2(text: str, size: int, max_w: float, strict: bool, punct: bool = False) -> list[str] | None:
+    words = text.upper().split()
+    if not words:
+        return [""]
+    if _tw(" ".join(words), size) <= max_w:
+        return [" ".join(words)]
+    best = None
+    for i in range(1, len(words)):
+        a, b = " ".join(words[:i]), " ".join(words[i:])
+        wa, wb = _tw(a, size), _tw(b, size)
+        if max(wa, wb) > max_w:
+            continue
+        weak = words[i - 1].strip(".,!?:;").upper() in _WEAK_END
+        lone = i == 1 or i == len(words) - 1
+        if strict and (weak or lone):
+            continue
+        if punct and words[i - 1][-1] not in ",.!?:;":
+            continue
+        score = max(wa, wb) + (150 if weak else 0) + (120 if lone else 0) - (170 if words[i - 1][-1] in ",.!?:;" else 0)
+        if best is None or score < best[0]:
+            best = (score, [a, b])
+    return best[1] if best else None
+
+
+def layout(text: str, sizes=CAP_SIZES, max_w: float = CAP_W):
+    """(font size, lines) - the largest size at which the text breaks into <= 2 balanced lines with no dangling weak word or lone word;
+    falls back to a lenient break only if no size allows a clean one."""
+    for strict, punct in ((True, True), (True, False), (False, False)):          # prefer a break at punctuation, then any clean break
+        for sz in sizes:
+            r = _wrap2(text, sz, max_w, strict, punct)
+            if r:
+                return sz, r
+    return None
+
+
+def wrap2(text: str, size: int, max_w: float = CAP_W) -> list[str] | None:
+    return _wrap2(text, size, max_w, False)
+
+
+def fit_size(text: str, sizes=CAP_SIZES, min_size: int = 0) -> int | None:
+    r = layout(text, tuple(z for z in sizes if z >= min_size))
+    return r[0] if r else None
+
+
+def _split_sentence(sent: str, sizes, total_chars: int, dur: float) -> list[str]:
+    """A sentence too long for 2 lines: two (else three) pieces, preferring a comma and pieces that stay on screen >= 1 s."""
+    words = sent.split()
+    for k in (2, 3):
+        best = None
+        for cuts in _cuts(len(words), k):
+            parts = [" ".join(words[a:b]) for a, b in zip((0,) + cuts, cuts + (len(words),))]
+            if any(fit_size(x, sizes) is None for x in parts):
+                continue
+            lens = [len(x) for x in parts]
+            score = (max(lens) - min(lens)) - sum(14 for x in parts[:-1] if x.endswith(","))                 + sum(25 for x in parts if x.split()[-1].strip(".,!?").upper() in _WEAK_END)                 + sum(40 for x in parts if len(x.split()) <= 2) + sum(30 for x in parts if dur * len(x) / total_chars < 1.0)
+            if best is None or score < best[0]:
+                best = (score, parts)
+        if best:
+            return best[1]
+    return [sent]
+
+
+def _cuts(n: int, k: int):
+    import itertools
+    return itertools.combinations(range(1, n), k - 1)
+
+
+def caption_plan(text: str, dur: float, sizes=CAP_SIZES, min_chunk: float = 1.0) -> tuple[list[str], list[float]]:
+    """Caption pieces and the seconds each is shown (sum = dur). Whole text in one piece when it fits two lines; otherwise sentences (long ones
+    split in balanced pieces), merged back together while a piece would flash by faster than min_chunk seconds."""
+    text = " ".join(text.split())
+    if not text:
+        return [""], [dur]
+    if fit_size(text, sizes, min_size=0):
+        return [text], [dur]
+    import re
+    pieces = []
+    for s_ in re.split(r"(?<=[.!?])\s+", text):
+        pieces += [s_] if fit_size(s_, sizes) else _split_sentence(s_, sizes, len(text), dur)
+    changed = True
+    while changed and len(pieces) > 1:
+        changed = False
+        tot = sum(len(x) for x in pieces)
+        for i in range(len(pieces) - 1):
+            short = min(len(pieces[i]), len(pieces[i + 1])) / tot * dur < min_chunk
+            m = pieces[i] + " " + pieces[i + 1]
+            if short and fit_size(m, sizes, min_size=0):
+                pieces[i:i + 2] = [m]; changed = True
+                break
+    tot = sum(len(x) for x in pieces)
+    return pieces, [dur * len(x) / tot for x in pieces]
+
+
+def _ctext(d, text, font, cx, y, fill):
+    tw = d.textlength(text, font=font)
+    d.text((cx - tw / 2, y), text, font=font, fill=fill)
+
+
+CHALK, CHALK_YELLOW = (244, 244, 232), (255, 221, 0)
+TEACHER_H = 720                    # sprite height; the waist-up figure stands on the bottom edge of the frame
+TEACHER_X = 440                    # default centre x (he stands left of centre, like the layout example)
+TEACHER_X_FOR = {("point", True): 400, ("point", False): 700, ("wave", False): 540}   # walks toward the card he points at; the waving sign-off is centred
+
+
+def teacher_x(pose: str, mirror: bool) -> int:
+    return TEACHER_X_FOR.get((pose, mirror), TEACHER_X)
+
+
+def _dashed_round_rect(d, box, r=30, dash=26, gap=16, width=6, fill=(205, 215, 200)):
+    """Chalk-dashed rounded rectangle (placeholder frame)."""
+    import math
+    x0, y0, x1, y1 = box
+    pts = []
+    def edge(a, b):
+        n = max(2, int(math.dist(a, b) / 6))
+        return [(a[0] + (b[0] - a[0]) * i / n, a[1] + (b[1] - a[1]) * i / n) for i in range(n + 1)]
+    def arc(cx, cy, a0):
+        return [(cx + r * math.cos(math.radians(a0 + 90 * i / 8)), cy + r * math.sin(math.radians(a0 + 90 * i / 8))) for i in range(9)]
+    pts += edge((x0 + r, y0), (x1 - r, y0)) + arc(x1 - r, y0 + r, 270) + edge((x1, y0 + r), (x1, y1 - r)) + arc(x1 - r, y1 - r, 0)
+    pts += edge((x1 - r, y1), (x0 + r, y1)) + arc(x0 + r, y1 - r, 90) + edge((x0, y1 - r), (x0, y0 + r)) + arc(x0 + r, y0 + r, 180)
+    acc, on, seg = 0.0, True, []
+    for a, b in zip(pts, pts[1:]):
+        acc += math.dist(a, b)
+        if on:
+            seg.append((a, b))
+        if acc >= (dash if on else gap):
+            acc, on = 0.0, not on
+    for a, b in seg:
+        d.line([a, b], fill=fill, width=width)
+CAP_Y = 925                        # top of the caption block on the board
+_BG = None
+
+
+def _classroom():
+    global _BG
+    if _BG is None:
+        from PIL import Image
+        f = S.ROOT / "assets" / "classroom_bg.png"
+        if not f.exists():
+            from production import identity
+            identity.build_background()
+        _BG = Image.open(f).convert("RGB")
+    return _BG.copy()
+
+
+_IMGS: dict = {}
+
+
+def _load_img(path: str):
+    """Decoded photo, cached per process (a frame needs it 30 times a second)."""
+    from PIL import Image
+    if path not in _IMGS:
+        if len(_IMGS) > 8:
+            _IMGS.clear()
+        _IMGS[path] = Image.open(path).convert("RGB")
+    return _IMGS[path]
+
+
+def _rounded_photo(path: str, w: int, h: int, r: int = 26, zoom: float = 1.0):
+    """Photo cover-cropped to w x h with rounded corners; zoom > 1 pushes in slowly on the centre."""
+    from PIL import Image, ImageDraw
+    img = _load_img(path)
+    s = max(w / img.width, h / img.height) * max(zoom, 1.0)
+    img = img.resize((max(w, round(img.width * s)), max(h, round(img.height * s))), Image.BILINEAR if s < 0.6 else Image.LANCZOS)
+    x, y = (img.width - w) // 2, (img.height - h) // 2
+    img = img.crop((x, y, x + w, y + h))
+    m = Image.new("L", (w * 2, h * 2), 0)
+    ImageDraw.Draw(m).rounded_rectangle([0, 0, w * 2 - 1, h * 2 - 1], radius=r * 2, fill=255)
+    return img, m.resize((w, h), Image.LANCZOS)
+
+
+FOCUS_GROW = 0.25                  # the card being talked about grows by this much (downwards, so its label stays put)
+FOCUS_SEC = 0.25
+CAP_SHIFT = 105                    # captions drop this far while a card is enlarged
+
+
+def focus_of(item: dict):
+    """Which card a spoken fact is about: 'a' (pointing left), 'b' (pointing right), else None."""
+    return (("a" if item["pose"] == "left" else "b") if item["kind"] == "fact" else None)
+
+
+def focus_weights(focus, prev_focus, age: float) -> dict:
+    """Smooth 0..1 weight of each card's enlargement, plus 'cap' for the caption drop. Cards swap focus (A -> B) while the caption stays down."""
+    k = min(1.0, max(0.0, age / FOCUS_SEC))
+    e = k * k * (3 - 2 * k)
+    w = {}
+    for side in ("a", "b"):
+        w[side] = 1.0 if focus == side and prev_focus == side else e if focus == side else (1 - e) if prev_focus == side else 0.0
+    w["cap"] = 1.0 if focus and prev_focus else e if focus else (1 - e) if prev_focus else 0.0
+    return w
+
+
+def _speed_lines(im, cx: int, cy: int, age: float):
+    """Yellow burst behind the teacher on shocks: full width, fading in below the captions so no hard edges show."""
+    import math
+    import numpy as np
+    from PIL import Image, ImageDraw
+    y0 = 1100
+    ov = Image.new("RGBA", (W, 1920 - y0), (0, 0, 0, 0))
+    od = ImageDraw.Draw(ov)
+    n = 26
+    for i in range(0, n, 2):
+        a0 = 2 * math.pi * i / n + age * 0.5
+        a1 = a0 + math.pi / n
+        R = 1800
+        od.polygon([(cx, cy - y0), (cx + R * math.cos(a0), cy - y0 + R * math.sin(a0)), (cx + R * math.cos(a1), cy - y0 + R * math.sin(a1))],
+                   fill=(255, 221, 0, 120))
+    al = np.asarray(ov)[..., 3].astype("float32")
+    ramp = np.clip(np.arange(al.shape[0], dtype="float32") / 130.0, 0, 1)[:, None]
+    ov.putalpha(Image.fromarray((al * ramp).astype("uint8")))
+    im.paste(ov, (0, y0), ov)
+
+
+def _outro_art(im, d, a: dict, t: float):
+    """Sign-off on the clean board: title in chalk and the supplied school bell swinging about its handle while it rings."""
+    import math
+    from PIL import ImageFont
+    from production import teacher
+    f_t = ImageFont.truetype(FONT, 92)
+    _ctext(d, "CLASS DISMISSED!", f_t, W / 2, 505, CHALK_YELLOW)
+    age = t - a["item_t0"]
+    ring = max(0.0, 1 - age / BELL_SEC) if a["kind"] == "bell" else 0.0
+    ang = 26 * math.sin(2 * math.pi * 6.5 * age) * ring
+    b = teacher.bell_image(ang, 300)
+    im.paste(b, (W // 2 - b.width // 2, 640 - b.height // 2), b)
+
+
+def render_frame_v2(a: dict) -> str:
+    """One animated frame on the classroom board. `a` = plain dict (picklable): paths, text state and times. Returns the file path."""
+    import math
+    from PIL import Image, ImageDraw, ImageEnhance, ImageFont
+    from production import identity, teacher
+    im = _classroom()
+    d = ImageDraw.Draw(im)
+    f_brand, f_lab, f_vs, f_title = (ImageFont.truetype(FONT, s) for s in (58, 46, 46, 66))
+    t = a["t"]
+    kind = a["kind"]
+    outro_item = kind in ("bell", "outro")
+    # brand bar + the format title on the wall
+    d.rectangle([0, 0, W, 138], fill=RED)
+    _ctext(d, a["brand"], f_brand, W / 2, 36, "white")
+    d.rectangle([0, 138, W, 150], fill=YELLOW)
+    _ctext(d, "WHAT'S THE DIFFERENCE?", f_title, W / 2, 196, (122, 72, 36))
+    age = t - a["item_t0"]
+    TX = a["tx"]
+    tcx, tcy = TX, 1340
+    if a["pose"] == "shock" and age < 1.6:
+        _speed_lines(im, tcx, tcy, age)
+        d = ImageDraw.Draw(im)
+    names = {a["a"].lower(), a["b"].lower()}
+    if kind == "outro":
+        names |= {"present", "subscribe", "detention"}
+    if outro_item:
+        _outro_art(im, d, a, t)
+    else:
+        wts = focus_weights(a.get("focus"), a.get("prev_focus"), age)
+        sides = []
+        for which in ("a", "b"):
+            t0 = a["slot_t0"].get(which)
+            x0, y0, x1, y1 = identity.SLOTS[which]
+            if t0 is None or t < t0:
+                if which == "b":                                  # until photo B appears: a chalk frame with a "?" keeps the board balanced
+                    _dashed_round_rect(d, (x0 + 6, y0 + 22, x1 - 6, y1 + 10))
+                    bob = int(6 * math.sin(2 * math.pi * 1.2 * t))
+                    _ctext(d, "?", ImageFont.truetype(FONT, 190), (x0 + x1) // 2, (y0 + y1) // 2 - 95 + 16 + bob, (205, 215, 200))
+                continue
+            sides.append((wts[which], which, t0, (x0, y0, x1, y1)))
+        for w_side, which, t0, (x0, y0, x1, y1) in sorted(sides, key=lambda z: z[:2]):      # the card being discussed is drawn last, on top
+            w, h = x1 - x0, y1 - y0
+            k = ease_out_back((t - t0) / 0.3)
+            pop = max(0.5, 0.55 + 0.45 * k)
+            grow = 1 + FOCUS_GROW * w_side
+            ww, hh = int(w * pop * grow), int(h * pop * grow)
+            cx = (x0 + x1) // 2
+            top = (y0 + y1) // 2 + 16 - int(h * pop) // 2        # top edge stays put: the card grows downwards
+            frame_img, frame_m = _rounded_photo(a[which + "_img"], ww, hh, zoom=1.0 + min(0.10, 0.012 * max(0.0, t - t0)))
+            dim = wts["b" if which == "a" else "a"]
+            if dim > 0.01:
+                frame_img = ImageEnhance.Brightness(frame_img).enhance(1 - 0.4 * dim)      # the other card steps back
+            white = Image.new("RGB", (ww + 16, hh + 16), "white")
+            wm = Image.new("L", (ww + 16, hh + 16), 0)
+            ImageDraw.Draw(wm).rounded_rectangle([0, 0, ww + 15, hh + 15], radius=32, fill=255)
+            im.paste(white, (cx - ww // 2 - 8, top - 8), wm)
+            im.paste(frame_img, (cx - ww // 2, top), frame_m)
+            _ctext(d, a[which].upper(), f_lab, (x0 + x1) // 2, 497, CHALK)
+        if a["both"]:
+            t0 = a["slot_t0"]["b"]
+            k = ease_out_back((t - t0 - 0.1) / 0.3)
+            r = max(0.0, k) * (1 - wts["cap"])                    # the VS badge steps aside while a card is enlarged
+            if r > 0.35:
+                bw, bh = int(118 * r), int(78 * r)
+                cx, cy = identity.VS_CENTER[0], 741
+                d.rounded_rectangle([cx - bw // 2, cy - bh // 2, cx + bw // 2, cy + bh // 2], radius=16, fill=(205, 72, 72), outline=(250, 232, 225), width=5)
+                if r > 0.8:
+                    _ctext(d, "VS", f_vs, cx, cy - 27, "white")
+    # chalk caption on the board
+    sizes = HOOK_SIZES if kind == "hook" else CAP_SIZES
+    size, lines_s = layout(a["caption"], sizes) or (sizes[-1], [a["caption"].upper()])
+    font = _font_cached(size)
+    lines = [ln.split() for ln in lines_s]
+    lh = int(font.size * 1.2)
+    y = CAP_Y + (2 - len(lines)) * lh // 2 - (0 if kind == "hook" else int((1 - ease_out_back((t - a["chunk_t0"]) / 0.14)) * 22))
+    if not outro_item and kind != "hook":
+        y += int(CAP_SHIFT * wts["cap"])
+    for ln in lines:
+        line = " ".join(ln)
+        tw = d.textlength(line, font=font)
+        x0 = (W - tw) / 2
+        if kind == "joke":
+            d.rectangle([x0 - 16, y + 6, x0 + tw + 16, y + lh - 2], fill=YELLOW)
+        xx = x0
+        for w in ln:
+            low = "".join(ch for ch in w.lower() if ch.isalpha())
+            hit = low in names or low.rstrip("s") in names or low.rstrip("es") in names
+            if kind == "joke":
+                col = "black"
+            elif kind == "hook" or hit:
+                col = CHALK_YELLOW
+            else:
+                col = CHALK
+            d.text((xx, y), w, font=font, fill=col)
+            xx += d.textlength(w + " ", font=font)
+        y += lh
+    # the teacher: lip-synced sprite standing on the bottom edge, with a small beat
+    teacher.draw(im, a["pose"], a["mouth"], a["mirror"], TX, t, age, a["walk"], a["lvl"], TEACHER_H, H)
+    if a["pose"] == "shrug":                                     # "?" pops beside his head
+        k = ease_out_back(age / 0.25)
+        r = int(70 * max(0.0, k))
+        if r > 10:
+            bx, by = TX + 330, 1250
+            d.ellipse([bx - r, by - r, bx + r, by + r], fill="white", outline="black", width=6)
+            _ctext(d, "?", ImageFont.truetype(FONT, int(r * 1.5)), bx, by - int(r * 0.85), "black")
+    d.rectangle([0, H - 16, int(W * a["progress"]), H], fill=RED)
+    im.save(a["out"], quality=90)
+    return a["out"]
+
+
+def _synth_sfx(kind: str, sr: int):
+    import numpy as np
+    n = lambda s: np.arange(int(sr * s)) / sr
+    if kind == "pop":
+        t = n(0.09); f = 500 + 900 * t / 0.09
+        return (np.sin(2 * np.pi * np.cumsum(f) / sr) * np.exp(-t * 45)).astype("float32") * 0.5
+    if kind == "whoosh":
+        t = n(0.3); rng = np.random.default_rng(3)
+        x = rng.standard_normal(len(t)).astype("float32")
+        x = np.convolve(x, np.ones(6) / 6, mode="same")        # darker noise
+        return (x * np.sin(np.pi * t / 0.3) ** 2).astype("float32") * 0.3
+    if kind == "hit":
+        t = n(0.35)
+        return (np.sin(2 * np.pi * 70 * t) * np.exp(-t * 9)).astype("float32") * 0.9
+    raise ValueError(kind)
+
+
+def _load_wav_file(path: str, sr: int):
+    import numpy as np
+    r = subprocess.run(["ffmpeg", "-v", "error", "-i", path, "-f", "f32le", "-ac", "1", "-ar", str(sr), "-"], capture_output=True)
+    return np.frombuffer(r.stdout, dtype="float32").copy()
+
+
+def build_v2(name: str, pairs: list[dict], hook: str, brand: str = "STOP SCROLLING", music_gain: float = 0.3, max_sec: float = 57.5,
+             out_dir: Path | None = None) -> dict:
+    """Animated, hook-first version: red/yellow brand frame, pop-in photos, VS badge, keyword colours, bouncing host, progress bar, a roast
+    line after every pair with a rimshot, and light sound effects. Drops pairs from the end until it fits max_sec."""
+    import numpy as np
+    import soundfile as sf
+    from concurrent.futures import ProcessPoolExecutor
+    out = Path(out_dir) if out_dir else S.WORK / "review" / name
+    fdir = out / "frames"
+    if fdir.exists():
+        for f in fdir.glob("*.jpg"):
+            f.unlink()
+    fdir.mkdir(parents=True, exist_ok=True)
+    sr = 24000
+    from production import teacher
+    teacher.prerender()
+    tl = timeline_v2(pairs, hook, outro=True)
+    for i, s in enumerate(tl):
+        if s["kind"] == "bell":
+            s["dur"], s["data"] = BELL_SEC, np.zeros(int(BELL_SEC * sr), dtype="float32")
+            continue
+        wav = out / f"v{i:03d}.wav"
+        s["dur"] = voice.synth(s["text"], wav, KIND_SPEED[s["kind"]])
+        s["data"], _ = sf.read(str(wav), dtype="float32")
+    # lay out on the clock; the joke gets a longer beat before it so it lands
+    def lay(items):
+        t, out_l = 0.0, []
+        for s in items:
+            pre = 0.35 if s["kind"] == "joke" else 0.3 if s["kind"] == "hook" else 0.25 if s["kind"] == "outro" and s["oi"] == 1 else 0.0
+            s = dict(s, start=round(t + pre, 3))
+            post = 0.75 if s["kind"] == "joke" else 0.45 if s["kind"] == "hook" else 0.15 if s["kind"] == "bell" else 0.12
+            s["end"] = round(s["start"] + s["dur"], 3)
+            s["next"] = round(s["end"] + post, 3)
+            t = s["next"]; out_l.append(s)
+        return out_l, t
+    keep = len(pairs)
+    while True:
+        items = [s for s in tl if s["kind"] in ("hook", "bell", "outro") or s["pair"] < keep]
+        lt, total = lay(items)
+        if total <= max_sec or keep <= 1:
+            break
+        keep -= 1
+    used_pairs = pairs[:keep]
+    # audio: voice + synthesized pops/whooshes + rimshot
+    mix = np.zeros(int((total + 1.5) * sr), dtype="float32")
+
+    def put(x, t0, g=1.0):
+        i = int(t0 * sr); mix[i:i + len(x)] += (x[:max(0, len(mix) - i)] * g)
+    rim = _load_wav_file(str(S.ROOT / "work/audio/sfx/Baddum-Tish-Comedy-Rimshots-classic-rim-shot-wav-271208.mp3"), sr)
+    rim = rim[:int(1.3 * sr)] * 0.35
+    bell = _load_wav_file(str(S.ROOT / "work/audio/sfx/School-bell-wav-378394.mp3"), sr)[:int(1.8 * sr)]
+    bell = bell * np.linspace(1, 0, len(bell)) ** 0.6 * 0.5     # trimmed, fades out
+    slot0 = {}
+    for s in lt:
+        put(s["data"], s["start"])
+        if s["kind"] == "hook":
+            put(_synth_sfx("hit", sr), s["start"])
+            put(_synth_sfx("whoosh", sr), 0.0, 0.8)                                   # the teacher pops up
+        elif s["kind"] == "setup" and s["text"].startswith("This is"):
+            first = not any(x for x in lt if x["pair"] == s["pair"] and x["kind"] == "setup" and x["start"] < s["start"])
+            put(_synth_sfx("whoosh", sr), s["start"] - 0.12) if first else None
+            put(_synth_sfx("pop", sr), s["start"] + 0.02, 0.8)
+        elif s["kind"] == "joke":
+            put(rim, s["end"] + 0.05)
+        elif s["kind"] == "bell":
+            put(bell, s["start"])
+    sf.write(str(out / "voice.wav"), np.clip(mix, -1, 1), sr)
+    # lip-sync: mouth state per video frame from each sentence's voice loudness
+    nfr = int(total * FPS)
+    mouth = ["closed"] * (nfr + 1)
+    lvl = [0.0] * (nfr + 1)
+    for s in lt:
+        if s["kind"] == "bell":
+            continue
+        f0, nf = int(s["start"] * FPS), int(s["dur"] * FPS)
+        lv = teacher.levels(s["data"], sr, nf, FPS)
+        for k, m in enumerate(teacher.mouth_states(lv)):
+            if f0 + k <= nfr:
+                mouth[f0 + k] = m
+                lvl[f0 + k] = lv[k]
+    lvl = [float(np.mean(lvl[max(0, i - 2):i + 3])) for i in range(len(lvl))]      # smoothed: the head bob should breathe, not jitter
+    # per-frame jobs
+    jobs, n = [], 0
+    for fi in range(nfr):
+        t = fi / FPS
+        cur = next((s for s in reversed(lt) if s["start"] <= t), lt[0])   # in a pause the previous sentence stays on screen
+        p = used_pairs[max(cur["pair"], 0)]
+        pose, mirror = teacher.pose_for(cur["kind"], cur["pose"])
+        outro_item = cur["kind"] in ("bell", "outro")
+        # caption chunk at t
+        if "plan" not in cur:
+            cur["plan"] = caption_plan(cur["text"], cur["dur"], HOOK_SIZES if cur["kind"] == "hook" else CAP_SIZES)
+        parts, cts = cur["plan"]
+        acc, ci = cur["start"], 0
+        for j, ct in enumerate(cts):
+            if t >= acc:
+                ci = j; c0 = acc
+            acc += ct
+        c0 = cur["start"] + sum(cts[:ci])
+        pair_items = [s for s in lt if s["pair"] == cur["pair"] and s["kind"] in ("setup", "fact", "joke")]
+        sa = pair_items[0]["start"] if pair_items else 0.0; sb = pair_items[1]["start"] if pair_items else 0.0
+        if outro_item:
+            slot_t0, show = {}, ""
+        elif cur["kind"] == "hook":
+            slot_t0, show = {"a": 0.0, "b": 0.0}, "ab"                    # photos pop with the teacher's entrance, before the first word
+        else:
+            slot_t0 = {"a": sa, "b": sb if cur["show"] == "ab" or t >= sb else None}
+            show = cur["show"]
+            if show == "a":
+                slot_t0["b"] = None
+        ii = next(i for i, x in enumerate(lt) if x is cur)
+        tgt = teacher_x(pose, mirror)
+        prv = teacher_x(*teacher.pose_for(lt[ii - 1]["kind"], lt[ii - 1]["pose"])) if ii > 0 else tgt
+        k = min(1.0, max(0.0, (t - cur["start"]) / 0.22))
+        tx = round(prv + (tgt - prv) * k * k * (3 - 2 * k))                  # smoothstep walk between positions
+        walk = k if prv != tgt else 1.0
+        jobs.append(dict(t=t, tx=tx, walk=walk, lvl=lvl[fi], brand=brand, a=p["a"], b=p["b"], a_img=p["a_img"], b_img=p["b_img"], slot_t0=slot_t0, both=(show == "ab"),
+                         kind=cur["kind"], caption=parts[ci], chunk_t0=c0, pose=pose, mirror=mirror, progress=t / total,
+                         focus=focus_of(cur), prev_focus=focus_of(lt[ii - 1]) if ii > 0 else None,
+                         item_t0=cur["start"], oi=cur.get("oi", 0), mouth=mouth[fi] if t < cur["end"] else "closed",
+                         out=str(fdir / f"f{fi:05d}.jpg")))
+    with ProcessPoolExecutor(max_workers=6) as ex:
+        list(ex.map(render_frame_v2, jobs, chunksize=25))
+    silent = out / "silent.mp4"
+    r = subprocess.run(["ffmpeg", "-y", "-framerate", str(FPS), "-i", str(fdir / "f%05d.jpg"), "-c:v", "h264_nvenc", "-preset", "p5", "-cq", "21",
+                        "-pix_fmt", "yuv420p", str(silent)], capture_output=True, text=True)
+    if r.returncode:
+        raise SystemExit(r.stderr[-600:])
+    raw = out / "raw.mp4"
+    r = subprocess.run(["ffmpeg", "-y", "-i", str(silent), "-i", str(out / "voice.wav"), "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac",
+                        "-ar", "48000", "-b:a", "192k", "-t", f"{total:.3f}", str(raw)], capture_output=True, text=True)
+    if r.returncode:
+        raise SystemExit(r.stderr[-600:])
+    final = out / "short.mp4"
+    bed = out / "bed.wav"
+    used = bgm.make_bed(total, bed)
+    bgm.mix_under(raw, bed, final, gain=music_gain)
+    from production import loudness
+    loud = loudness.fit(final)                                        # Shorts play at about -14 LUFS; mix_under leaves them near -17
+    timeline = [{"start": s["start"], "duration": s["dur"], "text": s["text"]} for s in lt]
+    issues = inspector.qc_final(final, total, f"diff2:{name}", timeline, 1, 1, max_sec=S.SHORT_MAX_SEC)
+    credits = [c for p in used_pairs for c in p.get("credits", [])] + list(bgm.attributions(used))
+    (out / "script.json").write_text(json.dumps({"lines": [s["text"] for s in lt], "timeline": timeline, "pairs_used": keep}, indent=1), encoding="utf-8")
+    (out / "credits.txt").write_text("\n".join(credits), encoding="utf-8")
+    return {"path": str(final), "seconds": round(total, 1), "qc": issues, "pairs_used": keep, "script": timeline, "loudness": loud}
