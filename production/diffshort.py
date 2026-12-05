@@ -191,12 +191,37 @@ OUTRO = [("Okay class, that's all for today.", "wave"),                  # after
          ("If you learned something, say present in the comments.", "wave"),
          ("Subscribe, and come back tomorrow, or it's detention for everyone.", "wave")]
 
+# ---- the sign-off call to action. A CTA = {"title": chalk headline on the board, "lines": [[spoken line, icon], ...], "keys": [highlighted words]}.
+# Lines may use {a} {b} (the last pair's names) and {n} (how many pairs the video kept, as a word). The icon is what pops up on the board
+# while that line is spoken; the last line always asks for the subscribe. Niche A keeps one per video in config/niches.json ("ctas").
+NUM_WORDS = {1: "one", 2: "two", 3: "three", 4: "four", 5: "five"}
+CTA_ICONS = {"bell": None,                                                       # label, pill colour, text colour
+             "comment": ("COMMENT", YELLOW, (20, 20, 20)),
+             "share": ("SHARE", (245, 245, 235), (20, 20, 20)),
+             "replay": ("WATCH AGAIN", (120, 200, 255), (20, 20, 20)),
+             "subscribe": ("SUBSCRIBE", RED, "white")}
+CTA_KEYS = {"present", "subscribe", "detention", "comment", "comments", "share", "homework"}
+DEFAULT_CTA = {"title": "CLASS DISMISSED!", "keys": [],
+               "lines": [[OUTRO[0][0], "bell"], [OUTRO[1][0], "comment"], [OUTRO[2][0], "subscribe"]]}
+
+
+def fill_cta(cta: dict, pair: dict, n: int) -> list[tuple[str, str]]:
+    """[(spoken text, icon)] with {a} {b} replaced by the names of `pair` and {n} by the number of pairs in the video."""
+    sub = {"a": pair["a"], "b": pair["b"], "n": NUM_WORDS.get(n, str(n))}
+    out = []
+    for text, icon in cta["lines"]:
+        for k, v in sub.items():
+            text = text.replace("{" + k + "}", v)
+        out.append((text, icon))
+    return out
+
 
 from production.teacher import ease_out_back          # noqa: E402  (shared easing: photo pops, "?" bubble, teacher entrance)
 
 
-def timeline_v2(pairs: list[dict], hook: str, speeds=KIND_SPEED, outro: bool = False) -> list[dict]:
-    """Sentences with kind: hook, then per pair setup/setup/setup/fact/fact/joke. Durations are added by the caller (voice)."""
+def timeline_v2(pairs: list[dict], hook: str, speeds=KIND_SPEED, outro: bool = False, cta: dict | None = None) -> list[dict]:
+    """Sentences with kind: hook, then per pair setup/setup/setup/fact/fact/joke, then (outro) the bell and the sign-off `cta` (default: the
+    classic one). Durations are added by the caller (voice)."""
     out = [dict(text=hook, kind="hook", show="ab", pose="shrug", pair=0)]
     for pi, p in enumerate(pairs):
         ss = sentences(p)
@@ -205,8 +230,12 @@ def timeline_v2(pairs: list[dict], hook: str, speeds=KIND_SPEED, outro: bool = F
             out.append(dict(s, kind=k, pair=pi))
         out.append(dict(text=p["joke"], kind="joke", show="ab", pose="shrug", pair=pi))
     if outro:   # school bell first (silent item, the bell sound is mixed in), then the sign-off
-        out.append(dict(text="", kind="bell", show="", pose="idle", pair=-1, oi=0))
-        out += [dict(text=t, kind="outro", show="", pose=po, pair=-1, oi=i + 1) for i, (t, po) in enumerate(OUTRO)]
+        cta = cta or DEFAULT_CTA
+        last = pairs[-1] if pairs else {"a": "", "b": ""}
+        out.append(dict(text="", kind="bell", show="", pose="idle", pair=-1, oi=0, icon="bell", title=cta["title"]))
+        out += [dict(text=t, kind="outro", show="", pose="wave", pair=-1, oi=i + 1, icon=ic, title=cta["title"],
+                     names=[last["a"], last["b"]], keys=list(cta.get("keys", [])))
+                for i, (t, ic) in enumerate(fill_cta(cta, last, len(pairs)))]
     return out
 
 
@@ -441,18 +470,83 @@ def _speed_lines(im, cx: int, cy: int, age: float):
     im.paste(ov, (0, y0), ov)
 
 
-def _outro_art(im, d, a: dict, t: float):
-    """Sign-off on the clean board: title in chalk and the supplied school bell swinging about its handle while it rings."""
-    import math
-    from PIL import ImageFont
+PILL_H, PILL_M = 156, 14                 # pill height and the transparent margin of its sticker layer
+
+
+def _pill_layer(label: str, fill, ink, bell_angle: float | None = None):
+    """Sticker for the sign-off: a rounded pill with a white rim, drop shadow and the label (SUBSCRIBE also carries a wiggling bell).
+    The bell sits in a fixed slot, so the pill keeps the same size while the bell swings."""
+    from PIL import Image, ImageDraw
     from production import teacher
-    f_t = ImageFont.truetype(FONT, 92)
-    _ctext(d, "CLASS DISMISSED!", f_t, W / 2, 505, CHALK_YELLOW)
+    f = _font_cached(80)
+    tw = int(f.getlength(label))
+    pad, h, m, slot = 64, PILL_H, PILL_M, 96
+    w = tw + 2 * pad + (slot + 20 if bell_angle is not None else 0)
+    lay = Image.new("RGBA", (w + 2 * m + 8, h + 2 * m + 12), (0, 0, 0, 0))
+    ld = ImageDraw.Draw(lay)
+    ld.rounded_rectangle([m + 5, m + 9, m + w + 5, m + h + 9], radius=h // 2, fill=(0, 0, 0, 95))
+    ld.rounded_rectangle([m, m, m + w, m + h], radius=h // 2, fill=fill, outline=(255, 255, 255), width=7)
+    ld.text((m + pad, m + h // 2 + 3), label, font=f, fill=ink, anchor="lm")
+    if bell_angle is not None:
+        bell = teacher.bell_image(bell_angle, 104)
+        bell = bell.crop(bell.getbbox())
+        lay.paste(bell, (m + pad + tw + 20 + (slot - bell.width) // 2, m + (h - bell.height) // 2), bell)
+    return lay
+
+
+def _stamp(im, layer, cx: int, cy: int, scale: float) -> None:
+    from PIL import Image
+    if scale < 0.05:
+        return
+    s = layer.resize((max(1, int(layer.width * scale)), max(1, int(layer.height * scale))), Image.LANCZOS)
+    im.paste(s, (cx - s.width // 2, cy - s.height // 2), s)
+
+
+def _halo(im, layer_w: int, cx: int, cy: int, age: float) -> None:
+    """Notification pulse: two pill-shaped white rings grow out of the button and fade (drawn behind it, so the label stays clean)."""
+    from PIL import Image, ImageDraw
+    pw, ph_ = layer_w - 2 * PILL_M - 8, PILL_H
+    lay = Image.new("RGBA", (int(pw * 1.45), int(ph_ * 1.9)), (0, 0, 0, 0))
+    ld = ImageDraw.Draw(lay)
+    for k in (0.0, 0.5):
+        ph = ((age / 1.0) + k) % 1.0
+        gw, gh = pw * (1 + 0.28 * ph), ph_ * (1 + 0.5 * ph)
+        x0, y0 = (lay.width - gw) / 2, (lay.height - gh) / 2
+        ld.rounded_rectangle([x0, y0, x0 + gw, y0 + gh], radius=gh / 2, outline=(255, 255, 255, int(210 * (1 - ph) ** 1.5)), width=7)
+    im.paste(lay, (cx - lay.width // 2, cy - lay.height // 2), lay)
+
+
+def _outro_art(im, d, a: dict, t: float):
+    """Sign-off on the clean board: this video's chalk headline (pops in with the bell), then the picture that goes with the spoken line:
+    the school bell swinging about its handle, or a COMMENT / SHARE / WATCH AGAIN / SUBSCRIBE pill that pops in and pulses."""
+    import math
+    from PIL import Image, ImageDraw
+    from production import teacher
     age = t - a["item_t0"]
-    ring = max(0.0, 1 - age / BELL_SEC) if a["kind"] == "bell" else 0.0
-    ang = 26 * math.sin(2 * math.pi * 6.5 * age) * ring
-    b = teacher.bell_image(ang, 300)
-    im.paste(b, (W // 2 - b.width // 2, 640 - b.height // 2), b)
+    title = a.get("title") or DEFAULT_CTA["title"]
+    f_t = next((_font_cached(s) for s in (92, 84, 76, 68, 60, 54) if d.textlength(title, font=_font_cached(s)) <= 960), _font_cached(54))
+    tl = Image.new("RGBA", (W, 150), (0, 0, 0, 0))
+    ImageDraw.Draw(tl).text((W / 2, 75), title, font=f_t, fill=CHALK_YELLOW, anchor="mm")
+    k = ease_out_back(age / 0.3) if a["kind"] == "bell" else 1.0
+    if k < 0.999:
+        kk = max(0.2, k)
+        s = tl.resize((max(1, int(W * kk)), max(1, int(150 * kk))), Image.LANCZOS)
+        tl = Image.new("RGBA", (W, 150), (0, 0, 0, 0)); tl.paste(s, ((W - s.width) // 2, (150 - s.height) // 2))
+    im.paste(tl, (0, 478), tl)
+    icon = a.get("icon") or "bell"
+    if icon == "bell" or icon not in CTA_ICONS:
+        ring = max(0.0, 1 - age / BELL_SEC) if a["kind"] == "bell" else 0.0
+        ang = 26 * math.sin(2 * math.pi * 6.5 * age) * ring
+        b = teacher.bell_image(ang, 300)
+        im.paste(b, (W // 2 - b.width // 2, 640 - b.height // 2), b)
+        return
+    label, fill, ink = CTA_ICONS[icon]
+    e = ease_out_back(age / 0.28)
+    scale = max(0.3, 0.35 + 0.65 * e) * (1 + 0.025 * math.sin(2 * math.pi * 2.2 * age) * min(1.0, age / 0.5))
+    layer = _pill_layer(label, fill, ink, 16 * math.sin(2 * math.pi * 5 * age) if icon == "subscribe" else None)
+    if age > 0.3:
+        _halo(im, layer.width, W // 2, 770, age - 0.3)
+    _stamp(im, layer, W // 2, 770, scale)
 
 
 def render_frame_v2(a: dict) -> str:
@@ -478,8 +572,8 @@ def render_frame_v2(a: dict) -> str:
         _speed_lines(im, tcx, tcy, age)
         d = ImageDraw.Draw(im)
     names = {a["a"].lower(), a["b"].lower()}
-    if kind == "outro":
-        names |= {"present", "subscribe", "detention"}
+    if kind == "outro":                                        # words the sign-off lights up: the ask itself, this CTA's keys, the names it mentions
+        names |= CTA_KEYS | {k.lower() for k in a.get("keys", [])} | {w for n_ in a.get("cta_names", []) for w in n_.lower().split()}
     if outro_item:
         _outro_art(im, d, a, t)
     else:
@@ -589,9 +683,10 @@ def _load_wav_file(path: str, sr: int):
 
 
 def build_v2(name: str, pairs: list[dict], hook: str, brand: str = "STOP SCROLLING", music_gain: float = 0.3, max_sec: float = 57.5,
-             out_dir: Path | None = None) -> dict:
+             out_dir: Path | None = None, cta: dict | None = None) -> dict:
     """Animated, hook-first version: red/yellow brand frame, pop-in photos, VS badge, keyword colours, bouncing host, progress bar, a roast
-    line after every pair with a rimshot, and light sound effects. Drops pairs from the end until it fits max_sec."""
+    line after every pair with a rimshot, and light sound effects. Drops pairs from the end until it fits max_sec. `cta` = this video's own
+    sign-off (see fill_cta); its lines are re-written for the pairs that were kept (the {n} and the names)."""
     import numpy as np
     import soundfile as sf
     from concurrent.futures import ProcessPoolExecutor
@@ -604,14 +699,20 @@ def build_v2(name: str, pairs: list[dict], hook: str, brand: str = "STOP SCROLLI
     sr = 24000
     from production import teacher
     teacher.prerender()
-    tl = timeline_v2(pairs, hook, outro=True)
-    for i, s in enumerate(tl):
-        if s["kind"] == "bell":
-            s["dur"], s["data"] = BELL_SEC, np.zeros(int(BELL_SEC * sr), dtype="float32")
-            continue
-        wav = out / f"v{i:03d}.wav"
-        s["dur"] = voice.synth(s["text"], wav, KIND_SPEED[s["kind"]])
-        s["data"], _ = sf.read(str(wav), dtype="float32")
+    spoken: dict = {}
+
+    def voice_all(tl_):
+        """Voice every sentence once (same text + kind = same take), so re-writing the sign-off for fewer pairs only voices what changed."""
+        for s in tl_:
+            if s["kind"] == "bell":
+                s["dur"], s["data"] = BELL_SEC, np.zeros(int(BELL_SEC * sr), dtype="float32")
+                continue
+            key = (s["text"], s["kind"])
+            if key not in spoken:
+                wav = out / f"v{len(spoken):03d}.wav"
+                dur = voice.synth(s["text"], wav, KIND_SPEED[s["kind"]])
+                spoken[key] = (dur, sf.read(str(wav), dtype="float32")[0])
+            s["dur"], s["data"] = spoken[key]
     # lay out on the clock; the joke gets a longer beat before it so it lands
     def lay(items):
         t, out_l = 0.0, []
@@ -625,8 +726,9 @@ def build_v2(name: str, pairs: list[dict], hook: str, brand: str = "STOP SCROLLI
         return out_l, t
     keep = len(pairs)
     while True:
-        items = [s for s in tl if s["kind"] in ("hook", "bell", "outro") or s["pair"] < keep]
-        lt, total = lay(items)
+        tl = timeline_v2(pairs[:keep], hook, outro=True, cta=cta)
+        voice_all(tl)
+        lt, total = lay(tl)
         if total <= max_sec or keep <= 1:
             break
         keep -= 1
@@ -654,6 +756,8 @@ def build_v2(name: str, pairs: list[dict], hook: str, brand: str = "STOP SCROLLI
             put(rim, s["end"] + 0.05)
         elif s["kind"] == "bell":
             put(bell, s["start"])
+        elif s["kind"] == "outro" and s.get("icon") in CTA_ICONS and CTA_ICONS[s["icon"]]:
+            put(_synth_sfx("pop", sr), s["start"] + 0.02, 0.8)                         # the COMMENT / SUBSCRIBE pill pops onto the board
     sf.write(str(out / "voice.wav"), np.clip(mix, -1, 1), sr)
     # lip-sync: mouth state per video frame from each sentence's voice loudness
     nfr = int(total * FPS)
@@ -708,6 +812,7 @@ def build_v2(name: str, pairs: list[dict], hook: str, brand: str = "STOP SCROLLI
                          kind=cur["kind"], caption=parts[ci], chunk_t0=c0, pose=pose, mirror=mirror, progress=t / total,
                          focus=focus_of(cur), prev_focus=focus_of(lt[ii - 1]) if ii > 0 else None,
                          item_t0=cur["start"], oi=cur.get("oi", 0), mouth=mouth[fi] if t < cur["end"] else "closed",
+                         title=cur.get("title"), icon=cur.get("icon"), keys=cur.get("keys", []), cta_names=cur.get("names", []),
                          out=str(fdir / f"f{fi:05d}.jpg")))
     with ProcessPoolExecutor(max_workers=6) as ex:
         list(ex.map(render_frame_v2, jobs, chunksize=25))
@@ -732,4 +837,5 @@ def build_v2(name: str, pairs: list[dict], hook: str, brand: str = "STOP SCROLLI
     credits = [c for p in used_pairs for c in p.get("credits", [])] + list(bgm.attributions(used))
     (out / "script.json").write_text(json.dumps({"lines": [s["text"] for s in lt], "timeline": timeline, "pairs_used": keep}, indent=1), encoding="utf-8")
     (out / "credits.txt").write_text("\n".join(credits), encoding="utf-8")
-    return {"path": str(final), "seconds": round(total, 1), "qc": issues, "pairs_used": keep, "script": timeline, "loudness": loud}
+    sign_off = {"title": next((s["title"] for s in lt if s["kind"] == "bell"), ""), "lines": [s["text"] for s in lt if s["kind"] == "outro"]}
+    return {"path": str(final), "seconds": round(total, 1), "qc": issues, "pairs_used": keep, "script": timeline, "loudness": loud, "cta": sign_off}

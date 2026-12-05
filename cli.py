@@ -391,7 +391,7 @@ def cmd_niche(a):
     cfg = niches.load(a.key)
     mod = niches.builder(a.key)
     if a.reset:
-        mod.reset(); print(f"niche {a.key}: used pairs/photos/hooks forgotten"); return
+        mod.reset(); print(f"niche {a.key}: used pairs/photos/hooks/end calls forgotten"); return
     if a.count < 1 or a.count > 20:
         raise SystemExit("--count must be 1-20")
     plan = mod.plan_from(Path(a.like)) if a.like else None

@@ -81,7 +81,8 @@ def load_used() -> dict:
         u = json.loads(USED.read_text(encoding="utf-8"))
     except Exception:
         u = {}
-    return {"pairs": u.get("pairs", []), "photos": u.get("photos", []), "hooks": u.get("hooks", []), "videos": u.get("videos", [])}
+    return {"pairs": u.get("pairs", []), "photos": u.get("photos", []), "hooks": u.get("hooks", []), "ctas": u.get("ctas", []),
+            "videos": u.get("videos", [])}
 
 
 def save_used(u: dict) -> None:
@@ -107,6 +108,55 @@ def pick_pairs(pool: list[dict], used: dict, n: int, rng: random.Random) -> list
 def pick_hook(hooks: list[str], used: dict, rng: random.Random) -> str:
     recent = set(used["hooks"][-max(len(hooks) // 2, 1):])
     fresh = [h for h in hooks if h not in recent] or hooks
+    return rng.choice(fresh)
+
+
+CTA_TITLE_MAX, CTA_LINE_MAX = 16, 62
+CTA_TOKENS = re.compile(r"\{(?!(?:a|b|n)\})[^}]*\}")
+
+
+def validate_cta(c: dict, pairs: list[dict] | None = None) -> list[str]:
+    """Problems with one sign-off (empty list = fine): short chalk title, 2-3 spoken lines that each fit two caption lines (checked with the
+    names of every pair in `pairs`, default the bank), known icons, and the last line is the subscribe ask."""
+    from production import diffshort as D
+    if not isinstance(c, dict) or not isinstance(c.get("title"), str) or not c["title"].strip():
+        return ["missing title"]
+    bad = []
+    if len(c["title"]) > CTA_TITLE_MAX:
+        bad.append(f"title longer than {CTA_TITLE_MAX} characters")
+    lines = c.get("lines")
+    if not isinstance(lines, list) or not 2 <= len(lines) <= 3:
+        return bad + ["needs 2 or 3 lines"]
+    if any(not (isinstance(x, (list, tuple)) and len(x) == 2 and all(isinstance(y, str) and y.strip() for y in x)) for x in lines):
+        return bad + ["every line must be [text, icon]"]
+    for text, icon in lines:
+        if icon not in D.CTA_ICONS:
+            bad.append(f"unknown icon '{icon}'")
+        if len(text) > CTA_LINE_MAX:
+            bad.append(f"line too long ({len(text)} > {CTA_LINE_MAX}): {text}")
+        if not text.endswith((".", "!", "?")):
+            bad.append(f"line must end with punctuation: {text}")
+        if CTA_TOKENS.search(text):
+            bad.append(f"unknown {{token}} in: {text}")
+        if BANNED.search(text):
+            bad.append(f"unsafe or off-brand word in: {text}")
+    if lines[-1][1] != "subscribe":
+        bad.append("the last line must carry the subscribe icon")
+    if not any("subscribe" in t.lower() for t, _ in lines):
+        bad.append("the sign-off never says subscribe")
+    for p in pairs if pairs is not None else bank():                      # the names it will speak must still fit two caption lines
+        for text, _ in D.fill_cta(c, p, 3):
+            if D.layout(text) is None:
+                bad.append(f"does not fit two caption lines with {p['a']}/{p['b']}: {text}")
+                break
+    return bad
+
+
+def pick_cta(ctas: list[dict], used: dict, rng: random.Random) -> dict:
+    """This video's own sign-off: not one of the recent ones (same rotation as the hooks)."""
+    ok = [c for c in ctas if not validate_cta(c)] or ctas
+    recent = set(used.get("ctas", [])[-max(len(ok) // 2, 1):])
+    fresh = [c for c in ok if c["title"] not in recent] or ok
     return rng.choice(fresh)
 
 
@@ -430,16 +480,18 @@ def make(count: int = 1, per_video: int | None = None, seed: int | None = None, 
             videos.append({"no": no, "folder": str(folder), "status": "FAILED", "why": "not enough pairs with good photos"})
             continue
         hook = pick_hook(cfg["hooks"], used, rng)
+        cta = pick_cta(cfg["ctas"], used, rng)
         try:
             from review import watcher
             watcher.unload()                                      # free the GPU before voice + render
         except Exception:
             pass
-        r = D.build_v2(f"niche_a_{date}_{no:02d}", pairs, hook, brand=cfg["brand"], max_sec=cfg["max_sec"], out_dir=folder)
+        r = D.build_v2(f"niche_a_{date}_{no:02d}", pairs, hook, brand=cfg["brand"], max_sec=cfg["max_sec"], out_dir=folder, cta=cta)
         built = pairs[:r["pairs_used"]]
         fails = [i for i in r["qc"] if i.get("severity") == "fail"]
         status = "OK" if not fails and r["seconds"] <= 58 else "FAILED QC"
-        meta = {"no": no, "date": date, "status": status, "seconds": r["seconds"], "hook": hook, "title": make_title(built),
+        meta = {"no": no, "date": date, "status": status, "seconds": r["seconds"], "hook": hook, "cta": r.get("cta") or {"title": cta["title"]},
+                "title": make_title(built),
                 "description": _description(hook, built), "qc": r["qc"],
                 "pairs": [{k: p[k] for k in ("a", "b", "fact_a", "fact_b", "joke", "credits", "flags")} for p in built],
                 "unused_pairs": [p["key"] for p in pairs[r["pairs_used"]:]]}
@@ -449,10 +501,12 @@ def make(count: int = 1, per_video: int | None = None, seed: int | None = None, 
             used["pairs"] += [p["key"] for p in built if p["key"] not in used["pairs"]]
             used["photos"] += [i for p in built for i in p["photo_ids"]]
             used["hooks"].append(hook)
+            used["ctas"].append(cta["title"])
             used["videos"].append({"date": date, "no": no, "pairs": [p["key"] for p in built]})
             save_used(used)
         videos.append({"no": no, "folder": str(folder), "status": status, "seconds": r["seconds"], "title": meta["title"],
-                       "pairs": [f"{p['a']} vs {p['b']}" for p in built], "flags": [f for p in built for f in p["flags"]],
+                       "hook": hook, "cta": meta["cta"],
+                       "pairs":[f"{p['a']} vs {p['b']}" for p in built], "flags": [f for p in built for f in p["flags"]],
                        "qc_fails": [i["detail"] for i in fails]})
     summary = day / "summary.md"
     summary.write_text(_summary(date, _all_videos(day, videos)), encoding="utf-8")
@@ -468,6 +522,7 @@ def _all_videos(day: Path, this_run: list[dict]) -> list[dict]:
         if d.is_dir() and d.name.isdigit() and int(d.name) not in have and m.exists():
             x = json.loads(m.read_text(encoding="utf-8"))
             out.append({"no": x["no"], "folder": str(d), "status": x["status"], "seconds": x["seconds"], "title": x["title"],
+                        "hook": x.get("hook", ""), "cta": x.get("cta") or {},
                         "pairs": [f"{q['a']} vs {q['b']}" for q in x["pairs"]], "flags": [f for q in x["pairs"] for f in q["flags"]],
                         "qc_fails": [i["detail"] for i in x["qc"] if i.get("severity") == "fail"]})
     return sorted(out, key=lambda v: v["no"])
@@ -481,6 +536,10 @@ def _summary(date: str, videos: list[dict]) -> str:
             out += [f"- {v['why']}", ""]
             continue
         out += [f"- file: {v['folder']}/short.mp4 ({v['seconds']} s)", f"- title: {v['title']}", f"- pairs: {'; '.join(v['pairs'])}"]
+        if v.get("hook"):
+            out.append(f"- hook: {v['hook']}")
+        if v.get("cta"):
+            out.append(f"- end call ({v['cta'].get('title', '')}): " + " / ".join(v["cta"].get("lines", [])))
         out += [f"- CHECK: {f}" for f in v["flags"]] + [f"- QC FAIL: {d}" for d in v["qc_fails"]] + [""]
     return "\n".join(out)
 

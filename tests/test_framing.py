@@ -143,6 +143,43 @@ def test_outro_keeps_the_waving_pose_after_the_bell():
     assert len(outro) == 3 and all(T.pose_for("outro", s["pose"]) == ("wave", False) for s in outro)
 
 
+def test_custom_sign_off_fills_names_count_and_icons():
+    from production import diffshort as D
+    cta = {"title": "PICK ONE!", "keys": ["pick"],
+           "lines": [["Quick poll.", "bell"], ["{a} or {b}? Comment it. Out of {n}.", "comment"], ["Subscribe.", "subscribe"]]}
+    pairs = [dict(a="Frog", b="Toad", fact_a="x.", fact_b="y.", joke="z."), dict(a="Wolf", b="Coyote", fact_a="x.", fact_b="y.", joke="z.")]
+    tail = D.timeline_v2(pairs, "Hook.", outro=True, cta=cta)[-4:]
+    assert [s["icon"] for s in tail] == ["bell", "bell", "comment", "subscribe"] and all(s["title"] == "PICK ONE!" for s in tail)
+    assert tail[2]["text"] == "Wolf or Coyote? Comment it. Out of two."          # names of the last pair, count of the pairs kept
+    assert D.timeline_v2(pairs[:1], "Hook.", outro=True, cta=cta)[-2]["text"] == "Frog or Toad? Comment it. Out of one."
+    default = D.timeline_v2(pairs, "Hook.", outro=True)                             # no cta given = the classic sign-off
+    assert [s["text"] for s in default[-3:]] == [t for t, _ in D.OUTRO] and default[-1]["icon"] == "subscribe"
+
+
+def test_sign_off_pills_render_for_every_icon(tmp_path):
+    from PIL import Image
+    from production import diffshort as D, teacher
+    teacher.prerender()
+
+    def job(icon, age, kind="outro"):
+        return dict(t=40 + age, tx=540, walk=1.0, lvl=0.0, brand="B", a="Wolf", b="Coyote", a_img="x", b_img="x", slot_t0={}, both=False, kind=kind,
+                    caption="Comment which pair fooled you.", chunk_t0=40.0, pose="wave", mirror=False, progress=0.5, focus=None, prev_focus=None,
+                    item_t0=40.0, oi=1, mouth="closed", title="PICK ONE!", icon=icon, keys=[], cta_names=["Wolf"], out=str(tmp_path / f"{icon}_{age}.jpg"))
+
+    def count(im, rgb, box=(0, 700, 1080, 840), tol=24):
+        import numpy as np
+        px = np.asarray(im.crop(box).convert("RGB")).astype(int)
+        return int((np.abs(px - np.array(rgb)).max(axis=2) <= tol).sum())
+
+    frames = {i: Image.open(D.render_frame_v2(job(i, 1.0))) for i in D.CTA_ICONS}
+    assert count(frames["subscribe"], D.RED) > 6000 and count(frames["comment"], D.YELLOW) > 6000      # the pills are really on the board
+    assert count(frames["comment"], D.RED) < 500 and count(frames["subscribe"], D.YELLOW) < 500
+    assert len({frames[i].tobytes() for i in frames}) == len(frames)                                  # each icon draws something different
+    pop = Image.open(D.render_frame_v2(job("subscribe", 0.05)))
+    assert count(pop, D.RED) < count(frames["subscribe"], D.RED)                                      # it pops in, it does not just appear
+    assert D._pill_layer("SUBSCRIBE", D.RED, "white", -16).width == D._pill_layer("SUBSCRIBE", D.RED, "white", 16).width   # the bell swings inside a fixed slot
+
+
 def test_captions_two_lines_no_orphans():
     from production import diffshort as D
     texts = ["Hare: ready on day one. Rabbit: still figuring it out.", "One is moist. One is crusty. Choose your fighter.",

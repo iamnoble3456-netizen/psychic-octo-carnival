@@ -19,6 +19,32 @@
    "This will be on the test.",
    "You thought these were the same. Wrong."
   ],
+  "ctas": [
+   {"title": "HOMEWORK TIME!", "keys": ["homework", "double"],
+    "lines": [["Class dismissed. Homework time.", "bell"], ["Comment which pair fooled you.", "comment"], ["Subscribe, or the homework doubles.", "subscribe"]]},
+   {"title": "ROLL CALL!", "keys": ["present", "absent"],
+    "lines": [["Roll call. Is anyone still here?", "bell"], ["Say present in the comments.", "comment"], ["Subscribe, or I mark you absent.", "subscribe"]]},
+   {"title": "GRADE YOURSELF!", "keys": ["score", "passed", "failed"],
+    "lines": [["Time to grade yourself, class.", "bell"], ["Comment your score out of {n}.", "comment"], ["Passed? Subscribe. Failed? Subscribe.", "subscribe"]]},
+   {"title": "NO CHEATING!", "keys": ["number", "cheating", "cheaters"],
+    "lines": [["How many did you already know?", "bell"], ["Comment your number. No cheating.", "comment"], ["Subscribe. Cheaters get detention.", "subscribe"]]},
+   {"title": "DETENTION!", "keys": [],
+    "lines": [["Class dismissed. Except you.", "bell"], ["Comment one fact you didn't know.", "comment"], ["Subscribe to get out of detention.", "subscribe"]]},
+   {"title": "PASS OR FAIL?", "keys": ["pass", "fail"],
+    "lines": [["Report cards are in.", "bell"], ["Comment pass or fail.", "comment"], ["Subscribe to retake the test.", "subscribe"]]},
+   {"title": "PICK ONE!", "keys": ["pick"],
+    "lines": [["Quick poll before you leave.", "bell"], ["{a} or {b}? Comment it.", "comment"], ["Subscribe, I'm watching you.", "subscribe"]]},
+   {"title": "FINAL EXAM!", "keys": ["exam", "again"],
+    "lines": [["Final exam. No peeking.", "bell"], ["Watch again and name them all.", "replay"], ["Subscribe, or repeat the year.", "subscribe"]]},
+   {"title": "TELL A FRIEND!", "keys": ["friend"],
+    "lines": [["Know someone who mixes these up?", "bell"], ["Share it with them. Right now.", "share"], ["Subscribe, and stay my best student.", "subscribe"]]},
+   {"title": "NEXT LESSON?", "keys": ["next", "harder"],
+    "lines": [["That was the easy lesson.", "bell"], ["Comment the pair you want next.", "comment"], ["Subscribe, tomorrow is harder.", "subscribe"]]},
+   {"title": "LAST WARNING!", "keys": ["warning"],
+    "lines": [["This is your last warning.", "bell"], ["Comment your favorite animal. Now.", "comment"], ["Subscribe, or I call your parents.", "subscribe"]]},
+   {"title": "GOLD STAR!", "keys": ["star"],
+    "lines": [["Gold star if you stayed to the end.", "bell"], ["Drop a star in the comments.", "comment"], ["Subscribe to keep your gold star.", "subscribe"]]}
+  ],
   "skill": "skills/niche-a.md"
  }
 }

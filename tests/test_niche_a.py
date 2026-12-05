@@ -15,7 +15,7 @@ def _pair(**kw):
 
 def test_niche_a_is_registered_and_builder_loads():
     cfg = niches.load("a")
-    assert cfg["key"] == "a" and cfg["pairs_per_video"] == 3 and cfg["max_sec"] <= 58 and len(cfg["hooks"]) >= 8
+    assert cfg["key"] == "a" and cfg["pairs_per_video"] == 3 and cfg["max_sec"] <= 58 and len(cfg["hooks"]) >= 8 and len(cfg["ctas"]) >= 8
     assert niches.builder("a") is N and callable(N.make)
     assert niches.load("A")["key"] == "a"
     with pytest.raises(SystemExit):
@@ -107,8 +107,8 @@ def test_make_builds_n_videos_marks_used_and_never_queues(monkeypatch, tmp_path)
                     credits=["Photo by X on Pexels (u)"], flags=["check"], photo_ids=[f"{p['a']}1", f"{p['b']}1"], key=N.pair_key(p))
     monkeypatch.setattr(N, "prepare_pair", fake_prepare)
     built = []
-    def fake_build(name, pairs, hook, brand, max_sec, out_dir):
-        built.append((name, [p["a"] for p in pairs], hook, max_sec, Path(out_dir)))
+    def fake_build(name, pairs, hook, brand, max_sec, out_dir, cta=None):
+        built.append((name, [p["a"] for p in pairs], hook, max_sec, Path(out_dir), cta))
         Path(out_dir).mkdir(parents=True, exist_ok=True)
         (Path(out_dir) / "short.mp4").write_bytes(b"x")
         return {"path": str(Path(out_dir) / "short.mp4"), "seconds": 50.0, "qc": [], "pairs_used": len(pairs), "pairs_used_list": None}
@@ -125,6 +125,9 @@ def test_make_builds_n_videos_marks_used_and_never_queues(monkeypatch, tmp_path)
     assert len(animals) == len(set(animals))                                      # a pair is never reused within the batch
     used = json.loads((tmp_path / "used.json").read_text(encoding="utf-8"))
     assert len(used["pairs"]) == 9 and len(used["hooks"]) == 3
+    assert len(used["ctas"]) == 3 and used["ctas"] == [b[5]["title"] for b in built] and len({b[5]["title"] for b in built}) == 3   # each video got its own sign-off
+    meta1 = json.loads((tmp_path / res["date"] / "01" / "meta.json").read_text(encoding="utf-8"))
+    assert meta1["cta"]["title"] == built[0][5]["title"] and "end call" in (tmp_path / res["date"] / "summary.md").read_text(encoding="utf-8")
     assert (tmp_path / res["date"] / "summary.md").exists() and (tmp_path / res["date"] / "01" / "meta.json").exists()
     assert posts() == before                                                      # review only: nothing queued
     res2 = N.make(1, seed=6)                                                      # a second run continues the numbering and uses fresh pairs
@@ -141,7 +144,7 @@ def test_failed_qc_does_not_mark_pairs_used(monkeypatch, tmp_path):
     monkeypatch.setattr(N, "generate_pairs", lambda *a, **k: [])
     monkeypatch.setattr(N, "prepare_pair", lambda p, d, t, log=print: dict(a=p["a"], b=p["b"], a_img="a", b_img="b", fact_a=p["fact_a"], fact_b=p["fact_b"], joke=p["joke"],
                                                                          credits=[], flags=[], photo_ids=[p["a"]], key=N.pair_key(p)))
-    monkeypatch.setattr(D, "build_v2", lambda name, pairs, hook, brand, max_sec, out_dir: (Path(out_dir).mkdir(parents=True, exist_ok=True) or
+    monkeypatch.setattr(D, "build_v2", lambda name, pairs, hook, brand, max_sec, out_dir, cta=None: (Path(out_dir).mkdir(parents=True, exist_ok=True) or
                                                                                           {"path": "x", "seconds": 50.0, "pairs_used": 3, "qc": [{"check": "voice_unclear", "severity": "fail", "detail": "t=2 lost"}]}))
     monkeypatch.setattr(N, "_contact", lambda f: None); monkeypatch.setattr(N, "_photo_sheet", lambda f, p: None)
     res = N.make(1, seed=1)
@@ -203,7 +206,7 @@ def test_plan_from_and_rebuild_with_explicit_pairs(monkeypatch, tmp_path):
     monkeypatch.setattr(N, "prepare_pair", lambda p, d, t, log=print: dict(a=p["a"], b=p["b"], a_img="a", b_img="b", fact_a=p["fact_a"], fact_b=p["fact_b"], joke=p["joke"],
                                                                          credits=[], flags=[], photo_ids=[p["a"]], key=N.pair_key(p)))
     seen = []
-    def fake_build(name, pairs, hook, brand, max_sec, out_dir):
+    def fake_build(name, pairs, hook, brand, max_sec, out_dir, cta=None):
         seen.append([N.pair_key(p) for p in pairs]); Path(out_dir).mkdir(parents=True, exist_ok=True)
         return {"path": "x", "seconds": 50.0, "pairs_used": len(pairs), "qc": []}
     monkeypatch.setattr(D, "build_v2", fake_build)
@@ -231,7 +234,7 @@ def test_a_failed_photo_never_pulls_in_a_pair_planned_for_another_video(monkeypa
     monkeypatch.setattr(N, "prepare_pair", lambda p, d, t, log=print: None if N.pair_key(p) == broken else dict(
         a=p["a"], b=p["b"], a_img="a", b_img="b", fact_a=p["fact_a"], fact_b=p["fact_b"], joke=p["joke"], credits=[], flags=[], photo_ids=[p["a"]], key=N.pair_key(p)))
     seen = []
-    def fake_build(name, pairs, hook, brand, max_sec, out_dir):
+    def fake_build(name, pairs, hook, brand, max_sec, out_dir, cta=None):
         seen.append([N.pair_key(p) for p in pairs]); Path(out_dir).mkdir(parents=True, exist_ok=True)
         return {"path": "x", "seconds": 50.0, "pairs_used": len(pairs), "qc": []}
     monkeypatch.setattr(D, "build_v2", fake_build)
@@ -262,3 +265,55 @@ def test_pexels_search_retries_after_a_timeout(monkeypatch):
     import pytest
     with pytest.raises(requests.RequestException):
         N.search_photos("goat")
+
+
+# ---- the sign-off: every video gets its own call to action
+def _cta(**kw):
+    c = {"title": "HOMEWORK TIME!", "keys": ["homework"],
+         "lines": [["Class dismissed. Homework time.", "bell"], ["Comment which pair fooled you.", "comment"], ["Subscribe, or the homework doubles.", "subscribe"]]}
+    c.update(kw)
+    return c
+
+
+def test_every_configured_cta_is_valid_unique_and_fits_with_every_bank_name():
+    ctas = niches.load("a")["ctas"]
+    assert all(N.validate_cta(c) == [] for c in ctas), {c["title"]: N.validate_cta(c) for c in ctas if N.validate_cta(c)}
+    assert len({c["title"] for c in ctas}) == len(ctas)
+    assert len({tuple(t for t, _ in c["lines"]) for c in ctas}) == len(ctas)
+    assert {ic for c in ctas for _, ic in c["lines"]} >= {"bell", "comment", "subscribe", "share", "replay"}     # variety, not one shape
+
+
+def test_validate_cta_rejects_bad_sign_offs():
+    assert N.validate_cta(_cta()) == []
+    assert N.validate_cta(_cta(title="THIS TITLE IS FAR TOO LONG!"))
+    assert N.validate_cta(_cta(lines=[["Only one line.", "subscribe"]]))                               # needs 2-3 lines
+    assert N.validate_cta(_cta(lines=[["Hi.", "bell"], ["Comment.", "comment"]]))                       # last line must subscribe
+    assert N.validate_cta(_cta(lines=[["Hi.", "party"], ["Subscribe.", "subscribe"]]))                  # unknown icon
+    assert N.validate_cta(_cta(lines=[["Hi {who}.", "bell"], ["Subscribe.", "subscribe"]]))             # unknown token
+    assert N.validate_cta(_cta(lines=[["You are stupid.", "bell"], ["Subscribe.", "subscribe"]]))       # off-brand word
+    assert N.validate_cta(_cta(lines=[["No punctuation", "bell"], ["Subscribe.", "subscribe"]]))
+    assert N.validate_cta(_cta(lines=[["Comment " + "words " * 12 + "now.", "comment"], ["Subscribe.", "subscribe"]]))
+
+
+def test_cta_rotation_avoids_recent_sign_offs(monkeypatch, tmp_path):
+    monkeypatch.setattr(N, "USED", tmp_path / "none.json")
+    assert N.load_used()["ctas"] == []                                                                  # an older used.json without ctas still loads
+    ctas = [_cta(title=f"TITLE {i}!") for i in range(10)]
+    used = {"pairs": [], "photos": [], "hooks": [], "ctas": [c["title"] for c in ctas[:5]], "videos": []}
+    for seed in range(20):
+        assert N.pick_cta(ctas, used, random.Random(seed))["title"] in {c["title"] for c in ctas[5:]}
+
+
+def test_failed_qc_does_not_mark_the_sign_off_used(monkeypatch, tmp_path):
+    from production import diffshort as D
+    monkeypatch.setattr(N, "BASE", tmp_path); monkeypatch.setattr(N, "USED", tmp_path / "used.json")
+    bank = N.bank()[:6]
+    monkeypatch.setattr(N, "bank", lambda: bank)
+    monkeypatch.setattr(N, "generate_pairs", lambda *a, **k: [])
+    monkeypatch.setattr(N, "prepare_pair", lambda p, d, t, log=print: dict(a=p["a"], b=p["b"], a_img="a", b_img="b", fact_a=p["fact_a"], fact_b=p["fact_b"], joke=p["joke"],
+                                                                         credits=[], flags=[], photo_ids=[p["a"]], key=N.pair_key(p)))
+    monkeypatch.setattr(D, "build_v2", lambda name, pairs, hook, brand, max_sec, out_dir, cta=None: (Path(out_dir).mkdir(parents=True, exist_ok=True) or
+                                                                                                     {"path": "x", "seconds": 50.0, "pairs_used": 3, "qc": [{"check": "voice_unclear", "severity": "fail", "detail": "x"}]}))
+    monkeypatch.setattr(N, "_contact", lambda f: None); monkeypatch.setattr(N, "_photo_sheet", lambda f, p: None)
+    N.make(1, seed=1)
+    assert N.load_used()["ctas"] == []
