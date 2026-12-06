@@ -29,6 +29,12 @@ def _frames(src: str, t0: float, n=6, step=1.0, h=384) -> list[str]:
 
 
 def ask(images: list[str], prompt: str, keep: str = "10m") -> dict:
+    """Every vision question in the app: Gemini first, this local model as the fallback (review/vision.py)."""
+    from review import vision
+    return vision.ask(images, prompt, keep, local=ask_local)
+
+
+def ask_local(images: list[str], prompt: str, keep: str = "10m") -> dict:
     r = requests.post(OLLAMA, timeout=300, json={
         "model": S.WATCHER_MODEL, "stream": False, "format": "json", "keep_alive": keep,
         "options": {"temperature": 0.1},

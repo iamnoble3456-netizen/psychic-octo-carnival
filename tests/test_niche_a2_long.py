@@ -1,0 +1,148 @@
+import copy
+import json
+from pathlib import Path
+
+from production import niche_a2 as A, niche_a2_long as L
+
+
+def test_every_long_script_is_valid_sourced_and_paced():
+    keys = L.scripts()
+    assert "dark-traits" in keys
+    rows, chars = A.bank(), A.characters()
+    for k in keys:
+        sc = L.load_script(k)
+        assert L.validate_script(sc, rows, chars) == [], (k, L.validate_script(sc, rows, chars))
+        durs = [L.scene_est(s) for s in sc["scenes"]]
+        assert max(L.break_gaps(durs, [s["type"] in L.BREAKS for s in sc["scenes"]])) <= L.MAX_BREAK_GAP * 1.1
+        facts = [l for s in sc["scenes"] for l in s.get("lines", []) if l.get("fact")]
+        assert len(facts) >= 20 and all(l["src"] for l in facts)
+        used = {i for l in facts for i in l["src"]}
+        assert used == set(range(len(sc["sources"]))), "every listed source is used by a line, every line's source is listed"
+
+
+def test_validate_script_guards():
+    good = L.load_script("dark-traits")
+    def broken(fn):
+        sc = copy.deepcopy(good); fn(sc); return L.validate_script(sc)
+    art = lambda sc: next(s for s in sc["scenes"] if s["type"] == "art")
+    assert broken(lambda sc: art(sc)["lines"][1].pop("src"))                               # unsourced fact line
+    assert broken(lambda sc: art(sc)["lines"][1].update(src=[99]))                         # source index out of range
+    assert broken(lambda sc: sc["scenes"][0]["lines"][0].update(say="They kill for fun."))  # banned word
+    assert broken(lambda sc: next(s for s in sc["scenes"] if s["type"] == "pair").update(x="Gaslighting"))   # a term from another cluster
+    ex = lambda sc: next(s for s in sc["scenes"] if s["type"] == "ex")
+    assert broken(lambda sc: ex(sc).update(life="a poster with big text on a wall"))        # everyday scene: no text
+    assert broken(lambda sc: ex(sc)["lines"][0].update(fact=True, src=[0]))                 # everyday scene is not a claim
+    assert broken(lambda sc: next(s for s in sc["scenes"] if s["type"] == "art").update(art="the Joker laughing on stairs"))
+    assert broken(lambda sc: sc["scenes"].insert(0, {"type": "title", "text": "Intro"}))  # no cold open
+    assert broken(lambda sc: sc.update(sources=["https://dictionary.apa.org/a", "https://dictionary.apa.org/b"]))   # one site
+    def long_panel(sc):                                                                    # 3 minutes of panel, no break
+        sc["scenes"] = [s for s in sc["scenes"] if s["type"] not in L.BREAKS]
+    assert any("full-canvas break" in b for b in broken(long_panel))
+
+
+def test_wide_captions_fit_two_lines_and_cover_the_line():
+    sc = L.load_script("dark-traits")
+    for s in sc["scenes"]:
+        for l in s.get("lines", []):
+            pieces, est = L.cap_pieces(l["say"], 6.0)
+            assert " ".join(pieces).split() == l["say"].split()
+            assert all(L._fits(p) for p in pieces) and abs(sum(est) - 6.0) < 1e-6
+
+
+def test_chapters_and_description():
+    scenes = [{"type": "question", "start": 0.4}, {"type": "title", "text": "What the words mean", "start": 40.0},
+              {"type": "title", "text": "How it starts", "start": 95.5}]
+    ch = L.chapters_of(scenes, "Hannibal or the Joker?")
+    assert ch[0] == {"t": 0.0, "title": "Hannibal or the Joker?"} and len(ch) == 3              # YouTube: first chapter at 0:00
+    sc = L.load_script("dark-traits")
+    d = L.description(sc, ch, ["Music: x"])
+    assert "0:00 Hannibal or the Joker?" in d and "1:35 How it starts" in d
+    assert all(u in d for u in sc["sources"]) and "not diagnoses" in d
+
+
+def _mini(tmp_path, monkeypatch):
+    """A 3-scene episode (panel, table, sign-off) with fake voice, cards and music, rendered for real."""
+    import numpy as np
+    import soundfile as sf
+    from PIL import Image
+    from production import a2_sync, bgm
+    rows = A.bank()
+    sc = {"key": "mini", "title": "Mini", "cluster": "dark traits", "rows": ["psychopath|sociopath"], "thumb": {"x": "Psychopath", "y": "Sociopath", "text": "TEST"},
+          "pinned_comment": "Which one?", "sources": ["https://dictionary.apa.org/psychopathy", "https://my.clevelandclinic.org/x"],
+          "scenes": [
+              {"type": "pair", "x": "Psychopath", "y": "Sociopath", "lines": [{"say": "This is a psychopath.", "focus": "x", "fact": True, "src": [0]},
+                                                                            {"say": "And this is a sociopath.", "focus": "y"}]},
+              {"type": "table", "cols": ["Psychopath", "Sociopath"], "rows": [["Core", "Cold", "Volatile"]],
+               "lines": [{"say": "Side by side.", "fact": True, "src": [0, 1]}]},
+              {"type": "outro", "words": ["COMMENT", "SUBSCRIBE"], "lines": [{"say": "Comment and subscribe."}]}]}
+    monkeypatch.setattr(L, "load_script", lambda k: sc)
+    monkeypatch.setattr(L, "validate_script", lambda sc_, rows_=None: [])
+    monkeypatch.setattr(L, "BASE", tmp_path)
+    card = tmp_path / "card.jpg"
+    Image.new("RGB", (812, 692), (60, 90, 70)).save(card)
+    monkeypatch.setattr(L, "cards_for", lambda sc_, rows_, out, log=print: ({"psychopath": str(card), "sociopath": str(card)}, ["Card credit"], []))
+    monkeypatch.setattr(L, "art_for", lambda sc_, out, log=print: ({}, []))
+    def fake_voice(sc_, vdir, log=print):
+        out = {}
+        for s in sc_["scenes"]:
+            for l in s.get("lines", []):
+                d = 0.6 + 0.08 * len(l["say"].split())
+                x = (0.2 * np.sin(np.arange(int(d * 24000)) * 0.07)).astype("float32")
+                out[l["say"]] = {"wav": "", "dur": d, "data": x, "sr": 24000}
+        return out
+    monkeypatch.setattr(L, "voice_lines", fake_voice)
+    monkeypatch.setattr(a2_sync, "word_starts", lambda data, sr: [])
+    from qc import inspector
+    monkeypatch.setattr(inspector, "qc_final", lambda *a, **k: [])
+    bed = tmp_path / "bed_src.wav"
+    sf.write(str(bed), np.zeros(48000 * 30, dtype="float32"), 48000)
+    monkeypatch.setattr(bgm, "make_bed", lambda dur, out, tracks_override=None: (Path(out).write_bytes(bed.read_bytes()), [])[1])
+    monkeypatch.setattr(bgm, "attributions", lambda used: [])
+    return L.make("mini", log=lambda *a: None, workers=2)
+
+
+def test_mini_episode_renders_1080p_with_audio_in_sync(tmp_path, monkeypatch):
+    res = _mini(tmp_path, monkeypatch)
+    folder = Path(res["folder"])
+    v = folder / "video.mp4"
+    assert v.exists() and (folder / "thumbnail.jpg").exists() and (folder / "contact.jpg").exists()
+    import subprocess
+    r = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height,r_frame_rate", "-of", "json", str(v)],
+                       capture_output=True, text=True)
+    st = json.loads(r.stdout)["streams"][0]
+    assert (st["width"], st["height"], st["r_frame_rate"]) == (1920, 1080, "30/1")
+    secs = L.stream_secs(v)
+    assert abs(secs["video"] - secs["audio"]) < 0.05                                            # one audio render, no drift
+    meta = json.loads((folder / "meta.json").read_text(encoding="utf-8"))
+    assert meta["category"] == "Education" and meta["chapters"][0]["t"] == "0:00"
+    assert next(q for q in meta["qc"] if q["check"] == "av_drift")["severity"] == "ok"
+    assert not (folder / "chunks").exists() and not (folder / "frames").exists()                 # working files cleaned up
+    from PIL import Image
+    assert Image.open(folder / "thumbnail.jpg").size == (1280, 720)
+
+
+def test_camera_never_holds_still_and_never_jumps():
+    s = {"start": 10.0}
+    z = [L.camera(10.0 + i / 30, s) for i in range(30 * 12)]                     # a 12 s scene, one long caption piece
+    assert max(abs(a - b) for a, b in zip(z[45:], z[46:])) < 0.004             # smooth after the opening punch
+    for i in range(15, len(z) - 90, 15):                                         # every 3 s window still moves the camera
+        assert max(z[i:i + 90]) - min(z[i:i + 90]) > 0.02, i
+
+
+def test_caption_sync_reads_spoken_numbers_in_long_form_only():
+    from production import a2_sync
+    heard = [("1", 0.0), ("cycle", 0.94), ("path", 1.2), ("and", 1.4), ("sociopath", 1.64)]
+    pieces = ["One.", "Psychopath and sociopath"]
+    assert a2_sync.boundaries(pieces, heard, numbers=True)[0] is not None
+    assert a2_sync.boundaries(pieces, heard) == [None]                           # Shorts keep their old behaviour
+
+
+def test_stick_touches_text_before_its_first_letter_and_pictures_inside():
+    from production import stage as G
+    box = (700, 300, 1000, 350)
+    tx, _ = G.aim_point(box, "L", text=True)
+    assert box[0] - G.RING_PAD[0] < tx < box[0]                                  # in the ring's margin, not on the words
+    px, _ = G.aim_point(box, "L")
+    assert px > box[0]
+    tx, _ = G.aim_point(box, "R", text=True)
+    assert box[2] < tx < box[2] + G.RING_PAD[0]

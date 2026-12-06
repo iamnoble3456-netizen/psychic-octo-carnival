@@ -1,0 +1,915 @@
+{
+ "key": "dark-traits",
+ "title": "Psychopath vs Sociopath vs Narcissist vs Egoist: What's the Real Difference?",
+ "cluster": "dark traits",
+ "hook_line": "Psychopath, sociopath, narcissist, egoist: four words everyone uses and almost everyone mixes up. Here is what psychology actually says, with every source listed below.",
+ "intro_chapter": "Hannibal or the Joker?",
+ "rows": [
+  "psychopath|sociopath",
+  "egoist|narcissist",
+  "egoist|egotist"
+ ],
+ "keys": [
+  "psychopath",
+  "sociopath",
+  "narcissist",
+  "narcissism",
+  "egoist",
+  "egotist",
+  "antisocial"
+ ],
+ "tags": [
+  "psychopath vs sociopath",
+  "narcissist",
+  "egoist vs egotist",
+  "antisocial personality disorder",
+  "psychology",
+  "whats the difference"
+ ],
+ "thumb": {
+  "x": "Psychopath",
+  "y": "Sociopath",
+  "text": "NOT THE SAME?"
+ },
+ "pinned_comment": "Homework: is the Joker a sociopath, or a careful planner, which would make him the psychopath by Bonn's description? Make your case below. The best argument gets pinned.",
+ "shorts_line": "Every pair in this lesson has its own 60-second Short on the channel: search the channel for What's the difference.",
+ "sources": [
+  "https://dictionary.apa.org/psychopathy",
+  "https://dictionary.apa.org/sociopathy",
+  "https://dictionary.apa.org/antisocial-personality-disorder",
+  "https://my.clevelandclinic.org/health/diseases/9657-antisocial-personality-disorder",
+  "https://www.psychologytoday.com/us/blog/wicked-deeds/201401/how-tell-sociopath-psychopath",
+  "https://dictionary.apa.org/narcissism",
+  "https://dictionary.apa.org/narcissistic-personality-disorder",
+  "https://my.clevelandclinic.org/health/diseases/9742-narcissistic-personality-disorder",
+  "https://dictionary.apa.org/egoism",
+  "https://dictionary.apa.org/egotism",
+  "https://www.nhs.uk/mental-health/conditions/antisocial-personality-disorder/"
+ ],
+ "scenes": [
+  {
+   "type": "question",
+   "q": "Psychopath or sociopath?",
+   "lines": [
+    {
+     "say": "Hannibal Lecter or the Joker. Which one is the psychopath?",
+     "emotion": "curious"
+    },
+    {
+     "say": "Most people answer in a second. And most people are mixing up the words.",
+     "emotion": "surprised"
+    },
+    {
+     "say": "Psychopath, sociopath, narcissist, egoist. We throw them at movie villains, at bosses, and at our exes."
+    },
+    {
+     "say": "But in psychology, two of those words are really old names for one diagnosis, and the other two are not the same thing at all.",
+     "fact": true,
+     "src": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "say": "By the end of this lesson, you will know exactly which is which, and why the difference matters.",
+     "emotion": "excited"
+    }
+   ]
+  },
+  {
+   "type": "pair",
+   "x": "Psychopath",
+   "y": "Sociopath",
+   "lines": [
+    {
+     "say": "Here is the version you have probably heard. A psychopath is like Hannibal Lecter.",
+     "focus": "x"
+    },
+    {
+     "say": "And a sociopath is like the Joker.",
+     "focus": "y"
+    },
+    {
+     "say": "Calm and cold on one side. Hot-headed and chaotic on the other. Is that right? Partly. Let's find out.",
+     "emotion": "excited"
+    }
+   ]
+  },
+  {
+   "type": "ex",
+   "label": "Every ex is a narcissist?",
+   "life": "two friends at a small cafe table, one friend talking dramatically with both hands while the other friend listens and holds a coffee cup",
+   "pan": 1,
+   "lines": [
+    {
+     "say": "You have seen this. A friend over coffee says their ex was a total narcissist, and their boss is basically a psychopath.",
+     "emotion": "warm"
+    },
+    {
+     "say": "We all use these words. Today we find out what they actually mean.",
+     "emotion": "excited"
+    }
+   ]
+  },
+  {
+   "type": "title",
+   "kicker": "Chapter 1",
+   "text": "What the words really mean"
+  },
+  {
+   "type": "art",
+   "label": "Old names, one diagnosis",
+   "art": "a figure wiping old chalk scribbles off a giant blackboard with a big sponge, clouds of chalk dust floating in the air",
+   "lines": [
+    {
+     "say": "Start with the dictionary psychologists actually use, the APA Dictionary of Psychology."
+    },
+    {
+     "say": "It defines psychopathy as a synonym for antisocial personality disorder.",
+     "fact": true,
+     "src": [
+      0
+     ]
+    },
+    {
+     "say": "And sociopathy? A former name for the very same disorder.",
+     "fact": true,
+     "src": [
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "type": "quote",
+   "quote": "a chronic and pervasive disposition to disregard and violate the rights of others",
+   "by": "APA Dictionary of Psychology",
+   "src": 2,
+   "lines": [
+    {
+     "say": "So what is antisocial personality disorder? The APA describes a chronic and pervasive disposition to disregard and violate the rights of others.",
+     "fact": true,
+     "src": [
+      2
+     ]
+    },
+    {
+     "say": "It is a formal diagnosis, included in the DSM-5-TR, the manual clinicians use.",
+     "fact": true,
+     "src": [
+      2
+     ]
+    },
+    {
+     "say": "And notice the word antisocial. In psychology it does not mean skipping parties. It means disregarding other people's rights.",
+     "fact": true,
+     "src": [
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "type": "talk",
+   "words": [
+    "Signs of ASPD",
+    "Breaks laws, lies, exploits",
+    "Impulsive, aggressive, reckless",
+    "No guilt, no remorse",
+    "Charm as a tool"
+   ],
+   "at": [
+    0,
+    0,
+    1,
+    2,
+    3
+   ],
+   "lines": [
+    {
+     "say": "What does it look like? The APA lists repeated violations of the law, exploitation of others, and deceitfulness.",
+     "fact": true,
+     "src": [
+      2
+     ]
+    },
+    {
+     "say": "Impulsivity, aggressiveness, and a reckless disregard for the safety of self and others.",
+     "fact": true,
+     "src": [
+      2
+     ]
+    },
+    {
+     "say": "And all of it comes with a lack of guilt, remorse, and empathy.",
+     "fact": true,
+     "src": [
+      2
+     ]
+    },
+    {
+     "say": "Cleveland Clinic adds that people with it may use wit, flattery, and charm to manipulate, lie, or deceive.",
+     "fact": true,
+     "src": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "type": "ex",
+   "label": "The smooth talker",
+   "life": "a smiling man in a neat jacket chatting to a neighbour at a garden fence while a borrowed lawnmower stands behind him",
+   "pan": 1,
+   "lines": [
+    {
+     "say": "You may have met a mild everyday version. The smooth talker who borrows from everyone, always has a great story, and never pays it back.",
+     "emotion": "curious"
+    },
+    {
+     "say": "Being charming is not a disorder. What matters is a lasting pattern of harming others, with no guilt afterwards.",
+     "emotion": "serious"
+    }
+   ]
+  },
+  {
+   "type": "title",
+   "kicker": "Chapter 2",
+   "text": "How it starts"
+  },
+  {
+   "type": "talk",
+   "words": [
+    "Before 15: conduct disorder",
+    "After 18: ASPD",
+    "About 1 to 4% of US adults",
+    "No self-test can diagnose it"
+   ],
+   "lines": [
+    {
+     "say": "According to Cleveland Clinic, it usually begins before age fifteen, and the first diagnosis is conduct disorder.",
+     "fact": true,
+     "src": [
+      3
+     ]
+    },
+    {
+     "say": "Only if the pattern continues does the diagnosis become antisocial personality disorder, after age eighteen.",
+     "fact": true,
+     "src": [
+      3
+     ]
+    },
+    {
+     "say": "It affects an estimated one to four percent of adults in the United States.",
+     "fact": true,
+     "src": [
+      3
+     ]
+    },
+    {
+     "say": "And only a mental health professional can diagnose it. No self-assessment, lab test, or imaging exam can.",
+     "fact": true,
+     "src": [
+      3
+     ]
+    },
+    {
+     "say": "So no, you cannot diagnose your ex from a list on the internet.",
+     "pose": "shrug",
+     "emotion": "warm"
+    }
+   ]
+  },
+  {
+   "type": "ex",
+   "label": "The 2 a.m. quiz",
+   "life": "a person sitting on a sofa at night under a blanket, looking worried at a glowing phone, a sleeping cat beside them",
+   "pan": -1,
+   "lines": [
+    {
+     "say": "And you have probably seen this one. A quiz at two in the morning. Is your partner a psychopath? Ten quick questions.",
+     "emotion": "warm"
+    },
+    {
+     "say": "Fun to read. Useless as a diagnosis.",
+     "emotion": "serious",
+     "act": "[sigh]"
+    }
+   ]
+  },
+  {
+   "type": "title",
+   "kicker": "Chapter 3",
+   "text": "Psychopath vs sociopath"
+  },
+  {
+   "type": "card",
+   "term": "Psychopath",
+   "points": [
+    "No real emotional attachments",
+    "Often a steady job",
+    "Plans every detail"
+   ],
+   "lines": [
+    {
+     "say": "So where does the popular difference come from? Criminologist Scott Bonn argues there are clear differences between the two.",
+     "fact": true,
+     "src": [
+      4
+     ]
+    },
+    {
+     "say": "In his view, psychopaths are unable to form emotional attachments or feel real empathy with others.",
+     "fact": true,
+     "src": [
+      4
+     ]
+    },
+    {
+     "say": "They are often well educated, hold steady jobs, and carefully plan every detail in advance.",
+     "fact": true,
+     "src": [
+      4
+     ]
+    },
+    {
+     "say": "That is why the calm, careful Hannibal Lecter became the classic picture."
+    }
+   ]
+  },
+  {
+   "type": "ex",
+   "label": "The cool, careful planner",
+   "life": "a calm office worker in a tidy suit arranging colourful sticky notes in a perfect grid on a glass wall",
+   "pan": 1,
+   "lines": [
+    {
+     "say": "In the movie version, that is the calm colleague who never raises their voice and is always three steps ahead.",
+     "emotion": "curious"
+    },
+    {
+     "say": "Being calm and organised is a good thing, of course. In Bonn's picture, what stands out is the missing empathy behind it.",
+     "emotion": "serious"
+    }
+   ]
+  },
+  {
+   "type": "card",
+   "term": "Sociopath",
+   "points": [
+    "Volatile, fits of rage",
+    "Hard to keep a steady job",
+    "Spontaneous, not planned"
+   ],
+   "lines": [
+    {
+     "say": "A sociopath, in Bonn's description, is volatile and prone to emotional outbursts, including fits of rage.",
+     "fact": true,
+     "src": [
+      4
+     ]
+    },
+    {
+     "say": "Often unable to hold down a steady job, and when they break the law, it tends to be haphazard and spontaneous rather than planned.",
+     "fact": true,
+     "src": [
+      4
+     ]
+    },
+    {
+     "say": "That is the Joker picture. Chaos instead of a plan."
+    }
+   ]
+  },
+  {
+   "type": "ex",
+   "label": "Zero to a hundred",
+   "life": "a driver in a small car shouting and waving both arms in a traffic jam while other drivers look over in surprise",
+   "pan": -1,
+   "lines": [
+    {
+     "say": "And the movie sociopath is the one you have seen in traffic. Zero to a hundred in one second, and no plan at all.",
+     "emotion": "excited"
+    },
+    {
+     "say": "Of course, one bad day in traffic is not a personality disorder. Bonn is describing a lasting pattern.",
+     "emotion": "calm"
+    }
+   ]
+  },
+  {
+   "type": "art",
+   "label": "Nature or nurture?",
+   "art": "one small figure standing where a path splits in two, one path lined with tangled tree roots, the other leading to a small house under a storm cloud",
+   "pan": -1,
+   "lines": [
+    {
+     "say": "Bonn also links them to different roots.",
+     "fact": true,
+     "src": [
+      4
+     ]
+    },
+    {
+     "say": "Psychopathy, he writes, is believed to be largely the result of nature, meaning genetics.",
+     "fact": true,
+     "src": [
+      4
+     ]
+    },
+    {
+     "say": "Sociopathy, more likely the product of childhood trauma and abuse.",
+     "fact": true,
+     "src": [
+      4
+     ]
+    },
+    {
+     "say": "The NHS is more careful. It says the exact causes of personality disorders are not clear, and are thought to combine inherited genes and early environment.",
+     "fact": true,
+     "src": [
+      10
+     ]
+    },
+    {
+     "say": "Cleveland Clinic lists risk factors including being male, a conduct disorder diagnosis before fifteen, and trauma or abuse in early childhood.",
+     "fact": true,
+     "src": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "type": "talk",
+   "words": [
+    "Do experts agree?",
+    "Many say: not really",
+    "One diagnosis: ASPD"
+   ],
+   "lines": [
+    {
+     "say": "And here is the honest part. Bonn himself notes that many experts disagree on whether there are meaningful differences between the two.",
+     "fact": true,
+     "src": [
+      4
+     ],
+     "emotion": "serious"
+    },
+    {
+     "say": "The dictionary does not split them either. Both names point back to antisocial personality disorder.",
+     "fact": true,
+     "src": [
+      0,
+      1
+     ]
+    },
+    {
+     "say": "So when you argue the Joker versus Hannibal Lecter, you are arguing about two styles, not two official diagnoses.",
+     "fact": true,
+     "src": [
+      0,
+      1,
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "type": "title",
+   "kicker": "Chapter 4",
+   "text": "The narcissist"
+  },
+  {
+   "type": "card",
+   "term": "Narcissist",
+   "points": [
+    "Grandiose self-importance",
+    "Needs attention and admiration",
+    "Wants to impress"
+   ],
+   "lines": [
+    {
+     "say": "Now the word everyone uses for their ex. Narcissist.",
+     "emotion": "curious"
+    },
+    {
+     "say": "The APA defines narcissism simply as excessive self-love or egocentrism.",
+     "fact": true,
+     "src": [
+      5
+     ]
+    },
+    {
+     "say": "Narcissistic personality disorder goes further: a long-standing pattern of grandiose self-importance, and an exhibitionistic need for attention and admiration.",
+     "fact": true,
+     "src": [
+      6
+     ]
+    },
+    {
+     "say": "Cleveland Clinic puts it plainly: an excessive need to impress others or feel important. Think of Gaston, who needs every room to admire him.",
+     "fact": true,
+     "src": [
+      7
+     ]
+    }
+   ]
+  },
+  {
+   "type": "ex",
+   "label": "Every dinner is a photo shoot",
+   "life": "a person at a restaurant table holding up a phone to film every dish while the friends at the table wait with folded hands",
+   "pan": 1,
+   "lines": [
+    {
+     "say": "You have seen this one. Every dinner turns into a photo shoot, and every story somehow turns back to them.",
+     "emotion": "warm"
+    },
+    {
+     "say": "Annoying? Sure. But the disorder is a long-standing pattern that goes much deeper than selfies.",
+     "emotion": "serious"
+    }
+   ]
+  },
+  {
+   "type": "myth",
+   "myth": "Narcissists just love themselves.",
+   "fact": "Their self-esteem is often fragile.",
+   "flip": 1,
+   "lines": [
+    {
+     "say": "Which brings us to a myth worth breaking. Narcissists simply love themselves.",
+     "emotion": "curious"
+    },
+    {
+     "say": "Cleveland Clinic lists fragile self-esteem, frequent self-doubt, and hypersensitivity to criticism among the signs.",
+     "fact": true,
+     "src": [
+      7
+     ],
+     "emotion": "surprised"
+    },
+    {
+     "say": "And the APA notes rage, humiliation, or emptiness as possible responses to criticism or defeat.",
+     "fact": true,
+     "src": [
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "type": "ex",
+   "label": "One small comment",
+   "life": "a person in an office meeting room crossing their arms and turning away from a colleague who points gently at a chart on the wall",
+   "pan": -1,
+   "lines": [
+    {
+     "say": "And this is the side people miss. One small comment in a meeting, and the most confident person in the room goes cold.",
+     "emotion": "surprised"
+    },
+    {
+     "say": "A big front, and behind it, a very thin skin.",
+     "emotion": "serious"
+    }
+   ]
+  },
+  {
+   "type": "art",
+   "label": "Behind the mirror",
+   "art": "a figure standing tall in front of a huge golden mirror while its small reflection inside the mirror hugs its knees",
+   "lines": [
+    {
+     "say": "How common is the disorder? Experts are not sure. Cleveland Clinic estimates between half a percent and five percent of people in the United States.",
+     "fact": true,
+     "src": [
+      7
+     ]
+    },
+    {
+     "say": "Between fifty and seventy-five percent of cases affect males.",
+     "fact": true,
+     "src": [
+      7
+     ]
+    }
+   ]
+  },
+  {
+   "type": "talk",
+   "words": [
+    "Diagnosis",
+    "At least 5 of 9 criteria",
+    "No lab or imaging test",
+    "Often unaware for years"
+   ],
+   "lines": [
+    {
+     "say": "A diagnosis needs at least five of nine criteria from the DSM-5-TR, and there is no lab or imaging test for it.",
+     "fact": true,
+     "src": [
+      7
+     ]
+    },
+    {
+     "say": "And many people with it are not aware of it. Some go years, or even decades, without knowing.",
+     "fact": true,
+     "src": [
+      7
+     ]
+    }
+   ]
+  },
+  {
+   "type": "title",
+   "kicker": "Chapter 5",
+   "text": "Narcissist vs egoist"
+  },
+  {
+   "type": "pair",
+   "x": "Narcissist",
+   "y": "Egoist",
+   "note": "Needs an audience  vs  just looks out for number one",
+   "note_at": 2,
+   "lines": [
+    {
+     "say": "So what about the egoist?"
+    },
+    {
+     "say": "The APA defines egoism as selfishness and behavior based on self-interest, with disregard for the needs of others.",
+     "fact": true,
+     "src": [
+      8
+     ],
+     "focus": "y"
+    },
+    {
+     "say": "The difference is the audience. A narcissist needs to be admired. An egoist just looks out for themselves, admired or not.",
+     "fact": true,
+     "src": [
+      6,
+      8
+     ]
+    },
+    {
+     "say": "Think of Ebenezer Scrooge, counting coins alone. He does not need your applause. Just your money.",
+     "focus": "y"
+    }
+   ]
+  },
+  {
+   "type": "ex",
+   "label": "The last slice",
+   "life": "a roommate in a shared kitchen happily eating the last slice of pizza while another roommate stands in the doorway holding an empty plate",
+   "pan": 1,
+   "lines": [
+    {
+     "say": "The egoist is the roommate who eats the last slice. They do not need you to clap. They just want the pizza.",
+     "emotion": "warm"
+    },
+    {
+     "say": "No audience required.",
+     "emotion": "excited"
+    }
+   ]
+  },
+  {
+   "type": "card",
+   "term": "Egotist",
+   "points": [
+    "Excessive conceit",
+    "Preoccupied with own importance",
+    "The show-off"
+   ],
+   "lines": [
+    {
+     "say": "And one more trap. Egotist, with a T, is a different word.",
+     "pose": "point"
+    },
+    {
+     "say": "The APA defines egotism as excessive conceit, a preoccupation with one's own importance. Think of Gilderoy Lockhart, telling everyone how great he is.",
+     "fact": true,
+     "src": [
+      9
+     ]
+    }
+   ]
+  },
+  {
+   "type": "ex",
+   "label": "The party monologue",
+   "life": "a man at a house party talking nonstop to a small group of bored guests holding drinks, one guest hiding a yawn",
+   "pan": -1,
+   "lines": [
+    {
+     "say": "And the egotist? The guest who spends twenty minutes on their promotion, their car, and their gym results.",
+     "emotion": "warm"
+    },
+    {
+     "say": "Egoist takes. Egotist talks.",
+     "emotion": "excited",
+     "act": "[chuckle]"
+    }
+   ]
+  },
+  {
+   "type": "table",
+   "cols": [
+    "Psychopath",
+    "Sociopath",
+    "Narcissist",
+    "Egoist"
+   ],
+   "rows": [
+    [
+     "Official?",
+     "Another name for ASPD",
+     "Former name for ASPD",
+     "NPD is a diagnosis",
+     "A trait, not a disorder"
+    ],
+    [
+     "Popular picture",
+     "Cold, plans ahead",
+     "Volatile, impulsive",
+     "Needs admiration",
+     "Puts self first"
+    ],
+    [
+     "Think of",
+     "Hannibal Lecter",
+     "the Joker",
+     "Gaston",
+     "Ebenezer Scrooge"
+    ]
+   ],
+   "lines": [
+    {
+     "say": "Let's put it all on one board. Psychopath and sociopath: names for antisocial personality disorder. Narcissistic personality disorder: its own diagnosis. Egoism: a personality characteristic.",
+     "fact": true,
+     "src": [
+      0,
+      1,
+      6,
+      8
+     ],
+     "emotion": "excited"
+    },
+    {
+     "say": "The popular split: the psychopath cold and planned, the sociopath volatile, the narcissist hungry for admiration, the egoist simply selfish.",
+     "fact": true,
+     "src": [
+      4,
+      6,
+      8
+     ]
+    },
+    {
+     "say": "And the faces we use to remember them: Hannibal Lecter, the Joker, Gaston, and Scrooge."
+    }
+   ]
+  },
+  {
+   "type": "title",
+   "kicker": "Chapter 6",
+   "text": "What to do"
+  },
+  {
+   "type": "talk",
+   "words": [
+    "If it's someone you know",
+    "Describe behaviour, not labels",
+    "Therapy is the main treatment",
+    "Ask a professional"
+   ],
+   "lines": [
+    {
+     "say": "What if these words describe someone in your life?"
+    },
+    {
+     "say": "First, only a mental health professional can diagnose either disorder. So describe the behaviour, not the label.",
+     "fact": true,
+     "src": [
+      3,
+      7
+     ]
+    },
+    {
+     "say": "Treatment usually means talking therapy, such as cognitive behavioural therapy. No medication treats either disorder directly, though some treat related problems.",
+     "fact": true,
+     "src": [
+      3,
+      7,
+      10
+     ]
+    },
+    {
+     "say": "Antisocial personality disorder is among the most difficult to treat, though Cleveland Clinic notes symptoms tend to improve after age forty.",
+     "fact": true,
+     "src": [
+      2,
+      3
+     ]
+    },
+    {
+     "say": "And if you are worried about yourself, talk to a doctor or a licensed therapist. Asking is the first step."
+    }
+   ]
+  },
+  {
+   "type": "ex",
+   "label": "Talk, don't label",
+   "life": "two friends sitting on a park bench among autumn trees, one listening kindly with a hand on the other's shoulder",
+   "pan": 1,
+   "lines": [
+    {
+     "say": "If someone in your life worries you, it helps more to say what they did than to throw a label at them.",
+     "emotion": "warm"
+    },
+    {
+     "say": "And if you are the one struggling, reaching out is a strong move, not a weak one.",
+     "emotion": "warm"
+    }
+   ]
+  },
+  {
+   "type": "art",
+   "label": "The lesson in three lines",
+   "art": "a figure at a school desk looking at three small chalk cards laid out in a row, a warm lamp above, a big question mark floating over its head",
+   "lines": [
+    {
+     "say": "So, the lesson in three lines."
+    },
+    {
+     "say": "One. Psychopath and sociopath are names for antisocial personality disorder, and experts still argue about whether they differ.",
+     "fact": true,
+     "src": [
+      0,
+      1,
+      4
+     ]
+    },
+    {
+     "say": "Two. A narcissist needs admiration, and behind it the self-esteem is often fragile.",
+     "fact": true,
+     "src": [
+      6,
+      7
+     ]
+    },
+    {
+     "say": "Three. An egoist puts their own interests first, and an egotist talks about their own importance.",
+     "fact": true,
+     "src": [
+      8,
+      9
+     ]
+    }
+   ]
+  },
+  {
+   "type": "pair",
+   "x": "Psychopath",
+   "y": "Sociopath",
+   "lines": [
+    {
+     "say": "Now, homework. Back to where we started.",
+     "emotion": "excited"
+    },
+    {
+     "say": "Is the Joker really a sociopath? Or is he a careful planner, which would make him the psychopath by Bonn's description?",
+     "focus": "y",
+     "emotion": "curious"
+    },
+    {
+     "say": "Make your case in the comments. The best argument gets pinned.",
+     "emotion": "excited"
+    }
+   ]
+  },
+  {
+   "type": "outro",
+   "words": [
+    "COMMENT",
+    "WATCH THE SHORTS",
+    "SUBSCRIBE"
+   ],
+   "lines": [
+    {
+     "say": "Tell me who you would swap, and why.",
+     "emotion": "warm"
+    },
+    {
+     "say": "Every pair from today has its own sixty-second Short on the channel, if you want a quick review."
+    },
+    {
+     "say": "And subscribe, because next class, we take on more words people mix up. Class dismissed.",
+     "emotion": "excited"
+    }
+   ]
+  }
+ ]
+}

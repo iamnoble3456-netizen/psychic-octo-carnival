@@ -392,6 +392,18 @@ def cmd_niche(a):
     mod = niches.builder(a.key)
     if a.reset:
         mod.reset(); print(f"niche {a.key}: used pairs/photos/hooks/end calls forgotten"); return
+    if getattr(a, "long", None):
+        if a.key != "a2":
+            raise SystemExit("--long is only for niche a2")
+        from production import niche_a2_long
+        r = niche_a2_long.make(a.long)
+        print(f"niche a2 long {a.long}: {r['status']} {r['seconds']} s ({r['wpm']} wpm) -> {r['folder']}")
+        for c in r["chapters"]:
+            print(f"  {c['t']} {c['title']}")
+        for f in r["flags"] + [f"QC FAIL: {d}" for d in r["qc_fails"]]:
+            print(f"  check: {f}")
+        print("review only: nothing queued or published")
+        return
     if a.count < 1 or a.count > 20:
         raise SystemExit("--count must be 1-20")
     plan = mod.plan_from(Path(a.like)) if a.like else None
@@ -476,7 +488,7 @@ def main():
     sp = p.add_subparsers(dest="cmd", required=True)
     i = sp.add_parser("ingest"); i.add_argument("query", nargs="?", default=""); i.add_argument("--source", default="all", choices=["all", *sources.ADAPTERS]); i.add_argument("-n", type=int, default=2); i.add_argument("--page", type=int, default=1); i.add_argument("--portrait", action="store_true"); i.add_argument("--plan", action="store_true", help="print the next best queries"); i.set_defaults(f=cmd_ingest)
     mk = sp.add_parser("make"); mk.add_argument("--brief"); mk.add_argument("--format"); mk.add_argument("--max-clips", type=int, default=None); mk.set_defaults(f=cmd_make)
-    nc = sp.add_parser("niche"); nc.add_argument("key", help="niche key (a) or list"); nc.add_argument("--count", type=int, default=1); nc.add_argument("--reset", action="store_true", help="forget used pairs/photos/hooks"); nc.add_argument("--like", help="rebuild the same pairs as an earlier day folder"); nc.set_defaults(f=cmd_niche)
+    nc = sp.add_parser("niche"); nc.add_argument("key", help="niche key (a) or list"); nc.add_argument("--count", type=int, default=1); nc.add_argument("--reset", action="store_true", help="forget used pairs/photos/hooks"); nc.add_argument("--like", help="rebuild the same pairs as an earlier day folder"); nc.add_argument("--long", help="a2 only: build the long-form video from config/niche_a2_long/<key>.json"); nc.set_defaults(f=cmd_niche)
     tr = sp.add_parser("trending"); tr.add_argument("--regions", nargs="*"); tr.add_argument("--per", type=int, default=5); tr.add_argument("--fetch", nargs="*", help="video ids to download into RIGHTS_HOLD"); tr.add_argument("--no-charts", action="store_true", help="skip the trending charts, search raw-footage queries only"); tr.add_argument("--any", action="store_true", help="include edited/captioned videos (default: raw only)"); tr.add_argument("--screen", action="store_true", help="after --fetch, reject clips with burned-in text/watermarks"); tr.set_defaults(f=cmd_trending)
     tg = sp.add_parser("triage"); tg.add_argument("ids", type=int, nargs="*"); tg.set_defaults(f=cmd_triage)
     sp.add_parser("status").set_defaults(f=cmd_status)

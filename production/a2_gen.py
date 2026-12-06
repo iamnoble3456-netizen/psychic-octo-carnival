@@ -30,7 +30,15 @@ STYLE = ("White chalk drawing on a dark green-black school blackboard, loose han
          "centred composition with empty blackboard around the subject, no text, no letters, no words, no numbers, no logo")
 
 
-def prompt_for(subject: str) -> str:
+# everyday "you've seen this" scenes for the long-form (warm colour cartoon, same faceless rule as the chalk cards)
+LIFE_LEAD = "Warm flat 2D cartoon illustration of an everyday modern scene, not a photo, not 3D. The picture shows:"
+LIFE_STYLE = ("simple rounded cartoon people with plain blank faces (no eyes, no mouth), soft warm colours, clean thick outlines, "
+              "a clear easy-to-read moment, centred, plain simple background, no text, no letters, no words, no numbers, no logo, no brand")
+
+
+def prompt_for(subject: str, style: str = "chalk") -> str:
+    if style == "life":
+        return f"{LIFE_LEAD} {subject.strip().rstrip('.')}. {LIFE_STYLE}"
     return f"{LEAD} {subject.strip().rstrip('.')}. {STYLE}"
 
 
@@ -56,7 +64,7 @@ def available() -> tuple[bool, str]:
         return False, f"ComfyUI not reachable at {API} ({str(e)[:60]})"
 
 
-def workflow(prompt: str, seed: int) -> dict:
+def workflow(prompt: str, seed: int, size: tuple[int, int] = (W, H)) -> dict:
     """The Z-Image Turbo graph (ComfyUI API format)."""
     return {
         "1": {"class_type": "UNETLoader", "inputs": {"unet_name": MODEL, "weight_dtype": "default"}},
@@ -65,7 +73,7 @@ def workflow(prompt: str, seed: int) -> dict:
         "4": {"class_type": "ModelSamplingAuraFlow", "inputs": {"model": ["1", 0], "shift": 3.0}},
         "5": {"class_type": "CLIPTextEncode", "inputs": {"clip": ["2", 0], "text": prompt}},
         "6": {"class_type": "ConditioningZeroOut", "inputs": {"conditioning": ["5", 0]}},
-        "7": {"class_type": "EmptySD3LatentImage", "inputs": {"width": W, "height": H, "batch_size": 1}},
+        "7": {"class_type": "EmptySD3LatentImage", "inputs": {"width": size[0], "height": size[1], "batch_size": 1}},
         "8": {"class_type": "KSampler", "inputs": {"model": ["4", 0], "positive": ["5", 0], "negative": ["6", 0], "latent_image": ["7", 0],
               "seed": seed, "steps": STEPS, "cfg": 1.0, "sampler_name": "res_multistep", "scheduler": "simple", "denoise": 1.0}},
         "9": {"class_type": "VAEDecode", "inputs": {"samples": ["8", 0], "vae": ["3", 0]}},
@@ -78,13 +86,13 @@ def seed_for(prompt: str, attempt: int) -> int:
     return int(hashlib.sha1(f"{prompt}|{attempt}".encode()).hexdigest()[:8], 16)
 
 
-def generate(subject: str, dest: Path, attempt: int = 0) -> Path:
-    """Draw `subject` into dest (PNG). Cached: an existing dest is returned as is. Raises on any ComfyUI error."""
+def generate(subject: str, dest: Path, attempt: int = 0, size: tuple[int, int] = (W, H), style: str = "chalk") -> Path:
+    """Draw `subject` into dest (PNG) at `size` (multiples of 16). Cached: an existing dest is returned as is. Raises on any ComfyUI error."""
     dest = Path(dest)
     if dest.exists() and dest.stat().st_size > 10_000:
         return dest
-    prompt = prompt_for(subject)
-    pid = _post("/prompt", {"prompt": workflow(prompt, seed_for(prompt, attempt))})["prompt_id"]
+    prompt = prompt_for(subject, style)
+    pid = _post("/prompt", {"prompt": workflow(prompt, seed_for(prompt, attempt), size)})["prompt_id"]
     t0 = time.time()
     while time.time() - t0 < TIMEOUT:
         time.sleep(1.0)

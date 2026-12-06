@@ -49,9 +49,15 @@ def word_starts(data, sr: int) -> list[tuple[str, float]]:
     return [(_norm(w.word), float(w.start)) for s in segs for w in s.words if _norm(w.word)]
 
 
-def boundaries(pieces: list[str], heard: list[tuple[str, float]]) -> list[float | None]:
-    """Spoken start of the first word of every piece after the first (None where it could not be matched)."""
+NUMBER_WORDS = {w: str(i) for i, w in enumerate("zero one two three four five six seven eight nine ten eleven twelve".split())}
+
+
+def boundaries(pieces: list[str], heard: list[tuple[str, float]], numbers: bool = False) -> list[float | None]:
+    """Spoken start of the first word of every piece after the first (None where it could not be matched).
+    numbers=True (long-form only): a spoken 'one' matches Whisper's '1'."""
     said = [_norm(w) for p in pieces for w in p.split() if _norm(w)]
+    if numbers:
+        said = [NUMBER_WORDS.get(w, w) for w in said]
     firsts, k = [], 0
     for p in pieces:
         firsts.append(k)
@@ -113,10 +119,16 @@ def align(text: str, data, sr: int, dur: float, sizes) -> tuple[list[str], list[
     """build_v2's `align` hook: the same pieces as caption_plan, timed to the voice."""
     from production import diffshort as D
     pieces, est = D.caption_plan(text, dur, sizes)
+    return time_pieces(text, pieces, est, data, sr, dur)
+
+
+def time_pieces(text: str, pieces: list[str], est: list[float], data, sr: int, dur: float,
+                numbers: bool = False) -> tuple[list[str], list[float]]:
+    """Time any caption split (e.g. the long-form's wide captions) to the voiced clip; `est` = the fallback seconds per piece."""
     if len(pieces) < 2:
-        return pieces, est
+        return pieces, [dur]
     try:
-        bs = boundaries(pieces, word_starts(data, sr))
+        bs = boundaries(pieces, word_starts(data, sr), numbers)
     except Exception as e:
         report.append({"text": text, "est": est, "aligned": None, "ok": False, "why": str(e)[:80]})
         return pieces, est
