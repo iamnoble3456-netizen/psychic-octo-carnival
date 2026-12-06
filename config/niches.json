@@ -46,5 +46,54 @@
     "lines": [["Gold star if you stayed to the end.", "bell"], ["Drop a star in the comments.", "comment"], ["Subscribe to keep your gold star.", "subscribe"]]}
   ],
   "skill": "skills/niche-a.md"
+ },
+ "a1": {
+  "title": "Myth or fact? - the classroom teacher corrects what you believe about animals (serious, fact-checked)",
+  "builder": "production.niche_a1",
+  "pairs_per_video": 3,
+  "max_sec": 57.5,
+  "brand": "STOP SCROLLING",
+  "wall": "MYTH OR FACT?",
+  "hooks": [
+   "{N} things you believe about animals are wrong.",
+   "You were taught {n} animal facts wrong.",
+   "{N} animal facts you probably have wrong.",
+   "Think you know animals? Check these {n}.",
+   "Nobody told you the truth about these {n}.",
+   "{N} animal facts that are not what you were told.",
+   "Stop repeating these {n} animal myths.",
+   "Everything you know about these {n} animals is off.",
+   "These {n} animal facts are not true.",
+   "You have believed these {n} animal myths for years.",
+   "Fact check: {n} things you believed about animals.",
+   "{N} animal myths. Can you spot them?"
+  ],
+  "ctas": [
+   {"title": "THINK AGAIN", "keys": ["think", "again"], "takeaway": "Most of what we repeat about animals is never checked.",
+    "lines": [["That is the lesson. Think again.", "bell"], ["Comment the fact that surprised you.", "comment"], ["Subscribe for facts nobody taught you.", "subscribe"]]},
+   {"title": "FACT CHECKED", "keys": ["checked", "myth"], "takeaway": "Familiar does not mean true. Check it.",
+    "lines": [["Every fact here was checked.", "bell"], ["Which myth did you believe? Comment it.", "comment"], ["Subscribe, and we will check the next one.", "subscribe"]]},
+   {"title": "NOW YOU KNOW", "keys": ["share", "better"], "takeaway": "What everyone repeats is not always what is true.",
+    "lines": [["Now you know better.", "bell"], ["Share this with someone who got it wrong.", "share"], ["Subscribe for the next myth.", "subscribe"]]},
+   {"title": "QUESTION IT", "keys": ["question"], "takeaway": "Question what you were taught. Even the easy facts.",
+    "lines": [["Keep asking questions.", "bell"], ["Comment a myth you want checked next.", "comment"], ["Subscribe, and we will check it.", "subscribe"]]},
+   {"title": "STILL SURE?", "keys": ["sure", "check"], "takeaway": "The most familiar facts are the easiest to get wrong.",
+    "lines": [["Still sure about the rest?", "bell"], ["Comment what we should check next.", "comment"], ["Subscribe. The next myth is ready.", "subscribe"]]},
+   {"title": "SOURCES BELOW", "keys": ["sources"], "takeaway": "Every fact here has sources. Check them yourself.",
+    "lines": [["The sources are in the description.", "bell"], ["Comment a fact you want checked.", "comment"], ["Subscribe for more checked facts.", "subscribe"]]},
+   {"title": "WHICH ONE?", "keys": ["which", "believe"], "takeaway": "Believing is easy. Checking takes a minute.",
+    "lines": [["Which myth did you believe?", "bell"], ["Comment its number.", "comment"], ["Subscribe for the next fact check.", "subscribe"]]},
+   {"title": "SHARE THE TRUTH", "keys": ["truth", "share"], "takeaway": "A myth spreads fast. The truth has to catch up.",
+    "lines": [["Help the truth catch up.", "bell"], ["Share this with someone who needs it.", "share"], ["Subscribe, and we check the next one.", "subscribe"]]},
+   {"title": "SAVE THIS", "keys": ["save", "replay"], "takeaway": "Know the fact, not just the story.",
+    "lines": [["Save this so you remember the facts.", "bell"], ["Replay it and see which one you missed.", "replay"], ["Subscribe for facts that stick.", "subscribe"]]},
+   {"title": "WHAT ELSE?", "keys": ["else", "wrong"], "takeaway": "If these were wrong, what else is?",
+    "lines": [["So what else did they get wrong?", "bell"], ["Comment an animal fact you doubt.", "comment"], ["Subscribe. We check the doubtful ones.", "subscribe"]]},
+   {"title": "PROOF FIRST", "keys": ["proof"], "takeaway": "Good sources beat good stories.",
+    "lines": [["Next time, ask for proof.", "bell"], ["Comment the myth you hear most.", "comment"], ["Subscribe for facts with sources.", "subscribe"]]},
+   {"title": "TEST A FRIEND", "keys": ["friend", "test"], "takeaway": "Ask a friend. They may believe them too.",
+    "lines": [["Test a friend with these.", "bell"], ["Send it. See how many they get.", "share"], ["Subscribe for the next test.", "subscribe"]]}
+  ],
+  "skill": "skills/niche-a1.md"
  }
 }

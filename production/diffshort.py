@@ -229,13 +229,19 @@ def timeline_v2(pairs: list[dict], hook: str, speeds=KIND_SPEED, outro: bool = F
         for s, k in zip(ss, kinds):
             out.append(dict(s, kind=k, pair=pi))
         out.append(dict(text=p["joke"], kind="joke", show="ab", pose="shrug", pair=pi))
-    if outro:   # school bell first (silent item, the bell sound is mixed in), then the sign-off
-        cta = cta or DEFAULT_CTA
-        last = pairs[-1] if pairs else {"a": "", "b": ""}
-        out.append(dict(text="", kind="bell", show="", pose="idle", pair=-1, oi=0, icon="bell", title=cta["title"]))
-        out += [dict(text=t, kind="outro", show="", pose="wave", pair=-1, oi=i + 1, icon=ic, title=cta["title"],
-                     names=[last["a"], last["b"]], keys=list(cta.get("keys", [])))
-                for i, (t, ic) in enumerate(fill_cta(cta, last, len(pairs)))]
+    if outro:
+        out += outro_items(pairs, cta)
+    return out
+
+
+def outro_items(pairs: list[dict], cta: dict | None = None) -> list[dict]:
+    """School bell first (silent item, the bell sound is mixed in), then the sign-off lines of `cta` (default: the classic one)."""
+    cta = cta or DEFAULT_CTA
+    last = pairs[-1] if pairs else {"a": "", "b": ""}
+    out = [dict(text="", kind="bell", show="", pose="idle", pair=-1, oi=0, icon="bell", title=cta["title"])]
+    out += [dict(text=t, kind="outro", show="", pose="wave", pair=-1, oi=i + 1, icon=ic, title=cta["title"],
+                 names=[last["a"], last["b"]], keys=list(cta.get("keys", [])))
+            for i, (t, ic) in enumerate(fill_cta(cta, last, len(pairs)))]
     return out
 
 
@@ -516,6 +522,28 @@ def _halo(im, layer_w: int, cx: int, cy: int, age: float) -> None:
     im.paste(lay, (cx - lay.width // 2, cy - lay.height // 2), lay)
 
 
+PLAQUE_TONES = {"red": ((74, 24, 24), (255, 128, 118)),            # board colour, big-word colour: MYTH
+                "green": ((24, 54, 40), (140, 235, 150)),           # FACT
+                "gold": ((24, 54, 40), CHALK_YELLOW)}               # neutral: the hook
+
+
+def _plaque(im, a: dict) -> None:
+    """Chalk plaque over the wall clock: a small label line and one big word (MYTH in red, FACT in green). `a["plaque"]` = {label, big, tone,
+    pop}; with pop the big word stamps in at the start of the item."""
+    from PIL import Image, ImageDraw
+    pq = a["plaque"]
+    board, ink = PLAQUE_TONES.get(pq.get("tone"), PLAQUE_TONES["green"])
+    lay = Image.new("RGBA", (600, 172), (0, 0, 0, 0))
+    ld = ImageDraw.Draw(lay)
+    ld.rounded_rectangle([4, 4, 596, 168], radius=26, fill=board + (255,), outline=(246, 240, 225), width=7)
+    ld.text((300, 36), pq["label"], font=_font_cached(34), fill=(214, 224, 206), anchor="mm")
+    big = pq["big"]
+    size = next((s for s in (84, 72, 64, 56, 48) if ld.textlength(big, font=_font_cached(s)) <= 540), 48)
+    k = ease_out_back((a["t"] - a["item_t0"]) / 0.3) if pq.get("pop") else 1.0
+    ld.text((300, 116), big, font=_font_cached(max(24, int(size * (0.55 + 0.45 * min(k, 1.15))))), fill=ink, anchor="mm")
+    im.paste(lay, (W // 2 - 300, 272), lay)
+
+
 def _outro_art(im, d, a: dict, t: float):
     """Sign-off on the clean board: this video's chalk headline (pops in with the bell), then the picture that goes with the spoken line:
     the school bell swinging about its handle, or a COMMENT / SHARE / WATCH AGAIN / SUBSCRIBE pill that pops in and pulses."""
@@ -564,7 +592,9 @@ def render_frame_v2(a: dict) -> str:
     d.rectangle([0, 0, W, 138], fill=RED)
     _ctext(d, a["brand"], f_brand, W / 2, 36, "white")
     d.rectangle([0, 138, W, 150], fill=YELLOW)
-    _ctext(d, "WHAT'S THE DIFFERENCE?", f_title, W / 2, 196, (122, 72, 36))
+    _ctext(d, a.get("wall") or "WHAT'S THE DIFFERENCE?", f_title, W / 2, 196, (122, 72, 36))
+    if a.get("plaque") and not outro_item:
+        _plaque(im, a)
     age = t - a["item_t0"]
     TX = a["tx"]
     tcx, tcy = TX, 1340
@@ -574,10 +604,12 @@ def render_frame_v2(a: dict) -> str:
     names = {a["a"].lower(), a["b"].lower()}
     if kind == "outro":                                        # words the sign-off lights up: the ask itself, this CTA's keys, the names it mentions
         names |= CTA_KEYS | {k.lower() for k in a.get("keys", [])} | {w for n_ in a.get("cta_names", []) for w in n_.lower().split()}
+    wts = focus_weights(a.get("focus"), a.get("prev_focus"), age)
     if outro_item:
         _outro_art(im, d, a, t)
+    elif a.get("blank"):                                       # a title beat (the hook of a fact video): the board shows no photos yet
+        pass
     else:
-        wts = focus_weights(a.get("focus"), a.get("prev_focus"), age)
         sides = []
         for which in ("a", "b"):
             t0 = a["slot_t0"].get(which)
@@ -607,7 +639,7 @@ def render_frame_v2(a: dict) -> str:
             im.paste(white, (cx - ww // 2 - 8, top - 8), wm)
             im.paste(frame_img, (cx - ww // 2, top), frame_m)
             _ctext(d, a[which].upper(), f_lab, (x0 + x1) // 2, 497, CHALK)
-        if a["both"]:
+        if a["both"] and a.get("badge", "VS"):
             t0 = a["slot_t0"]["b"]
             k = ease_out_back((t - t0 - 0.1) / 0.3)
             r = max(0.0, k) * (1 - wts["cap"])                    # the VS badge steps aside while a card is enlarged
@@ -616,7 +648,7 @@ def render_frame_v2(a: dict) -> str:
                 cx, cy = identity.VS_CENTER[0], 741
                 d.rounded_rectangle([cx - bw // 2, cy - bh // 2, cx + bw // 2, cy + bh // 2], radius=16, fill=(205, 72, 72), outline=(250, 232, 225), width=5)
                 if r > 0.8:
-                    _ctext(d, "VS", f_vs, cx, cy - 27, "white")
+                    _ctext(d, a.get("badge", "VS"), f_vs, cx, cy - 27, "white")
     # chalk caption on the board
     sizes = HOOK_SIZES if kind == "hook" else CAP_SIZES
     size, lines_s = layout(a["caption"], sizes) or (sizes[-1], [a["caption"].upper()])
@@ -683,10 +715,15 @@ def _load_wav_file(path: str, sr: int):
 
 
 def build_v2(name: str, pairs: list[dict], hook: str, brand: str = "STOP SCROLLING", music_gain: float = 0.3, max_sec: float = 57.5,
-             out_dir: Path | None = None, cta: dict | None = None) -> dict:
+             out_dir: Path | None = None, cta: dict | None = None, timeline=None, wall: str | None = None, speeds: dict | None = None,
+             badge: str | None = "VS") -> dict:
     """Animated, hook-first version: red/yellow brand frame, pop-in photos, VS badge, keyword colours, bouncing host, progress bar, a roast
     line after every pair with a rimshot, and light sound effects. Drops pairs from the end until it fits max_sec. `cta` = this video's own
-    sign-off (see fill_cta); its lines are re-written for the pairs that were kept (the {n} and the names)."""
+    sign-off (see fill_cta); its lines are re-written for the pairs that were kept (the {n} and the names). `timeline(pairs, hook, cta)` swaps
+    in another video shape (it must return the items of timeline_v2, ending with outro_items); `wall` = the title on the classroom wall;
+    `speeds` = voice speed per kind (default KIND_SPEED; a serious video talks slower); `badge` = the text between the photos (None = none).
+    Optional item keys for custom timelines: raw_pose (use `pose` as given, no shock on hooks/jokes), plaque ({label, big, tone, pop}: the chalk
+    plaque on the wall), show "" on a hook (no photos), card / sfx (a sound with the item)."""
     import numpy as np
     import soundfile as sf
     from concurrent.futures import ProcessPoolExecutor
@@ -710,7 +747,7 @@ def build_v2(name: str, pairs: list[dict], hook: str, brand: str = "STOP SCROLLI
             key = (s["text"], s["kind"])
             if key not in spoken:
                 wav = out / f"v{len(spoken):03d}.wav"
-                dur = voice.synth(s["text"], wav, KIND_SPEED[s["kind"]])
+                dur = voice.synth(s["text"], wav, (speeds or KIND_SPEED)[s["kind"]])
                 spoken[key] = (dur, sf.read(str(wav), dtype="float32")[0])
             s["dur"], s["data"] = spoken[key]
     # lay out on the clock; the joke gets a longer beat before it so it lands
@@ -726,7 +763,7 @@ def build_v2(name: str, pairs: list[dict], hook: str, brand: str = "STOP SCROLLI
         return out_l, t
     keep = len(pairs)
     while True:
-        tl = timeline_v2(pairs[:keep], hook, outro=True, cta=cta)
+        tl = timeline(pairs[:keep], hook, cta) if timeline else timeline_v2(pairs[:keep], hook, outro=True, cta=cta)
         voice_all(tl)
         lt, total = lay(tl)
         if total <= max_sec or keep <= 1:
@@ -758,6 +795,10 @@ def build_v2(name: str, pairs: list[dict], hook: str, brand: str = "STOP SCROLLI
             put(bell, s["start"])
         elif s["kind"] == "outro" and s.get("icon") in CTA_ICONS and CTA_ICONS[s["icon"]]:
             put(_synth_sfx("pop", sr), s["start"] + 0.02, 0.8)                         # the COMMENT / SUBSCRIBE pill pops onto the board
+        if s.get("card"):
+            put(_synth_sfx("whoosh", sr), max(0.0, s["start"] - 0.12)); put(_synth_sfx("pop", sr), s["start"] + 0.02, 0.8)      # a photo pops in
+        if s.get("sfx") in ("pop", "whoosh", "hit"):
+            put(_synth_sfx(s["sfx"], sr), s["start"], 0.7)                                # e.g. the low thud when a myth is corrected
     sf.write(str(out / "voice.wav"), np.clip(mix, -1, 1), sr)
     # lip-sync: mouth state per video frame from each sentence's voice loudness
     nfr = int(total * FPS)
@@ -774,12 +815,14 @@ def build_v2(name: str, pairs: list[dict], hook: str, brand: str = "STOP SCROLLI
                 lvl[f0 + k] = lv[k]
     lvl = [float(np.mean(lvl[max(0, i - 2):i + 3])) for i in range(len(lvl))]      # smoothed: the head bob should breathe, not jitter
     # per-frame jobs
+    def pose_of(item):
+        return (item["pose"], False) if item.get("raw_pose") else teacher.pose_for(item["kind"], item["pose"])
     jobs, n = [], 0
     for fi in range(nfr):
         t = fi / FPS
         cur = next((s for s in reversed(lt) if s["start"] <= t), lt[0])   # in a pause the previous sentence stays on screen
         p = used_pairs[max(cur["pair"], 0)]
-        pose, mirror = teacher.pose_for(cur["kind"], cur["pose"])
+        pose, mirror = pose_of(cur)
         outro_item = cur["kind"] in ("bell", "outro")
         # caption chunk at t
         if "plan" not in cur:
@@ -792,9 +835,12 @@ def build_v2(name: str, pairs: list[dict], hook: str, brand: str = "STOP SCROLLI
             acc += ct
         c0 = cur["start"] + sum(cts[:ci])
         pair_items = [s for s in lt if s["pair"] == cur["pair"] and s["kind"] in ("setup", "fact", "joke")]
-        sa = pair_items[0]["start"] if pair_items else 0.0; sb = pair_items[1]["start"] if pair_items else 0.0
+        sa = pair_items[0]["start"] if pair_items else 0.0
+        sb = next((x["start"] for x in pair_items if x["show"] == "ab"), pair_items[1]["start"] if len(pair_items) > 1 else 0.0)   # photo B pops in with the first item that shows both
         if outro_item:
             slot_t0, show = {}, ""
+        elif cur["kind"] == "hook" and cur["show"] == "":
+            slot_t0, show = {}, ""                                          # a title beat: no photos yet
         elif cur["kind"] == "hook":
             slot_t0, show = {"a": 0.0, "b": 0.0}, "ab"                    # photos pop with the teacher's entrance, before the first word
         else:
@@ -804,7 +850,7 @@ def build_v2(name: str, pairs: list[dict], hook: str, brand: str = "STOP SCROLLI
                 slot_t0["b"] = None
         ii = next(i for i, x in enumerate(lt) if x is cur)
         tgt = teacher_x(pose, mirror)
-        prv = teacher_x(*teacher.pose_for(lt[ii - 1]["kind"], lt[ii - 1]["pose"])) if ii > 0 else tgt
+        prv = teacher_x(*pose_of(lt[ii - 1])) if ii > 0 else tgt
         k = min(1.0, max(0.0, (t - cur["start"]) / 0.22))
         tx = round(prv + (tgt - prv) * k * k * (3 - 2 * k))                  # smoothstep walk between positions
         walk = k if prv != tgt else 1.0
@@ -813,6 +859,7 @@ def build_v2(name: str, pairs: list[dict], hook: str, brand: str = "STOP SCROLLI
                          focus=focus_of(cur), prev_focus=focus_of(lt[ii - 1]) if ii > 0 else None,
                          item_t0=cur["start"], oi=cur.get("oi", 0), mouth=mouth[fi] if t < cur["end"] else "closed",
                          title=cur.get("title"), icon=cur.get("icon"), keys=cur.get("keys", []), cta_names=cur.get("names", []),
+                         wall=wall, plaque=cur.get("plaque"), blank=(show == "" and not outro_item), badge=badge,
                          out=str(fdir / f"f{fi:05d}.jpg")))
     with ProcessPoolExecutor(max_workers=6) as ex:
         list(ex.map(render_frame_v2, jobs, chunksize=25))

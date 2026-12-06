@@ -27,13 +27,14 @@
  "production/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
  "production/bgm.py": "e7e724845a52f68f28738c70cfad1c3de8c85547a07e58107c50b2db46dfafae",
  "production/bumpers.py": "5632af938d066d9bd3dd6c481606c9b6b6eb8f9b429fae3fcefb213097e5e09c",
- "production/diffshort.py": "0466a2f5b732a4781b357d2b0af18ec1552c63897592781cb13558b14b13dc67",
+ "production/diffshort.py": "942acd9922952137f8b2150c332bcbe4cd865f6a4604dbdebba31365cbaadea4",
  "production/director.py": "c71a1ddf9d5329e7853ad42c99716ea36acfc8ec63b2e0c6888b0dbfc90a35ad",
  "production/formats.py": "8281b4b76375701401fd8f1e0f18cab20a7ff888b77e6db1b34074d2e8cacc12",
  "production/framing.py": "cc5dc7eb0fa8ca557407dd18565487195ea38b3fbdd85093e44dd4a30f844c1b",
  "production/identity.py": "134f12acd6d0cd64754ff77154002ff204ed345001a182053d60c901591dd01b",
  "production/loudness.py": "0be4b898d06e9539b29ffabf9b28a91689d8d88c8bfb07df763986642c1d9177",
- "production/niche_a.py": "1f49adf2f6771861a69e13d256d0b11508adf4e6e901c2e9d843de003993b590",
+ "production/niche_a.py": "983f12bd3152d0df4bf834e1885cb6366630039ccbb140ec16dcd7db5a035798",
+ "production/niche_a1.py": "49edbf903b148aa8c4e20eae1a6a2d81f56a4918d8848135b15c8c34637fede7",
  "production/niches.py": "c5faf0ed8ebeeeb4506ecbe9b3b98da366a8f3ab66fb0de40424e7082ca72284",
  "production/novelty.py": "33c3e15e21e90c2cf2b937c02c5dcb44d8f5d368734899ef99bcb2eb90db06a8",
  "production/packaging.py": "ea5a8882ad7e6934247486faeed5adfe05c69a6bbbe62541ad18d803aa181912",
@@ -58,5 +59,6 @@
  "tests/test_core.py": "f4e214c33b7d42c2dd32559f767053e31bd50c00fd63b7dd406197763389b1c2",
  "tests/test_framing.py": "823e8417bcbbeb54dbd15d76f8305637b3f258968d4b84a4152954ae6b34ed46",
  "tests/test_new.py": "d2444b94e3c3d996a88417930297937ea6601c2ef8d5ff1c78f6e4ffe9048d01",
- "tests/test_niche_a.py": "cdabc9f001464b2fef663cae874cbaa47eb07996550a49ef32e535c3d3d32968"
+ "tests/test_niche_a.py": "ba8bf26a520622e508762cef5847973addbc89bacc9f155adc0828fe5bde7e2b",
+ "tests/test_niche_a1.py": "ab026420c1ec45425470455bd79f7ca550a7af9d097c3b7388d52e1c92841f58"
 }

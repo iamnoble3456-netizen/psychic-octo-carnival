@@ -171,6 +171,16 @@ def test_is_grayscale(tmp_path):
     assert N.is_grayscale(tmp_path / "g.jpg") and not N.is_grayscale(tmp_path / "c.jpg")
 
 
+def test_is_dull_catches_dark_and_murky_photos_but_not_bright_ones(tmp_path):
+    from PIL import Image
+    Image.new("RGB", (200, 150), (50, 42, 38)).save(tmp_path / "dark.jpg")            # very dark (the toned-monochrome dog portrait)
+    Image.new("RGB", (200, 150), (95, 88, 82)).save(tmp_path / "murky.jpg")           # dark and washed out
+    Image.new("RGB", (200, 150), (235, 238, 240)).save(tmp_path / "snow.jpg")         # a pale animal on snow is bright, not dull
+    Image.new("RGB", (200, 150), (190, 120, 60)).save(tmp_path / "warm.jpg")
+    assert N.is_dull(tmp_path / "dark.jpg") and N.is_dull(tmp_path / "murky.jpg")
+    assert not N.is_dull(tmp_path / "snow.jpg") and not N.is_dull(tmp_path / "warm.jpg")
+
+
 def test_fetch_photo_takes_the_best_candidate_not_the_first(monkeypatch, tmp_path):
     from PIL import Image
     cands = [dict(id=str(i), alt="a goat", photographer=f"P{i}", url=f"u{i}", src=f"s{i}", w=1200) for i in range(4)]
@@ -189,6 +199,17 @@ def test_fetch_photo_takes_the_best_candidate_not_the_first(monkeypatch, tmp_pat
     assert [f.name for f in tmp_path.iterdir()] == ["goat.jpg"]                          # candidate files are cleaned up
     monkeypatch.setattr(N, "vision_check", lambda *a, **k: {"ok": False, "why": "not a goat"})
     assert N.fetch_photo("Goat", "goat", "Sheep", "a", "b", tmp_path / "x.jpg", set(), log=lambda *a: None) is None
+
+
+def test_dark_photo_rule_is_off_for_niche_a_and_on_only_when_asked(monkeypatch, tmp_path):
+    from PIL import Image
+    monkeypatch.setattr(N, "search_photos", lambda q, n=20: [dict(id="1", alt="a goat", photographer="P", url="u", src="s", w=1200)])
+    monkeypatch.setattr(N, "_download", lambda url, dest: (Image.new("RGB", (900, 600), (50, 42, 38)).save(dest), True)[1])      # a very dark photo
+    monkeypatch.setattr(N, "vision_check", lambda *a, **k: {"ok": True, "verified": True, "trait_visible": True, "framing": "whole_body", "why": "model saw the trait"})
+    plain = N.fetch_photo("Goat", "goat", "Sheep", "beards", "wool", tmp_path / "a.jpg", set(), log=lambda *a: None)
+    assert not plain["gray"] and plain["score"] == 7 and "dark" not in plain["why"]           # Niche A scores it exactly as before
+    strict = N.fetch_photo("Goat", "goat", "Sheep", "beards", "wool", tmp_path / "b.jpg", set(), log=lambda *a: None, bright=True)
+    assert strict["gray"] and strict["score"] == 4 and "dark or washed out" in strict["why"]   # A1 scores it down (-3) and flags it
 
 
 def test_plan_from_and_rebuild_with_explicit_pairs(monkeypatch, tmp_path):

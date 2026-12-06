@@ -291,6 +291,15 @@ def is_grayscale(path: Path) -> bool:
     return float(hsv[..., 1].mean()) < 18.0
 
 
+def is_dull(path: Path) -> bool:
+    """True for a very dark photo, or a dark and washed-out one (toned monochrome, murky): the colour check above misses those (a dog portrait in
+    sepia-black passed it) and they look dead next to a bright card. Pale subjects on snow are bright, so they stay out."""
+    import numpy as np
+    hsv = np.asarray(Image.open(path).convert("RGB").resize((96, 96)).convert("HSV")).astype("float32")
+    sat, val = float(hsv[..., 1].mean()), float(hsv[..., 2].mean())
+    return val < 70.0 or (sat < 38.0 and val < 110.0)
+
+
 def photo_score(v: dict, gray: bool, want: str = "body") -> float:
     """Higher = better teaching picture. The big factor is FRAMING: a trait about the body (tail, humps, wings) needs the whole animal in view, a trait about
     the head (snout, ears, beard) needs a head shot. Then: the model saw the trait, one animal in a clear well-lit view, and colour."""
@@ -316,8 +325,9 @@ def _download(url: str, dest: Path) -> bool:
     return True
 
 
-def fetch_photo(animal: str, query: str, other: str, trait: str, trait_other: str, dest: Path, taken: set[str], log=print, want: str = "body") -> dict | None:
-    """Best usable photo among up to MAX_PHOTO_CHECKS candidates (a perfect one ends the search early): {file, id, credit, verified, why, score}; None if none."""
+def fetch_photo(animal: str, query: str, other: str, trait: str, trait_other: str, dest: Path, taken: set[str], log=print, want: str = "body", bright: bool = False) -> dict | None:
+    """Best usable photo among up to MAX_PHOTO_CHECKS candidates (a perfect one ends the search early): {file, id, credit, verified, why, score}; None if none.
+    bright=True (Niche A1 only) also scores down dark / washed-out photos (is_dull); Niche A keeps its own scoring exactly as it was."""
     try:
         cands = rank_candidates(search_photos(query), animal, other, taken)
     except Exception as e:
@@ -337,8 +347,10 @@ def fetch_photo(animal: str, query: str, other: str, trait: str, trait_other: st
             tmp.unlink(missing_ok=True)
             continue
         gray = is_grayscale(tmp)
-        sc = photo_score(v, gray, want)
-        why = v["why"] + ("; black and white" if gray else "")
+        dull = bright and not gray and is_dull(tmp)
+        sc = photo_score(v, gray or dull, want)                    # black and white, or dark and washed out: scored down and flagged for an eyeball
+        why = v["why"] + ("; black and white" if gray else "; dark or washed out" if dull else "")
+        gray = gray or dull
         if best is None or sc > best["score"]:
             if best:
                 Path(best["file"]).unlink(missing_ok=True)
@@ -362,11 +374,11 @@ def _trait(fact: str) -> str:
 def prepare_pair(p: dict, img_dir: Path, taken: set[str], log=print) -> dict | None:
     """Pair dict for diffshort.build_v2 (with photos + credits), or None when no good photo exists for one of the animals."""
     a, b = p["a"], p["b"]
-    pa = fetch_photo(a, p.get("qa") or a, b, _trait(p["fact_a"]), _trait(p["fact_b"]), img_dir / f"{slug(a)}.jpg", taken, log, p.get("sa", "body"))
+    pa = fetch_photo(a, p.get("qa") or a, b, _trait(p["fact_a"]), _trait(p["fact_b"]), img_dir / f"{slug(a)}.jpg", taken, log, p.get("sa", "body"), bool(p.get("bright")))
     if not pa:
         log(f"  no usable photo for {a}")
         return None
-    pb = fetch_photo(b, p.get("qb") or b, a, _trait(p["fact_b"]), _trait(p["fact_a"]), img_dir / f"{slug(b)}.jpg", taken | {pa["id"]}, log, p.get("sb", "body"))
+    pb = fetch_photo(b, p.get("qb") or b, a, _trait(p["fact_b"]), _trait(p["fact_a"]), img_dir / f"{slug(b)}.jpg", taken | {pa["id"]}, log, p.get("sb", "body"), bool(p.get("bright")))
     if not pb:
         log(f"  no usable photo for {b}")
         return None

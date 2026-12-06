@@ -1,0 +1,2333 @@
+[
+ {
+  "a": "Crocodile",
+  "b": "Chicken",
+  "qa": "crocodile",
+  "qb": "chicken hen",
+  "sa": "body",
+  "sb": "body",
+  "trait_a": "long snout and scaly armoured skin",
+  "trait_b": "feathers and a red comb",
+  "belief": "You think crocodiles are giant lizards.",
+  "truth": "They are not. Their closest living relatives are birds.",
+  "proof": "A crocodile is closer kin to a chicken than to any lizard.",
+  "sources": [
+   "https://ucmp.berkeley.edu/taxa/verts/archosaurs/archosauria.php",
+   "https://www.york.ac.uk/news-and-events/news/2023/research/crocodile-family-tree/",
+   "https://www.popsci.com/environment/crocodiles-cant-fly-birds-can-scientists-have-finally-figured-out-why"
+  ],
+  "checked": true,
+  "note": "The chicken stands for birds: crocodilians and birds are each other's closest living relatives (both archosaurs)."
+ },
+ {
+  "a": "Koala",
+  "b": "Panda",
+  "qa": "koala",
+  "qb": "giant panda",
+  "sa": "body",
+  "sb": "body",
+  "trait_a": "grey fur and big round ears",
+  "trait_b": "black and white fur",
+  "belief": "You call the koala a bear.",
+  "truth": "It is not a bear. A koala is a marsupial, like a kangaroo.",
+  "proof": "The giant panda is a true bear. The koala is not.",
+  "sources": [
+   "https://www.livescience.com/33691-koalas-bears.html",
+   "https://www.livescience.com/27401-koalas-facts.html",
+   "https://brians.wsu.edu/?p=690"
+  ],
+  "checked": true
+ },
+ {
+  "a": "Whale",
+  "b": "Hippo",
+  "qa": "humpback whale",
+  "qb": "hippopotamus",
+  "sa": "body",
+  "sb": "body",
+  "trait_a": "huge streamlined body with flippers",
+  "trait_b": "huge round body and a wide mouth",
+  "belief": "You'd guess a whale's closest relative lives in the sea.",
+  "truth": "Wrong. The hippo is the whale's closest living relative.",
+  "proof": "Whales and hippos share a four-legged ancestor.",
+  "sources": [
+   "https://www.rom.on.ca/blogs/hippos-and-whales-unlikely-cousins",
+   "https://www.amnh.org/explore/news-blogs/research-posts/whale-hippo-aquatic-skin",
+   "https://pmc.ncbi.nlm.nih.gov/articles/PMC8154672"
+  ],
+  "checked": true
+ },
+ {
+  "a": "Rhino",
+  "b": "Horse",
+  "qa": "rhinoceros",
+  "qb": "horse",
+  "sa": "body",
+  "sb": "body",
+  "trait_a": "a big horn on the nose and thick grey skin",
+  "trait_b": "a long face, mane and hooves",
+  "belief": "You think the rhino is a cousin of the hippo.",
+  "truth": "It is not. Rhinos are related to horses and tapirs.",
+  "proof": "Rhinos and horses are odd-toed. Hippos are even-toed.",
+  "sources": [
+   "https://www.floridamuseum.ufl.edu/fhc/relatives9.htm",
+   "https://www.britannica.com/animal/perissodactyl/Rhinoceroses",
+   "https://research.amnh.org/paleontology/perissodactyl/evolution/intro"
+  ],
+  "checked": true,
+  "note": "Rhinos, horses and tapirs are the three odd-toed (perissodactyl) families; hippos are even-toed."
+ },
+ {
+  "a": "Wolf",
+  "b": "Dog",
+  "qa": "gray wolf portrait",
+  "qb": "golden retriever",
+  "sa": "head",
+  "sb": "head",
+  "trait_a": "grey fur, a long snout and a wild look",
+  "trait_b": "a domestic dog with a collar or soft fur",
+  "belief": "You think dogs came from today's wolves.",
+  "truth": "They did not. Dogs and wolves share an extinct ancestor.",
+  "proof": "Wolves today are dogs' cousins, not their parents.",
+  "sources": [
+   "https://www.sciencenews.org/article/now-extinct-wolf-may-be-ancestor-modern-day-dogs",
+   "https://www.livescience.com/42649-dogs-closest-wolf-ancestors-extinct.html",
+   "https://pmc.ncbi.nlm.nih.gov/articles/PMC7809626"
+  ],
+  "checked": true,
+  "note": "Where and when dogs were first tamed is still debated by scientists; the claim kept here is only that today's wolves are not the ancestors."
+ },
+ {
+  "a": "Elephant",
+  "b": "Manatee",
+  "qa": "elephant",
+  "qb": "manatee",
+  "trait_a": "a long trunk and big ears",
+  "trait_b": "a round grey body with paddle flippers",
+  "belief": "You think the elephant's closest relative is the rhino.",
+  "truth": "It is not. Manatees and dugongs are its closest living relatives.",
+  "proof": "Both belong to the same ancient African group.",
+  "sources": [
+   "https://www.britannica.com/animal/proboscidean",
+   "https://www.livescience.com/weird-relatives-of-elephants.html"
+  ],
+  "note": "Hyraxes are also close kin of elephants; the row only says manatees and dugongs are the closest, as Britannica does.",
+  "sa": "body",
+  "sb": "body",
+  "checked": true
+ },
+ {
+  "a": "Red panda",
+  "b": "Raccoon",
+  "qa": "red panda",
+  "qb": "raccoon",
+  "trait_a": "red-brown fur and a ringed bushy tail",
+  "trait_b": "a black face mask and a ringed tail",
+  "belief": "You think the red panda is a small bear.",
+  "truth": "It is not. The red panda is the only member of its family.",
+  "proof": "Its relatives are raccoons, weasels and skunks.",
+  "sources": [
+   "https://www.nationalgeographic.com/animals/article/red-panda-bear-or-not",
+   "https://nationalzoo.si.edu/animals/news/red-panda-bear-and-more-red-panda-facts",
+   "https://www.britannica.com/animal/red-panda"
+  ],
+  "sa": "body",
+  "sb": "body",
+  "checked": true
+ },
+ {
+  "a": "Tapir",
+  "b": "Horse",
+  "qa": "tapir",
+  "qb": "horse",
+  "trait_a": "a short flexible trunk-like snout",
+  "trait_b": "a long face, mane and hooves",
+  "belief": "You think the tapir is a kind of pig.",
+  "truth": "It is not. Tapirs are odd-toed, like horses and rhinos.",
+  "proof": "Pigs are even-toed. Tapirs are kin to horses.",
+  "sources": [
+   "https://www.floridamuseum.ufl.edu/fhc/relatives9.htm",
+   "https://www.nationalgeographic.com/animals/mammals/facts/tapirs",
+   "https://kids.britannica.com/students/article/tapir/277270"
+  ],
+  "sa": "body",
+  "sb": "body",
+  "checked": true
+ },
+ {
+  "a": "Aardvark",
+  "b": "Anteater",
+  "qa": "aardvark",
+  "qb": "giant anteater",
+  "trait_a": "a pig-like snout and long donkey ears",
+  "trait_b": "a long thin snout and a bushy tail",
+  "belief": "You think the aardvark is an African anteater.",
+  "truth": "It is not. Aardvarks are not closely related to anteaters.",
+  "proof": "An aardvark is closer kin to elephants than to anteaters.",
+  "sources": [
+   "https://www.britannica.com/animal/aardvark",
+   "https://science.umd.edu/classroom/bsci338m/Lectures/Afrotheria2.html"
+  ],
+  "sa": "body",
+  "sb": "body",
+  "checked": true
+ },
+ {
+  "a": "Sloth",
+  "b": "Armadillo",
+  "qa": "sloth",
+  "qb": "armadillo",
+  "trait_a": "long curved claws and shaggy fur",
+  "trait_b": "a hard armoured shell of bands",
+  "belief": "You think sloths are related to monkeys.",
+  "truth": "They are not. Sloths are related to anteaters and armadillos.",
+  "proof": "All three belong to a group native to the Americas.",
+  "sources": [
+   "https://www.britannica.com/animal/xenarthran",
+   "https://www.gbif.org/species/113684763"
+  ],
+  "sa": "body",
+  "sb": "body",
+  "checked": true
+ },
+ {
+  "a": "Platypus",
+  "b": "Echidna",
+  "qa": "platypus",
+  "qb": "echidna",
+  "trait_a": "a duck-like bill and a flat tail",
+  "trait_b": "a body covered in spines and a thin snout",
+  "belief": "You think only birds and reptiles lay eggs.",
+  "truth": "Wrong. The platypus is a mammal that lays eggs.",
+  "proof": "The only egg-laying mammals are the platypus and echidnas.",
+  "sources": [
+   "https://www.britannica.com/animal/monotreme",
+   "https://ucmp.berkeley.edu/mammal/monotreme.html",
+   "https://parks.tas.gov.au/discovery-and-learning/wildlife/land-mammals/platypus-and-echidnas"
+  ],
+  "sa": "body",
+  "sb": "body",
+  "checked": true
+ },
+ {
+  "a": "Starfish",
+  "b": "Sea urchin",
+  "qa": "starfish",
+  "qb": "sea urchin",
+  "trait_a": "five arms around a central body",
+  "trait_b": "a round body covered in spines",
+  "belief": "You call it a starfish.",
+  "truth": "It is not a fish. It has no gills, scales or fins.",
+  "proof": "Its relatives are sea urchins and sand dollars.",
+  "sources": [
+   "https://oceanservice.noaa.gov/facts/starfish.html",
+   "https://ocean.si.edu/ocean-life/invertebrates/echinoderms"
+  ],
+  "sa": "body",
+  "sb": "body",
+  "checked": true
+ },
+ {
+  "a": "Hedgehog",
+  "b": "Mole",
+  "qa": "hedgehog",
+  "qb": "mole animal",
+  "trait_a": "a back covered in sharp spines",
+  "trait_b": "velvety dark fur and large digging paws",
+  "belief": "You think the hedgehog is a rodent.",
+  "truth": "It is not a rodent. It belongs with shrews and moles.",
+  "proof": "Hedgehogs and moles are both in the order Eulipotyphla.",
+  "sources": [
+   "https://www.gla.ac.uk/schools/bohvm/taxonomy/chordata/vertebrata/mammalia/eulipotyphla/",
+   "https://www.wildlifeonline.me.uk/animals/article/european-hedgehog-taxonomy"
+  ],
+  "note": "Some authors still split this group into two orders (Erinaceomorpha, Soricomorpha); the row only claims hedgehogs are not rodents and are kin to shrews and moles.",
+  "sa": "body",
+  "sb": "body",
+  "checked": true
+ },
+ {
+  "a": "Falcon",
+  "b": "Parrot",
+  "qa": "falcon",
+  "qb": "parrot",
+  "trait_a": "a sharp hooked beak and pointed wings",
+  "trait_b": "a curved beak and bright feathers",
+  "belief": "You think falcons are related to hawks and eagles.",
+  "truth": "They are not. Falcons are closer kin to parrots.",
+  "proof": "DNA shows hawks and falcons are only distant cousins.",
+  "sources": [
+   "https://www.sciencenews.org/article/new-tree-life-confirms-strange-history-birds",
+   "https://amnh.org/explore/news-blogs/research-posts/mapping-the-big-bang-of-bird-evolution"
+  ],
+  "note": "Based on whole-genome bird family trees (2008 and 2014 studies); a few bird relationships are still being refined.",
+  "sa": "body",
+  "sb": "body",
+  "checked": true
+ },
+ {
+  "a": "Shrew",
+  "b": "Mouse",
+  "qa": "shrew",
+  "qb": "mouse",
+  "trait_a": "a long pointed snout and tiny eyes",
+  "trait_b": "big round ears and a thin tail",
+  "belief": "You think the shrew is a tiny mouse.",
+  "truth": "It is not a rodent. Shrews are kin to moles and hedgehogs.",
+  "proof": "A mouse gnaws. A shrew has sharp, pointed teeth.",
+  "sources": [
+   "https://mdc.mo.gov/discover-nature/field-guide/shrews",
+   "https://science.umd.edu/classroom/bsci338m/Lectures/Insectivores.html"
+  ],
+  "note": "Scientists still refine exactly which of shrews, moles and hedgehogs are closest; the row only claims shrews are not rodents.",
+  "sa": "body",
+  "sb": "body",
+  "checked": true
+ },
+ {
+  "a": "Rabbit",
+  "b": "Squirrel",
+  "qa": "rabbit",
+  "qb": "squirrel",
+  "trait_a": "long ears and a fluffy round tail",
+  "trait_b": "a bushy tail and small paws",
+  "belief": "You think rabbits are rodents.",
+  "truth": "They are not. Rabbits belong to their own order, lagomorphs.",
+  "proof": "Rabbits have a second pair of upper front teeth. Rodents do not.",
+  "sources": [
+   "https://www.britannica.com/animal/lagomorph",
+   "https://www.utep.edu/leb/pleistnm/taxaMamm/Lagomorpha.htm",
+   "https://encyclopedia.com/environment/encyclopedias-almanacs-transcripts-and-maps/lagomorpha-pikas-rabbits-and-hares"
+  ],
+  "note": "Rabbits and rodents are distant cousins (the superorder Glires); the row only claims they are different orders.",
+  "sa": "body",
+  "sb": "body",
+  "checked": true
+ },
+ {
+  "a": "Capybara",
+  "b": "Guinea pig",
+  "qa": "capybara",
+  "qb": "guinea pig",
+  "trait_a": "a large barrel-shaped body and a blunt snout",
+  "trait_b": "a small round body and short legs",
+  "belief": "You think the capybara is a kind of pig.",
+  "truth": "It is not. It is the largest rodent in the world.",
+  "proof": "Its cousin is the guinea pig.",
+  "sources": [
+   "https://britannica.com/EBchecked/topic/94407/capybara",
+   "https://www.nationalgeographic.com/animals/mammals/facts/capybara",
+   "https://www.discoverwildlife.com/mammals/biggest-rodent-capybara"
+  ],
+  "sa": "body",
+  "sb": "body",
+  "checked": true
+ },
+ {
+  "a": "Prairie dog",
+  "b": "Squirrel",
+  "qa": "prairie dog",
+  "qb": "ground squirrel",
+  "trait_a": "a sandy body standing upright by a burrow",
+  "trait_b": "a small striped or spotted ground squirrel",
+  "belief": "You think a prairie dog is a kind of dog.",
+  "truth": "It is a rodent, a burrowing ground squirrel.",
+  "proof": "Its closest relatives are other squirrels.",
+  "sources": [
+   "https://www.britannica.com/animal/prairie-dog",
+   "https://home.nps.gov/thro/learn/nature/prairie-dogs.htm"
+  ],
+  "sa": "body",
+  "sb": "body",
+  "checked": true
+ },
+ {
+  "a": "Opossum",
+  "b": "Kangaroo",
+  "qa": "opossum",
+  "qb": "kangaroo",
+  "trait_a": "a pointed white face and a long bare tail",
+  "trait_b": "powerful hind legs and a long tail",
+  "belief": "You think only Australia has marsupials.",
+  "truth": "Wrong. Opossums are marsupials from the Americas.",
+  "proof": "The Virginia opossum is the only one north of Mexico.",
+  "sources": [
+   "https://www.britannica.com/animal/marsupial/Paleontology-and-recent-history",
+   "https://www.depts.ttu.edu/nsrl/mammals-of-texas-online-edition/Accounts_Didelphimorpha/index.php",
+   "https://www.livescience.com/animals/land-mammals/virginia-opossums-the-american-marsupials-that-have-barely-changed-since-the-time-of-the-dinosaurs"
+  ],
+  "note": "'Only one north of Mexico' is the exact claim: Central and South America have many more marsupials.",
+  "sa": "body",
+  "sb": "body",
+  "checked": true
+ },
+ {
+  "a": "Flying squirrel",
+  "b": "Bat",
+  "qa": "flying squirrel",
+  "qb": "bat flying",
+  "trait_a": "a flap of skin between its front and back legs",
+  "trait_b": "wings made of skin stretched over long fingers",
+  "belief": "You think flying squirrels can fly.",
+  "truth": "They glide. A skin flap stretches between their legs.",
+  "proof": "Bats are the only mammals with true powered flight.",
+  "sources": [
+   "https://www.nps.gov/subjects/bats/how-bats-fly.htm",
+   "https://mdc.mo.gov/blogs/discover-nature-notes/incredible-flying-squirrel",
+   "https://www.nationalgeographic.com/animals/mammals/facts/flying-squirrels"
+  ],
+  "sa": "body",
+  "sb": "body",
+  "checked": true
+ },
+ {
+  "a": "Octopus",
+  "b": "Snail",
+  "qa": "octopus",
+  "qb": "snail",
+  "trait_a": "eight arms with suckers and a soft head",
+  "trait_b": "a coiled shell and a soft body",
+  "belief": "You think the octopus is related to fish.",
+  "truth": "It is not. An octopus is a mollusk with no backbone.",
+  "proof": "Its relatives are snails and clams.",
+  "sources": [
+   "https://www.britannica.com/animal/octopus-mollusk",
+   "https://fieldmuseum.org/blog/cephalopods-wrap-your-head-around",
+   "https://discoverwildlife.com/animal-facts/marine-animals/what-is-a-cephalopod"
+  ],
+  "sa": "body",
+  "sb": "body",
+  "checked": true
+ },
+ {
+  "a": "Termite",
+  "b": "Cockroach",
+  "qa": "termite",
+  "qb": "cockroach",
+  "trait_a": "a small pale soft-bodied insect",
+  "trait_b": "a flat oval brown insect with long antennae",
+  "belief": "You call termites white ants.",
+  "truth": "They are not ants. Termites are close kin of cockroaches.",
+  "proof": "Their nearest relative is a wood-eating cockroach.",
+  "sources": [
+   "https://blog.csiro.au/a-termites-closest-relation/",
+   "https://experts.illinois.edu/en/publications/an-integrative-phylogenomic-approach-illuminates-the-evolutionary/"
+  ],
+  "note": "Genetic studies (2010, 2019) place termites inside the cockroach group; some branching details are still debated.",
+  "sa": "body",
+  "sb": "body",
+  "checked": true
+ },
+ {
+  "a": "Spider",
+  "b": "Scorpion",
+  "qa": "spider",
+  "qb": "scorpion",
+  "trait_a": "eight legs and two body sections",
+  "trait_b": "pincers and a curved tail with a stinger",
+  "belief": "You think spiders are insects.",
+  "truth": "They are not. Spiders have eight legs, insects have six.",
+  "proof": "Scorpions, ticks and mites are spiders' close relatives.",
+  "sources": [
+   "https://kids.britannica.com/students/article/arachnid/602929",
+   "https://entnemdept.ufl.edu/bug_club/bug_ID/non-insect_arthropods.shtml",
+   "https://burkemuseum.org/static/spidermyth/myths/arachnid.html"
+  ],
+  "note": "Some mites and young ticks have fewer than eight legs; the row says spiders have eight.",
+  "sa": "body",
+  "sb": "body",
+  "checked": true
+ },
+ {
+  "a": "Horseshoe crab",
+  "b": "Spider",
+  "qa": "horseshoe crab",
+  "qb": "spider",
+  "trait_a": "a hard domed shell and a long pointed tail",
+  "trait_b": "eight legs and two body sections",
+  "belief": "You think horseshoe crabs are crabs.",
+  "truth": "They are not. They are closer kin to spiders and scorpions.",
+  "proof": "Spiders and horseshoe crabs share fang-like mouthparts.",
+  "sources": [
+   "https://www.nationalgeographic.com/animals/article/horseshoe-crabs-related-to-spiders",
+   "https://www.ucmp.berkeley.edu/arthropoda/chelicerata/chelicerasy.html"
+  ],
+  "note": "Genetic studies agree they are chelicerates, the spider-and-scorpion branch; whether they sit inside the arachnids (a 2019 study) is still debated, so the row does not claim it.",
+  "sa": "body",
+  "sb": "body",
+  "checked": true
+ },
+ {
+  "a": "Coral",
+  "b": "Jellyfish",
+  "qa": "coral reef",
+  "qb": "jellyfish",
+  "trait_a": "a branching or rounded reef growth with small polyps",
+  "trait_b": "a soft bell-shaped body with tentacles",
+  "belief": "You think coral is a plant or a rock.",
+  "truth": "It is neither. Coral is a colony of tiny animals.",
+  "proof": "Corals, jellyfish and sea anemones are all cnidarians.",
+  "sources": [
+   "https://www.britannica.com/animal/cnidarian",
+   "https://manoa.hawaii.edu/exploringourfluidearth/biological/invertebrates/phylum-cnidaria"
+  ],
+  "sa": "body",
+  "sb": "body",
+  "checked": true
+ },
+ {
+  "a": "Axolotl",
+  "b": "Salamander",
+  "qa": "axolotl",
+  "qb": "salamander",
+  "trait_a": "feathery gills on the sides of the head and a wide smiling mouth",
+  "trait_b": "a slim body with four legs and a long tail",
+  "belief": "You call the axolotl a walking fish.",
+  "truth": "It is not a fish. The axolotl is a salamander.",
+  "proof": "It never grows up: it keeps its gills for life.",
+  "sources": [
+   "https://kids.britannica.com/students/article/axolotl/631212",
+   "https://www.nhm.ac.uk/discover/axolotls-amphibians-that-never-grow-up.html",
+   "https://animals.sandiegozoo.org/node/546"
+  ],
+  "sa": "body",
+  "sb": "body",
+  "checked": true
+ },
+ {
+  "a": "Slow worm",
+  "b": "Snake",
+  "qa": "slow worm",
+  "qb": "grass snake",
+  "trait_a": "a smooth shiny legless body",
+  "trait_b": "a long scaly body with a forked tongue",
+  "belief": "You think the slow worm is a snake.",
+  "truth": "It is a legless lizard. It has eyelids and can drop its tail.",
+  "proof": "Snakes have no eyelids. A slow worm can blink.",
+  "sources": [
+   "https://www.nhm.ac.uk/discover/slow-worms-most-unusual-lizards-in-britain.html",
+   "https://blogs.ucl.ac.uk/museums/?p=47947",
+   "https://www.britannica.com/animal/slowworm"
+  ],
+  "sa": "body",
+  "sb": "body",
+  "checked": true
+ },
+ {
+  "a": "Seahorse",
+  "b": "Pipefish",
+  "qa": "seahorse",
+  "qb": "pipefish",
+  "trait_a": "a curled tail and a horse-shaped head",
+  "trait_b": "a long thin straight body with a tiny snout",
+  "belief": "You think the mother seahorse gives birth.",
+  "truth": "The father carries the eggs in a pouch and gives birth.",
+  "proof": "Male pipefish, their relatives, carry the babies too.",
+  "sources": [
+   "https://projects.research-and-innovation.ec.europa.eu/en/horizon-magazine/qa-curious-case-male-pregnancy-seahorses-and-pipefishes",
+   "https://www.sciencenews.org/article/pregnant-and-still-macho"
+  ],
+  "note": "Male pregnancy is unusual, not unique: it exists in the seahorse-pipefish family (Syngnathidae) and a few other animals. The row does not say seahorses are the only ones.",
+  "sa": "body",
+  "sb": "body",
+  "checked": true
+ },
+ {
+  "a": "Bactrian camel",
+  "b": "Dromedary",
+  "qa": "bactrian camel",
+  "qb": "dromedary camel",
+  "trait_a": "two humps on its back",
+  "trait_b": "one hump on its back",
+  "belief": "You think a camel's hump holds water.",
+  "truth": "It holds fat. A camel uses it as an energy reserve.",
+  "proof": "One hump or two, both are made of fat.",
+  "sources": [
+   "https://www.nhm.ac.uk/discover/how-do-camels-survive-in-deserts.html",
+   "https://www.britannica.com/story/do-camels-store-water-in-their-humps",
+   "https://www.livescience.com/32366-why-do-camels-have-humps.html"
+  ],
+  "sa": "body",
+  "sb": "body",
+  "checked": true
+ },
+ {
+  "a": "Great white",
+  "b": "Nurse shark",
+  "qa": "great white shark",
+  "qb": "nurse shark",
+  "trait_a": "a pointed snout, grey back and white belly",
+  "trait_b": "a flat brown body resting near the sea floor",
+  "belief": "You think every shark must keep swimming to live.",
+  "truth": "Wrong. Nurse sharks can lie still on the sea floor and breathe.",
+  "proof": "They pump water over their gills with their cheek muscles.",
+  "sources": [
+   "https://www.britannica.com/story/do-sharks-sleep",
+   "https://www.sharktrust.org/Blog/creature-feature-nurse-sharks",
+   "https://www.neaq.org/fun-facts-about-nurse-sharks/"
+  ],
+  "note": "Some sharks, such as great whites and hammerheads, really do need to keep moving to breathe; the row only corrects 'every shark'.",
+  "sa": "body",
+  "sb": "body",
+  "checked": true
+ },
+ {
+  "a": "Lion",
+  "b": "Lioness",
+  "qa": "male lion mane",
+  "qb": "lioness",
+  "trait_a": "a thick mane around the head",
+  "trait_b": "a smooth tan head with no mane",
+  "belief": "You think the male lion does the hunting.",
+  "truth": "Lionesses do most of the hunting in a pride.",
+  "proof": "Males help, but far less often.",
+  "sources": [
+   "https://kids.nationalgeographic.com/animals/mammals/lion/",
+   "https://lionrecoveryfund.org/lionesses-the-key-to-the-prides-survival/",
+   "https://animals.sandiegozoo.org/node/101"
+  ],
+  "note": "Studies put male lions' share of hunts at roughly a tenth, but it varies with the pride and the prey; the row says 'most' and 'far less often'.",
+  "sa": "body",
+  "sb": "body",
+  "checked": true
+ },
+ {
+  "a": "Cheetah",
+  "b": "Lion",
+  "qa": "cheetah",
+  "qb": "lion",
+  "trait_a": "a slim body with small black spots and tear-mark lines on the face",
+  "trait_b": "a heavy tan body and a big head",
+  "belief": "You think all big cats can roar.",
+  "truth": "Cheetahs cannot roar. They purr instead.",
+  "proof": "Only lions, tigers, leopards and jaguars roar.",
+  "sources": [
+   "https://www.discoverwildlife.com/mammals/why-do-only-big-cats-roar",
+   "https://www.panthera.org/blog-post/which-big-cats-purr",
+   "https://www.nationalgeographic.com/science/article/why-margarita-can-purr-but-cant-roar"
+  ],
+  "note": "Snow leopards also cannot roar; the proof line lists the four cats that can.",
+  "sa": "body",
+  "sb": "body",
+  "checked": true
+ },
+ {
+  "a": "Leopard",
+  "b": "Jaguar",
+  "qa": "leopard",
+  "qb": "jaguar",
+  "trait_a": "a golden coat with ring-shaped black rosettes",
+  "trait_b": "a golden coat with large rosettes that have dots inside",
+  "belief": "You think the black panther is its own species.",
+  "truth": "It is not. It is a leopard or a jaguar with dark fur.",
+  "proof": "Its spots are still there, hidden in the dark coat.",
+  "sources": [
+   "https://www.nationalgeographic.com/animals/article/150116-black-animals-cats-leopards-science-jaguars-genetics",
+   "https://www.discoverwildlife.com/animal-facts/mammals/what-is-a-black-panther",
+   "https://www.britannica.com/animal/black-panther-mammal"
+  ],
+  "sa": "body",
+  "sb": "body",
+  "checked": true
+ },
+ {
+  "a": "Cat",
+  "b": "Kitten",
+  "qa": "cat",
+  "qb": "kitten",
+  "trait_a": "an adult domestic cat",
+  "trait_b": "a young kitten",
+  "belief": "You think cats need to drink milk.",
+  "truth": "Most adult cats cannot digest cow's milk well.",
+  "proof": "Kittens digest mother's milk. Adults mostly lose that ability.",
+  "sources": [
+   "https://www.cats.org.uk/cats-blog/are-cats-lactose-intolerant",
+   "https://www.pdsa.org.uk/what-we-do/blog/vet-qa-can-cats-drink-milk",
+   "https://www.webmd.com/cats/guide/cats-and-dairy-get-the-facts"
+  ],
+  "note": "Estimates of how many adult cats are affected differ, so the row says 'most' and 'mostly'.",
+  "sa": "body",
+  "sb": "body",
+  "checked": true
+ },
+ {
+  "a": "Hyena",
+  "b": "Cat",
+  "qa": "spotted hyena",
+  "qb": "cat portrait",
+  "trait_a": "a spotted coat, a sloping back and a strong jaw",
+  "trait_b": "a domestic cat",
+  "belief": "You think hyenas are wild dogs.",
+  "truth": "They are not. Hyenas are closer kin to cats and mongooses.",
+  "proof": "Dogs belong to a different branch of the carnivores.",
+  "sources": [
+   "https://hyena-project.com/02_14_systematics-english_c/",
+   "https://en.wikipedia.org/wiki/Feliforms"
+  ],
+  "note": "Hyenas have their own family (Hyaenidae); they are not cats, only closer kin to cats and mongooses than to dogs.",
+  "sa": "body",
+  "sb": "body",
+  "checked": true
+ },
+ {
+  "a": "Dog",
+  "b": "Cat",
+  "qa": "dog",
+  "qb": "cat portrait",
+  "trait_a": "a domestic dog",
+  "trait_b": "a domestic cat",
+  "belief": "You think dogs see only black and white.",
+  "truth": "Dogs see colors, mostly blues and yellows.",
+  "proof": "Reds look dull brown or grey to a dog.",
+  "sources": [
+   "https://www.akc.org/expert-advice/health/can-dogs-see-color/",
+   "https://www.mcgill.ca/oss/article/you-asked/are-cats-and-dogs-colourblind",
+   "https://vcahospitals.com/know-your-pet/pet-health-articles/do-dogs-see-color"
+  ],
+  "note": "Cat color vision is less settled than dog color vision, so the cat card is only a photo here.",
+  "sa": "body",
+  "sb": "body",
+  "checked": true
+ },
+ {
+  "a": "Meerkat",
+  "b": "Mongoose",
+  "qa": "meerkat",
+  "qb": "mongoose",
+  "trait_a": "a small sandy animal standing upright on its hind legs",
+  "trait_b": "a slim brown animal with a long tail",
+  "belief": "You think the meerkat is a kind of cat.",
+  "truth": "It is not. A meerkat is a small mongoose.",
+  "proof": "Both belong to the mongoose family.",
+  "sources": [
+   "https://www.pbs.org/wnet/nature/blog/meerkat-fact-sheet",
+   "https://www.britannica.com/animal/mongoose"
+  ],
+  "sa": "body",
+  "sb": "body",
+  "checked": true
+ },
+ {
+  "a": "Otter",
+  "b": "Weasel",
+  "qa": "river otter",
+  "qb": "weasel",
+  "trait_a": "a sleek wet brown body with whiskers and webbed feet",
+  "trait_b": "a slim long body and short legs",
+  "belief": "You think otters are related to seals.",
+  "truth": "Not close kin. Otters belong to the weasel family.",
+  "proof": "Badgers, ferrets and wolverines are in that family too.",
+  "sources": [
+   "https://www.britannica.com/animal/mustelid",
+   "https://www.pbs.org/wnet/nature/blog/otter-fact-sheet"
+  ],
+  "note": "Seals and otters are only distant relatives, both being in the same big carnivore branch (Caniformia).",
+  "sa": "body",
+  "sb": "body",
+  "checked": true
+ },
+ {
+  "a": "Polar bear",
+  "b": "Brown bear",
+  "qa": "polar bear",
+  "qb": "brown bear",
+  "trait_a": "thick white-looking fur and a long neck",
+  "trait_b": "thick brown fur and a shoulder hump",
+  "belief": "You think a polar bear's fur is white.",
+  "truth": "It is clear. The skin underneath is black.",
+  "proof": "Its closest relative is the brown bear.",
+  "sources": [
+   "https://oceanconservancy.org/blog/2020/02/20/polar-bears-white-fur/",
+   "https://www.ifaw.org/animals/polar-bears",
+   "https://oceana.org/marine-life/polar-bear/"
+  ],
+  "note": "The fur looks white because it scatters light; whether the hairs are hollow is disputed, so the row only says clear.",
+  "sa": "body",
+  "sb": "body",
+  "checked": true
+ },
+ {
+  "a": "Gray fox",
+  "b": "Wolf",
+  "qa": "gray fox",
+  "qb": "gray wolf",
+  "trait_a": "grey and rusty fur with a black-tipped tail",
+  "trait_b": "thick grey fur and a long snout",
+  "belief": "You think no wild dog can climb a tree.",
+  "truth": "The gray fox climbs trees with rotating wrists and claws.",
+  "proof": "Wolves stay on the ground. The gray fox goes up.",
+  "sources": [
+   "https://cpw.state.co.us/species/gray-fox",
+   "https://fmr.org/node/2577",
+   "https://mdc.mo.gov/index.php/discover-nature/field-guide/gray-fox"
+  ],
+  "note": "The Asian raccoon dog also climbs; the gray fox is the only tree-climbing canid in the Americas.",
+  "sa": "body",
+  "sb": "body",
+  "checked": true
+ },
+ {
+  "a": "Tiger",
+  "b": "Jaguar",
+  "qa": "tiger",
+  "qb": "jaguar",
+  "trait_a": "orange fur with bold black stripes",
+  "trait_b": "a golden coat with black rosettes",
+  "belief": "You think big cats keep away from water.",
+  "truth": "Tigers are strong swimmers and often cool off in water.",
+  "proof": "Jaguars are strong swimmers too.",
+  "sources": [
+   "https://www.discoverwildlife.com/animal-facts/mammals/cats-best-swimmers",
+   "https://www.wwf.org.nz/news/species/10-facts-about-tigers"
+  ],
+  "note": "Lions mostly avoid deep water, so the row is about tigers and jaguars, not every big cat.",
+  "sa": "body",
+  "sb": "body",
+  "checked": true
+ },
+ {
+  "a": "Lion",
+  "b": "Tiger",
+  "qa": "male lion",
+  "qb": "tiger",
+  "trait_a": "a golden coat and a thick mane",
+  "trait_b": "orange fur with bold black stripes",
+  "belief": "You think the lion is king of the jungle.",
+  "truth": "Lions do not live in jungles. They live on grassland.",
+  "proof": "Tigers do live in forests.",
+  "sources": [
+   "https://www.pbs.org/wnet/nature/elsas-legacy-the-born-free-story-lion-facts/6183",
+   "https://animaldiversity.org/site/accounts/information/Panthera_leo.html",
+   "https://www.nationalgeographic.com/animals/mammals/facts/lions"
+  ],
+  "note": "Lions live in savanna, grassland and open woodland; the row does not say tigers live only in forests.",
+  "sa": "body",
+  "sb": "body",
+  "checked": true
+ },
+ {
+  "a": "Peacock",
+  "b": "Peahen",
+  "qa": "peacock",
+  "qb": "peahen",
+  "trait_a": "a long shimmering blue train of feathers",
+  "trait_b": "a plain brown bird with no long train",
+  "belief": "You call every one of those birds a peacock.",
+  "truth": "Only the male is a peacock. The female is a peahen.",
+  "proof": "Together they are called peafowl.",
+  "sources": [
+   "https://www.britannica.com/animal/peacock",
+   "https://www.nationalgeographic.com/animals/birds/facts/peacock",
+   "https://www.pbs.org/wnet/nature/blog/peacock-fact-sheet"
+  ],
+  "note": "In everyday speech 'peacock' is used for both sexes; the row gives the strict meaning.",
+  "sa": "body",
+  "sb": "body",
+  "checked": true
+ },
+ {
+  "a": "Bald eagle",
+  "b": "Young eagle",
+  "qa": "bald eagle head",
+  "qb": "juvenile bald eagle",
+  "trait_a": "a white head and a yellow hooked beak",
+  "trait_b": "a mostly brown eagle with a brown head",
+  "belief": "You think a bald eagle has a bald head.",
+  "truth": "It has head feathers. Bald once meant white-headed.",
+  "proof": "Young eagles are brown and have no white head.",
+  "sources": [
+   "https://www.audubon.org/magazine/10-fun-facts-about-bald-eagle",
+   "https://www.britannica.com/animal/bald-eagle",
+   "https://kids.nationalgeographic.com/animals/birds/bald-eagle/"
+  ],
+  "note": "The origin of the name is debated (white-headed vs piebald); the row follows Audubon. White head feathers appear at about four to five years old.",
+  "sa": "body",
+  "sb": "body",
+  "checked": true
+ },
+ {
+  "a": "Penguin",
+  "b": "Polar bear",
+  "qa": "penguin",
+  "qb": "polar bear",
+  "trait_a": "a black and white flightless bird",
+  "trait_b": "thick white-looking fur and a long neck",
+  "belief": "You think polar bears eat penguins.",
+  "truth": "They never meet. No penguins live in the Arctic.",
+  "proof": "Penguins live in the south. Polar bears live north.",
+  "sources": [
+   "https://www.audubon.org/magazine/10-fun-facts-about-penguins",
+   "https://www.nationalgeographic.com/animals/article/arctic-antarctica-wildlife-myths-explained",
+   "https://www.discoverwildlife.com/animal-facts/birds/no-penguins-in-arctic"
+  ],
+  "note": "The Galapagos penguin lives at the equator; none live in the Arctic, which is what the row says.",
+  "sa": "body",
+  "sb": "body",
+  "checked": true
+ },
+ {
+  "a": "Pigeon",
+  "b": "Dove",
+  "qa": "pigeon",
+  "qb": "white dove",
+  "trait_a": "a grey bird with a shiny neck",
+  "trait_b": "a slim white bird",
+  "belief": "You think a dove and a pigeon are different birds.",
+  "truth": "Scientists put them in the very same bird family.",
+  "proof": "Small ones are called doves, big ones pigeons.",
+  "sources": [
+   "https://www.rspb.org.uk/birds-and-wildlife/identifying-birds/pigeons-and-doves-an-id-guide",
+   "https://www.scientificamerican.com/blog/tetrapod-zoology/pigeons-and-doves-101/",
+   "https://www.mentalfloss.com/article/554182/what-is-difference-between-pigeons-and-doves"
+  ],
+  "note": "The split in common names is informal and size is only a rough guide.",
+  "sa": "body",
+  "sb": "body",
+  "checked": true
+ },
+ {
+  "a": "Hen",
+  "b": "Rooster",
+  "qa": "hen",
+  "qb": "rooster",
+  "trait_a": "a brown hen with a small red comb",
+  "trait_b": "a rooster with a big red comb and long tail feathers",
+  "belief": "You think a hen needs a rooster to lay eggs.",
+  "truth": "Hens lay eggs with or without a rooster.",
+  "proof": "A rooster only matters if the eggs must hatch.",
+  "sources": [
+   "https://www.tractorsupply.com/tsc/cms/life-out-here/the-coop/chick-care/do-hens-need-roosters",
+   "https://australianeggs.org.au/questions/how-does-a-rooster-fertilize-an-egg",
+   "https://australianeggs.org.au/questions/how-do-chickens-lay-eggs"
+  ],
+  "sa": "body",
+  "sb": "body",
+  "checked": true
+ },
+ {
+  "a": "Octopus",
+  "b": "Squid",
+  "qa": "octopus",
+  "qb": "squid",
+  "trait_a": "eight arms with suckers and a round head",
+  "trait_b": "a long torpedo-shaped body with two long tentacles",
+  "belief": "You think an octopus has eight tentacles.",
+  "truth": "It has eight arms and no tentacles.",
+  "proof": "A squid has eight arms and two tentacles.",
+  "sources": [
+   "https://www.sciencefocus.com/nature/octopus-tentactles",
+   "https://www.discoverwildlife.com/animal-facts/marine-animals/squid-vs-octopus",
+   "https://www.livescience.com/difference-arms-tentacles"
+  ],
+  "note": "There are a few exceptions; some squid lose their tentacles after the larval stage.",
+  "sa": "body",
+  "sb": "body",
+  "checked": true
+ },
+ {
+  "a": "Barnacle",
+  "b": "Crab",
+  "qa": "barnacles",
+  "qb": "crab",
+  "trait_a": "small grey cone-shaped shells stuck on a rock",
+  "trait_b": "a hard shell with two claws and ten legs",
+  "belief": "You think barnacles are a kind of mollusk.",
+  "truth": "They are crustaceans, kin to crabs and lobsters.",
+  "proof": "Scientists once thought they were kin to snails.",
+  "sources": [
+   "https://www.britannica.com/animal/cirripede",
+   "https://www.floridamuseum.ufl.edu/science/?p=3951",
+   "https://marinewaters.fish.wa.gov.au/resource/fun-fact-sheet-barnacles/"
+  ],
+  "sa": "body",
+  "sb": "body",
+  "checked": true
+ },
+ {
+  "a": "Chameleon",
+  "b": "Cuttlefish",
+  "qa": "chameleon",
+  "qb": "cuttlefish",
+  "trait_a": "a green lizard with a curled tail and turret eyes",
+  "trait_b": "a soft oval sea animal with fins and arms",
+  "belief": "You think chameleons change color to hide.",
+  "truth": "Mostly they use color to signal other chameleons.",
+  "proof": "Cuttlefish also use color to fool rivals.",
+  "sources": [
+   "https://www.nationalgeographic.com/animals/article/chameleon-camouflage-color-change-myth-news",
+   "https://www.scientificamerican.com/article/chameleons-talk-tough-by-changing-colors/",
+   "https://pmc.ncbi.nlm.nih.gov/articles/PMC2214816"
+  ],
+  "note": "Chameleons do blend in; research found their dramatic color change evolved mainly for social signaling. The cuttlefish line paraphrases the Scientific American comparison.",
+  "sa": "body",
+  "sb": "body",
+  "checked": true
+ },
+ {
+  "a": "Ladybug",
+  "b": "Stink bug",
+  "qa": "ladybug",
+  "qb": "stink bug",
+  "trait_a": "a round red shell with black spots",
+  "trait_b": "a shield-shaped brown insect",
+  "belief": "You think a ladybug is a true bug.",
+  "truth": "No. It is a beetle, from a different insect group.",
+  "proof": "Stink bugs are true bugs, with piercing beaks.",
+  "sources": [
+   "https://www.nps.gov/articles/000/ladybug.htm",
+   "https://www.mdc.mo.gov/discover-nature/field-guide/lady-beetles-ladybird-beetles-ladybugs",
+   "https://www.csiro.au/en/news/all/articles/2022/june/facts-about-bugs"
+  ],
+  "sa": "body",
+  "sb": "body",
+  "checked": true
+ },
+ {
+  "a": "Ostrich",
+  "b": "Emu",
+  "qa": "ostrich",
+  "qb": "emu",
+  "trait_a": "a very tall bird with a long bare neck and long legs",
+  "trait_b": "a tall brown shaggy-feathered bird with a long neck",
+  "belief": "You think ostriches bury their heads in the sand.",
+  "truth": "They do not. They would not be able to breathe.",
+  "proof": "Turning eggs in a nest hole makes it look that way.",
+  "sources": [
+   "https://kids.nationalgeographic.com/nature/article/animal-myths-busted",
+   "https://www.discoverwildlife.com/animal-facts/birds/do-ostriches-really-bury-their-heads-in-the-sand",
+   "https://livescience.com/animals/birds/do-ostriches-really-bury-their-heads-in-the-sand"
+  ],
+  "note": "The legend goes back to Pliny the Elder; the nest-hole explanation is the most common one.",
+  "sa": "body",
+  "sb": "body",
+  "checked": true
+ },
+ {
+  "a": "Bull",
+  "b": "Cow",
+  "qa": "bull",
+  "qb": "cow",
+  "trait_a": "a large muscular bull with horns",
+  "trait_b": "a cow with a smooth brown or black coat",
+  "belief": "You think bulls charge at the color red.",
+  "truth": "Bulls react to a moving cape, not to the color.",
+  "proof": "In a test, a still red flag was ignored.",
+  "sources": [
+   "https://www.livescience.com/33700-bulls-charge-red.html",
+   "https://wtamu.edu/~cbaird/sq/2012/12/12/what-is-it-about-red-that-makes-bulls-so-angry/",
+   "https://scienceblog.com/m-bulls-arent-enraged-by-red-theyre-red-green-colour-blind-and-its-the-movement-of-the-cape-that-triggers-the-charge/"
+  ],
+  "note": "The test is the MythBusters flag test reported by Live Science; sources agree bulls are red-green colorblind to some degree and fighting bulls are bred to be aggressive.",
+  "sa": "body",
+  "sb": "body",
+  "checked": true
+ },
+ {
+  "a": "Goldfish",
+  "b": "Koi",
+  "qa": "goldfish",
+  "qb": "koi fish",
+  "trait_a": "a small orange fish with flowing fins",
+  "trait_b": "a large patterned orange and white fish",
+  "belief": "You think a goldfish forgets in three seconds.",
+  "truth": "Studies show goldfish remember for months.",
+  "proof": "They learn feeding times and find their way through mazes.",
+  "sources": [
+   "https://livescience.com/goldfish-memory.html",
+   "https://www.discovermagazine.com/planet-earth/goldfish-may-have-longer-memories-than-just-three-seconds",
+   "https://www.earth.com/animals/goldfish-memory-much-better-than-previously-believed/"
+  ],
+  "note": "The exact limit of goldfish memory is not settled; multi-month retention is supported by several studies.",
+  "sa": "body",
+  "sb": "body",
+  "checked": true
+ },
+ {
+  "a": "Shark",
+  "b": "Stingray",
+  "qa": "shark",
+  "qb": "stingray",
+  "trait_a": "a grey streamlined body with a dorsal fin",
+  "trait_b": "a flat diamond-shaped body with a long tail",
+  "belief": "You think sharks have bones.",
+  "truth": "A shark's skeleton is made of cartilage.",
+  "proof": "Rays and skates are cartilage fish too.",
+  "sources": [
+   "https://www.nps.gov/subjects/fishing/jawed-fish.htm",
+   "https://ucmp.berkeley.edu/vertebrates/basalfish/chondrintro.html",
+   "https://britannica.com/animal/chondrichthian/Form-and-function"
+  ],
+  "note": "Teeth and sometimes vertebrae are calcified, but a shark has no true bone skeleton.",
+  "sa": "body",
+  "sb": "body",
+  "checked": true
+ },
+ {
+  "a": "Honeybee",
+  "b": "Bumblebee",
+  "qa": "honey bee",
+  "qb": "bumblebee",
+  "trait_a": "a slim golden brown bee with stripes",
+  "trait_b": "a large round fuzzy black and yellow bee",
+  "belief": "You think every bee can sting only once.",
+  "truth": "Only honeybees lose their stinger when they sting a person.",
+  "proof": "Bumblebees can sting again and again.",
+  "sources": [
+   "https://ucanr.edu/blog/bug-squad/article/why-do-honey-bees-die-when-they-sting",
+   "https://britannica.com/science/Do-Bees-Die-After-Stinging",
+   "https://www.pbs.org/newshour/science/honeybee-sting-kill-bee"
+  ],
+  "note": "A honeybee stinging another insect can usually pull the stinger out; wasps and hornets also sting repeatedly.",
+  "sa": "body",
+  "sb": "body",
+  "checked": true
+ },
+ {
+  "a": "Red panda",
+  "b": "Giant panda",
+  "qa": "red panda",
+  "qb": "giant panda",
+  "trait_a": "reddish-brown fur with a ringed bushy tail",
+  "trait_b": "a black and white bear",
+  "belief": "You think the red panda is a small giant panda.",
+  "truth": "They are not close kin. The red panda has its own family.",
+  "proof": "The giant panda is a bear.",
+  "sources": [
+   "https://www.nationalgeographic.com/animals/article/red-panda-bear-or-not",
+   "https://www.nationalzoo.si.edu/animals/red-panda",
+   "https://www.pbs.org/wnet/nature/blog/red-panda-fact-sheet"
+  ],
+  "note": "The red panda's closest relatives are still debated, so the row only claims it is in its own family.",
+  "sa": "body",
+  "sb": "body",
+  "checked": true
+ },
+ {
+  "a": "Hedgehog",
+  "b": "Porcupine",
+  "qa": "hedgehog",
+  "qb": "porcupine",
+  "trait_a": "a small round animal covered in short spines",
+  "trait_b": "a large rodent covered in long quills",
+  "belief": "You think a hedgehog is a small porcupine.",
+  "truth": "They are not related. Porcupines are rodents.",
+  "proof": "Their spines evolved separately.",
+  "sources": [
+   "https://www.discoverwildlife.com/animal-facts/mammals/porcupine-vs-hedgehog",
+   "https://animals.howstuffworks.com/mammals/hedgehog-vs-porcupine.htm",
+   "https://mentalfloss.com/article/27862/rodent-or-not-rodent"
+  ],
+  "note": "The old label insectivore is out of date, so the row does not use it.",
+  "sa": "body",
+  "sb": "body",
+  "checked": true
+ },
+ {
+  "a": "Dolphin",
+  "b": "Shark",
+  "qa": "dolphin",
+  "qb": "shark",
+  "trait_a": "a smooth grey body with a curved beak-like snout",
+  "trait_b": "a grey streamlined body with a dorsal fin",
+  "belief": "You think dolphins are fish.",
+  "truth": "They are mammals. They breathe air and nurse calves.",
+  "proof": "Sharks are fish, and they breathe with gills.",
+  "sources": [
+   "https://oceanservice.noaa.gov/facts/dolphin.html",
+   "https://kids.britannica.com/students/article/dolphin/274033",
+   "https://www.discoverwildlife.com/animal-facts/marine-animals/dolphin-facts"
+  ],
+  "sa": "body",
+  "sb": "body",
+  "checked": true
+ },
+ {
+  "a": "Turtle",
+  "b": "Tortoise",
+  "qa": "turtle",
+  "qb": "tortoise",
+  "trait_a": "a sea or pond turtle with a smooth shell",
+  "trait_b": "a land tortoise with a high domed shell",
+  "belief": "You think a turtle can climb out of its shell.",
+  "truth": "Its shell is part of its skeleton, fused to the spine and ribs.",
+  "proof": "Take the shell off and the ribs come with it.",
+  "sources": [
+   "https://www.nationalgeographic.com/science/article/how-the-turtle-got-its-shell-through-skeletal-shifts-and-muscular-origami",
+   "https://ucmp.berkeley.edu/anapsids/testudines/testudinesmm.html",
+   "https://berkeley.pressbooks.pub/morphology/chapter/vertebral-column-and-turtle-shells/"
+  ],
+  "sa": "body",
+  "sb": "body",
+  "checked": true
+ },
+ {
+  "a": "Cow",
+  "b": "Deer",
+  "qa": "cow",
+  "qb": "deer",
+  "trait_a": "a cow with a smooth coat and a broad face",
+  "trait_b": "a slim deer with a brown coat",
+  "belief": "You think a cow has four stomachs.",
+  "truth": "It has one stomach with four sections.",
+  "proof": "Deer, sheep and goats are built the same way.",
+  "sources": [
+   "https://ansci.wsu.edu/2022/08/02/myth-cattle-have-four-stomachs/",
+   "https://extension.umn.edu/agriculture/animals-and-livestock/dairy/the-ruminant-digestive-system",
+   "https://extension.sdstate.edu/ruminants-digestive-powerhouse"
+  ],
+  "sa": "body",
+  "sb": "body",
+  "checked": true
+ },
+ {
+  "a": "Pig",
+  "b": "Wild boar",
+  "qa": "pig",
+  "qb": "wild boar",
+  "trait_a": "a pink or brown farm pig with a snout",
+  "trait_b": "a dark bristly wild boar",
+  "belief": "You think pigs roll in mud because they are dirty.",
+  "truth": "Pigs sweat very little, so mud cools them down.",
+  "proof": "Mud also shields them from sunburn and insects.",
+  "sources": [
+   "https://www.livescience.com/13953-pigs-evolved-mud-wallowing.html",
+   "https://www.livescience.com/32118-do-pigs-sweat.html",
+   "https://kb.rspca.org.au/knowledge-base/why-is-wallowing-important-for-pig-welfare"
+  ],
+  "note": "Pigs have a few sweat glands but they work poorly, so the row says 'very little', not 'none'.",
+  "sa": "body",
+  "sb": "body",
+  "checked": true
+ },
+ {
+  "a": "Flamingo",
+  "b": "Pelican",
+  "qa": "flamingo",
+  "qb": "pelican",
+  "trait_a": "a tall pink bird with a bent bill",
+  "trait_b": "a large bird with a huge throat pouch under its bill",
+  "belief": "You think flamingos are born pink.",
+  "truth": "They hatch gray. Their food turns them pink.",
+  "proof": "Algae and tiny shrimp color their feathers.",
+  "sources": [
+   "https://www.britannica.com/story/why-are-flamingos-pink",
+   "https://www.livescience.com/32968-why-are-flamingos-pink.html",
+   "https://www.discoverwildlife.com/animal-facts/birds/why-are-flamingos-pink"
+  ],
+  "note": "Pigments come from algae, plankton and small crustaceans; a flamingo with poor food fades pale.",
+  "sa": "body",
+  "sb": "body",
+  "checked": true
+ },
+ {
+  "a": "Owl",
+  "b": "Eagle",
+  "qa": "owl",
+  "qb": "eagle",
+  "trait_a": "a round face with big forward-facing eyes",
+  "trait_b": "a large brown bird of prey with a hooked beak",
+  "belief": "You think an owl can spin its head all the way around.",
+  "truth": "It turns about 270 degrees, not a full circle.",
+  "proof": "Most owls have 14 neck bones. People have seven.",
+  "sources": [
+   "https://www.nationalgeographic.com/animals/article/how-owls-twist-heads-almost-360-degrees",
+   "https://www.npr.org/sections/health-shots/2013/01/31/170758750/how-owls-spin-their-heads-without-tearing-arteries",
+   "https://www.sciencedaily.com/releases/2013/01/130131144102.htm"
+  ],
+  "note": "270 degrees is the commonly reported figure; the neck-bone count of 14 holds for most owls.",
+  "sa": "body",
+  "sb": "body",
+  "checked": true
+ },
+ {
+  "a": "Giraffe",
+  "b": "Okapi",
+  "qa": "giraffe",
+  "qb": "okapi",
+  "trait_a": "a very long neck and a spotted coat",
+  "trait_b": "a dark brown body with striped legs and a short neck",
+  "belief": "You think giraffes have extra neck bones.",
+  "truth": "A giraffe has seven neck bones, just like people.",
+  "proof": "Each one is stretched very long.",
+  "sources": [
+   "https://pmc.ncbi.nlm.nih.gov/articles/PMC4547811",
+   "https://www.pbs.org/newshour/science/first-giraffe-genome-reveals-the-oddity-behind-an-african-icon",
+   "https://www.nature.com/articles/ncomms11519"
+  ],
+  "note": "An older proposal of eight neck bones was contested; the evidence supports seven.",
+  "sa": "body",
+  "sb": "body",
+  "checked": true
+ },
+ {
+  "a": "Snake",
+  "b": "Frog",
+  "qa": "snake",
+  "qb": "frog",
+  "trait_a": "a long scaly body with no legs",
+  "trait_b": "a green frog with smooth moist skin",
+  "belief": "You think snakes are slimy.",
+  "truth": "Snake skin is dry. Shiny scales just look wet.",
+  "proof": "Slimy skin belongs to amphibians, like frogs.",
+  "sources": [
+   "https://bio.davidson.edu/herpcons/Myths/General.html",
+   "https://www.reconnectwithnature.org/headlines/news/myth-buster-snakes-are-slimy",
+   "https://kids.britannica.com/students/article/snake/277103"
+  ],
+  "note": "Smoothness varies by species; some snakes have keeled, rougher scales.",
+  "sa": "body",
+  "sb": "body",
+  "checked": true
+ },
+ {
+  "a": "Queen bee",
+  "b": "Worker bee",
+  "qa": "queen bee",
+  "qb": "worker bee",
+  "trait_a": "a bee with a longer body and a painted dot on its back",
+  "trait_b": "a small honey bee",
+  "belief": "You think the queen bee rules the hive.",
+  "truth": "She mostly lays eggs. Workers make the big decisions.",
+  "proof": "Workers even decide which bee becomes queen.",
+  "sources": [
+   "https://www.pbs.org/newshour/science/forget-queen-bees-humans-work-together-without-leader",
+   "https://www.pbs.org/wgbh/nova/article/being-queen/",
+   "https://www.smithsonianmag.com/blogs/smithsonian-books/2026/07/23/in-the-house-of-the-bees-rival-queens-fight-to-the-death-but-see-how-a-beehive-operates-more-like-a-democracy/"
+  ],
+  "note": "The queen also influences the colony with pheromones, and researchers are still working out exactly how the workers decide.",
+  "sa": "body",
+  "sb": "body",
+  "checked": true
+ },
+ {
+  "a": "Mosquito",
+  "b": "Fly",
+  "qa": "mosquito",
+  "qb": "housefly",
+  "trait_a": "a slim insect with long legs and a thin piercing mouthpart",
+  "trait_b": "a stout grey housefly",
+  "belief": "You think every mosquito bites.",
+  "truth": "Only females bite. Males feed on nectar.",
+  "proof": "Females need the meal to make their eggs.",
+  "sources": [
+   "https://www.cdc.gov/mosquitoes/about/",
+   "https://kids.nationalgeographic.com/animals/invertebrates/facts/mosquito",
+   "https://www.sciencenews.org/article/male-mosquitoes-blood-disease"
+  ],
+  "note": "The CDC says a male's mouthparts cannot pierce skin; one Science News study found some males sip a meal when the air is dry.",
+  "sa": "body",
+  "sb": "body",
+  "checked": true
+ },
+ {
+  "a": "Narwhal",
+  "b": "Beluga",
+  "qa": "narwhal",
+  "qb": "beluga whale",
+  "trait_a": "a grey spotted whale with one long spiral tusk",
+  "trait_b": "a white whale with a rounded forehead",
+  "belief": "You think a narwhal's tusk is a horn.",
+  "truth": "It is a tooth that grows out through the lip.",
+  "proof": "It can reach about two meters long.",
+  "sources": [
+   "https://www.sciencenews.org/article/narwhal-has-strangest-tooth-sea",
+   "https://www.si.edu/stories/understanding-narwhals-smile",
+   "https://www.discoverwildlife.com/animal-facts/marine-animals/narwhal-tusk"
+  ],
+  "note": "Sources differ on whether it is a canine or an incisor; the row only says tooth.",
+  "sa": "body",
+  "sb": "body",
+  "checked": true
+ },
+ {
+  "a": "Dog",
+  "b": "Puppy",
+  "qa": "dog",
+  "qb": "puppy",
+  "trait_a": "an adult dog",
+  "trait_b": "a young puppy",
+  "belief": "You think one dog year equals seven human years.",
+  "truth": "That rule is a myth. Dogs age fast at first.",
+  "proof": "A medium dog is about 15 in human years at one.",
+  "sources": [
+   "https://www.britannica.com/animal/dog-years-explained",
+   "https://www.akc.org/expert-advice/lifestyle/how-to-calculate-dog-years-to-human-years/",
+   "https://www.discovermagazine.com/the-multiply-by-7-rule-for-dog-years-isn-t-accurate-but-there-are-other-ways-to-estimate-your-dog-s-age-49859"
+  ],
+  "note": "The 15-year figure is the AVMA guideline for medium dogs as reported by AKC and others; size changes the numbers.",
+  "sa": "body",
+  "sb": "body",
+  "checked": true
+ },
+ {
+  "a": "Robin",
+  "b": "Baby bird",
+  "qa": "robin bird",
+  "qb": "baby bird",
+  "trait_a": "a small bird with an orange-red breast",
+  "trait_b": "a young fluffy baby bird",
+  "belief": "You think touching a baby bird makes its parents leave it.",
+  "truth": "Most birds have a weak sense of smell.",
+  "proof": "Even so, most chicks on the ground need no rescue.",
+  "sources": [
+   "https://www.allaboutbirds.org/news/if-i-handle-a-baby-bird-will-the-parents-abandon-it/",
+   "https://www.scientificamerican.com/article/fact-or-fiction-birds-abandon-young-at-human-touch/",
+   "https://www.livescience.com/33620-baby-bird-touch-mother-abandon.html"
+  ],
+  "note": "Parents know chicks by sight and sound. The rare cases of leaving involve disturbed eggs, and experts still advise leaving most chicks alone.",
+  "sa": "body",
+  "sb": "body",
+  "checked": true
+ },
+ {
+  "a": "Hippo",
+  "b": "Elephant",
+  "qa": "hippo",
+  "qb": "elephant",
+  "trait_a": "a huge round grey-brown animal in water",
+  "trait_b": "a large grey animal with a trunk",
+  "belief": "You think hippos can swim.",
+  "truth": "Hippos cannot really swim. They walk along the bottom.",
+  "proof": "They push off the bottom to reach air.",
+  "sources": [
+   "https://www.nationalgeographic.com/animals/mammals/facts/hippopotamus",
+   "https://www.nationalgeographic.com/science/article/hippos-and-pezosiren-walking-under-the-water",
+   "https://animals.sandiegozoo.org/node/111"
+  ],
+  "note": "Sources disagree on whether hippos float; the row only says they cannot really swim.",
+  "sa": "body",
+  "sb": "body",
+  "checked": true
+ },
+ {
+  "a": "Porcupine",
+  "b": "Beaver",
+  "qa": "porcupine",
+  "qb": "beaver",
+  "trait_a": "a large rodent covered in long quills",
+  "trait_b": "a brown rodent with a flat tail and big front teeth",
+  "belief": "You think a porcupine can shoot its quills.",
+  "truth": "It cannot. Quills come loose when something touches them.",
+  "proof": "A swipe of its tail can leave quills in an attacker.",
+  "sources": [
+   "https://massaudubon.org/news/latest/the-truth-about-porcupine-projectiles",
+   "https://www.smithsonianmag.com/blogs/national-zoo-conservation-biology-institute/2026/10/06/11-fascinating-facts-about-north-american-porcupines/",
+   "https://wildlifepark.novascotia.ca/node/1144"
+  ],
+  "note": "Loose quills can fly off a lashing tail; they are not aimed or launched.",
+  "sa": "body",
+  "sb": "body",
+  "checked": true
+ },
+ {
+  "a": "Bat",
+  "b": "Flying fox",
+  "qa": "bat",
+  "qb": "flying fox",
+  "trait_a": "a small bat with folded wing skin",
+  "trait_b": "a large fruit bat with a fox-like face",
+  "belief": "You think bats are blind.",
+  "truth": "Bats can see, even in very dim light.",
+  "proof": "Fruit bats rely on sight and smell, not echolocation.",
+  "sources": [
+   "https://www.usgs.gov/faqs/are-bats-blind",
+   "https://www.britannica.com/story/are-bats-really-blind",
+   "https://www.discovermagazine.com/actually-bats-see-just-fine-neil-7414"
+  ],
+  "note": "Small bats echolocate; their color vision is debated, so the row only says bats can see.",
+  "sa": "body",
+  "sb": "body",
+  "checked": true
+ },
+ {
+  "a": "Sloth",
+  "b": "Monkey",
+  "qa": "sloth",
+  "qb": "monkey",
+  "trait_a": "a shaggy animal hanging from a branch",
+  "trait_b": "a small agile monkey in a tree",
+  "belief": "You think sloths are slow because they are lazy.",
+  "truth": "They eat low-calorie leaves, so slow saves energy.",
+  "proof": "Some wild three-toed sloths use only 110 calories a day.",
+  "sources": [
+   "https://www.worldwildlife.org/resources/facts/why-are-sloths-slow-and-6-other-sloth-facts/",
+   "https://news.cals.wisc.edu/?p=20247",
+   "https://www.sciencenews.org/blog/wild-things/three-toed-sloths-are-even-more-slothful-two-toed-sloths"
+  ],
+  "note": "A University of Wisconsin study measured wild three-toed sloths at as little as 110 calories a day; the energy-saving explanation is how the sources describe the slowness.",
+  "sa": "body",
+  "sb": "body",
+  "checked": true
+ },
+ {
+  "a": "Kangaroo",
+  "b": "Wallaby",
+  "qa": "kangaroo",
+  "qb": "wallaby",
+  "trait_a": "powerful hind legs and a long tail",
+  "trait_b": "a small kangaroo-like animal",
+  "belief": "You think a newborn kangaroo is born big.",
+  "truth": "It is born the size of a jellybean and crawls to the pouch.",
+  "proof": "It climbs there alone, with no help from its mother.",
+  "sources": [
+   "https://askabiologist.asu.edu/kangaroo-joey",
+   "https://livescience.com/whats-it-like-inside-a-kangaroo-pouch",
+   "https://www.nationalzoo.si.edu/node/17301"
+  ],
+  "note": "Jellybean is an analogy; newborn size varies by species (a red kangaroo newborn is about 750 milligrams).",
+  "sa": "body",
+  "sb": "body",
+  "checked": true
+ },
+ {
+  "a": "Whale shark",
+  "b": "Blue whale",
+  "qa": "whale shark",
+  "qb": "blue whale",
+  "trait_a": "a huge spotted shark swimming in open water",
+  "trait_b": "a giant blue-grey whale",
+  "belief": "You think the whale shark is a whale.",
+  "truth": "It is a fish, the largest fish in the world.",
+  "proof": "A blue whale is bigger, and it is a mammal.",
+  "sources": [
+   "https://oceanservice.noaa.gov/facts/bigfish.html",
+   "https://www.britannica.com/animal/whale-shark",
+   "https://www.whoi.edu/ocean-learning-hub/ocean-facts/whale-shark"
+  ],
+  "sa": "body",
+  "sb": "body",
+  "checked": true
+ },
+ {
+  "a": "Orca",
+  "b": "Dolphin",
+  "qa": "orca",
+  "qb": "dolphin",
+  "trait_a": "a black and white whale-like animal with a tall fin",
+  "trait_b": "a smooth grey dolphin",
+  "belief": "You think the orca is a whale.",
+  "truth": "It is the largest member of the dolphin family.",
+  "proof": "Orcas are far smaller than the biggest whales.",
+  "sources": [
+   "https://www.pbs.org/wnet/nature/blog/killer-whale-fact-sheet",
+   "https://www.britannica.com/animal/killer-whale",
+   "https://oceanconservancy.org/blog/2019/03/13/orca-not-whale/"
+  ],
+  "sa": "body",
+  "sb": "body",
+  "checked": true
+ },
+ {
+  "a": "Rabbit",
+  "b": "Hare",
+  "qa": "rabbit",
+  "qb": "hare",
+  "trait_a": "a small rabbit with long ears",
+  "trait_b": "a long-legged hare with tall black-tipped ears",
+  "belief": "You think rabbits live on carrots.",
+  "truth": "Grass and hay are most of a rabbit's diet.",
+  "proof": "Carrots are sugary treats, not a main meal.",
+  "sources": [
+   "https://www.rspca.org.uk/adviceandwelfare/pets/rabbits/diet",
+   "https://pdsa.org.uk/pet-help-and-advice/looking-after-your-pet/rabbits/your-rabbits-diet",
+   "https://www.vets-now.com/pet-care-advice/rabbits-carrots/"
+  ],
+  "note": "The row follows pet-rabbit welfare guidance; wild rabbits mostly eat grasses and plants.",
+  "sa": "body",
+  "sb": "body",
+  "checked": true
+ },
+ {
+  "a": "Mouse",
+  "b": "Rat",
+  "qa": "mouse",
+  "qb": "rat",
+  "trait_a": "a small mouse with big round ears",
+  "trait_b": "a larger rat with a long scaly tail",
+  "belief": "You think mice love cheese.",
+  "truth": "Mice prefer sweet foods, seeds and grains.",
+  "proof": "They will eat cheese, but it is not their favorite.",
+  "sources": [
+   "https://www.popsci.com/whats-mouses-favorite-food/",
+   "https://animals.howstuffworks.com/animal-facts/do-mice-really-love-cheese.htm",
+   "https://www.sciencetimes.com/articles/42536/20230222/debunking-the-myth-do-mice-really-love-cheese.htm"
+  ],
+  "note": "The sources are popular-science articles; no single primary study settles it, and the origin stories are guesses.",
+  "sa": "body",
+  "sb": "body",
+  "checked": true
+ },
+ {
+  "a": "Pet cat",
+  "b": "Owl",
+  "qa": "cat",
+  "qb": "owl",
+  "trait_a": "a house cat with big eyes",
+  "trait_b": "a round-faced owl with big eyes",
+  "belief": "You think cats are nocturnal.",
+  "truth": "They are most active at dawn and dusk.",
+  "proof": "Their prey, birds and mice, is busiest then.",
+  "sources": [
+   "https://www.petmd.com/cat/general-health/are-cats-nocturnal",
+   "https://www.hillspet.com/cat-care/behavior-appearance/are-cats-nocturnal",
+   "https://www.purina.co.uk/articles/cats/behaviour/common-questions/are-cats-nocturnal"
+  ],
+  "note": "Some cats stay active late at night, and some wild cats such as tigers are nocturnal.",
+  "sa": "body",
+  "sb": "body",
+  "checked": true
+ },
+ {
+  "a": "Hummingbird",
+  "b": "Spider",
+  "qa": "hummingbird",
+  "qb": "spider",
+  "trait_a": "a tiny bird with a long thin bill at a flower",
+  "trait_b": "a spider on a web",
+  "belief": "You think hummingbirds live on nectar alone.",
+  "truth": "They also eat insects and spiders for protein.",
+  "proof": "Spiders are a favorite meal for many hummingbirds.",
+  "sources": [
+   "https://www.k-state.edu/news/kansasbugs/articles/2021/10/do-hummingbirds-feed-on-insects.html",
+   "https://www.audubon.org/rockies/news/what-do-hummingbirds-really-eat-colorado-utah-and-wyoming",
+   "https://www.allaboutbirds.org/news/?p=13487"
+  ],
+  "note": "Nectar supplies sugar for energy; the share of insects in the diet varies, so the row gives no percentage.",
+  "sa": "body",
+  "sb": "body",
+  "checked": true
+ },
+ {
+  "a": "Python",
+  "b": "Lizard",
+  "qa": "python snake",
+  "qb": "lizard",
+  "trait_a": "a thick patterned snake",
+  "trait_b": "a four-legged scaly lizard",
+  "belief": "You think snakes dislocate their jaws to swallow food.",
+  "truth": "They do not. Stretchy ligaments let the jaw halves spread.",
+  "proof": "The two lower jaw halves are not fused together.",
+  "sources": [
+   "https://daily.jstor.org/how-snakes-swallow/",
+   "https://www.scientificamerican.com/article/heres-how-a-python-jaw-can-fit-a-whole-deer1/",
+   "https://www.sciencealert.com/?p=76974"
+  ],
+  "note": "Stretchy skin between the lower jaws also adds a large share of a python's gape.",
+  "sa": "body",
+  "sb": "body",
+  "checked": true
+ },
+ {
+  "a": "Crow",
+  "b": "Pigeon",
+  "qa": "crow",
+  "qb": "pigeon",
+  "trait_a": "a glossy black bird with a strong beak",
+  "trait_b": "a grey pigeon with a shiny neck",
+  "belief": "You think birds are too simple to be clever.",
+  "truth": "Crows use tools and remember human faces.",
+  "proof": "Some crows bend wire into hooks to reach food.",
+  "sources": [
+   "https://www.discovermagazine.com/planet-earth/crows-are-smart-just-like-humans-they-hold-grudges-and-use-tools",
+   "https://www.pbs.org/wgbh/nova/video/can-birds-recognize-faces/",
+   "https://nwf.org/Magazines/National-Wildlife/2020/June-July/Conservation/Crow-Smarts"
+  ],
+  "note": "The hook-bending crows are New Caledonian crows; the popular story of crows using cars to crack nuts is weaker than it sounds.",
+  "sa": "body",
+  "sb": "body",
+  "checked": true
+ },
+ {
+  "a": "Harvestman",
+  "b": "Spider",
+  "qa": "daddy long legs",
+  "qb": "spider",
+  "trait_a": "a tiny round body on extremely long thin legs",
+  "trait_b": "eight legs and two body sections",
+  "belief": "You think daddy longlegs are venomous spiders.",
+  "truth": "Harvestmen are not spiders. They have no venom glands.",
+  "proof": "Their body has one section. A spider's has two.",
+  "sources": [
+   "https://www.nationalgeographic.com/animals/article/daddy-long-legs-opiliones-arachnids",
+   "https://entomology.ucr.edu/news/2022/01/14/are-daddy-longlegs-really-most-venomous-spiders-world",
+   "https://www.burkemuseum.org/static/spidermyth/myths/daddylonglegs.html"
+  ],
+  "note": "The name daddy longlegs is also used for cellar spiders, which are true spiders; the row is about harvestmen.",
+  "sa": "body",
+  "sb": "body",
+  "checked": true
+ },
+ {
+  "a": "Firefly",
+  "b": "Beetle",
+  "qa": "firefly",
+  "qb": "beetle",
+  "trait_a": "a small dark insect with a glowing tail end",
+  "trait_b": "a beetle with hard shell-like wing covers",
+  "belief": "You think fireflies are flies.",
+  "truth": "They are beetles, not flies.",
+  "proof": "Their glow is a chemical reaction in the abdomen.",
+  "sources": [
+   "https://kids.nationalgeographic.com/animals/invertebrates/facts/firefly",
+   "https://britannica.com/EBchecked/topic/207935/firefly",
+   "https://uwm.edu/field-station/?p=5762"
+  ],
+  "sa": "body",
+  "sb": "body",
+  "checked": true
+ },
+ {
+  "a": "Dragonfly",
+  "b": "Wasp",
+  "qa": "dragonfly",
+  "qb": "wasp",
+  "trait_a": "a slim insect with four long clear wings and big eyes",
+  "trait_b": "a slim yellow and black wasp",
+  "belief": "You think dragonflies can sting.",
+  "truth": "They have no stinger and are harmless to people.",
+  "proof": "That long tail on females is an egg-laying tube.",
+  "sources": [
+   "https://mdc.mo.gov/discover-nature/field-guide/dragonflies",
+   "https://www.museum.state.il.us/ismdepts/zoology/odonata/pdfs/Dragonfly_Friend_Foe.pdf",
+   "https://www.discoverwildlife.com/animal-facts/insects-invertebrates/do-dragonflies-bite-humans"
+  ],
+  "note": "A dragonfly held in the hand can pinch with its jaws, but it cannot sting.",
+  "sa": "body",
+  "sb": "body",
+  "checked": true
+ },
+ {
+  "a": "Millipede",
+  "b": "Centipede",
+  "qa": "millipede",
+  "qb": "centipede",
+  "trait_a": "a long round body with many short legs",
+  "trait_b": "a flatter body with long legs and a pair of fangs",
+  "belief": "You think a millipede has a thousand legs.",
+  "truth": "None had that many until 2021. The record is 1,306.",
+  "proof": "The record holder lives deep underground in Australia.",
+  "sources": [
+   "https://www.nhm.ac.uk/discover/news/2021/december/first-millipede-with-more-than-1000-legs-discovered-Australia.html",
+   "https://www.npr.org/2021/12/17/1065101622/millipede-1300-legs-australia",
+   "https://www.nationalgeographic.com/animals/article/first-true-millipede-discovered-with-thousand-legs"
+  ],
+  "note": "The record is a female Eumillipes persephone with 1,306 legs; the previous record was 750.",
+  "sa": "body",
+  "sb": "body",
+  "checked": true
+ },
+ {
+  "a": "Moth",
+  "b": "Butterfly",
+  "qa": "moth",
+  "qb": "butterfly",
+  "trait_a": "a plain furry-bodied moth with feathery antennae",
+  "trait_b": "a butterfly with colorful wings held upright",
+  "belief": "You think adult moths eat your clothes.",
+  "truth": "Only their larvae do. Adults do not eat at all.",
+  "proof": "The larvae digest keratin, a protein in wool and fur.",
+  "sources": [
+   "https://ask.ifas.ufl.edu/publication/IG090",
+   "https://www.mentalfloss.com/animals/insects/why-do-moths-eat-clothes",
+   "https://dph.illinois.gov/topics-services/environmental-health-protection/structural-pest-control/clothes-moths-carpet-beetles"
+  ],
+  "note": "Carpet beetles can cause similar damage, so some holes blamed on moths are theirs.",
+  "sa": "body",
+  "sb": "body",
+  "checked": true
+ },
+ {
+  "a": "Gorilla",
+  "b": "Monkey",
+  "qa": "gorilla",
+  "qb": "monkey",
+  "trait_a": "a huge dark ape with no tail",
+  "trait_b": "a small monkey with a long tail",
+  "belief": "You think a gorilla is a monkey.",
+  "truth": "It is an ape. Apes have no tails.",
+  "proof": "Most monkeys have tails.",
+  "sources": [
+   "https://www.britannica.com/animal/ape",
+   "https://britannica.com/story/whats-the-difference-between-monkeys-and-apes",
+   "https://livescience.com/51017-ape-facts.html"
+  ],
+  "note": "A few monkeys, such as the Barbary macaque, have no tail; the row says most. Apes keep a tailbone.",
+  "sa": "body",
+  "sb": "body",
+  "checked": true
+ },
+ {
+  "a": "Wolf",
+  "b": "Wolf pups",
+  "qa": "gray wolf",
+  "qb": "wolf pups",
+  "trait_a": "a grey wolf with a thick coat and long snout",
+  "trait_b": "young wolf pups together",
+  "belief": "You think every wolf pack has an alpha leader.",
+  "truth": "A pack is a family, led by the parents.",
+  "proof": "Young wolves grow up and leave to start packs.",
+  "sources": [
+   "https://www.scientificamerican.com/article/is-the-alpha-wolf-idea-a-myth/",
+   "https://pubs.usgs.gov/publication/1001725"
+  ],
+  "note": "The alpha idea came from studies of captive wolves; David Mech's 1999 paper describes a wild pack as a family.",
+  "sa": "body",
+  "sb": "body",
+  "checked": true
+ },
+ {
+  "a": "Goat",
+  "b": "Sheep",
+  "qa": "goat",
+  "qb": "sheep",
+  "trait_a": "a goat with a beard and horns",
+  "trait_b": "a woolly sheep",
+  "belief": "You think goats eat tin cans.",
+  "truth": "They do not. They only nibble the paper label.",
+  "proof": "Goats are browsers that pick leaves and twigs.",
+  "sources": [
+   "https://modernfarmer.com/2013/09/goats-eat-tin-cans/",
+   "https://www.hobbyfarms.com/3-common-goat-myths-3/",
+   "https://www.letstalkfarmanimals.ca/2012/05/16/do-goats-really-eat-tin-cans/"
+  ],
+  "note": "Sources disagree on how picky goats are; the row only says they do not eat cans.",
+  "sa": "body",
+  "sb": "body",
+  "checked": true
+ },
+ {
+  "a": "Pelican",
+  "b": "Stork",
+  "qa": "pelican",
+  "qb": "stork",
+  "trait_a": "a large bird with a huge throat pouch under its bill",
+  "trait_b": "a tall white bird with a long red bill",
+  "belief": "You think a pelican stores fish in its pouch.",
+  "truth": "The pouch is a net. A pelican drains it and swallows.",
+  "proof": "A pouch can scoop up several gallons of water.",
+  "sources": [
+   "https://www.nationalgeographic.com/animals/birds/facts/pelicans",
+   "https://www.britannica.com/animal/pelican",
+   "https://www.marylandzoo.org/animal/great-white-pelican/"
+  ],
+  "note": "Capacity estimates range from about 2.6 to 5 gallons, so the row says several.",
+  "sa": "body",
+  "sb": "body",
+  "checked": true
+ },
+ {
+  "a": "Cicada",
+  "b": "Locust",
+  "qa": "cicada",
+  "qb": "locust",
+  "trait_a": "a chunky insect with big red eyes and clear wings",
+  "trait_b": "a large grasshopper with long hind legs",
+  "belief": "You think a cicada is a locust.",
+  "truth": "No. Locusts are grasshoppers. Cicadas are a different insect.",
+  "proof": "Early settlers called cicadas locusts in the 1600s.",
+  "sources": [
+   "https://blogs.ifas.ufl.edu/nassauco/2017/06/26/q-sister-says-cicadas-locusts",
+   "https://www.reconnectwithnature.org/headlines/news/whats-the-difference-cicada-vs-locust",
+   "https://www.cicadamania.com/cicadas/when-is-a-locust-not-a-locust/"
+  ],
+  "sa": "body",
+  "sb": "body",
+  "checked": true
+ },
+ {
+  "a": "Beaver",
+  "b": "Muskrat",
+  "qa": "beaver",
+  "qb": "muskrat",
+  "trait_a": "a brown rodent with a flat paddle tail",
+  "trait_b": "a small brown water rodent",
+  "belief": "You think beavers eat wood.",
+  "truth": "They eat bark, leaves and plants, not the wood.",
+  "proof": "The wood they cut goes into dams and lodges.",
+  "sources": [
+   "https://www.nps.gov/kaww/learn/nature/beavers.htm",
+   "https://www.maine.gov/IFW/fish-wildlife/wildlife/species-information/mammals/beaver.html",
+   "https://cpw.state.co.us/species/beaver"
+  ],
+  "note": "They favor the soft layer just under the bark.",
+  "sa": "body",
+  "sb": "body",
+  "checked": true
+ },
+ {
+  "a": "Lizard",
+  "b": "Gecko",
+  "qa": "lizard",
+  "qb": "gecko",
+  "trait_a": "a scaly four-legged lizard with a long tail",
+  "trait_b": "a small gecko with wide toe pads",
+  "belief": "You think a lizard's new tail is just like the old one.",
+  "truth": "The new tail is built on cartilage, not bone.",
+  "proof": "It is a replacement that restores some function.",
+  "sources": [
+   "https://news.asu.edu/20121008_lizard_research",
+   "https://www.nih.gov/news-events/nih-research-matters/lizard-tails-give-clues-cartilage-formation",
+   "https://pmc.ncbi.nlm.nih.gov/articles/PMC5484412"
+  ],
+  "note": "The research is on green anoles; the new tail has one cartilage tube instead of vertebrae.",
+  "sa": "body",
+  "sb": "body",
+  "checked": true
+ },
+ {
+  "a": "Sponge",
+  "b": "Coral",
+  "qa": "sea sponge",
+  "qb": "coral reef",
+  "trait_a": "a porous tube-shaped or rounded sea sponge on a reef",
+  "trait_b": "a branching or rounded reef growth with small polyps",
+  "belief": "You think a sea sponge is a plant.",
+  "truth": "It is an animal, with no brain or organs.",
+  "proof": "Plants have cell walls. Sponges do not.",
+  "sources": [
+   "https://www.nationalgeographic.com/science/article/simple-sponges-provide-clues-to-origin-of-nervous-system",
+   "https://openstax.org/books/concepts-biology/pages/15-2-sponges-and-cnidarians",
+   "https://open.lib.umn.edu/introbio/chapter/animalssponges/"
+  ],
+  "sa": "body",
+  "sb": "body",
+  "checked": true
+ },
+ {
+  "a": "Zebra",
+  "b": "Horse",
+  "qa": "zebra",
+  "qb": "horse",
+  "trait_a": "black and white stripes across the body",
+  "trait_b": "a plain brown horse",
+  "belief": "You think zebra stripes are camouflage.",
+  "truth": "Studies suggest the stripes confuse biting flies.",
+  "proof": "Far fewer flies land on zebras than on horses.",
+  "sources": [
+   "https://www.pbs.org/wgbh/nova/article/zebra-stripes-keep-flies-at-bay/",
+   "https://www.ucdavis.edu/news/how-zebra-stripes-disrupt-flies-flight-patterns",
+   "https://bristol.ac.uk/neuroscience/news/2023/zebra.html"
+  ],
+  "note": "Based on a 2019 study led by Tim Caro; the exact mechanism is not settled.",
+  "sa": "body",
+  "sb": "body",
+  "checked": true
+ },
+ {
+  "a": "Dog",
+  "b": "Gray wolf",
+  "qa": "dog",
+  "qb": "gray wolf",
+  "trait_a": "a domestic dog",
+  "trait_b": "a grey wolf with a thick coat and long snout",
+  "belief": "You think dogs came from today's gray wolves.",
+  "truth": "Both come from an older wolf that no longer exists.",
+  "proof": "Dogs and wolves still share almost all their DNA.",
+  "sources": [
+   "https://www.scientificamerican.com/article/how-wolf-became-dog/",
+   "https://www.sciencenews.org/article/now-extinct-wolf-may-be-ancestor-modern-day-dogs",
+   "https://www.livescience.com/42649-dogs-closest-wolf-ancestors-extinct.html"
+  ],
+  "note": "Based on a 2014 PLOS Genetics study and later ancient-DNA work; where and when dogs were domesticated is still debated.",
+  "sa": "body",
+  "sb": "body",
+  "checked": true
+ },
+ {
+  "a": "Toad",
+  "b": "Frog",
+  "qa": "toad",
+  "qb": "frog",
+  "trait_a": "a bumpy brown toad",
+  "trait_b": "a smooth green frog",
+  "belief": "You think touching a toad gives you warts.",
+  "truth": "Warts come from a human virus, not from toads.",
+  "proof": "The bumps on a toad's skin are glands.",
+  "sources": [
+   "https://www.reconnectwithnature.org/headlines/news/myth-buster-frogs-and-toad-don-t-cause-warts",
+   "https://www.mentalfloss.com/science/health/no-you-wont-get-warts-touching-toad",
+   "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8731828/"
+  ],
+  "note": "The glands can release toxins, so wash your hands after touching wildlife.",
+  "sa": "body",
+  "sb": "body",
+  "checked": true
+ },
+ {
+  "a": "Sea turtle",
+  "b": "Baby turtle",
+  "qa": "sea turtle",
+  "qb": "baby sea turtle",
+  "trait_a": "a large sea turtle swimming",
+  "trait_b": "a tiny hatchling turtle on sand",
+  "belief": "You think genes alone decide a sea turtle's gender.",
+  "truth": "Nest temperature decides it. Warm sand makes females.",
+  "proof": "Cooler sand makes males.",
+  "sources": [
+   "https://oceanservice.noaa.gov/facts/temperature-dependent.html",
+   "https://www.nationalgeographic.com/science/article/australia-green-sea-turtles-turning-female-climate-change-raine-island-sex-temperature",
+   "https://www.uwa.edu.au/news/article/2020/august/how-temperature-determines-the-sex-of-hatchling-sea-turtles"
+  ],
+  "note": "The cutoff temperatures vary by species, so the row gives no numbers.",
+  "sa": "body",
+  "sb": "body",
+  "checked": true
+ },
+ {
+  "a": "Clownfish",
+  "b": "Anemone",
+  "qa": "clownfish",
+  "qb": "sea anemone",
+  "trait_a": "a small orange fish with white stripes",
+  "trait_b": "a soft anemone with waving tentacles",
+  "belief": "You think clownfish are born male or female.",
+  "truth": "They are all born male. The top one turns female.",
+  "proof": "If the female goes, her mate becomes the new female.",
+  "sources": [
+   "https://evolution.berkeley.edu/evolibrary/article/fishtree_07",
+   "https://www.discoverwildlife.com/fish/the-sex-changing-fish-from-finding-nemo",
+   "https://www.bu.edu/articles/2024/clownfish-studying-their-complex-lives-and-anemone-homes/"
+  ],
+  "note": "The change starts in the brain, and the body follows over months.",
+  "sa": "body",
+  "sb": "body",
+  "checked": true
+ },
+ {
+  "a": "Pet dog",
+  "b": "Rabbit",
+  "qa": "dog eating grass",
+  "qb": "rabbit",
+  "trait_a": "a dog on a lawn",
+  "trait_b": "a rabbit eating grass",
+  "belief": "You think dogs only eat grass when they are sick.",
+  "truth": "Most dogs look healthy before they eat grass.",
+  "proof": "In one survey, only about 9 percent looked sick first.",
+  "sources": [
+   "https://www.popsci.com/environment/why-dogs-eat-grass",
+   "https://www.akc.org/expert-advice/health/why-does-my-dog-eat-grass/",
+   "https://www.petmd.com/dog/behavior/why-do-dogs-eat-grass"
+  ],
+  "note": "A small 2008 UC Davis owner survey. See a vet if a dog grazes constantly or often vomits.",
+  "sa": "body",
+  "sb": "body",
+  "checked": true
+ },
+ {
+  "a": "Hedgehog",
+  "b": "Badger",
+  "qa": "hedgehog",
+  "qb": "badger",
+  "trait_a": "a small round animal covered in short spines",
+  "trait_b": "a grey animal with a black and white striped face",
+  "belief": "You think hedgehogs can drink milk.",
+  "truth": "They cannot digest it well, and it upsets them.",
+  "proof": "Fresh water is the safe drink for a hedgehog.",
+  "sources": [
+   "https://www.hedgehogstreet.org/what-should-we-be-feeding-hedgehogs/",
+   "https://www.wildlifeonline.me.uk/animals/article/european-hedgehog-interaction-with-humans-supplemental-feeding",
+   "https://thehedgehog.co.uk/?p=492"
+  ],
+  "note": "Charities say bread is also a poor food; the milk point is the best documented.",
+  "sa": "body",
+  "sb": "body",
+  "checked": true
+ },
+ {
+  "a": "Tiger",
+  "b": "Leopard",
+  "qa": "tiger",
+  "qb": "leopard",
+  "trait_a": "orange fur with bold black stripes",
+  "trait_b": "a golden coat with black rosettes",
+  "belief": "You think a tiger's stripes are only in its fur.",
+  "truth": "The stripes go all the way into the skin.",
+  "proof": "Shave a tiger and the pattern is still there.",
+  "sources": [
+   "https://theconversation.com/why-do-tigers-have-stripes-145223",
+   "https://www.nationalgeographic.com/news/2017/03/animals-skin-colors-zebras-big-cats/"
+  ],
+  "note": "Other big cats may have patterned skin too; the row only claims tigers.",
+  "sa": "body",
+  "sb": "body",
+  "checked": true
+ },
+ {
+  "a": "Reindeer",
+  "b": "Moose",
+  "qa": "reindeer",
+  "qb": "moose",
+  "trait_a": "a deer with large branching antlers in snow",
+  "trait_b": "a very large dark deer with wide flat antlers",
+  "belief": "You think Santa's reindeer are all male.",
+  "truth": "Males shed their antlers after the autumn mating season.",
+  "proof": "Females keep theirs, so Santa's team is likely female.",
+  "sources": [
+   "https://www.press.jhu.edu/newsroom/wild-thing-deer-antlers-bones-contention",
+   "https://www.pbs.org/wnet/nature/blog/reindeer-fact-sheet",
+   "https://www.fws.gov/story/eight-points-about-antlers"
+  ],
+  "note": "Young males can keep antlers into winter; the Santa joke comes from the Johns Hopkins University Press article.",
+  "sa": "body",
+  "sb": "body",
+  "checked": true
+ },
+ {
+  "a": "House cat",
+  "b": "Bat",
+  "qa": "cat eyes",
+  "qb": "bat",
+  "trait_a": "a cat with wide glowing eyes",
+  "trait_b": "a bat in flight",
+  "belief": "You think cats can see in total darkness.",
+  "truth": "They need a little light. Their eyes just use it well.",
+  "proof": "A mirror layer in the eye bounces light back.",
+  "sources": [
+   "https://www.petplan.co.uk/cat-insurance/cat-care-and-advice/can-cats-see-in-the-dark.html",
+   "https://carnegiemnh.org/meowfest-why-do-cat-eyes-glow-in-the-dark/",
+   "https://www.wgbh.org/news/national/2022-04-11/why-do-cats-eyes-glow-in-the-dark"
+  ],
+  "sa": "body",
+  "sb": "body",
+  "checked": true
+ },
+ {
+  "a": "Goldfish",
+  "b": "Tuna",
+  "qa": "goldfish",
+  "qb": "tuna fish",
+  "trait_a": "a small orange fish with flowing fins",
+  "trait_b": "a large streamlined silver-blue fish",
+  "belief": "You think fish never sleep.",
+  "truth": "Most fish rest. They slow down but never shut their eyes.",
+  "proof": "Some, like tuna, really do swim without stopping.",
+  "sources": [
+   "https://britannica.com/science/How-Do-Fish-Sleep",
+   "https://www.discoverwildlife.com/fish/fish-sleep",
+   "https://australian.museum/do-fishes-sleep"
+  ],
+  "note": "Researchers debate whether fish rest counts as sleep, so the row says rest.",
+  "sa": "body",
+  "sb": "body",
+  "checked": true
+ },
+ {
+  "a": "Whale",
+  "b": "Dolphin",
+  "qa": "whale",
+  "qb": "dolphin",
+  "trait_a": "a large whale at the surface of the sea",
+  "trait_b": "a smooth grey dolphin",
+  "belief": "You think a whale spouts water from its blowhole.",
+  "truth": "The spout is warm breath turning into mist.",
+  "proof": "Whales breathe through it, just like a nose.",
+  "sources": [
+   "https://www.nationalgeographic.com/animals/article/whales-dont-spray-water-from-their-blowholes-and-other-myths-debunked",
+   "https://gizmodo.com/whales-don-t-spray-water-out-of-their-blowholes-1445483468",
+   "https://www.businessinsider.in/heres-whats-inside-a-whales-blowhole-and-its-not-seawater/articleshow/61209913.cms"
+  ],
+  "note": "The cloud can carry a few droplets from around the blowhole; sperm whales can flood a space behind theirs. The row is about the usual spout.",
+  "sa": "body",
+  "sb": "body",
+  "checked": true
+ },
+ {
+  "a": "Squirrel",
+  "b": "Chipmunk",
+  "qa": "squirrel",
+  "qb": "chipmunk",
+  "trait_a": "a grey tree squirrel with a bushy tail",
+  "trait_b": "a small striped chipmunk",
+  "belief": "You think squirrels sleep all winter.",
+  "truth": "Tree squirrels stay active and live off buried food.",
+  "proof": "Ground squirrels are the ones that hibernate.",
+  "sources": [
+   "https://wgfd.wyo.gov/wyoming-wildlife/wyoming-wildlife-magazine/cache-reward",
+   "https://scientificamerican.com/article/do-squirrels-remember-where-they-buried-their-nuts",
+   "https://northernwoodlands.org/outside_story/article/winter-caches"
+  ],
+  "note": "Gray squirrels slow down in winter but stay active; many caches are never found, which helps forests regrow.",
+  "sa": "body",
+  "sb": "body",
+  "checked": true
+ },
+ {
+  "a": "Tree frog",
+  "b": "Toad",
+  "qa": "tree frog",
+  "qb": "toad",
+  "trait_a": "a small green frog with round toe pads",
+  "trait_b": "a bumpy brown toad",
+  "belief": "You think frogs drink water with their mouths.",
+  "truth": "Most take it in through their skin.",
+  "proof": "Many have a belly patch made for drinking.",
+  "sources": [
+   "https://www.livescience.com/animals/frogs/how-do-frogs-breathe-and-drink-through-their-skin",
+   "https://cob.silverchair.com/jeb/article-pdf/79/1/41/3362418/jexbio_79_1_41.pdf"
+  ],
+  "note": "A 1979 paper notes a few frogs, such as one that lives in seawater, do drink; the row says most.",
+  "sa": "body",
+  "sb": "body",
+  "checked": true
+ },
+ {
+  "a": "Hammerhead",
+  "b": "Great white",
+  "qa": "hammerhead shark",
+  "qb": "great white shark",
+  "trait_a": "a flat wide hammer-shaped head",
+  "trait_b": "a pointed snout, grey back and white belly",
+  "belief": "You think sharks never get cancer.",
+  "truth": "They do. Tumors have been found in many shark species.",
+  "proof": "A great white was seen with a large tumor in 2013.",
+  "sources": [
+   "https://www.scientificamerican.com/article/sharks-do-get-cancer-tumor-found-great-white",
+   "https://www.scientificamerican.com/blog/science-sushi/mythbusting-101-sharks-will-cure-cancer/",
+   "https://www.nbcnews.com/sciencemain/forget-myth-sharks-do-get-cancer-even-great-whites-2D11703500"
+  ],
+  "note": "The myth came from a 1992 book that promoted shark cartilage, which studies have not shown to work.",
+  "sa": "body",
+  "sb": "body",
+  "checked": true
+ },
+ {
+  "a": "Raccoon",
+  "b": "Opossum",
+  "qa": "raccoon",
+  "qb": "opossum",
+  "trait_a": "a grey animal with a black mask and ringed tail",
+  "trait_b": "a pointed white face and a long bare tail",
+  "belief": "You think raccoons wash their food clean.",
+  "truth": "They dunk it to feel it. Wet paws are more sensitive.",
+  "proof": "Wet paws give them more detail about what they hold.",
+  "sources": [
+   "https://pgc.pa.gov/Education/WildlifeNotesIndex/Pages/Raccoon.aspx",
+   "https://www.massaudubon.org/nature-wildlife/mammals/raccoons",
+   "https://www.pubs.ext.vt.edu/content/pubs_ext_vt_edu/en/CNRE/cnre-148/cnre-148.html"
+  ],
+  "note": "Where there is no water they just eat the food as found.",
+  "sa": "body",
+  "sb": "body",
+  "checked": true
+ },
+ {
+  "a": "Emperor penguin",
+  "b": "Penguin chick",
+  "qa": "emperor penguin",
+  "qb": "penguin chick",
+  "trait_a": "a tall penguin with a yellow-orange neck patch",
+  "trait_b": "a fluffy grey penguin chick",
+  "belief": "You think the mother penguin keeps the egg warm.",
+  "truth": "For emperors, the father holds it on his feet.",
+  "proof": "He goes without food while the mother feeds at sea.",
+  "sources": [
+   "https://www.antarctica.gov.au/about-antarctica/animals/penguins/emperor-penguin/breeding-cycle/",
+   "https://www.livescience.com/64765-how-penguins-keep-eggs-warm.html",
+   "https://kids.nationalgeographic.com/animals/birds/emperor-penguin/"
+  ],
+  "note": "Fathers fast for about two months and can lose up to 45% of their body weight.",
+  "sa": "body",
+  "sb": "body",
+  "checked": true
+ },
+ {
+  "a": "Cheetah",
+  "b": "Leopard",
+  "qa": "cheetah",
+  "qb": "leopard",
+  "trait_a": "a slim body with small black spots and tear-mark lines on the face",
+  "trait_b": "a golden coat with black rosettes",
+  "belief": "You think every big cat can pull in its claws.",
+  "truth": "Cheetahs cannot fully retract theirs.",
+  "proof": "The claws work like running spikes for grip.",
+  "sources": [
+   "https://nationalzoo.si.edu/node/10504",
+   "https://www.turpentinecreek.org/why-do-cats-claws-retract-but-the-cheetahs-do-not/",
+   "https://www.catster.com/lifestyle/do-all-cats-have-retractable-claws/"
+  ],
+  "note": "Cheetah claws are semi-retractable. The fishing cat is another cat with claws that do not fully retract.",
+  "sa": "body",
+  "sb": "body",
+  "checked": true
+ },
+ {
+  "a": "Lobster",
+  "b": "Crab",
+  "qa": "live lobster",
+  "qb": "crab",
+  "trait_a": "a dark greenish-brown lobster with big claws",
+  "trait_b": "a hard shell with two claws and ten legs",
+  "belief": "You think lobsters are red.",
+  "truth": "Live lobsters are dark. Cooking turns them red.",
+  "proof": "Heat frees a red pigment locked in the shell.",
+  "sources": [
+   "https://www.scientificamerican.com/article/lobster-shell-color-shift/",
+   "https://livescience.com/66093-why-cooked-lobsters-turn-red.html",
+   "https://www.manchester.ac.uk/discover/news/lobster-colour-change-mystery-solved/"
+  ],
+  "note": "The pigment is astaxanthin, bound to a shell protein that heat breaks apart.",
+  "sa": "body",
+  "sb": "body",
+  "checked": true
+ },
+ {
+  "a": "Caterpillar",
+  "b": "Butterfly",
+  "qa": "caterpillar",
+  "qb": "butterfly",
+  "trait_a": "a soft striped caterpillar on a leaf",
+  "trait_b": "a butterfly with colorful open wings",
+  "belief": "You think a caterpillar just grows wings in its chrysalis.",
+  "truth": "Inside, most of its body breaks down.",
+  "proof": "Clusters of cells called imaginal discs rebuild it.",
+  "sources": [
+   "https://www.scientificamerican.com/article/caterpillar-butterfly-metamorphosis-explainer/",
+   "https://www.nationalgeographic.com/animals/reference/science-of-metamorphosis-butterflies-caterpillars/",
+   "https://www.discoverwildlife.com/animal-facts/insects-invertebrates/how-does-a-caterpillar-turn-into-a-butterfly"
+  ],
+  "note": "Some larval muscles and parts of the nervous system survive into the adult.",
+  "sa": "body",
+  "sb": "body",
+  "checked": true
+ },
+ {
+  "a": "Rattlesnake",
+  "b": "Python",
+  "qa": "rattlesnake",
+  "qb": "python snake",
+  "trait_a": "a thick patterned snake with a rattle on its tail",
+  "trait_b": "a thick patterned snake",
+  "belief": "You think rattle segments tell a snake's age.",
+  "truth": "A segment is added each time it sheds its skin.",
+  "proof": "That can happen several times a year.",
+  "sources": [
+   "https://mdc.mo.gov/blogs/discover-nature-notes/rattlesnake-rattles",
+   "https://www.britannica.com/animal/rattlesnake",
+   "https://kqed.org/science/1945648"
+  ],
+  "note": "Segments also wear and break off, so the count cannot reveal age.",
+  "sa": "body",
+  "sb": "body",
+  "checked": true
+ },
+ {
+  "a": "Chimpanzee",
+  "b": "Gorilla",
+  "qa": "chimpanzee",
+  "qb": "gorilla",
+  "trait_a": "a dark-furred ape with a bare face and no tail",
+  "trait_b": "a huge dark ape with no tail",
+  "belief": "You think humans came from chimpanzees.",
+  "truth": "We share an ancestor that lived millions of years ago.",
+  "proof": "That ancestor was probably neither chimp nor human.",
+  "sources": [
+   "https://media.hhmi.org/biointeractive/click/Skeletons/04.html",
+   "https://www.sciencenews.org/article/last-common-ancestor-humans-and-chimps-probably-wasnt-much-either",
+   "https://science.psu.edu/news/scientists-narrow-time-limits-human-and-chimpanzee-split"
+  ],
+  "note": "Estimates for the split range from about 5 to 13 million years ago.",
+  "sa": "body",
+  "sb": "body",
+  "checked": true
+ }
+]
