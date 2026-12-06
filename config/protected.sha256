@@ -25,9 +25,12 @@
  "prep/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
  "prep/tasks.py": "39813619160cf9cbb82dfa6a72dbd87a30ee5d3e1170325266a9704cf4a4000c",
  "production/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+ "production/a2_art.py": "529a47b16088ba0aae5b0752cc057582bc81506e973f93bbcb6f5b715feffc5d",
+ "production/a2_gen.py": "65e2fbbca455d1308c074c1d81e999e05aad0184c89b7b1cb41410c3293c1ed1",
+ "production/a2_sync.py": "1d2ef7f81f2aad7d9a4d4ba909d712c33a233145dbc68d0eb32e125674cac6b2",
  "production/bgm.py": "e7e724845a52f68f28738c70cfad1c3de8c85547a07e58107c50b2db46dfafae",
  "production/bumpers.py": "5632af938d066d9bd3dd6c481606c9b6b6eb8f9b429fae3fcefb213097e5e09c",
- "production/diffshort.py": "942acd9922952137f8b2150c332bcbe4cd865f6a4604dbdebba31365cbaadea4",
+ "production/diffshort.py": "03f58d9eba9dbfdf1bb0b889c55c21478f14f268ad8dfe9ed97289dc23648a9c",
  "production/director.py": "c71a1ddf9d5329e7853ad42c99716ea36acfc8ec63b2e0c6888b0dbfc90a35ad",
  "production/formats.py": "8281b4b76375701401fd8f1e0f18cab20a7ff888b77e6db1b34074d2e8cacc12",
  "production/framing.py": "cc5dc7eb0fa8ca557407dd18565487195ea38b3fbdd85093e44dd4a30f844c1b",
@@ -35,6 +38,7 @@
  "production/loudness.py": "0be4b898d06e9539b29ffabf9b28a91689d8d88c8bfb07df763986642c1d9177",
  "production/niche_a.py": "983f12bd3152d0df4bf834e1885cb6366630039ccbb140ec16dcd7db5a035798",
  "production/niche_a1.py": "49edbf903b148aa8c4e20eae1a6a2d81f56a4918d8848135b15c8c34637fede7",
+ "production/niche_a2.py": "ded8af7c2a61ab5dd9af9bcd4c363d5abba286e451ff01743d5af93c553933b7",
  "production/niches.py": "c5faf0ed8ebeeeb4506ecbe9b3b98da366a8f3ab66fb0de40424e7082ca72284",
  "production/novelty.py": "33c3e15e21e90c2cf2b937c02c5dcb44d8f5d368734899ef99bcb2eb90db06a8",
  "production/packaging.py": "ea5a8882ad7e6934247486faeed5adfe05c69a6bbbe62541ad18d803aa181912",
@@ -60,5 +64,6 @@
  "tests/test_framing.py": "823e8417bcbbeb54dbd15d76f8305637b3f258968d4b84a4152954ae6b34ed46",
  "tests/test_new.py": "d2444b94e3c3d996a88417930297937ea6601c2ef8d5ff1c78f6e4ffe9048d01",
  "tests/test_niche_a.py": "ba8bf26a520622e508762cef5847973addbc89bacc9f155adc0828fe5bde7e2b",
- "tests/test_niche_a1.py": "ab026420c1ec45425470455bd79f7ca550a7af9d097c3b7388d52e1c92841f58"
+ "tests/test_niche_a1.py": "ab026420c1ec45425470455bd79f7ca550a7af9d097c3b7388d52e1c92841f58",
+ "tests/test_niche_a2.py": "799aea3598f068e4b489178e367aab1aa41a620421b77ce6f6fb06a4d81f5b20"
 }

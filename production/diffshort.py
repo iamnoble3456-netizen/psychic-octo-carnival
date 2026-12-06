@@ -716,14 +716,16 @@ def _load_wav_file(path: str, sr: int):
 
 def build_v2(name: str, pairs: list[dict], hook: str, brand: str = "STOP SCROLLING", music_gain: float = 0.3, max_sec: float = 57.5,
              out_dir: Path | None = None, cta: dict | None = None, timeline=None, wall: str | None = None, speeds: dict | None = None,
-             badge: str | None = "VS") -> dict:
+             badge: str | None = "VS", align=None) -> dict:
     """Animated, hook-first version: red/yellow brand frame, pop-in photos, VS badge, keyword colours, bouncing host, progress bar, a roast
     line after every pair with a rimshot, and light sound effects. Drops pairs from the end until it fits max_sec. `cta` = this video's own
     sign-off (see fill_cta); its lines are re-written for the pairs that were kept (the {n} and the names). `timeline(pairs, hook, cta)` swaps
     in another video shape (it must return the items of timeline_v2, ending with outro_items); `wall` = the title on the classroom wall;
     `speeds` = voice speed per kind (default KIND_SPEED; a serious video talks slower); `badge` = the text between the photos (None = none).
     Optional item keys for custom timelines: raw_pose (use `pose` as given, no shock on hooks/jokes), plaque ({label, big, tone, pop}: the chalk
-    plaque on the wall), show "" on a hook (no photos), card / sfx (a sound with the item)."""
+    plaque on the wall), show "" on a hook (no photos), card / sfx (a sound with the item).
+    `align(text, data, sr, dur, sizes) -> (pieces, seconds)` = optional caption timing from the voiced clip itself (e.g. word timestamps);
+    None = caption_plan's estimate from character counts (the default, unchanged)."""
     import numpy as np
     import soundfile as sf
     from concurrent.futures import ProcessPoolExecutor
@@ -826,7 +828,9 @@ def build_v2(name: str, pairs: list[dict], hook: str, brand: str = "STOP SCROLLI
         outro_item = cur["kind"] in ("bell", "outro")
         # caption chunk at t
         if "plan" not in cur:
-            cur["plan"] = caption_plan(cur["text"], cur["dur"], HOOK_SIZES if cur["kind"] == "hook" else CAP_SIZES)
+            sizes = HOOK_SIZES if cur["kind"] == "hook" else CAP_SIZES
+            cur["plan"] = (align(cur["text"], cur["data"], sr, cur["dur"], sizes) if align and cur["kind"] != "bell"
+                           else caption_plan(cur["text"], cur["dur"], sizes))
         parts, cts = cur["plan"]
         acc, ci = cur["start"], 0
         for j, ct in enumerate(cts):

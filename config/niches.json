@@ -95,5 +95,42 @@
     "lines": [["Test a friend with these.", "bell"], ["Send it. See how many they get.", "share"], ["Subscribe for the next test.", "subscribe"]]}
   ],
   "skill": "skills/niche-a1.md"
+ },
+ "a2": {
+  "title": "What's the difference? (psychology) - the teacher explains words people mix up, sourced, with familiar characters named (never shown)",
+  "builder": "production.niche_a2",
+  "pairs_per_video": 4,
+  "max_sec": 57.5,
+  "brand": "STOP SCROLLING",
+  "wall": "WHAT'S THE DIFFERENCE?",
+  "hooks": [
+   "{N} pairs most people mix up. Do you?",
+   "You've been using {n} of these words wrong.",
+   "Most people can't explain these {n} differences.",
+   "{N} psychology words people mix up every day.",
+   "Can you tell these {n} apart? Most can't.",
+   "Stop mixing up these {n} words.",
+   "{N} words that sound alike but aren't.",
+   "Be honest: which of these {n} are you?",
+   "These {n} get confused all the time.",
+   "Know the difference? Let's test you on {n}.",
+   "{N} differences that change how you see people.",
+   "Psychology class: {n} words people get wrong."
+  ],
+  "ctas": [
+   {"title": "YOU DECIDE", "keys": ["wrong", "decide"], "lines": [["Did I get one wrong? Tell me which.", "comment"], ["Subscribe for part two.", "subscribe"]]},
+   {"title": "WHICH ARE YOU?", "keys": ["honest"], "lines": [["Be honest: which one are you?", "comment"], ["Subscribe and learn one more tomorrow.", "subscribe"]]},
+   {"title": "PROVE ME WRONG", "keys": ["prove"], "lines": [["Think I got the last one wrong? Prove it.", "comment"], ["Subscribe so you never mix them up again.", "subscribe"]]},
+   {"title": "DEBATE TIME", "keys": ["agree"], "lines": [["Agree with my last pick? Comment yes or no.", "comment"], ["Share this with someone who mixes them up.", "share"], ["Subscribe for the next lesson.", "subscribe"]]},
+   {"title": "HOMEWORK", "keys": ["homework"], "lines": [["Homework: pick your own example for each.", "comment"], ["Subscribe and check your answers next time.", "subscribe"]]},
+   {"title": "CLASS DISMISSED", "keys": ["dismissed"], "lines": [["That's the lesson. Class dismissed.", "bell"], ["Which pair surprised you? Comment it.", "comment"], ["Subscribe for more psychology.", "subscribe"]]},
+   {"title": "SEND THIS", "keys": ["friend"], "lines": [["Send this to the friend who mixes them up.", "share"], ["Subscribe for the next pair.", "subscribe"]]},
+   {"title": "YOUR TURN", "keys": ["next"], "lines": [["Which pair should I explain next?", "comment"], ["Subscribe, and I'll make it.", "subscribe"]]},
+   {"title": "SCORE YOURSELF", "keys": ["score"], "lines": [["How many did you know? Comment your score.", "comment"], ["Subscribe to get them all next time.", "subscribe"]]},
+   {"title": "PART TWO?", "keys": ["two"], "lines": [["Want part two? Comment one word.", "comment"], ["Subscribe so you don't miss it.", "subscribe"]]},
+   {"title": "HONEST ANSWER", "keys": ["honestly"], "lines": [["Honestly, which one are you more like?", "comment"], ["Subscribe for more words you use every day.", "subscribe"]]},
+   {"title": "WATCH AGAIN", "keys": ["again"], "lines": [["Watch again and test a friend.", "replay"], ["Then subscribe for more psychology.", "subscribe"]]}
+  ],
+  "skill": "skills/niche-a2.md"
  }
 }
