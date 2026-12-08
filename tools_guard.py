@@ -148,7 +148,7 @@ def doctor(run_tests: bool = False) -> int:
     else:
         add("PASS", "protected files match the seal" + (f" ({len(new)} new files not sealed)" if new else ""))
     if run_tests:
-        rc, out = _cmd([sys.executable, "-m", "pytest", "tests", "-q"], timeout=300)
+        rc, out = _cmd([sys.executable, "-m", "pytest", "tests", "-q"], timeout=900)   # the suite runs ~8 min since the rig-build tests (2026-12-07)
         add("PASS" if rc == 0 else "FAIL", "unit tests: " + out.strip().splitlines()[-1] if out.strip() else "unit tests", "read the failure; do not delete tests")
     for lvl, what, fix in res:
         print(f"[{lvl}] {what}" + (f"\n        fix: {fix}" if lvl != "PASS" and fix else ""))

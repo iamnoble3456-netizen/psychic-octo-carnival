@@ -5,6 +5,17 @@ Teacher v2 in every Short (A, A1, A2; approved 2026-12-08): the long videos' ful
 on long words, `point` -> `point_up` so he reaches the cards, colour finish), `teacher.draw2`, `diffshort.TEACHER_V2 = True`. The old
 2-mouth waist-up teacher (`teacher.draw`) is still there: `build_v2(..., teacher_v2=False)` uses it.
 
+**The long videos' teacher and a brief Marie in every Short (2026-12-08, `production/teacher.py`, `diffshort.short_pose`, `production/short_duo.py`):**
+- **Teacher:**
+  - all 81 prof poses (`profpose`), blended mouth (`teacher.SHORT_BLEND`: his own moustache on top, no mask look)
+  - every pose drawn at idle's pixel scale and standing on idle's feet, so raised arms or the stool never shrink him
+  - poses follow the words every 1.7 s (`diffshort.SHORT_CHOREO`, choreo.prof_line); a line that points at a photo keeps pointing on every other beat; hook and joke open on the shock; a pause of 0.45 s or more gets a reaction (yawn, mug, clipboard ...)
+- **Marie, at most one moment per Short:**
+  - `build_v2(marie="pop")` (niche a1): over the FIRST myth line she slides in from the right, arms crossed then a facepalm, silent, 2-4 s, gone before the fact
+  - `marie="tag"` (niches a, a2): the comparison stays professor-only (dense side-by-side, no crowding in 9:16). On about one Short in two (`short_duo.want_tag`, stable per video name) she adds a dry one-line tag after the sign-off (`short_duo.TAGS`, no repeat in the recent half, `work/short_duo_used.json`), in her voice (Chatterbox clone of bf_emma, else Kokoro bf_emma). Only if it fits `max_sec` without dropping a pair. He steps back to his usual spot, is caught off guard, then laughs.
+  - `r["marie"]` lists what she did in that Short.
+- **Check before sending:** look at her frames on the scene sheet: she must not cover a photo or the caption.
+
 ## What it makes
 Per video (about 45-57 s, 1080x1920, 30 fps): hook (teacher in shock, speed lines) -> 3 pairs of look-alike animals (each: "This is an A", "This is a B", "So what's the difference?", fact A, fact B with "While ...", a joke with a rimshot) -> school bell -> the video's own sign-off with the teacher waving (see "Sign-off" below). Art and motion: `production/teacher.py`, `production/identity.py`, `production/diffshort.py` (`build_v2`). Output folder `work/niche_a/<date>/NN/`: `short.mp4`, `script.json`, `credits.txt`, `meta.json` (suggested title, description with photo credits, QC), `contact.jpg` (1 frame / 3 s), `img/`. `work/niche_a/<date>/summary.md` lists the whole day.
 

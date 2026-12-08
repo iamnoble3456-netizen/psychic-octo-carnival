@@ -71,7 +71,7 @@ def test_track_moves_only_the_speakers_mouth():
     assert qc["speaker_mouth"]["severity"] == "ok"
     call, take = scenes[1], scenes[3]
     f = int((call["lines"][0]["start"] + 0.3) * L.FPS)
-    assert tk["bubble"][f] == 1.0 and tk["t_pose"][f] == duo.prof_pose("phone_ear")          # she is on the phone, he listens
+    assert tk["bubble"][f] == 1.0 and tk["t_pose"][f] in ("mphone_3", "mphone_4")          # she is on the phone, he holds his
     assert any(v != "rest" for v in tk["m_vis"][f:f + 20]) and all(v == "rest" for v in tk["vis"][f:f + 20])
     f = int((take["lines"][0]["start"] + 0.3) * L.FPS)
     from production import stage as G

@@ -475,6 +475,24 @@ def _at(s: dict, n: int) -> list[int]:
 
 
 def paint(im, s: dict, sp: dict, t: float, panel=PANEL) -> None:
+    """One scene's board at time t, plus an in-story call to action: a line with `cta` ("like", "subscribe", "comment") pops a
+    pill while it is said (the human, 2026-12-08: CTAs woven into the story, not only at the end)."""
+    _paint(im, s, sp, t, panel)
+    lines = s.get("lines", [])
+    j = max([i for i, l in enumerate(lines) if "start" in l and t >= l["start"] - 0.1] or [-1])
+    if j >= 0 and lines[j].get("cta"):
+        l = lines[j]
+        if s["type"] == "ex":                                       # on the picture's top-right corner, clear of the caption
+            bx0, by0, bx1, by1 = ex_box(panel)
+            at = (bx1 - 150, by0 + 50)
+        elif s["type"] in FULL:
+            at = (W - 300, 150)
+        else:
+            at = (panel[2] - 200, panel[1] + 60)
+        paint_cta_pill(im, l["cta"], at, t - l["start"], l.get("end", l["start"] + 3.0) - l["start"])
+
+
+def _paint(im, s: dict, sp: dict, t: float, panel=PANEL) -> None:
     from PIL import Image, ImageDraw
     typ = s["type"]
     idx, age = _reveal(s, t)
@@ -508,14 +526,15 @@ def paint(im, s: dict, sp: dict, t: float, panel=PANEL) -> None:
         return
     if typ == "table":
         cols, rows = s["cols"], s["rows"]
-        x0, y0, x1 = 150, 130, 1770
-        lw = 330
+        big = TABLE_K if sp.get("hook") else 1.0                   # style 2: table text ~32 % bigger (the human, 2026-12-08)
+        x0, y0, x1 = (150, 130, 1770) if big == 1.0 else (90, 120, 1830)
+        lw = int(330 * (1 if big == 1.0 else 1.18))
         cw = (x1 - x0 - lw) / len(cols)
-        hs = next((z for z in (52, 46, 40, 36, 32, 28) if max(font(F_HEAD, z).getlength(c.upper()) for c in cols) <= cw - 24), 28)
+        hs = next((z for z in (int(52 * big), int(46 * big), 52, 46, 40, 36, 32, 28) if max(font(F_HEAD, z).getlength(c.upper()) for c in cols) <= cw - 24), 28)
         for j, c in enumerate(cols):
             lay = text_layer(c.upper(), F_HEAD, hs, YELLOW, int(cw - 20))
             im.paste(lay, (int(x0 + lw + cw * j + cw / 2 - lay.width / 2), y0), lay)
-        rh = min(130, (850 - y0 - 90) / max(1, len(rows)))
+        rh = min(130 * big, (870 - y0 - 90) / max(1, len(rows)))
         d.line([(x0, y0 + 78), (x1, y0 + 78)], fill=CHALK, width=4)
         ats = _at(s, len(rows))
         for i, r in enumerate(rows):
@@ -523,10 +542,10 @@ def paint(im, s: dict, sp: dict, t: float, panel=PANEL) -> None:
                 continue
             a = t - line_start(ats[i])
             y = y0 + 95 + rh * i
-            lay = text_layer(r[0], F_CHALK, 38, DIM, lw - 20, align="left")
+            lay = text_layer(r[0], F_CHALK, int(38 * big), YELLOW if big > 1 else DIM, lw - 20, align="left")
             paste_written(im, lay, x0, y, a)
             for j, cell in enumerate(r[1:]):
-                lay = text_layer(cell, F_CHALK, 38, CHALK, int(cw - 30))
+                lay = text_layer(cell, F_CHALK, int(38 * big), CHALK, int(cw - 30))
                 paste_written(im, lay, x0 + lw + cw * j + cw / 2 - lay.width / 2, y, a - 0.15 * (j + 1))
             if i < len(rows) - 1:
                 d.line([(x0, y + rh - 12), (x1, y + rh - 12)], fill=(80, 110, 95), width=2)
@@ -637,11 +656,15 @@ def paint(im, s: dict, sp: dict, t: float, panel=PANEL) -> None:
                 im.paste(fr, (px0, py0), fr)
         return
     if typ == "question":
-        k = pop(ts / 0.4)
+        hook = sp.get("hook") and s["start"] < 0.5                  # style 2 opener: readable and complete on frame 0
+        k = 1.0 + 0.10 * math.sin(2 * math.pi * ts / 1.6) ** 2 if hook else pop(ts / 0.4)   # the "?" keeps pulsing
         q = text_layer("?", F_HEAD, int(240 * max(0.2, k)), YELLOW, 400, stroke=6)
-        im.paste(q, (pcx - q.width // 2, py0 - 10), q)
-        lay = text_layer(s.get("q", ""), F_CHALK, 60, CHALK, px1 - px0 - 60)
-        paste_written(im, lay, pcx - lay.width // 2, py0 + 330, ts - 0.3)
+        im.paste(q, (pcx - q.width // 2, py0 - 10 - (q.height - 240) // 2 if hook else py0 - 10), q)
+        lay = text_layer(s.get("q", ""), F_CHALK, 72 if hook else 60, CHALK, px1 - px0 - 60)
+        paste_written(im, lay, pcx - lay.width // 2, py0 + 330, 99.0 if hook else ts - 0.3)
+        return
+    if typ == "duo":                                                # never an empty board while Marie is on (the human, 2026-12-08)
+        paint_recap(im, s, sp, t, panel)
         return
     if typ in ("talk", "outro"):
         words = s.get("words", [])
@@ -670,6 +693,108 @@ def paint(im, s: dict, sp: dict, t: float, panel=PANEL) -> None:
             paste_written(im, lay, pcx - lay.width // 2, y, a)
             y += lay.height + (34 if big else 20)
         return
+
+
+_RECAP = {}
+
+
+def recap_box(panel) -> tuple[int, int, int, int]:
+    """The far side of the board from the prof (Marie stands between him and it)."""
+    return (1120, 150, 1840, 640) if panel[0] > 400 else (80, 150, 800, 640)
+
+
+def _recap_layer(sp: dict, si: int):
+    """The last teaching panel before duo scene si, as it looked when it ended, shrunk to a pinned card."""
+    from PIL import Image
+    from production import stage as G
+    key = (id(sp), si)
+    if key in _RECAP:
+        return _RECAP[key]
+    scenes = sp["scenes"]
+    prev = next((scenes[i] for i in range(si - 1, -1, -1) if scenes[i]["type"] not in FULL | {"duo", "title"}), None)
+    lay = None
+    if prev is not None:
+        canvas = _img(sp["bg"]).copy()
+        pnl = G.PANELS["L"]
+        paint(canvas, prev, sp, prev["end"] - 0.05, pnl)
+        x0, y0, x1, y1 = pnl
+        crop = canvas.crop((x0 - 10, y0 - 10, x1 + 10, y1 + 10)).convert("RGBA")
+        lay = crop
+    _RECAP[key] = lay
+    return lay
+
+
+def paint_recap(im, s: dict, sp: dict, t: float, panel) -> None:
+    """Duo scene board: a pinned 'SO FAR' card of the last lesson panel (or the scene's own `notes`, written up as the lines are
+    said), with a yellow chalk ring that flashes on every new line so the board keeps moving while Marie talks."""
+    from PIL import Image, ImageDraw
+    bx0, by0, bx1, by1 = recap_box(panel)
+    si = sp["scenes"].index(s) if s in sp["scenes"] else next(i for i, x in enumerate(sp["scenes"]) if x["start"] == s["start"])
+    d = ImageDraw.Draw(im)
+    lines = s.get("lines", [])
+    j = max([i for i, l in enumerate(lines) if t >= l["start"] - 0.1] or [-1])
+    breathe = 1.0 + 0.015 * math.sin(2 * math.pi * (t - s["start"]) / 1.7)
+    if s.get("notes"):
+        notes = s["notes"]
+        y = by0 + 20
+        head = text_layer(notes[0], F_CHALK, 58, YELLOW, bx1 - bx0 - 40)
+        im.paste(head, ((bx0 + bx1) // 2 - head.width // 2, y), head)
+        y += head.height + 26
+        for i, n in enumerate(notes[1:]):
+            at = min(i, max(0, len(lines) - 1))
+            if j < at:
+                break
+            lay = text_layer("• " + n, F_CHALK, 46, CHALK, bx1 - bx0 - 60, align="left")
+            paste_written(im, lay, bx0 + 30, y, t - lines[at]["start"])
+            y += lay.height + 18
+    else:
+        lay = _recap_layer(sp, si)
+        if lay is None:
+            return
+        w = int((bx1 - bx0) * breathe)
+        h = int(lay.height * w / lay.width)
+        card = lay.resize((w, h), Image.BILINEAR)
+        cx, cy = (bx0 + bx1) // 2, by0 + (by1 - by0) // 2 + 20
+        im.paste(card, (cx - w // 2, cy - h // 2), card)
+        d.rectangle((cx - w // 2, cy - h // 2, cx + w // 2, cy + h // 2), outline=CHALK, width=4)
+        for tx in (cx - w // 2 + 30, cx + w // 2 - 90):                   # two strips of tape
+            d.rectangle((tx, cy - h // 2 - 14, tx + 60, cy - h // 2 + 12), fill=(230, 220, 180))
+        tag = text_layer("SO FAR", F_HEAD, 34, YELLOW, 300)
+        im.paste(tag, (cx - tag.width // 2, cy - h // 2 - tag.height - 22), tag)
+    if j >= 0:                                                            # a ring flashes on every new line
+        age = t - lines[j]["start"]
+        if 0 <= age < 0.9:
+            chalk_ring_box(im, (bx0 - 10, by0 - 50, bx1 + 10, by1 + 20), age / 0.45)
+
+
+CTA_TEXT = {"like": "TAP LIKE", "subscribe": "SUBSCRIBE", "comment": "COMMENT BELOW"}
+
+
+def paint_cta_pill(im, kind: str, centre, age: float, dur: float) -> None:
+    """A red pill that pops in (overshoot) on a duo line with `cta`, pulses once a second, and pops out after the line."""
+    from PIL import Image, ImageDraw
+    from production import stage as G
+    if age < 0 or age > dur + 0.6:
+        return
+    k = G.out_back(min(1.0, age / 0.3)) if age < 0.3 else 1.0
+    if age > dur + 0.3:
+        k = max(0.0, 1.0 - (age - dur - 0.3) / 0.3)
+    k *= 1.0 + 0.05 * math.sin(2 * math.pi * age)
+    if k <= 0.02:
+        return
+    txt = text_layer(CTA_TEXT.get(kind, kind.upper()), F_HEAD, 60, (255, 255, 255), 900)
+    pw, ph = txt.width + 90, txt.height + 44
+    pill = Image.new("RGBA", (pw, ph), (0, 0, 0, 0))
+    pd = ImageDraw.Draw(pill)
+    pd.rounded_rectangle([0, 0, pw - 1, ph - 1], radius=ph // 2, fill=(214, 38, 38), outline=(255, 255, 255), width=5)
+    pill.paste(txt, ((pw - txt.width) // 2, (ph - txt.height) // 2), txt)
+    pill = pill.resize((max(1, int(pw * k)), max(1, int(ph * k))), Image.BILINEAR)
+    im.paste(pill, (int(centre[0] - pill.width / 2), int(centre[1] - pill.height / 2)), pill)
+
+
+def chalk_ring_box(im, box, k: float) -> None:
+    from production import stage as G
+    G.chalk_ring(im, box, k)
 
 
 def ex_box(panel) -> tuple[int, int, int, int]:
@@ -768,6 +893,10 @@ def render_frames(job: dict) -> int:
     from PIL import Image
     from production import stage as G
     sp = _spec(job["spec"])
+    from production import profpose
+    if profpose.BLEND != bool(sp.get("blend")):         # style >= 2: the prof's mouth keeps his own moustache (profpose.blend)
+        profpose.BLEND = bool(sp.get("blend"))
+        profpose.mouth.cache_clear(); G._mouth.cache_clear()
     bg = _img(sp["bg"])
     keys = tuple(sp["keys"])
     for f in range(job["f0"], job["f1"]):
@@ -787,7 +916,8 @@ def render_frames(job: dict) -> int:
                                 "aim": sp["t_aim"][f], "aim_age": t - (sp["t_aim_t0"][f] or t),
                                 "tap_age": t - (sp["ring_t0"][f] or t) + 0.25, "blink": sp["blink"][f] if sp.get("blink") else 0.0,
                                 "nod": sp["nod"][f] if sp.get("nod") else 0.0})
-        if not full and sp.get("m_pose") and (sp["m_pose"][f] or sp["bubble"][f]):
+        if not full and sp.get("m_pose") and (sp["m_pose"][f] or sp["bubble"][f] or (sp.get("ringing") and sp["ringing"][f])
+                                              or (sp.get("glass") and sp["glass"][f])):   # his ringing phone, a glass in flight
             from production import duo
             duo.draw(im, sp, f, t)
         z = sp["zoom"][f]
@@ -833,7 +963,8 @@ def art_for(sc: dict, out: Path, log=print) -> tuple[dict, list[str]]:
     want = [s for s in sc["scenes"] if s["type"] == "art"]
     if not want:
         return {}, []
-    ok, why = G.available()                                          # ComfyUI off: pictures made before are still used (cached)
+    cached = all((A.ART_DIR / f"long_{hashlib.sha1(x['art'].encode()).hexdigest()[:10]}_0.png").exists() for x in want)
+    ok = cached or G.require(log, "the long-form drawings")             # every picture cached: no GPU needed; else start ComfyUI
     files, flags = {}, []
     try:
         for s in want:
@@ -869,7 +1000,8 @@ def art_for(sc: dict, out: Path, log=print) -> tuple[dict, list[str]]:
 
 
 # ---- the teacher's track (side, walk, pose, stick, mouth, camera) ---------------------------------------------------------------------
-GESTURE_SEC = 2.4                              # a teacher who is not pointing changes gesture this often (picture changes every 2-3 s)
+GESTURE_SEC_1 = 2.4
+GESTURE_SEC = GESTURE_SEC_1                    # a teacher who is not pointing changes gesture this often (picture changes every 2-3 s)
 EMOTION_POSE = {"surprised": "shock", "excited": "cheer", "warm": "laugh", "curious": "think", "serious": "explain2", "calm": "explain"}
 
 
@@ -897,8 +1029,8 @@ def line_side(s: dict, j: int, cur: str) -> str:
 
 def gesture_cycle(l: dict, s: dict, j: int) -> list[str]:
     """Poses a non-pointing line cycles through (every GESTURE_SEC)."""
-    from production import teacher2 as T2
-    have = set(T2.rig()["poses"])
+    from production import profpose
+    have = set(profpose.names())
     first = l.get("pose") or EMOTION_POSE.get(l.get("emotion", ""))
     if not first:
         if l["say"].rstrip().endswith("?"):
@@ -915,7 +1047,7 @@ def gesture_cycle(l: dict, s: dict, j: int) -> list[str]:
     return [p for p in seq if p in have] or ["idle"]
 
 
-def teacher_track(scenes: list[dict], voiced: dict, nfr: int, spans: dict, cues: dict | None = None) -> dict:
+def teacher_track(scenes: list[dict], voiced: dict, nfr: int, spans: dict, cues: dict | None = None, sty: int = 1) -> dict:
     """Per-frame teacher state + panel slide + stick aim + chalk rings + camera, from the laid-out scenes."""
     import numpy as np
     from production import duo, stage as G, teacher, visemes
@@ -973,8 +1105,8 @@ def teacher_track(scenes: list[dict], voiced: dict, nfr: int, spans: dict, cues:
         walk_from, walk_t0, walk_to = None, None, None
         for f in range(f0, f1):
             t = f / FPS
-            if not was_vis:
-                vt0, was_vis = t, True
+            if not was_vis:                                          # style 2 opener: already standing on frame 0 (no rise from below)
+                vt0, was_vis = (t - 0.45 if sty >= 2 and t < 0.5 else t), True
             while pi < len(plan) and t >= plan[pi][0]:
                 walk_from, walk_t0, walk_to = side, plan[pi][0], plan[pi][1]
                 steps.append(plan[pi][0]); side = walk_to; pi += 1
@@ -1018,6 +1150,14 @@ def teacher_track(scenes: list[dict], voiced: dict, nfr: int, spans: dict, cues:
                                 taps.append(t + 0.25)
                         tr["aim_t0"][f] = a_t0
                         tr["ring"][f], tr["ring_t0"][f] = list(box), r_t0
+                    elif sty >= 2:                                         # production/choreo.py: cue / emotion pools, reactions
+                        from production import choreo
+                        nxt = lines[j + 1] if j + 1 < len(lines) else None
+                        if t > l["end"] + 0.08 and nxt and nxt["start"] - l["end"] >= choreo.REACT_GAP and t < nxt["start"] - 0.1:
+                            p_ = choreo.prof_react(l)                      # a silent beat: he reacts to what he just said
+                        else:
+                            cyc = choreo.prof_line(l, s, j)
+                            p_ = cyc[int(max(0.0, t - l["start"]) / GESTURE_SEC) % len(cyc)]
                     else:
                         cyc = gesture_cycle(l, s, j)
                         p_ = cyc[int(max(0.0, t - l["start"]) / GESTURE_SEC) % len(cyc)]
@@ -1178,6 +1318,8 @@ def camera(t: float, s: dict) -> float:
     the scene lasts (a push tied to caption pieces stopped dead on a long piece: 3.5 s still pictures in the dark-traits build)."""
     ts = t - s["start"]
     z = 1.0 + 0.04 * max(0.0, 1 - ts / 0.35) ** 2
+    if GESTURE_SEC != GESTURE_SEC_1 and s["start"] < 0.5:               # style 2 opener: frame 0 starts zoomed in and settles
+        z += HOOK_PUNCH * max(0.0, 1 - t / 0.5) ** 2
     k, u = divmod(max(0.0, ts) / GESTURE_SEC, 1.0)
     z += 0.045 * (ease(u) if int(k) % 2 == 0 else 1 - ease(u))
     return z
@@ -1190,7 +1332,8 @@ def life_for(sc: dict, out: Path, log=print) -> tuple[dict, list[str]]:
     want = [s for s in sc["scenes"] if s["type"] == "ex"]
     if not want:
         return {}, []
-    ok, why = G.available()                                          # ComfyUI off: pictures made before are still used (cached)
+    cached = all((A.ART_DIR / f"life_{hashlib.sha1(x['life'].encode()).hexdigest()[:10]}_0.png").exists() for x in want)
+    ok = cached or G.require(log, "the long-form drawings")             # every picture cached: no GPU needed; else start ComfyUI
     files = {}
     try:
         for s in want:
@@ -1239,15 +1382,20 @@ def default_pose(s: dict, j: int) -> tuple[str, bool]:
     return ("explain", False) if j % 2 == 0 else ("idle", False)
 
 
+TABLE_K = 1.32                                  # style 2: table text size factor
+HOOK_T0 = 0.05                                  # style 2: first word at 0.05 s; the hook picture is complete on frame 0
+HOOK_PUNCH = 0.14                               # style 2: the opening frame starts 14 % zoomed in and settles in 0.5 s
+
+
 def lay_out(sc: dict, voiced: dict) -> tuple[list[dict], float]:
     """Scenes with start/end and lines with start/end/dur on one clock."""
     from production import duo
-    t, out = 0.4, []
+    t, out = (0.4 if style(sc) < 2 else HOOK_T0), []                 # style 2: the voice starts at once (no dead air at 0.00 s)
     for s in sc["scenes"]:
         s = json.loads(json.dumps(s))
         s["start"] = round(t, 3)
         if s["type"] == "duo":
-            t += duo.LEAD[s["bit"]]                                  # she walks in / the phone rings
+            t += duo.lead(s)                                  # she walks in / the phone rings
         if s["type"] == "title" and not s.get("lines"):
             t += TITLE_SEC
         else:
@@ -1261,7 +1409,7 @@ def lay_out(sc: dict, voiced: dict) -> tuple[list[dict], float]:
                 t += dur + LINE_GAP
             t += SCENE_GAP - LINE_GAP
             if s["type"] == "duo":
-                t += duo.TAIL[s["bit"]]
+                t += duo.tail(s)
             if s["type"] == "art":
                 t += 0.5
         s["end"] = round(t, 3)
@@ -1438,8 +1586,42 @@ def make_4k(src: Path, dst: Path) -> Path:
     return dst
 
 
+STILL_MAX_2 = 2.0                               # style 2: no still picture longer than this (the human: a change every 1.5-2 s)
+HOOK_INK = 0.06                                 # style 2: share of frame 0 that must differ from the bare board
+
+
+def hook_check(video: Path, bg: Path, scenes: list[dict]) -> dict:
+    """Frame 0 is not an empty board and the first word comes at once (the human: no dead air at 0.00 s)."""
+    import numpy as np
+    from PIL import Image
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", str(video), "-frames:v", "1", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"],
+                         capture_output=True, check=True).stdout
+    f0 = np.frombuffer(raw, "uint8").reshape(H, W, 3).astype("int16")
+    b = np.asarray(Image.open(bg).convert("RGB").resize((W, H))).astype("int16")
+    changed = float((np.abs(f0 - b).max(-1) > 40).mean())
+    first = next((l["start"] for s in scenes for l in s.get("lines", [])), 99.0)
+    bad = changed < HOOK_INK or first > 0.25
+    return {"check": "hook_frame0", "severity": "fail" if bad else "ok",
+            "detail": f"frame 0: {changed:.0%} of the picture is not bare board; first word at {first:.2f} s"}
+
+
+def pose_check(tk: dict, nfr: int) -> dict:
+    """Which of the prof's 64 newer poses (assets/rig/prof) and how many poses in all appear in this video; no talking frame in a
+    pose that cannot lip-sync."""
+    from production import profpose
+    used = {p for p in tk["t_pose"] if p}
+    new = set(profpose.new_names())
+    bad = sum(1 for f in range(nfr) if tk["t_pose"][f] and tk["vis"][f] != "rest" and not profpose.talks(tk["t_pose"][f]))
+    return {"check": "poses", "severity": "fail" if bad else "ok",
+            "detail": f"{len(used)} prof poses on screen, {len(used & new)} of the {len(new)} newer ones; {bad} talking frames in a pose "
+                      f"that cannot lip-sync", "used": sorted(used), "new_used": sorted(used & new)}
+
+
 def make(key: str, log=print, workers: int = 6, uhd: bool = False) -> dict:
     """Build one long review video from config/niche_a2_long/<key>.json. Returns {'status', 'folder', 'seconds', 'qc', ...}."""
+    global GESTURE_SEC
+    from production import choreo
+    GESTURE_SEC = choreo.CADENCE if style(load_script(key)) >= 2 else GESTURE_SEC_1   # style 2: a visible change every 1.7 s
     import numpy as np
     import soundfile as sf
     from concurrent.futures import ProcessPoolExecutor
@@ -1539,7 +1721,7 @@ def make(key: str, log=print, workers: int = 6, uhd: bool = False) -> dict:
     log(f"long {key}: lip-sync (word timing)")
     spans = word_spans_for(scenes, voiced, S.WORK / "niche_a2_long" / "voice")
     cues = mouth_cues_for(scenes, voiced, S.WORK / "niche_a2_long" / "voice") if style(sc) >= 2 else {}
-    tk = teacher_track(scenes, voiced, nfr, spans, cues)
+    tk = teacher_track(scenes, voiced, nfr, spans, cues, sty=style(sc))
     if style(sc) >= 2:                                                 # the word being said pops in the caption
         tk["cap_hot"] = cap_hot_track(scenes, spans, cap, nfr)
     if any(s["type"] == "duo" for s in scenes):                       # Marie's bits (only then: other videos' specs are unchanged)
@@ -1578,6 +1760,8 @@ def make(key: str, log=print, workers: int = 6, uhd: bool = False) -> dict:
     from production import finish
     spec = {"scenes": [{k: v for k, v in dict(s, cards=cards).items()} for s in scenes], "total": total, "bg": str(bg), "keys": keys,
             "finish": bool(finish.ENABLED and style(sc) >= 2),
+            "blend": style(sc) >= 2,
+            "hook": style(sc) >= 2,                                    # opener complete on frame 0 (paint, question)                                   # the prof's mouth keeps his own face (production/profpose.py)
             "chapters": chapters, "scene_at": scene_at, "chapter_at": chapter_at, "cap": cap, "zoom": zoom, "zfocus": zfocus,
             **{k: v for k, v in tk.items() if k not in ("taps", "steps")}}
     sf.write(str(out / "voice.wav"), np.clip(mix, -1, 1), sr)
@@ -1631,9 +1815,12 @@ def make(key: str, log=print, workers: int = 6, uhd: bool = False) -> dict:
                "detail": f"longest stretch without a full-canvas break {worst:.0f} s"})
     from qc import static
     try:
-        qc.append(static.check(final))
+        qc.append(static.check(final, max_still=STILL_MAX_2 if style(sc) >= 2 else static.MAX_STILL))
     except Exception as e:
         qc.append({"check": "static_run", "severity": "warn", "detail": f"could not measure: {str(e)[:80]}"})
+    if style(sc) >= 2:
+        qc.append(hook_check(final, Path(spec["bg"]), scenes))
+        qc.append(pose_check(tk, nfr))
     qc += stage_checks(scenes, tk, nfr)
     qc += DUO.checks(scenes, tk, nfr, nfr / FPS)
     unmatched = sum(1 for x in a2_sync.report if not x["ok"])

@@ -52,6 +52,18 @@ Add a dated comment saying why, rebuild, look again.
   | head turned or tilted: his own moustache tip shows beside the pasted one (double moustache) | `PROF_TURNED` |
   | the match missed but the face is frontal | `PROF_MANUAL`: pose -> moustache box read by eye |
 - 2026-12-07: 50 of 75 talk, 7 hidden, 6 drawn, 12 turned. Tested by `tests/test_duo.py::test_every_new_prof_pose_either_talks_or_says_why_not`.
+- **One library for the stage (`production/profpose.py`, 2026-12-08):**
+  - `names()` lists all 81 drawable poses: 17 teacher2 + the 64 newer ones (2026-12-08: 44 of the 64 talk).
+  - `info` / `img` / `talks` / `mouth` / `compose` serve both kinds. stage.py, eyes.py and duo.py only go through it.
+  - Before this, the stage only knew the 17 teacher2 sprites, which is why the newer poses never showed.
+  - Contact sheet of all 64 speaking with mouth `a`: `work/audit/prof64_talking.jpg` (green TALKS / yellow react-only, and whether a choreo rule can pick it).
+- **Mouth blend (style >= 2, `profpose.BLEND`, set per render from the spec `"blend"`):** the pasted tile looked like a mask (a hard-edged box with its own line weight). `profpose.blend` instead:
+  1. erases the pose's smile and the strip the moustache uncovers (harmonic fill from the skin around it)
+  2. stretches the jaw down to the chin by 5.5 % of the moustache width x how open the mouth is
+  3. pastes ONLY the drawn mouth from the tile (moustache hair and its teal outline cut away, ink matched to the pose's own ink), with a soft top
+  4. puts the pose's OWN moustache back on top, lifted 3.2 % x how open
+  - Style 1 keeps the plain paste, so dark-traits stays identical.
+  - Check after changing it: the 2x face crops of a few poses in `a`, `o`, `ee`, `fv` (no teal fringe, no square tips, no double chin).
 
 ## Blinks and nods (style >= 2, `production/eyes.py`)
 - Each eye box and the INSIDE of each glasses lens are read once on the idle pose (`eyes.SEED`, 4x gridded crop) and found on other

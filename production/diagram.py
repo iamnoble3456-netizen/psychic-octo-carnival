@@ -22,7 +22,9 @@ from pathlib import Path
 
 from config import settings as S
 
-VERSION = 4                                    # bump when the drawing changes: old caches are not reused
+VERSION = 5                                    # bump when the drawing changes: old caches are not reused
+TEXT_K = 1.32                                  # 2026-12-08 (the human): diagram text ~30 % bigger, easy to read on a phone
+ROOM_K = 1.22                                  # labels may use this much more width before they are shrunk to fit
 KINDS = ("venn", "scale", "timeline", "bars", "flow")
 DIA_W, DIA_H, FPS = 1130, 750, 30              # = niche_a2_long.PANEL size
 STEP_SEC = 1.0
@@ -197,9 +199,9 @@ def _child(out: Path) -> None:
 
     def T(s, color=CHALK, size=0.62, max_w=None):
         rows = str(s).split("\n")                                  # each line centred under the one above
-        t = M.VGroup(*[M.Text(r, font=FONT, weight=M.BOLD, color=color) for r in rows]).arrange(M.DOWN, buff=0.12).scale(size)
-        if max_w and t.width > max_w:
-            t.scale_to_fit_width(max_w)
+        t = M.VGroup(*[M.Text(r, font=FONT, weight=M.BOLD, color=color) for r in rows]).arrange(M.DOWN, buff=0.12).scale(size * TEXT_K)
+        if max_w and t.width > max_w * ROOM_K:
+            t.scale_to_fit_width(max_w * ROOM_K)
         return t
 
     def two(s, n=12):
@@ -239,7 +241,7 @@ def _child(out: Path) -> None:
                 for i, n in enumerate(items):
                     notes.append(T(n, CHALK, 0.5).move_to([cx, -0.35 + 0.66 * (len(items) - 1) / 2 - 0.66 * i, 0]))
             if notes:                                                      # one size for every note: the widest one fits
-                k = min(1.0, 2.05 / max(n.width for n in notes))
+                k = min(1.0, 2.05 * ROOM_K / max(n.width for n in notes))
                 for n in notes:
                     n.scale(k)
             if notes:
@@ -311,7 +313,7 @@ def _child(out: Path) -> None:
             prev = None
             for i, b in enumerate(bs):
                 x = -span / 2 + span * (i + 0.5) / n
-                t = T(two(b), YELLOW if i == n - 1 else CHALK, 0.66, bw - 0.65)
+                t = T(two(b), YELLOW if i == n - 1 else CHALK, 0.66, (bw - 0.4) / ROOM_K)
                 box = M.RoundedRectangle(corner_radius=0.25, width=bw, height=max(1.3, t.height + 0.6),
                                          color=YELLOW if i == n - 1 else CHALK, stroke_width=7).move_to([x, 0, 0])
                 t.move_to(box)

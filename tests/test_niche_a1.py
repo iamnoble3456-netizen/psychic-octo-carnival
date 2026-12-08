@@ -127,7 +127,7 @@ def test_make_builds_with_sources_and_marks_facts_used(monkeypatch, tmp_path):
                     flags=[], photo_ids=[f"{p['a']}1", f"{p['b']}1"], key=N.pair_key(p))
     monkeypatch.setattr(N, "prepare_pair", fake_prepare)
     seen = []
-    def fake_build(name, pairs, hook, brand, music_gain, max_sec, out_dir, cta=None, timeline=None, wall=None, speeds=None, badge="VS"):
+    def fake_build(name, pairs, hook, brand, music_gain, max_sec, out_dir, cta=None, timeline=None, wall=None, speeds=None, badge="VS", marie=None):
         tl = timeline(pairs, hook, cta)
         seen.append(dict(name=name, n=len(pairs), hook=hook, gain=music_gain, wall=wall, speeds=speeds, badge=badge, tl=tl, cta=cta))
         Path(out_dir).mkdir(parents=True, exist_ok=True)
@@ -171,7 +171,7 @@ def test_make_never_puts_one_animal_twice_in_a_video(monkeypatch, tmp_path):
     monkeypatch.setattr(A, "bank", lambda: rows)
     monkeypatch.setattr(N, "prepare_pair", lambda p, d, t, log=print: dict(a=p["a"], b=p["b"], a_img="a", b_img="b", fact_a="", fact_b="", joke="", credits=[],
                                                                            flags=[], photo_ids=[f"{p['a']}1", f"{p['b']}1"], key=N.pair_key(p)))
-    def ok_build(name, pairs, hook, brand, music_gain, max_sec, out_dir, cta=None, timeline=None, wall=None, speeds=None, badge="VS"):
+    def ok_build(name, pairs, hook, brand, music_gain, max_sec, out_dir, cta=None, timeline=None, wall=None, speeds=None, badge="VS", marie=None):
         Path(out_dir).mkdir(parents=True, exist_ok=True)
         return {"path": "x", "seconds": 40.0, "qc": [], "pairs_used": len(pairs), "cta": {}}
     monkeypatch.setattr(D, "build_v2", ok_build)
@@ -190,7 +190,7 @@ def test_failed_qc_does_not_use_up_the_facts(monkeypatch, tmp_path):
     monkeypatch.setattr(A, "BASE", tmp_path); monkeypatch.setattr(A, "USED", tmp_path / "used.json")
     monkeypatch.setattr(N, "prepare_pair", lambda p, d, t, log=print: dict(a=p["a"], b=p["b"], a_img="a", b_img="b", fact_a="", fact_b="", joke="", credits=[],
                                                                            flags=[], photo_ids=[f"{p['a']}1"], key=N.pair_key(p)))
-    def bad_build(name, pairs, hook, brand, music_gain, max_sec, out_dir, cta=None, timeline=None, wall=None, speeds=None, badge="VS"):
+    def bad_build(name, pairs, hook, brand, music_gain, max_sec, out_dir, cta=None, timeline=None, wall=None, speeds=None, badge="VS", marie=None):
         Path(out_dir).mkdir(parents=True, exist_ok=True)
         return {"path": "x", "seconds": 50.0, "qc": [{"severity": "fail", "detail": "voice unclear"}], "pairs_used": len(pairs), "cta": {}}
     monkeypatch.setattr(D, "build_v2", bad_build)
@@ -205,7 +205,7 @@ def test_plan_from_reuses_the_same_facts(monkeypatch, tmp_path):
     monkeypatch.setattr(A, "BASE", tmp_path / "new"); monkeypatch.setattr(A, "USED", tmp_path / "new" / "used.json")
     monkeypatch.setattr(N, "prepare_pair", lambda p, d, t, log=print: dict(a=p["a"], b=p["b"], a_img="a", b_img="b", fact_a="", fact_b="", joke="", credits=[],
                                                                            flags=[], photo_ids=[f"{p['a']}1"], key=N.pair_key(p)))
-    def ok_build(name, pairs, hook, brand, music_gain, max_sec, out_dir, cta=None, timeline=None, wall=None, speeds=None, badge="VS"):
+    def ok_build(name, pairs, hook, brand, music_gain, max_sec, out_dir, cta=None, timeline=None, wall=None, speeds=None, badge="VS", marie=None):
         Path(out_dir).mkdir(parents=True, exist_ok=True)
         return {"path": "x", "seconds": 40.0, "qc": [], "pairs_used": len(pairs), "cta": {}}
     monkeypatch.setattr(D, "build_v2", ok_build)

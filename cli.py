@@ -392,6 +392,9 @@ def cmd_niche(a):
     mod = niches.builder(a.key)
     if a.reset:
         mod.reset(); print(f"niche {a.key}: used pairs/photos/hooks/end calls forgotten"); return
+    if a.key == "a2":                                           # ComfyUI is started on demand; photos only when asked for
+        from production import a2_gen
+        a2_gen.ALLOW_PHOTOS = bool(getattr(a, "allow_photos", False))
     if getattr(a, "long", None):
         if a.key != "a2":
             raise SystemExit("--long is only for niche a2")
@@ -557,7 +560,7 @@ def main():
     sp = p.add_subparsers(dest="cmd", required=True)
     i = sp.add_parser("ingest"); i.add_argument("query", nargs="?", default=""); i.add_argument("--source", default="all", choices=["all", *sources.ADAPTERS]); i.add_argument("-n", type=int, default=2); i.add_argument("--page", type=int, default=1); i.add_argument("--portrait", action="store_true"); i.add_argument("--plan", action="store_true", help="print the next best queries"); i.set_defaults(f=cmd_ingest)
     mk = sp.add_parser("make"); mk.add_argument("--brief"); mk.add_argument("--format"); mk.add_argument("--max-clips", type=int, default=None); mk.set_defaults(f=cmd_make)
-    nc = sp.add_parser("niche"); nc.add_argument("key", help="niche key (a) or list"); nc.add_argument("--count", type=int, default=1); nc.add_argument("--reset", action="store_true", help="forget used pairs/photos/hooks"); nc.add_argument("--like", help="rebuild the same pairs as an earlier day folder"); nc.add_argument("--long", help="a2 only: build the long-form video from config/niche_a2_long/<key>.json"); nc.add_argument("--4k", dest="uhd", action="store_true", help="long only: also write video_4k.mp4 (3840x2160 HEVC upload copy)");  nc.set_defaults(f=cmd_niche)
+    nc = sp.add_parser("niche"); nc.add_argument("key", help="niche key (a) or list"); nc.add_argument("--count", type=int, default=1); nc.add_argument("--reset", action="store_true", help="forget used pairs/photos/hooks"); nc.add_argument("--like", help="rebuild the same pairs as an earlier day folder"); nc.add_argument("--long", help="a2 only: build the long-form video from config/niche_a2_long/<key>.json"); nc.add_argument("--4k", dest="uhd", action="store_true", help="long only: also write video_4k.mp4 (3840x2160 HEVC upload copy)"); nc.add_argument("--allow-photos", dest="allow_photos", action="store_true", help="a2: if ComfyUI cannot start, accept photos instead of stopping");  nc.set_defaults(f=cmd_niche)
     tr = sp.add_parser("trending"); tr.add_argument("--regions", nargs="*"); tr.add_argument("--per", type=int, default=5); tr.add_argument("--fetch", nargs="*", help="video ids to download into RIGHTS_HOLD"); tr.add_argument("--no-charts", action="store_true", help="skip the trending charts, search raw-footage queries only"); tr.add_argument("--any", action="store_true", help="include edited/captioned videos (default: raw only)"); tr.add_argument("--screen", action="store_true", help="after --fetch, reject clips with burned-in text/watermarks"); tr.set_defaults(f=cmd_trending)
     tg = sp.add_parser("triage"); tg.add_argument("ids", type=int, nargs="*"); tg.set_defaults(f=cmd_triage)
     sp.add_parser("status").set_defaults(f=cmd_status)

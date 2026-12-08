@@ -300,9 +300,7 @@ def draw_arts(rows: list[dict], log=print) -> dict:
     """Generate the chalk drawings for every card of a video in one GPU session, then free the GPU. Returns {(pair key, side): [png, ...]}.
     Empty when ComfyUI or the model is missing (the cards then use photos)."""
     from production import a2_gen as G
-    ok, why = G.available()
-    if not ok:
-        log(f"  no generated art: {why} (cards use photos)")
+    if not G.require(log, "the A2 drawn cards"):                     # starts ComfyUI; stops the build unless --allow-photos
         return {}
     arts = {}
     try:
@@ -545,7 +543,8 @@ def make(count: int = 1, per_video: int | None = None, seed: int | None = None, 
         a2_sync.report.clear()
         try:
             r = D.build_v2(f"niche_a2_{date}_{no:02d}", pairs, hook, brand=cfg["brand"], music_gain=MUSIC_GAIN, max_sec=cfg["max_sec"],
-                           out_dir=folder, cta=cta, timeline=timeline, wall=cfg.get("wall"), speeds=SPEEDS, badge="VS", align=a2_sync.align)
+                           out_dir=folder, cta=cta, timeline=timeline, wall=cfg.get("wall"), speeds=SPEEDS, badge="VS", align=a2_sync.align,
+                           marie="tag")                            # solo comparison; Marie may tag the very end
         finally:
             a2_sync.release()
         built = pairs[:r["pairs_used"]]

@@ -146,7 +146,7 @@ def timeline(pairs: list[dict], hook: str, cta: dict | None = None) -> list[dict
     for i, p in enumerate(pairs):
         label = f"MYTH {i + 1} OF {n}"
         out.append(dict(text=p["belief"], kind="setup", show="a", pose="explain", raw_pose=True, pair=i, card=True,
-                        plaque=dict(label=label, big="MYTH", tone="red", pop=True)))
+                        plaque=dict(label=label, big="MYTH", tone="red", pop=True), **({"marie": "pop"} if i == 0 else {})))
         out.append(dict(text=p["truth"], kind="fact", show="a", pose="left", pair=i, sfx="hit",
                         plaque=dict(label=label, big="FACT", tone="green", pop=True)))
         out.append(dict(text=p["proof"], kind="fact", show="ab", pose="right", pair=i, card=True,
@@ -240,7 +240,8 @@ def make(count: int = 1, per_video: int | None = None, seed: int | None = None, 
         except Exception:
             pass
         r = D.build_v2(f"niche_a1_{date}_{no:02d}", pairs, hook, brand=cfg["brand"], music_gain=MUSIC_GAIN, max_sec=cfg["max_sec"],
-                       out_dir=folder, cta=cta, timeline=timeline, wall=cfg.get("wall", "MYTH OR FACT?"), speeds=SPEEDS, badge=None)
+                       out_dir=folder, cta=cta, timeline=timeline, wall=cfg.get("wall", "MYTH OR FACT?"), speeds=SPEEDS, badge=None,
+                       marie="pop")                                # Marie: a sceptical pop-in on the first myth
         built = pairs[:r["pairs_used"]]
         fails = [i for i in r["qc"] if i.get("severity") == "fail"]
         status = "OK" if not fails and r["seconds"] <= 58 else "FAILED QC"

@@ -498,7 +498,8 @@ def make(count: int = 1, per_video: int | None = None, seed: int | None = None, 
             watcher.unload()                                      # free the GPU before voice + render
         except Exception:
             pass
-        r = D.build_v2(f"niche_a_{date}_{no:02d}", pairs, hook, brand=cfg["brand"], max_sec=cfg["max_sec"], out_dir=folder, cta=cta)
+        r = D.build_v2(f"niche_a_{date}_{no:02d}", pairs, hook, brand=cfg["brand"], max_sec=cfg["max_sec"], out_dir=folder, cta=cta,
+                       marie="tag")                                # solo comparison; Marie may tag the very end
         built = pairs[:r["pairs_used"]]
         fails = [i for i in r["qc"] if i.get("severity") == "fail"]
         status = "OK" if not fails and r["seconds"] <= 58 else "FAILED QC"

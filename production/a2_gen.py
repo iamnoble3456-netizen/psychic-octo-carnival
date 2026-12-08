@@ -1,5 +1,6 @@
 """Niche A2: chalkboard illustrations made locally by Z-Image Turbo (Apache 2.0) through the ComfyUI already running on this PC.
-No new Python packages: the project only talks to ComfyUI's HTTP API. If ComfyUI is not running, A2 falls back to Pexels photos.
+No new Python packages: the project only talks to ComfyUI's HTTP API. If ComfyUI is not running it is STARTED (ensure_running);
+if it cannot start, the build stops (ComfyUnavailable) unless --allow-photos was given (2026-12-08).
 
 Copyright rule: the prompt draws the TRAIT with faceless figures, never the named character (that stays a name on the chip)."""
 from __future__ import annotations
@@ -62,6 +63,104 @@ def available() -> tuple[bool, str]:
         return True, ""
     except Exception as e:
         return False, f"ComfyUI not reachable at {API} ({str(e)[:60]})"
+
+
+# ---------------------------------------------------------------- ComfyUI on demand (the human, 2026-12-08: "In A2, photos showed up
+# instead of drawn cards because ComfyUI wasn't running ... never silently downgrade drawn cards to raw photos")
+ALLOW_PHOTOS = False            # set by `cli.py niche a2 --allow-photos`: only then may a missing ComfyUI fall back to photos
+START_WAIT = 240                # s to wait for a ComfyUI we launched to load and list the models
+LOG = Path(__file__).resolve().parents[1] / "logs" / "comfyui.log"
+
+
+class ComfyUnavailable(RuntimeError):
+    """ComfyUI could not be reached or started: drawn cards cannot be made."""
+
+
+def find_install() -> dict | None:
+    """How to start ComfyUI on this PC: A2_COMFY_CMD (a full command line, run in A2_COMFY_CWD) wins; else the ComfyUI Desktop
+    install under ~/ComfyUI-Installs/* (its own venv python, ComfyUI/main.py, and the Desktop app's extra-model-paths file so the
+    models it already knows are found); else ~/ComfyUI or C:/ComfyUI with a venv."""
+    cmd = os.environ.get("A2_COMFY_CMD")
+    if cmd:
+        return {"cmd": cmd, "cwd": os.environ.get("A2_COMFY_CWD") or None, "shell": True}
+    home = Path.home()
+    port = urllib.parse.urlparse(API).port or 8188
+    for base in sorted((home / "ComfyUI-Installs").glob("*"), key=lambda q: q.stat().st_mtime, reverse=True) \
+            if (home / "ComfyUI-Installs").exists() else []:
+        py = base / "ComfyUI" / ".venv" / "Scripts" / "python.exe"
+        if not py.exists() or not (base / "ComfyUI" / "main.py").exists():
+            continue
+        args = [str(py), "-s", "ComfyUI\\main.py", "--listen", "127.0.0.1", "--port", str(port), "--disable-auto-launch"]
+        cfgs = sorted((Path(os.environ.get("APPDATA", "")) / "Comfy Desktop" / "instance-model-paths").glob("*.yaml"),
+                      key=lambda q: q.stat().st_mtime, reverse=True)
+        if cfgs:
+            args += ["--extra-model-paths-config", str(cfgs[0])]
+        shared = home / "ComfyUI-Shared"
+        if shared.exists():
+            args += ["--input-directory", str(shared / "input"), "--output-directory", str(shared / "output")]
+        return {"cmd": args, "cwd": str(base), "shell": False}
+    for base in (home / "ComfyUI", Path("C:/ComfyUI")):
+        for py in (base / ".venv" / "Scripts" / "python.exe", base / "venv" / "Scripts" / "python.exe"):
+            if py.exists() and (base / "main.py").exists():
+                return {"cmd": [str(py), "main.py", "--listen", "127.0.0.1", "--port", str(port), "--disable-auto-launch"],
+                        "cwd": str(base), "shell": False}
+    return None
+
+
+def _up() -> bool:
+    try:
+        _get("/system_stats", timeout=3)
+        return True
+    except Exception:
+        return False
+
+
+def ensure_running(log=print, wait: float = START_WAIT) -> tuple[bool, str]:
+    """ComfyUI ready with the Z-Image files: (True, how). Not running -> start it in the background (logs/comfyui.log) and wait for
+    it. (False, why) only when it cannot be started or the model files are missing."""
+    ok, why = available()
+    if ok:
+        return True, "already running"
+    if not _up():
+        inst = find_install()
+        if not inst:
+            return False, f"{why}; no ComfyUI install found to start (set A2_COMFY_CMD and A2_COMFY_CWD)"
+        import subprocess
+        LOG.parent.mkdir(parents=True, exist_ok=True)
+        log(f"  ComfyUI is not running: starting it ({inst['cwd'] or 'A2_COMFY_CMD'}), log -> {LOG.name}")
+        flags = getattr(subprocess, "CREATE_NEW_PROCESS_GROUP", 0) | getattr(subprocess, "DETACHED_PROCESS", 0) \
+            | getattr(subprocess, "CREATE_NO_WINDOW", 0)
+        fh = open(LOG, "ab")
+        subprocess.Popen(inst["cmd"], cwd=inst["cwd"], shell=inst["shell"], stdout=fh, stderr=subprocess.STDOUT,
+                         stdin=subprocess.DEVNULL, creationflags=flags, close_fds=True)
+        t0 = time.time()
+        while time.time() - t0 < wait:
+            time.sleep(3)
+            if _up():
+                break
+        else:
+            return False, f"started ComfyUI but it did not answer within {wait:.0f} s (see logs/{LOG.name})"
+        log(f"  ComfyUI is up after {time.time() - t0:.0f} s")
+    t0 = time.time()
+    while time.time() - t0 < 60:                                   # the model lists can lag a few seconds behind the server
+        ok, why = available()
+        if ok:
+            return True, "started"
+        time.sleep(3)
+    return False, why
+
+
+def require(log=print, what: str = "drawn cards") -> bool:
+    """Start ComfyUI if needed. Returns True when it is ready. When it is not: raise ComfyUnavailable, unless ALLOW_PHOTOS (then log
+    loudly and return False so the caller may use photos)."""
+    ok, why = ensure_running(log)
+    if ok:
+        return True
+    msg = f"ComfyUI unavailable for {what}: {why}"
+    if ALLOW_PHOTOS:
+        log(f"  WARNING {msg} -> photos ALLOWED by --allow-photos")
+        return False
+    raise ComfyUnavailable(msg + ". Start ComfyUI (or fix the line above) and run again, or pass --allow-photos to accept photos.")
 
 
 def workflow(prompt: str, seed: int, size: tuple[int, int] = (W, H)) -> dict:

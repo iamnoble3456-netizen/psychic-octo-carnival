@@ -453,6 +453,11 @@
         },
         {
           "say": "Checking every room for spiders before you can relax is a different story."
+        },
+        {
+          "say": "And if you have ever stood on a chair because of one, tap like. You are in good company.",
+          "emotion": "warm",
+          "cta": "like"
         }
       ]
     },
@@ -579,7 +584,7 @@
       "lines": [
         {
           "who": "marie",
-          "say": "Let me take this part, dear. The WHO says burnout is an occupational phenomenon, not a medical condition.",
+          "say": "My turn, dear. The WHO calls burnout an occupational phenomenon, not a medical condition.",
           "fact": true,
           "src": [
             8
@@ -588,7 +593,7 @@
         },
         {
           "who": "marie",
-          "say": "And it should not describe other areas of life. So being tired of your family group chat is not burnout.",
+          "say": "It is only about work. So being tired of your family group chat is not burnout.",
           "fact": true,
           "src": [
             8

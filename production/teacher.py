@@ -158,12 +158,23 @@ V2_SHOW = 0.62                      # how much of him shows above the bottom edg
 V2_POSE = {"point": "point_up"}     # in a Short the cards are above him: the raised arm reaches them, the level one points at the desk
 
 
+SHORT_BLEND = True                  # 2026-12-08: the long videos' blended mouth in every Short (his own moustache on top, no mask look)
+
+
+def _idle_ref() -> tuple[float, float, float]:
+    """(width, height, foot_x) of the idle drawing: every pose is drawn at idle's pixel scale and stands where idle stands."""
+    from production import profpose
+    r = profpose.info("idle")
+    return float(r["size"][0]), float(r["size"][1]), float(r["foot"][0])
+
+
 @lru_cache(maxsize=640)
 def _v2(pose: str, vis: str, mirror: bool, height: int, blink: float):
-    """(sprite, shadow) of teacher2 `pose` with mouth `vis` and the eyelids `blink` closed, at this height."""
+    """(sprite, shadow, foot) of `pose` (any of the prof's 81, production/profpose.py) with mouth `vis` and the eyelids `blink`
+    closed, drawn at the scale where idle is `height` px tall. foot = (x, y) of the feet centre in the sprite."""
     from PIL import ImageFilter
-    from production import eyes, teacher2
-    hi = teacher2.compose(pose, vis)
+    from production import eyes, profpose
+    hi = profpose.composed(pose, vis, SHORT_BLEND)
     if blink > 0.02:
         lid = eyes.lid("prof", pose, blink)
         if lid is not None:
@@ -171,19 +182,28 @@ def _v2(pose: str, vis: str, mirror: bool, height: int, blink: float):
             hi.alpha_composite(lid)
     if mirror:
         hi = hi.transpose(Image.FLIP_LEFT_RIGHT)
-    sp = hi.resize((round(hi.width * height / hi.height), height), Image.LANCZOS)
+    k = height / _idle_ref()[1]
+    sp = hi.resize((max(1, round(hi.width * k)), max(1, round(hi.height * k))), Image.LANCZOS)
     sh = Image.new("RGBA", sp.size, (0, 0, 0, 0))
     sh.putalpha(sp.getchannel("A").point(lambda v: int(v * 0.38)).filter(ImageFilter.GaussianBlur(10)))
-    return sp, sh
+    fx, fy = profpose.info(pose)["foot"]
+    return sp, sh, ((hi.width - fx) * k if mirror else fx * k, fy * k)
 
 
 def draw2(im: Image.Image, pose: str, vis: str, mirror: bool, cx: int, t: float, age: float, walk: float, lvl: float,
           frame_h: int, blink: float = 0.0, nod: float = 0.0, base_h: int = V2_H) -> None:
-    """Teacher v2 in a Short: same entrance / punch / breathing / hop / voice bob as `draw`, plus a nod dip on long words."""
+    """Teacher v2 in a Short: same entrance / punch / breathing / hop / voice bob as `draw`, plus a nod dip on long words. Every pose
+    stands where idle stands (same feet, same scale), so a pose with raised arms or a stool does not shrink or jump."""
     scale, dy = motion(t, age, walk, lvl, pose)
     h = max(40, int(round(base_h * scale / 4)) * 4)
-    sp, sh = _v2(V2_POSE.get(pose, pose), vis, mirror, h, round(blink, 1))
-    x = cx - sp.width // 2
-    y = frame_h - int(sp.height * V2_SHOW) + int(round(dy + nod))
+    sp, sh, (fx, fy) = _v2(V2_POSE.get(pose, pose), vis, mirror, h, round(blink, 1))
+    iw, ih, ifx = _idle_ref()
+    k = h / ih
+    off = (ifx - iw / 2) * k
+    foot_x = cx + (-off if mirror else off)                       # idle's feet, with idle centred on cx (as before)
+    from production import profpose
+    ify = profpose.info("idle")["foot"][1]
+    foot_y = frame_h - int(h * V2_SHOW) + ify * k + int(round(dy + nod))
+    x, y = int(round(foot_x - fx)), int(round(foot_y - fy))
     im.paste(sh, (x + 4, y + 10), sh)
     im.paste(sp, (x, y), sp)

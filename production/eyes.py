@@ -38,8 +38,8 @@ def _idle(char: str) -> np.ndarray:
 @lru_cache(maxsize=256)
 def _img(char: str, pose: str) -> Image.Image:
     if char == "prof":
-        from production import teacher2
-        return teacher2._pose_img(pose).convert("RGBA")
+        from production import profpose
+        return profpose.img(pose).convert("RGBA")             # teacher2 sprites and the newer assets/rig/prof stills
     from production.assets import catalog
     return Image.open(catalog.RIG / char / f"{pose}.png").convert("RGBA")
 

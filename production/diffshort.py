@@ -710,7 +710,11 @@ def render_frame_v2(a: dict) -> str:
         d.text((cx - tw_ / 2, cy - (bk[1] + bk[3]) / 2), w, font=fk, fill=(24, 40, 30))
     # the teacher: lip-synced sprite standing on the bottom edge, with a small beat
     if a.get("v2"):
-        teacher.draw2(im, a["pose"], a["vis"], a["mirror"], TX, t, age, a["walk"], a["lvl"], H, a.get("blink", 0.0), a.get("nod", 0.0))
+        teacher.draw2(im, a["pose"], a["vis"], a["mirror"], TX, t, t - a.get("pose_t0", a["item_t0"]), a["walk"], a["lvl"], H,
+                      a.get("blink", 0.0), a.get("nod", 0.0))
+        if a.get("marie"):
+            from production import short_duo
+            short_duo.draw(im, a["marie"], H, t)
     else:
         teacher.draw(im, a["pose"], a["mouth"], a["mirror"], TX, t, age, a["walk"], a["lvl"], TEACHER_H, H)
     if a["pose"] == "shrug":                                     # "?" pops beside his head
@@ -727,6 +731,58 @@ def render_frame_v2(a: dict) -> str:
             im = finish.apply(im)
     im.save(a["out"], quality=90)
     return a["out"]
+
+
+SHORT_CHOREO = True        # 2026-12-08: the prof's poses follow the words (production/choreo.py), a change every 1.7 s, as in the long videos
+KIND_EMO = {"hook": "excited", "setup": "curious", "fact": "calm", "joke": "warm", "outro": "warm"}
+
+
+def short_pose(cur: dict, lt: list[dict], t: float, pose: str, mirror: bool) -> tuple[str, bool]:
+    """His pose at t in a Short. A line that points at a photo keeps pointing on every other beat (the photo stays the subject);
+    a hook / joke opens with the shock; other beats come from the words (choreo.prof_line, lip-sync poses only); a pause of
+    REACT_GAP or more after a line gets a reaction to it (choreo.prof_react)."""
+    from production import choreo, profpose
+    if not SHORT_CHOREO or cur["kind"] == "bell":
+        return pose, mirror
+    start, end = cur["start"], cur["end"]
+    line = {"say": cur["text"], "emotion": KIND_EMO.get(cur["kind"])}
+    if t > end + 0.08:
+        nxt = next((x for x in lt if x["start"] > start), None)
+        if nxt and nxt["start"] - end >= choreo.REACT_GAP and t < nxt["start"] - 0.1:
+            return choreo.prof_react(line), mirror
+        t = end
+    k = int(max(0.0, t - start) / choreo.CADENCE)
+    if pose == "point":
+        if k % 2 == 0:
+            return pose, mirror
+        k //= 2
+    if pose == "shock" and t - start < 0.6:
+        return pose, mirror
+    first = [pose] if pose not in ("idle", "shock", "point") and profpose.talks(pose) else []
+    seq = first + [p for p in choreo.prof_line(line, {"type": "outro" if cur["kind"] == "outro" else cur["kind"]}, int(start * 10))
+                   if p not in first]
+    return seq[k % len(seq)], mirror
+
+
+def _marie_voice(text: str, wav: Path, out: Path) -> float:
+    """Marie's line for a Short: her Chatterbox voice (the long videos' clone of Kokoro bf_emma), else Kokoro bf_emma. 24 kHz mono."""
+    import numpy as np
+    import soundfile as sf
+    from commentary import expressive
+    try:
+        if expressive.available():
+            got = expressive.synth_lines([{"who": "marie", "say": text, "emotion": "warm"}], out / "marie_voice", log=lambda *a: None)
+            data, sr = sf.read(next(iter(got.values()))["wav"], dtype="float32")
+            if data.ndim > 1:
+                data = data.mean(axis=1)
+            if sr != 24000:
+                n = int(len(data) * 24000 / sr)
+                data = np.interp(np.linspace(0, len(data) - 1, n), np.arange(len(data)), data).astype("float32")
+            sf.write(str(wav), data, 24000)
+            return len(data) / 24000
+    except Exception:
+        pass
+    return voice.synth(text, wav, 1.08, "bf_emma")
 
 
 def _synth_sfx(kind: str, sr: int):
@@ -754,7 +810,8 @@ def _load_wav_file(path: str, sr: int):
 
 def build_v2(name: str, pairs: list[dict], hook: str, brand: str = "STOP SCROLLING", music_gain: float = 0.3, max_sec: float = 57.5,
              out_dir: Path | None = None, cta: dict | None = None, timeline=None, wall: str | None = None, speeds: dict | None = None,
-             badge: str | None = "VS", align=None, hot_words: bool = True, teacher_v2: bool | None = None) -> dict:
+             badge: str | None = "VS", align=None, hot_words: bool = True, teacher_v2: bool | None = None,
+             marie: str | None = None) -> dict:
     """Animated, hook-first version: red/yellow brand frame, pop-in photos, VS badge, keyword colours, bouncing host, progress bar, a roast
     line after every pair with a rimshot, and light sound effects. Drops pairs from the end until it fits max_sec. `cta` = this video's own
     sign-off (see fill_cta); its lines are re-written for the pairs that were kept (the {n} and the names). `timeline(pairs, hook, cta)` swaps
@@ -763,7 +820,10 @@ def build_v2(name: str, pairs: list[dict], hook: str, brand: str = "STOP SCROLLI
     Optional item keys for custom timelines: raw_pose (use `pose` as given, no shock on hooks/jokes), plaque ({label, big, tone, pop}: the chalk
     plaque on the wall), show "" on a hook (no photos), card / sfx (a sound with the item).
     `align(text, data, sr, dur, sizes) -> (pieces, seconds)` = optional caption timing from the voiced clip itself (e.g. word timestamps);
-    None = caption_plan's estimate from character counts (the default, unchanged)."""
+    None = caption_plan's estimate from character counts (the default, unchanged).
+    `marie` = Dr. Marie Curie-ous, brief (production/short_duo.py): "pop" = a silent sceptical pop-in over the item flagged
+    `marie: "pop"` (Myth or fact), "tag" = a dry one-line tag of hers after the sign-off on about one Short in two, only if it fits
+    max_sec without dropping a pair. None = the prof alone."""
     import numpy as np
     import soundfile as sf
     from concurrent.futures import ProcessPoolExecutor
@@ -784,10 +844,13 @@ def build_v2(name: str, pairs: list[dict], hook: str, brand: str = "STOP SCROLLI
             if s["kind"] == "bell":
                 s["dur"], s["data"] = BELL_SEC, np.zeros(int(BELL_SEC * sr), dtype="float32")
                 continue
-            key = (s["text"], s["kind"])
+            key = (s["text"], s["kind"], s.get("who"))
             if key not in spoken:
                 wav = out / f"v{len(spoken):03d}.wav"
-                dur = voice.synth(s["text"], wav, (speeds or KIND_SPEED)[s["kind"]])
+                if s.get("who") == "marie":
+                    dur = _marie_voice(s["text"], wav, out)
+                else:
+                    dur = voice.synth(s["text"], wav, (speeds or KIND_SPEED)[s["kind"]])
                 spoken[key] = (dur, sf.read(str(wav), dtype="float32")[0])
             s["dur"], s["data"] = spoken[key]
     # lay out on the clock; the joke gets a longer beat before it so it lands
@@ -810,6 +873,25 @@ def build_v2(name: str, pairs: list[dict], hook: str, brand: str = "STOP SCROLLI
             break
         keep -= 1
     used_pairs = pairs[:keep]
+    from production import short_duo
+    mplan = []
+    if marie == "tag" and short_duo.want_tag(name):
+        last = [x for x in tl if x["kind"] == "outro"][-1]
+        tag = dict(text=short_duo.pick_tag(name), kind="outro", who="marie", show="", pose="idle", pair=-1, oi=last.get("oi", 0),
+                   icon=last.get("icon"), title=last.get("title"), hold=True)
+        voice_all([tag])
+        lt2, total2 = lay(tl + [tag])
+        if total2 <= max_sec:                                          # never at the cost of a pair
+            tl, lt, total = tl + [tag], lt2, total2
+            tg = lt[-1]
+            tg["hold_t0"] = lt[-2]["start"]                            # the sign-off picture stays as it is (no new pop)
+            mplan.append({"kind": "tag", "t0": tg["start"] - 0.45, "t1": total, "say": tg["text"], "say_t0": tg["start"],
+                          "say_t1": tg["end"]})
+    if marie == "pop":
+        it = next((x for x in lt if x.get("marie") == "pop"), None)
+        if it:
+            t0, t1 = short_duo.pop_window(it)
+            mplan.append({"kind": "pop", "t0": t0, "t1": t1})
     # audio: voice + synthesized pops/whooshes + rimshot
     mix = np.zeros(int((total + 1.5) * sr), dtype="float32")
 
@@ -833,12 +915,14 @@ def build_v2(name: str, pairs: list[dict], hook: str, brand: str = "STOP SCROLLI
             put(rim, s["end"] + 0.05)
         elif s["kind"] == "bell":
             put(bell, s["start"])
-        elif s["kind"] == "outro" and s.get("icon") in CTA_ICONS and CTA_ICONS[s["icon"]]:
+        elif s["kind"] == "outro" and s.get("icon") in CTA_ICONS and CTA_ICONS[s["icon"]] and not s.get("hold"):
             put(_synth_sfx("pop", sr), s["start"] + 0.02, 0.8)                         # the COMMENT / SUBSCRIBE pill pops onto the board
         if s.get("card"):
             put(_synth_sfx("whoosh", sr), max(0.0, s["start"] - 0.12)); put(_synth_sfx("pop", sr), s["start"] + 0.02, 0.8)      # a photo pops in
         if s.get("sfx") in ("pop", "whoosh", "hit"):
             put(_synth_sfx(s["sfx"], sr), s["start"], 0.7)                                # e.g. the low thud when a myth is corrected
+    for c in mplan:
+        put(_synth_sfx("whoosh", sr), max(0.0, c["t0"] - 0.05), 0.6)                    # Marie slides in
     sf.write(str(out / "voice.wav"), np.clip(mix, -1, 1), sr)
     # lip-sync: mouth state per video frame from each sentence's voice loudness
     nfr = int(total * FPS)
@@ -884,11 +968,21 @@ def build_v2(name: str, pairs: list[dict], hook: str, brand: str = "STOP SCROLLI
     def pose_of(item):
         return (item["pose"], False) if item.get("raw_pose") else teacher.pose_for(item["kind"], item["pose"])
     jobs, n = [], 0
+    last_pose = [None, 0.0]
     for fi in range(nfr):
         t = fi / FPS
         cur = next((s for s in reversed(lt) if s["start"] <= t), lt[0])   # in a pause the previous sentence stays on screen
         p = used_pairs[max(cur["pair"], 0)]
         pose, mirror = pose_of(cur)
+        base_pose, base_mirror = pose, mirror                          # where he stands comes from the line's own pose
+        if v2:
+            pose, mirror = short_pose(cur, lt, t, pose, mirror)
+            r_ = short_duo.prof_reacts(t, mplan)
+            if r_:
+                pose, mirror = r_, False
+        if pose != last_pose[0]:
+            last_pose[:] = [pose, t]
+        mst = short_duo.state(t, mplan, vis[fi] if cur.get("who") == "marie" and t < cur["end"] else "rest") if (v2 and mplan) else None
         outro_item = cur["kind"] in ("bell", "outro")
         # caption chunk at t
         if "plan" not in cur:
@@ -926,7 +1020,7 @@ def build_v2(name: str, pairs: list[dict], hook: str, brand: str = "STOP SCROLLI
             if show == "a":
                 slot_t0["b"] = None
         ii = next(i for i, x in enumerate(lt) if x is cur)
-        tgt = teacher_x(pose, mirror)
+        tgt = teacher_x(base_pose, base_mirror)
         prv = teacher_x(*pose_of(lt[ii - 1])) if ii > 0 else tgt
         k = min(1.0, max(0.0, (t - cur["start"]) / 0.22))
         tx = round(prv + (tgt - prv) * k * k * (3 - 2 * k))                  # smoothstep walk between positions
@@ -934,8 +1028,9 @@ def build_v2(name: str, pairs: list[dict], hook: str, brand: str = "STOP SCROLLI
         jobs.append(dict(t=t, tx=tx, walk=walk, lvl=lvl[fi], brand=brand, a=p["a"], b=p["b"], a_img=p["a_img"], b_img=p["b_img"], slot_t0=slot_t0, both=(show == "ab"),
                          kind=cur["kind"], caption=parts[ci], chunk_t0=c0, hot=hw, hot_t0=ht0, pose=pose, mirror=mirror, progress=t / total,
                          focus=focus_of(cur), prev_focus=focus_of(lt[ii - 1]) if ii > 0 else None,
-                         item_t0=cur["start"], oi=cur.get("oi", 0), mouth=mouth[fi] if t < cur["end"] else "closed",
-                         v2=v2, vis=vis[fi] if t < cur["end"] else "rest", blink=blink[fi], nod=nod[fi],
+                         item_t0=cur.get("hold_t0", cur["start"]), oi=cur.get("oi", 0), mouth=mouth[fi] if t < cur["end"] else "closed",
+                         v2=v2, vis=vis[fi] if t < cur["end"] and cur.get("who") != "marie" else "rest", blink=blink[fi], nod=nod[fi],
+                         pose_t0=last_pose[1], marie=mst,
                          title=cur.get("title"), icon=cur.get("icon"), keys=cur.get("keys", []), cta_names=cur.get("names", []),
                          wall=wall, plaque=cur.get("plaque"), blank=(show == "" and not outro_item), badge=badge,
                          out=str(fdir / f"f{fi:05d}.jpg")))
@@ -962,5 +1057,7 @@ def build_v2(name: str, pairs: list[dict], hook: str, brand: str = "STOP SCROLLI
     credits = [c for p in used_pairs for c in p.get("credits", [])] + list(bgm.attributions(used))
     (out / "script.json").write_text(json.dumps({"lines": [s["text"] for s in lt], "timeline": timeline, "pairs_used": keep}, indent=1), encoding="utf-8")
     (out / "credits.txt").write_text("\n".join(credits), encoding="utf-8")
-    sign_off = {"title": next((s["title"] for s in lt if s["kind"] == "bell"), ""), "lines": [s["text"] for s in lt if s["kind"] == "outro"]}
-    return {"path": str(final), "seconds": round(total, 1), "qc": issues, "pairs_used": keep, "script": timeline, "loudness": loud, "cta": sign_off}
+    sign_off = {"title": next((s["title"] for s in lt if s["kind"] == "bell"), ""), "lines": [s["text"] for s in lt if s["kind"] == "outro" and s.get("who") != "marie"]}
+    marie_used = [{k: v for k, v in c.items() if k in ("kind", "t0", "t1", "say")} for c in mplan]
+    return {"path": str(final), "seconds": round(total, 1), "qc": issues, "pairs_used": keep, "script": timeline, "loudness": loud, "cta": sign_off,
+            "marie": marie_used}

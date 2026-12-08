@@ -70,3 +70,53 @@ iche_a2.header / series_problems, checked after every build (a miss is FAILED QC
 - Wan (local text-to-video and Wan Animate) tried and removed: the result looked like a photo barely moving. All art now comes from Nano Banana sheets (`config/sheets.json`, `python cli.py assets prompts` -> `assets/identity/sheets/<ID>.md`): 36 sheets in 2 waves, one row of 3-5 figures each, action sheets played like a flip-book.
 - Long-form audio: music bed without the quiet passages inside songs (`bed_without_holes`); the final audio encode is the measured one (`finish_audio`), fixing a true peak that rose to +0.4 dBFS after the last trim.
 - Viggle gate: identity and key good, proportions turn realistic.
+
+## Choreography, natural mouths, 0.00 s hook, ComfyUI guard (2026-12-08)
+- `production/profpose.py`: one library for all 81 prof poses (17 teacher2 + 64 newer). Before this the stage only drew the 17 old sprites, which is why the newer poses never appeared. 44 of the 64 lip-sync; the other 20 are reaction-only and used while he is silent. Contact sheet: `work/audit/prof64_talking.jpg`.
+- Mouth blend (style 2): erase the smile, stretch the jaw, paste only the drawn mouth with ink matched, put his own moustache back on top and lift it as the mouth opens. No more mask look; style 1 is unchanged.
+- `production/choreo.py`:
+  - poses picked by the words of each line (counting, book, watch, pointing at the viewer, stool for a story)
+  - a change every 1.7 s
+  - word-matched reactions in pauses (mug, yawn, sneeze, clipboard, bow)
+  - a listener who never freezes (sceptical / amused / impatient / about to interrupt; he is caught off guard, then laughs or defends himself)
+  - a test fails if any newer pose has no rule that picks it
+- Duo bits:
+  - call: three rings and an INCOMING CALL "Unknown" card before he answers; the caller stays an anonymous silhouette until he speaks to her
+  - visit: knock, then the water flies from her hand to his on "water", and he sips, says ahh, and toasts the viewer
+  - takeover: a stumble, then he runs off
+  - outro: laugh, bow, wave
+  - desk-phone call variant (`"phone": "desk"`)
+  - SFX for knock, whoosh, clink and gulp
+- Duo board: never empty while Marie talks (a pinned "SO FAR" card or the scene's `notes`, with a ring flash on every line).
+- Hook and retention (style 2):
+  - the first word at 0.05 s, a fully written question on frame 0, a camera punch
+  - QC `hook_frame0` and `poses` added; `static_run` tightened to 2.0 s
+  - in-story CTA pills (`"cta"` on any line)
+  - diagram text x1.32, tables x1.32
+- ComfyUI is auto-started (Comfy Desktop install found by itself, `logs/comfyui.log`). A2 builds stop with `ComfyUnavailable` instead of silently using photos; `--allow-photos` is the only way to accept photos.
+- anxiety-stress script: a woven "tap like" on the spider scene; Marie's takeover lines tightened to stay within the 10 % duo budget.
+- Frame review of the first render found three faults, all fixed and re-rendered:
+  - the INCOMING CALL card was never drawn (duo.draw only ran when Marie was on stage)
+  - he said his takeover comeback line off stage (he now storms in when she finishes)
+  - the CTA pill covered the caption (now on the picture's corner)
+- anxiety-stress result: 591.6 s, 155 wpm; QC all ok (hook_frame0, static_run 1.5 s max, poses: 53 on screen, 39 of the 64 newer, 0 talking frames in a silent pose, duo budget 9.2 %).
+- `tools_guard.py`: the doctor's pytest runner timeout went from 300 to 900 s. The suite takes about 8 min since the rig-build tests of 2026-12-07; no test was changed to get there.
+
+## The long videos' teacher and a brief Marie in every Short (2026-12-08)
+- Shorts (niches a, a1, a2):
+  - the teacher draws from the 81-pose library with the blended mouth, each pose at idle's scale and feet
+  - poses follow the words every 1.7 s (`diffshort.short_pose`); pointing lines keep pointing on every other beat; pauses get reactions
+- Marie in Shorts (`production/short_duo.py`), following the human's rules (brief, never during the dense comparison):
+  - niche a1: a silent 2-4 s sceptical pop-in on the first myth
+  - niches a and a2: a dry one-line tag after the sign-off on about one Short in two, only when it fits without dropping a pair
+- Rendered and frame-reviewed:
+  - a1: 44.1 s, Marie's pop-in on the koala myth
+  - a: 48.3 s, Spider vs Ant, Hawk vs Falcon, Rat vs Mouse, with her tag "And he still cannot find his glasses."
+  - a2: 46.5 s, professor solo
+  - all QC ok
+- Fixed after review: he stood centred during her tag and she overlapped him; he now steps back to his usual spot.
+- The test fakes of `build_v2` take the new `marie=` argument.
+- Incident: an audit render script with no `if __name__ == "__main__":` guard re-ran itself in every Windows spawn worker, so renders were duplicated.
+  - Stopped the stray processes.
+  - Renamed the half-written folders aside (`*_broken_run`, `01_overlap`, `01_interrupted`); nothing deleted.
+  - Rule: any render script that uses the process pool keeps its work under the guard.

@@ -107,7 +107,7 @@ def test_make_builds_n_videos_marks_used_and_never_queues(monkeypatch, tmp_path)
                     credits=["Photo by X on Pexels (u)"], flags=["check"], photo_ids=[f"{p['a']}1", f"{p['b']}1"], key=N.pair_key(p))
     monkeypatch.setattr(N, "prepare_pair", fake_prepare)
     built = []
-    def fake_build(name, pairs, hook, brand, max_sec, out_dir, cta=None):
+    def fake_build(name, pairs, hook, brand, max_sec, out_dir, cta=None, marie=None):
         built.append((name, [p["a"] for p in pairs], hook, max_sec, Path(out_dir), cta))
         Path(out_dir).mkdir(parents=True, exist_ok=True)
         (Path(out_dir) / "short.mp4").write_bytes(b"x")
@@ -144,7 +144,7 @@ def test_failed_qc_does_not_mark_pairs_used(monkeypatch, tmp_path):
     monkeypatch.setattr(N, "generate_pairs", lambda *a, **k: [])
     monkeypatch.setattr(N, "prepare_pair", lambda p, d, t, log=print: dict(a=p["a"], b=p["b"], a_img="a", b_img="b", fact_a=p["fact_a"], fact_b=p["fact_b"], joke=p["joke"],
                                                                          credits=[], flags=[], photo_ids=[p["a"]], key=N.pair_key(p)))
-    monkeypatch.setattr(D, "build_v2", lambda name, pairs, hook, brand, max_sec, out_dir, cta=None: (Path(out_dir).mkdir(parents=True, exist_ok=True) or
+    monkeypatch.setattr(D, "build_v2", lambda name, pairs, hook, brand, max_sec, out_dir, cta=None, marie=None: (Path(out_dir).mkdir(parents=True, exist_ok=True) or
                                                                                           {"path": "x", "seconds": 50.0, "pairs_used": 3, "qc": [{"check": "voice_unclear", "severity": "fail", "detail": "t=2 lost"}]}))
     monkeypatch.setattr(N, "_contact", lambda f: None); monkeypatch.setattr(N, "_photo_sheet", lambda f, p: None)
     res = N.make(1, seed=1)
@@ -227,7 +227,7 @@ def test_plan_from_and_rebuild_with_explicit_pairs(monkeypatch, tmp_path):
     monkeypatch.setattr(N, "prepare_pair", lambda p, d, t, log=print: dict(a=p["a"], b=p["b"], a_img="a", b_img="b", fact_a=p["fact_a"], fact_b=p["fact_b"], joke=p["joke"],
                                                                          credits=[], flags=[], photo_ids=[p["a"]], key=N.pair_key(p)))
     seen = []
-    def fake_build(name, pairs, hook, brand, max_sec, out_dir, cta=None):
+    def fake_build(name, pairs, hook, brand, max_sec, out_dir, cta=None, marie=None):
         seen.append([N.pair_key(p) for p in pairs]); Path(out_dir).mkdir(parents=True, exist_ok=True)
         return {"path": "x", "seconds": 50.0, "pairs_used": len(pairs), "qc": []}
     monkeypatch.setattr(D, "build_v2", fake_build)
@@ -255,7 +255,7 @@ def test_a_failed_photo_never_pulls_in_a_pair_planned_for_another_video(monkeypa
     monkeypatch.setattr(N, "prepare_pair", lambda p, d, t, log=print: None if N.pair_key(p) == broken else dict(
         a=p["a"], b=p["b"], a_img="a", b_img="b", fact_a=p["fact_a"], fact_b=p["fact_b"], joke=p["joke"], credits=[], flags=[], photo_ids=[p["a"]], key=N.pair_key(p)))
     seen = []
-    def fake_build(name, pairs, hook, brand, max_sec, out_dir, cta=None):
+    def fake_build(name, pairs, hook, brand, max_sec, out_dir, cta=None, marie=None):
         seen.append([N.pair_key(p) for p in pairs]); Path(out_dir).mkdir(parents=True, exist_ok=True)
         return {"path": "x", "seconds": 50.0, "pairs_used": len(pairs), "qc": []}
     monkeypatch.setattr(D, "build_v2", fake_build)
@@ -333,7 +333,7 @@ def test_failed_qc_does_not_mark_the_sign_off_used(monkeypatch, tmp_path):
     monkeypatch.setattr(N, "generate_pairs", lambda *a, **k: [])
     monkeypatch.setattr(N, "prepare_pair", lambda p, d, t, log=print: dict(a=p["a"], b=p["b"], a_img="a", b_img="b", fact_a=p["fact_a"], fact_b=p["fact_b"], joke=p["joke"],
                                                                          credits=[], flags=[], photo_ids=[p["a"]], key=N.pair_key(p)))
-    monkeypatch.setattr(D, "build_v2", lambda name, pairs, hook, brand, max_sec, out_dir, cta=None: (Path(out_dir).mkdir(parents=True, exist_ok=True) or
+    monkeypatch.setattr(D, "build_v2", lambda name, pairs, hook, brand, max_sec, out_dir, cta=None, marie=None: (Path(out_dir).mkdir(parents=True, exist_ok=True) or
                                                                                                      {"path": "x", "seconds": 50.0, "pairs_used": 3, "qc": [{"check": "voice_unclear", "severity": "fail", "detail": "x"}]}))
     monkeypatch.setattr(N, "_contact", lambda f: None); monkeypatch.setattr(N, "_photo_sheet", lambda f, p: None)
     N.make(1, seed=1)

@@ -1,4 +1,5 @@
 import json
+import pytest
 from pathlib import Path
 
 from production import niche_a as N, niche_a2 as A, niches
@@ -178,6 +179,10 @@ def test_art_is_generated_once_per_card_and_the_gpu_is_freed(monkeypatch, tmp_pa
     assert len(calls) == 2 * 2 * A.ART_TRIES and len(arts) == 4 and freed == [1]
     assert len({str(p) for v in arts.values() for p in v}) == 2 * 2 * A.ART_TRIES             # distinct cache files
     monkeypatch.setattr(G, "available", lambda: (False, "ComfyUI not reachable"))
+    monkeypatch.setattr(G, "ensure_running", lambda log=print, wait=0: (False, "ComfyUI not reachable"))
+    with pytest.raises(G.ComfyUnavailable):                     # 2026-12-08: never a silent switch to photos
+        A.draw_arts(rows, log=lambda *a: None)
+    monkeypatch.setattr(G, "ALLOW_PHOTOS", True)                # only with --allow-photos
     assert A.draw_arts(rows, log=lambda *a: None) == {}
     w = G.workflow(G.prompt_for(rows[0]["art_x"]), 7)
     assert w["1"]["inputs"]["unet_name"] == G.MODEL and "no text" in w["5"]["inputs"]["text"]
@@ -250,7 +255,7 @@ def _patch(monkeypatch, tmp_path, build):
 def test_make_builds_with_sources_debate_last_and_marks_pairs_used(monkeypatch, tmp_path):
     from db import store
     seen = []
-    def fake_build(name, pairs, hook, brand, music_gain, max_sec, out_dir, cta=None, timeline=None, wall=None, speeds=None, badge="VS", align=None):
+    def fake_build(name, pairs, hook, brand, music_gain, max_sec, out_dir, cta=None, timeline=None, wall=None, speeds=None, badge="VS", align=None, marie=None):
         tl = timeline(pairs, hook, cta)
         seen.append(dict(n=len(pairs), wall=wall, speeds=speeds, tl=tl, cta=cta, pairs=pairs))
         Path(out_dir).mkdir(parents=True, exist_ok=True)
@@ -276,7 +281,7 @@ def test_make_builds_with_sources_debate_last_and_marks_pairs_used(monkeypatch, 
 
 
 def test_bank_runs_out_honestly_and_failed_qc_keeps_pairs(monkeypatch, tmp_path):
-    def bad_build(name, pairs, hook, brand, music_gain, max_sec, out_dir, cta=None, timeline=None, wall=None, speeds=None, badge="VS", align=None):
+    def bad_build(name, pairs, hook, brand, music_gain, max_sec, out_dir, cta=None, timeline=None, wall=None, speeds=None, badge="VS", align=None, marie=None):
         Path(out_dir).mkdir(parents=True, exist_ok=True)
         return {"path": "x", "seconds": 50.0, "qc": [{"severity": "fail", "detail": "voice unclear"}], "pairs_used": len(pairs), "cta": {}}
     _patch(monkeypatch, tmp_path, bad_build)
@@ -288,7 +293,7 @@ def test_bank_runs_out_honestly_and_failed_qc_keeps_pairs(monkeypatch, tmp_path)
 
 
 def test_plan_from_reuses_the_same_pairs(monkeypatch, tmp_path):
-    def ok_build(name, pairs, hook, brand, music_gain, max_sec, out_dir, cta=None, timeline=None, wall=None, speeds=None, badge="VS", align=None):
+    def ok_build(name, pairs, hook, brand, music_gain, max_sec, out_dir, cta=None, timeline=None, wall=None, speeds=None, badge="VS", align=None, marie=None):
         Path(out_dir).mkdir(parents=True, exist_ok=True)
         return {"path": "x", "seconds": 40.0, "qc": [], "pairs_used": len(pairs), "cta": {}}
     _patch(monkeypatch, tmp_path / "new", ok_build)

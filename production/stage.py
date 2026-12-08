@@ -12,6 +12,7 @@ from functools import lru_cache
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 
+from production import profpose as PP
 from production import teacher2 as T2
 
 W, H = 1920, 1080
@@ -55,7 +56,7 @@ def caps_at(side_mix: float) -> tuple[int, int]:
 
 @lru_cache(maxsize=160)
 def _body(pose: str, mirror: bool, hq: int) -> Image.Image:
-    im = T2._pose_img(pose)
+    im = PP.img(pose)                                   # all 81 prof poses (teacher2 + assets/rig/prof)
     k = hq / 1000.0 * k_ref()
     im = im.resize((max(1, round(im.width * k)), max(1, round(im.height * k))), Image.LANCZOS)
     return im.transpose(Image.FLIP_LEFT_RIGHT) if mirror else im
@@ -71,7 +72,7 @@ def _shadow(pose: str, mirror: bool, hq: int, nohand: bool = False) -> Image.Ima
 
 @lru_cache(maxsize=600)
 def _mouth(pose: str, vis: str, mirror: bool, hq: int):
-    p = T2.mouth_patch(pose, vis)
+    p = PP.mouth(pose, vis)                             # blended (own moustache kept) when PP.BLEND
     if not p:
         return None
     m, x, y = p
@@ -112,7 +113,7 @@ def motion(t_vis: float, age: float, lvl: float, pose: str, walk: float) -> tupl
 def placement(pose: str, mirror: bool, cx: float, scale: float, dy: float):
     """(hq, x, y) of the sprite's top-left so that its feet centre sits at (cx, FOOT_Y + dy)."""
     hq = int(round(1000 * scale / 8)) * 8
-    r = T2.rig()["poses"][pose]
+    r = PP.info(pose)
     k = hq / 1000.0 * k_ref()
     fx, fy = r["foot"]
     bw = round(r["size"][0] * k)
@@ -121,7 +122,7 @@ def placement(pose: str, mirror: bool, cx: float, scale: float, dy: float):
 
 
 def tip_screen(pose: str, mirror: bool, cx: float, scale: float = 1.0, dy: float = 0.0):
-    r = T2.rig()["poses"][pose]
+    r = PP.info(pose)
     if "tip" not in r:
         return None
     hq, x, y = placement(pose, mirror, cx, scale, dy)
@@ -324,7 +325,7 @@ def grip_plan(pose: str, flip: bool, aim_local) -> tuple[float, float, tuple[flo
 def to_local(pose: str, mirror: bool, cx: float, p, scale: float = 1.0, dy: float = 0.0):
     hq, x, y = placement(pose, mirror, cx, scale, dy)
     k = hq / 1000.0 * k_ref()
-    bw = round(T2.rig()["poses"][pose]["size"][0] * k)
+    bw = round(PP.info(pose)["size"][0] * k)
     lx = (p[0] - x) / k if not mirror else (bw - (p[0] - x)) / k
     return (lx, (p[1] - y) / k)
 
@@ -332,7 +333,7 @@ def to_local(pose: str, mirror: bool, cx: float, p, scale: float = 1.0, dy: floa
 def to_screen(pose: str, mirror: bool, cx: float, p, scale: float = 1.0, dy: float = 0.0):
     hq, x, y = placement(pose, mirror, cx, scale, dy)
     k = hq / 1000.0 * k_ref()
-    bw = round(T2.rig()["poses"][pose]["size"][0] * k)
+    bw = round(PP.info(pose)["size"][0] * k)
     return (x + (bw - p[0] * k if mirror else p[0] * k), y + p[1] * k)
 
 
