@@ -1,0 +1,20 @@
+{
+ "char": "prof",
+ "id": "stumble_3",
+ "size": [
+  629,
+  797
+ ],
+ "foot": [
+  304,
+  794
+ ],
+ "source": {
+  "provider": "nano_banana",
+  "sheet": "P12",
+  "figure": 3,
+  "sequence": true
+ },
+ "raw": "assets/raw/prof/sheet_P12.png",
+ "approved": false
+}

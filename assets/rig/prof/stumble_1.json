@@ -1,0 +1,21 @@
+{
+ "char": "prof",
+ "id": "stumble_1",
+ "size": [
+  486,
+  828
+ ],
+ "foot": [
+  232,
+  825
+ ],
+ "source": {
+  "provider": "nano_banana",
+  "sheet": "P12",
+  "figure": 4,
+  "sequence": false,
+  "redo": "R8"
+ },
+ "raw": "assets/raw/prof/sheet_R8_R8_up.png",
+ "approved": false
+}

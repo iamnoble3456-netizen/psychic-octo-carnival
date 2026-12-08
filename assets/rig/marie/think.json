@@ -1,0 +1,20 @@
+{
+ "char": "marie",
+ "id": "think",
+ "size": [
+  325,
+  826
+ ],
+ "foot": [
+  183,
+  823
+ ],
+ "source": {
+  "provider": "nano_banana",
+  "sheet": "M02",
+  "figure": 1,
+  "sequence": false
+ },
+ "raw": "assets/raw/marie/sheet_M02.png",
+ "approved": false
+}

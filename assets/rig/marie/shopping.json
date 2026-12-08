@@ -1,0 +1,22 @@
+{
+ "char": "marie",
+ "id": "shopping",
+ "size": [
+  450,
+  820
+ ],
+ "foot": [
+  220,
+  817
+ ],
+ "source": {
+  "provider": "nano_banana",
+  "sheet": "M14",
+  "figure": 2,
+  "sequence": false,
+  "redo": "R9",
+  "flipped": true
+ },
+ "raw": "assets/raw/marie/sheet_R9_R9_up.png",
+ "approved": false
+}

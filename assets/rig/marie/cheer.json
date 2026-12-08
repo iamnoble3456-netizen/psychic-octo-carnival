@@ -1,0 +1,20 @@
+{
+ "char": "marie",
+ "id": "cheer",
+ "size": [
+  391,
+  826
+ ],
+ "foot": [
+  199,
+  823
+ ],
+ "source": {
+  "provider": "nano_banana",
+  "sheet": "M05",
+  "figure": 1,
+  "sequence": false
+ },
+ "raw": "assets/raw/marie/sheet_M05.png",
+ "approved": false
+}

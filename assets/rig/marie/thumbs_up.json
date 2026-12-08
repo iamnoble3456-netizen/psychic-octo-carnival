@@ -1,0 +1,19 @@
+{
+ "char": "marie",
+ "id": "thumbs_up",
+ "size": [
+  451,
+  839
+ ],
+ "foot": [
+  223,
+  836
+ ],
+ "source": {
+  "provider": "sheet",
+  "file": "assets/identity/marie/poses_v1.webp",
+  "figure": 14
+ },
+ "raw": null,
+ "approved": false
+}

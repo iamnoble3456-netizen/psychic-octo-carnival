@@ -1,0 +1,20 @@
+{
+ "char": "prof",
+ "id": "sit_explain",
+ "size": [
+  442,
+  836
+ ],
+ "foot": [
+  204,
+  833
+ ],
+ "source": {
+  "provider": "nano_banana",
+  "sheet": "P18",
+  "figure": 2,
+  "sequence": false
+ },
+ "raw": "assets/raw/prof/sheet_P18.png",
+ "approved": false
+}

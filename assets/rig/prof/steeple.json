@@ -1,0 +1,20 @@
+{
+ "char": "prof",
+ "id": "steeple",
+ "size": [
+  358,
+  836
+ ],
+ "foot": [
+  184,
+  833
+ ],
+ "source": {
+  "provider": "nano_banana",
+  "sheet": "P06",
+  "figure": 1,
+  "sequence": false
+ },
+ "raw": "assets/raw/prof/sheet_P06.png",
+ "approved": false
+}

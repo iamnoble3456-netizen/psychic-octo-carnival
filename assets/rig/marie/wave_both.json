@@ -1,0 +1,20 @@
+{
+ "char": "marie",
+ "id": "wave_both",
+ "size": [
+  411,
+  826
+ ],
+ "foot": [
+  200,
+  823
+ ],
+ "source": {
+  "provider": "nano_banana",
+  "sheet": "M11",
+  "figure": 4,
+  "sequence": true
+ },
+ "raw": "assets/raw/marie/sheet_M11.png",
+ "approved": false
+}

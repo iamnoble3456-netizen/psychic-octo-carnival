@@ -1,0 +1,20 @@
+{
+ "char": "marie",
+ "id": "laugh",
+ "size": [
+  357,
+  815
+ ],
+ "foot": [
+  204,
+  812
+ ],
+ "source": {
+  "provider": "nano_banana",
+  "sheet": "M03",
+  "figure": 1,
+  "sequence": false
+ },
+ "raw": "assets/raw/marie/sheet_M03_M03_v2.png",
+ "approved": false
+}

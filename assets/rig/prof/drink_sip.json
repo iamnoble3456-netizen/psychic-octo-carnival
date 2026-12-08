@@ -1,0 +1,20 @@
+{
+ "char": "prof",
+ "id": "drink_sip",
+ "size": [
+  391,
+  837
+ ],
+ "foot": [
+  205,
+  834
+ ],
+ "source": {
+  "provider": "nano_banana",
+  "sheet": "P10",
+  "figure": 3,
+  "sequence": true
+ },
+ "raw": "assets/raw/prof/sheet_P10.png",
+ "approved": false
+}

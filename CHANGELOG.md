@@ -55,3 +55,18 @@ iche_a2.header / series_problems, checked after every build (a miss is FAILED QC
 - Pointing: the pose keeps its own sleeve and white cuff; only the old hand is removed (flood fill from the cuff, so a raised finger goes whole and the hair is never touched); the gripping fist enters the cuff with a wrist stub and the sleeve end is drawn again on top; shadow from the hand-less body; stick drawn 2x and tapered; stick may slip 15 deg in the fist so the palm-up grip is rarely needed; text targets touched before the first letter.
 - Camera push runs continuously (every 2.4 s) so long caption pieces never freeze the picture; true-peak trim after the loudness fit (-1.0 dBFS).
 - Expressive voice ear check forgives digits ("fifty" = "50") and near-homophones (Bonn/Bond): no Kokoro fallbacks left in dark-traits. Long-form caption sync reads spoken numbers ("One." = "1"); Shorts unchanged.
+
+## Sheets, sound cues, faster sign-off (2026-12-07)
+- `config/sheets.json` + `python cli.py assets prompts` -> one page per sheet in `assets/identity/sheets/` (own prompt, checks): 36 Nano Banana sheets (wave 1: 25, wave 2: 11), one row of 3-5 figures, 21:9, 2K/4K, every figure >= 900 px; action sheets are flip-book key frames (walk, phone pick-up, desk phone, drinking, bow, stumble, hip bump, run). Reference pictures in `assets/identity/sheets/`.
+- Wan removed (providers wan_local / comfy_animate, tools/wangp_pose.py, the motion clips).
+- Long-form script `style: 2`: faster sign-off (pitch-kept 1.12x take) and word-matched sound effects (`production/sfx_cues.py`, 15 sounds made by code). Style 1 scripts (dark-traits) unchanged.
+- `config/duo_activities.json`: 26 everyday activities and 30 call places for the duo bits, with no-repeat rules for 1000+ videos.
+
+## Character library and Marie duo bits (2026-12-06)
+- `config/pose_catalog.json`: every still, action and mouth the two characters could need (63 for the prof, 64 for Marie), with uses and fallback chains to `idle`; `production/assets/` (catalog, importer, providers inbox / viggle_api) and `python cli.py assets ...`; skill `skills/assets.md`. Builds read only local files.
+- Dr. Marie Curie-ous: 14 poses cut from her sheet (whole sheet upscaled on green before keying), mouths drawn by code in her style (`production/rig.py`).
+- Long-form `duo` scenes (`production/duo.py`): call (phone bubble + phone voice), visit, cameo, takeover, duo outro; per-speaker voices (`who`), QC speaker_mouth and interlude_budget. Prof-only videos unchanged (same voice and span cache keys).
+- Pilot script `config/niche_a2_long/anxiety-stress.json` (stress, anxiety, burnout, fear, phobia; NIMH, APA, NHS, WHO).
+- Wan (local text-to-video and Wan Animate) tried and removed: the result looked like a photo barely moving. All art now comes from Nano Banana sheets (`config/sheets.json`, `python cli.py assets prompts` -> `assets/identity/sheets/<ID>.md`): 36 sheets in 2 waves, one row of 3-5 figures each, action sheets played like a flip-book.
+- Long-form audio: music bed without the quiet passages inside songs (`bed_without_holes`); the final audio encode is the measured one (`finish_audio`), fixing a true peak that rose to +0.4 dBFS after the last trim.
+- Viggle gate: identity and key good, proportions turn realistic.

@@ -1,0 +1,21 @@
+{
+ "char": "prof",
+ "id": "yawn",
+ "size": [
+  402,
+  827
+ ],
+ "foot": [
+  207,
+  824
+ ],
+ "source": {
+  "provider": "nano_banana",
+  "sheet": "P17",
+  "figure": 3,
+  "sequence": false,
+  "redo": "R2"
+ },
+ "raw": "assets/raw/prof/sheet_R2.png",
+ "approved": false
+}

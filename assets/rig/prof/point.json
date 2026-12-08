@@ -1,0 +1,20 @@
+{
+ "char": "prof",
+ "id": "point",
+ "size": [
+  536,
+  837
+ ],
+ "foot": [
+  192,
+  834
+ ],
+ "source": {
+  "provider": "nano_banana",
+  "sheet": "P02",
+  "figure": 1,
+  "sequence": false
+ },
+ "raw": "assets/raw/prof/sheet_P02.png",
+ "approved": false
+}

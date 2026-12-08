@@ -1,5 +1,9 @@
 # Skill: NICHE A - "What's the difference?" with the classroom teacher
 Trigger: the human says "I need N niche a" (for example "5 niche a"). Run `python cli.py niche a --count N` (1-20). Nothing else is needed.
+Before sending: run the frame review on every video and look at both sheets (`skills/frame-review.md`).
+Teacher v2 in every Short (A, A1, A2; approved 2026-12-08): the long videos' full-body prof (9 drawn mouths timed by Rhubarb, blinks, a nod
+on long words, `point` -> `point_up` so he reaches the cards, colour finish), `teacher.draw2`, `diffshort.TEACHER_V2 = True`. The old
+2-mouth waist-up teacher (`teacher.draw`) is still there: `build_v2(..., teacher_v2=False)` uses it.
 
 ## What it makes
 Per video (about 45-57 s, 1080x1920, 30 fps): hook (teacher in shock, speed lines) -> 3 pairs of look-alike animals (each: "This is an A", "This is a B", "So what's the difference?", fact A, fact B with "While ...", a joke with a rimshot) -> school bell -> the video's own sign-off with the teacher waving (see "Sign-off" below). Art and motion: `production/teacher.py`, `production/identity.py`, `production/diffshort.py` (`build_v2`). Output folder `work/niche_a/<date>/NN/`: `short.mp4`, `script.json`, `credits.txt`, `meta.json` (suggested title, description with photo credits, QC), `contact.jpg` (1 frame / 3 s), `img/`. `work/niche_a/<date>/summary.md` lists the whole day.

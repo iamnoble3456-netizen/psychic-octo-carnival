@@ -85,6 +85,18 @@ def _mouth(pose: str, vis: str, mirror: bool, hq: int):
     return mm, int(round(sx)), int(round(sy))
 
 
+@lru_cache(maxsize=200)
+def _lids(pose: str, closed: float, mirror: bool, hq: int):
+    """The blinking eyelids (production/eyes.py) at the body's size; None for poses that do not blink."""
+    from production import eyes
+    lay = eyes.lid("prof", pose, closed)
+    if lay is None:
+        return None
+    k = hq / 1000.0 * k_ref()
+    lay = lay.resize((max(1, round(lay.width * k)), max(1, round(lay.height * k))), Image.LANCZOS)
+    return lay.transpose(Image.FLIP_LEFT_RIGHT) if mirror else lay
+
+
 def motion(t_vis: float, age: float, lvl: float, pose: str, walk: float) -> tuple[float, float]:
     """(scale multiplier, dy): entrance pop, punch on pose change, breathing, voice bob, walk bounce."""
     if t_vis < 0.4:
@@ -460,6 +472,7 @@ def draw_teacher(im: Image.Image, st: dict) -> None:
     """st: pose, vis, mirror, cx, t_vis, age, lvl, walk (0..1 or -1), aim ([x, y] or None), aim_age."""
     pose, mirror = st["pose"], st["mirror"]
     s, dy = motion(st["t_vis"], st["age"], st["lvl"], pose, st.get("walk", -1))
+    dy += st.get("nod", 0.0)                                            # style 2: a small dip on stressed words
     hq, x, y = placement(pose, mirror, st["cx"], s, dy)
     aim = st.get("aim")
     gripping = bool(aim) and pose in ARMS
@@ -471,6 +484,9 @@ def draw_teacher(im: Image.Image, st: dict) -> None:
     if m:
         mm, mx, my = m
         im.paste(mm, (x + mx, y + my), mm)
+    lid = _lids(pose, st.get("blink", 0.0), mirror, hq) if st.get("blink", 0.0) > 0.02 else None
+    if lid:
+        im.paste(lid, (x, y), lid)
     if gripping:
         g = out_back(st["aim_age"] / STICK_GROW)
         ta = st.get("tap_age", st["aim_age"])                         # taps again every time the ring is re-drawn

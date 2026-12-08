@@ -1,0 +1,20 @@
+{
+ "char": "marie",
+ "id": "wink_thumb",
+ "size": [
+  379,
+  825
+ ],
+ "foot": [
+  175,
+  822
+ ],
+ "source": {
+  "provider": "nano_banana",
+  "sheet": "M05",
+  "figure": 2,
+  "sequence": false
+ },
+ "raw": "assets/raw/marie/sheet_M05.png",
+ "approved": false
+}

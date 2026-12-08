@@ -1,0 +1,20 @@
+{
+ "char": "prof",
+ "id": "sit_up",
+ "size": [
+  407,
+  877
+ ],
+ "foot": [
+  166,
+  874
+ ],
+ "source": {
+  "provider": "nano_banana",
+  "sheet": "P18",
+  "figure": 5,
+  "sequence": false
+ },
+ "raw": "assets/raw/prof/sheet_P18.png",
+ "approved": false
+}

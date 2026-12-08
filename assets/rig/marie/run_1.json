@@ -1,0 +1,20 @@
+{
+ "char": "marie",
+ "id": "run_1",
+ "size": [
+  477,
+  833
+ ],
+ "foot": [
+  141,
+  830
+ ],
+ "source": {
+  "provider": "nano_banana",
+  "sheet": "M07",
+  "figure": 1,
+  "sequence": true
+ },
+ "raw": "assets/raw/marie/sheet_M07_M07_v2.png",
+ "approved": false
+}

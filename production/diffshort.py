@@ -217,6 +217,9 @@ def fill_cta(cta: dict, pair: dict, n: int) -> list[tuple[str, str]]:
 
 
 from production.teacher import ease_out_back          # noqa: E402  (shared easing: photo pops, "?" bubble, teacher entrance)
+from production import motion                          # noqa: E402  (springs, stagger: skills/frame-review.md)
+from production import captions, visemes                # noqa: E402  (the word being said lights up)
+HOT_POP = 0.08                                         # that word's tag grows this much and springs back
 
 
 def timeline_v2(pairs: list[dict], hook: str, speeds=KIND_SPEED, outro: bool = False, cta: dict | None = None) -> list[dict]:
@@ -365,6 +368,10 @@ CHALK, CHALK_YELLOW = (244, 244, 232), (255, 221, 0)
 TEACHER_H = 720                    # sprite height; the waist-up figure stands on the bottom edge of the frame
 TEACHER_X = 440                    # default centre x (he stands left of centre, like the layout example)
 TEACHER_X_FOR = {("point", True): 400, ("point", False): 700, ("wave", False): 540}   # walks toward the card he points at; the waving sign-off is centred
+
+
+TEACHER_V2 = True                  # Shorts with the long videos' teacher (9 mouths, Rhubarb, blinks, nods, colour finish): approved by the
+                                   # human from the sample Shorts on 2026-12-08 (work/samples/teacher2/)
 
 
 def teacher_x(pose: str, mirror: bool) -> int:
@@ -623,8 +630,11 @@ def render_frame_v2(a: dict) -> str:
             sides.append((wts[which], which, t0, (x0, y0, x1, y1)))
         for w_side, which, t0, (x0, y0, x1, y1) in sorted(sides, key=lambda z: z[:2]):      # the card being discussed is drawn last, on top
             w, h = x1 - x0, y1 - y0
-            k = ease_out_back((t - t0) / 0.3)
-            pop = max(0.5, 0.55 + 0.45 * k)
+            if which == "b" and a["slot_t0"].get("a") == t0:          # both cards arrive together: B follows A by one stagger step
+                t0 += motion.stagger(1)
+            pop, alpha = motion.enter(t - t0)                          # spring pop from 0.55 with a 0.1 s fade (no hard first frame)
+            if alpha <= 0:
+                continue
             grow = 1 + FOCUS_GROW * w_side
             ww, hh = int(w * pop * grow), int(h * pop * grow)
             cx = (x0 + x1) // 2
@@ -636,6 +646,9 @@ def render_frame_v2(a: dict) -> str:
             white = Image.new("RGB", (ww + 16, hh + 16), "white")
             wm = Image.new("L", (ww + 16, hh + 16), 0)
             ImageDraw.Draw(wm).rounded_rectangle([0, 0, ww + 15, hh + 15], radius=32, fill=255)
+            if alpha < 1:
+                wm = wm.point(lambda v: int(v * alpha))
+                frame_m = frame_m.point(lambda v: int(v * alpha))
             im.paste(white, (cx - ww // 2 - 8, top - 8), wm)
             im.paste(frame_img, (cx - ww // 2, top), frame_m)
             _ctext(d, a[which].upper(), f_lab, (x0 + x1) // 2, 497, CHALK)
@@ -658,6 +671,7 @@ def render_frame_v2(a: dict) -> str:
     y = CAP_Y + (2 - len(lines)) * lh // 2 - (0 if kind == "hook" else int((1 - ease_out_back((t - a["chunk_t0"]) / 0.14)) * 22))
     if not outro_item and kind != "hook":
         y += int(CAP_SHIFT * wts["cap"])
+    wi, later = 0, None
     for ln in lines:
         line = " ".join(ln)
         tw = d.textlength(line, font=font)
@@ -674,11 +688,31 @@ def render_frame_v2(a: dict) -> str:
                 col = CHALK_YELLOW
             else:
                 col = CHALK
-            d.text((xx, y), w, font=font, fill=col)
+            if wi == a.get("hot", -1) and kind != "joke":
+                later = (xx, y, w)
+            else:
+                d.text((xx, y), w, font=font, fill=col)
             xx += d.textlength(w + " ", font=font)
+            wi += 1
         y += lh
+    if later:                                                     # the word being said: dark chalk on a yellow tag that pops
+        xx, yy, w = later
+        age_w = t - a.get("hot_t0", t)
+        k = 1 + HOT_POP * (1 - motion.spring(age_w, freq=3.2, damping=0.5)) if age_w < 0.6 else 1.0
+        fk = _font_cached(max(8, int(round(font.size * k))))
+        bb = font.getbbox("HG")
+        cx, cy = xx + d.textlength(w, font=font) / 2, yy + (bb[1] + bb[3]) / 2
+        tw_, hh = d.textlength(w, font=fk), (bb[3] - bb[1]) * k
+        pad = 12 * k
+        d.rounded_rectangle([cx - tw_ / 2 - pad, cy - hh / 2 - pad * 0.7, cx + tw_ / 2 + pad, cy + hh / 2 + pad * 0.7], radius=14 * k,
+                            fill=CHALK_YELLOW)
+        bk = fk.getbbox("HG")
+        d.text((cx - tw_ / 2, cy - (bk[1] + bk[3]) / 2), w, font=fk, fill=(24, 40, 30))
     # the teacher: lip-synced sprite standing on the bottom edge, with a small beat
-    teacher.draw(im, a["pose"], a["mouth"], a["mirror"], TX, t, age, a["walk"], a["lvl"], TEACHER_H, H)
+    if a.get("v2"):
+        teacher.draw2(im, a["pose"], a["vis"], a["mirror"], TX, t, age, a["walk"], a["lvl"], H, a.get("blink", 0.0), a.get("nod", 0.0))
+    else:
+        teacher.draw(im, a["pose"], a["mouth"], a["mirror"], TX, t, age, a["walk"], a["lvl"], TEACHER_H, H)
     if a["pose"] == "shrug":                                     # "?" pops beside his head
         k = ease_out_back(age / 0.25)
         r = int(70 * max(0.0, k))
@@ -687,6 +721,10 @@ def render_frame_v2(a: dict) -> str:
             d.ellipse([bx - r, by - r, bx + r, by + r], fill="white", outline="black", width=6)
             _ctext(d, "?", ImageFont.truetype(FONT, int(r * 1.5)), bx, by - int(r * 0.85), "black")
     d.rectangle([0, H - 16, int(W * a["progress"]), H], fill=RED)
+    if a.get("v2"):                                              # the colour finish the human chose (production/finish.py)
+        from production import finish
+        if finish.ENABLED:
+            im = finish.apply(im)
     im.save(a["out"], quality=90)
     return a["out"]
 
@@ -716,7 +754,7 @@ def _load_wav_file(path: str, sr: int):
 
 def build_v2(name: str, pairs: list[dict], hook: str, brand: str = "STOP SCROLLING", music_gain: float = 0.3, max_sec: float = 57.5,
              out_dir: Path | None = None, cta: dict | None = None, timeline=None, wall: str | None = None, speeds: dict | None = None,
-             badge: str | None = "VS", align=None) -> dict:
+             badge: str | None = "VS", align=None, hot_words: bool = True, teacher_v2: bool | None = None) -> dict:
     """Animated, hook-first version: red/yellow brand frame, pop-in photos, VS badge, keyword colours, bouncing host, progress bar, a roast
     line after every pair with a rimshot, and light sound effects. Drops pairs from the end until it fits max_sec. `cta` = this video's own
     sign-off (see fill_cta); its lines are re-written for the pairs that were kept (the {n} and the names). `timeline(pairs, hook, cta)` swaps
@@ -816,6 +854,32 @@ def build_v2(name: str, pairs: list[dict], hook: str, brand: str = "STOP SCROLLI
                 mouth[f0 + k] = m
                 lvl[f0 + k] = lv[k]
     lvl = [float(np.mean(lvl[max(0, i - 2):i + 3])) for i in range(len(lvl))]      # smoothed: the head bob should breathe, not jitter
+    v2 = TEACHER_V2 if teacher_v2 is None else teacher_v2
+    vis, blink, nod = ["rest"] * (nfr + 1), [0.0] * (nfr + 1), [0.0] * (nfr + 1)
+    if v2:                                                           # 9 mouths timed by Rhubarb (Whisper word timing if it fails)
+        from production import eyes
+        for i, s in enumerate(lt):
+            if s["kind"] == "bell":
+                continue
+            f0, nf = int(s["start"] * FPS), int(s["dur"] * FPS)
+            try:
+                s["spans"] = visemes.word_spans(s["data"], sr)
+            except Exception:
+                s["spans"] = []
+            segs = visemes.rhubarb_segments(s["data"], sr, text=s["text"], cache=out / f"rhubarb_{i:03d}.json")
+            for k, v in enumerate(visemes.frames(s["spans"], teacher.levels(s["data"], sr, nf, FPS), FPS, segs=segs or None)):
+                if f0 + k <= nfr:
+                    vis[f0 + k] = v
+            for w, a_, _ in s["spans"]:                               # a small nod on every long word (as in the long videos)
+                if len(re.sub(r"[^A-Za-z]", "", w)) >= 7:
+                    t0 = s["start"] + a_
+                    for f in range(int(t0 * FPS), int((t0 + 0.3) * FPS) + 1):
+                        if 0 <= f <= nfr:
+                            nod[f] = max(nod[f], 7.0 * np.sin(np.pi * min(1.0, max(0.0, (f / FPS - t0) / 0.3))))
+        blink = eyes.blink_track(nfr + 1, FPS, seed=11)
+        for s in lt:                                                 # the joke's caption keeps no word highlight, as before
+            if s["kind"] == "joke":
+                s["spans"] = []
     # per-frame jobs
     def pose_of(item):
         return (item["pose"], False) if item.get("raw_pose") else teacher.pose_for(item["kind"], item["pose"])
@@ -832,12 +896,21 @@ def build_v2(name: str, pairs: list[dict], hook: str, brand: str = "STOP SCROLLI
             cur["plan"] = (align(cur["text"], cur["data"], sr, cur["dur"], sizes) if align and cur["kind"] != "bell"
                            else caption_plan(cur["text"], cur["dur"], sizes))
         parts, cts = cur["plan"]
+        if hot_words and "spans" not in cur:                              # the word being said lights up (production/captions.py)
+            try:
+                cur["spans"] = visemes.word_spans(cur["data"], sr) if cur["kind"] not in ("bell", "joke") else []
+            except Exception:
+                cur["spans"] = []
         acc, ci = cur["start"], 0
         for j, ct in enumerate(cts):
             if t >= acc:
                 ci = j; c0 = acc
             acc += ct
         c0 = cur["start"] + sum(cts[:ci])
+        hw, ht0 = -1, 0.0
+        if hot_words and cur.get("spans") and t < cur["end"]:
+            wi, a_ = captions.hot(cur["spans"], len(cur["text"].split()), t - cur["start"])
+            hw, ht0 = captions.in_piece(wi, ci, parts) if len(" ".join(parts).split()) == len(cur["text"].split()) else -1, cur["start"] + a_
         pair_items = [s for s in lt if s["pair"] == cur["pair"] and s["kind"] in ("setup", "fact", "joke")]
         sa = pair_items[0]["start"] if pair_items else 0.0
         sb = next((x["start"] for x in pair_items if x["show"] == "ab"), pair_items[1]["start"] if len(pair_items) > 1 else 0.0)   # photo B pops in with the first item that shows both
@@ -859,9 +932,10 @@ def build_v2(name: str, pairs: list[dict], hook: str, brand: str = "STOP SCROLLI
         tx = round(prv + (tgt - prv) * k * k * (3 - 2 * k))                  # smoothstep walk between positions
         walk = k if prv != tgt else 1.0
         jobs.append(dict(t=t, tx=tx, walk=walk, lvl=lvl[fi], brand=brand, a=p["a"], b=p["b"], a_img=p["a_img"], b_img=p["b_img"], slot_t0=slot_t0, both=(show == "ab"),
-                         kind=cur["kind"], caption=parts[ci], chunk_t0=c0, pose=pose, mirror=mirror, progress=t / total,
+                         kind=cur["kind"], caption=parts[ci], chunk_t0=c0, hot=hw, hot_t0=ht0, pose=pose, mirror=mirror, progress=t / total,
                          focus=focus_of(cur), prev_focus=focus_of(lt[ii - 1]) if ii > 0 else None,
                          item_t0=cur["start"], oi=cur.get("oi", 0), mouth=mouth[fi] if t < cur["end"] else "closed",
+                         v2=v2, vis=vis[fi] if t < cur["end"] else "rest", blink=blink[fi], nod=nod[fi],
                          title=cur.get("title"), icon=cur.get("icon"), keys=cur.get("keys", []), cta_names=cur.get("names", []),
                          wall=wall, plaque=cur.get("plaque"), blank=(show == "" and not outro_item), badge=badge,
                          out=str(fdir / f"f{fi:05d}.jpg")))

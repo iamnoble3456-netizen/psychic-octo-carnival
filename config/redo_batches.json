@@ -1,0 +1,48 @@
+{
+ "batches": [
+  {
+   "id": "R8",
+   "char": "prof",
+   "figures": [
+    [
+     "P10",
+     "drink_ahh"
+    ],
+    [
+     "P10",
+     "drink_offer"
+    ],
+    [
+     "P11",
+     "bow_3"
+    ],
+    [
+     "P12",
+     "stumble_1"
+    ],
+    [
+     "P12",
+     "stumble_4"
+    ]
+   ]
+  },
+  {
+   "id": "R9",
+   "char": "marie",
+   "figures": [
+    [
+     "M10",
+     "bump"
+    ],
+    [
+     "M14",
+     "shopping"
+    ],
+    [
+     "M15",
+     "dance_1"
+    ]
+   ]
+  }
+ ]
+}

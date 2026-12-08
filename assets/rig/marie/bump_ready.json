@@ -1,0 +1,20 @@
+{
+ "char": "marie",
+ "id": "bump_ready",
+ "size": [
+  465,
+  828
+ ],
+ "foot": [
+  308,
+  825
+ ],
+ "source": {
+  "provider": "nano_banana",
+  "sheet": "M10",
+  "figure": 2,
+  "sequence": true
+ },
+ "raw": "assets/raw/marie/sheet_M10.png",
+ "approved": false
+}

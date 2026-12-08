@@ -396,7 +396,7 @@ def cmd_niche(a):
         if a.key != "a2":
             raise SystemExit("--long is only for niche a2")
         from production import niche_a2_long
-        r = niche_a2_long.make(a.long)
+        r = niche_a2_long.make(a.long, uhd=a.uhd)
         print(f"niche a2 long {a.long}: {r['status']} {r['seconds']} s ({r['wpm']} wpm) -> {r['folder']}")
         for c in r["chapters"]:
             print(f"  {c['t']} {c['title']}")
@@ -483,12 +483,81 @@ def cmd_level(a):
     print("level set to", a.n, "- run: cli.py schedule --dry-run")
 
 
+def cmd_assets(a):
+    """Character pose/action library (config/pose_catalog.json). Makes and bakes assets only; video builds read local files."""
+    from production import assets
+    from production.assets import catalog, importer, providers
+    chars = [a.char] if a.char else catalog.chars()
+    if a.action == "status":
+        for ch in chars:
+            rows = catalog.status(ch)
+            have = sum(r["have"] for r in rows)
+            print(f"{ch}: {have}/{len(rows)} baked, {sum(r['approved'] for r in rows)} approved")
+            for r in rows:
+                mark = "ok " if r["have"] else ("-> " if r["uses"] else "!! ")
+                print(f"  {mark}{r['kind']:6} {r['id']:16} {'' if r['have'] else (r['uses'] or 'NOTHING ON DISK')}"
+                      f"{'  approved' if r['approved'] else ''}")
+    elif a.action == "check":
+        bad = catalog.problems()
+        print("\n".join(bad) if bad else "catalog OK")
+        if bad:
+            raise SystemExit(1)
+    elif a.action == "providers":
+        for name, ok, why in providers.report():
+            print(f"  {'yes' if ok else 'no '} {name:11} {why}")
+    elif a.action == "take":                                          # a Nano Banana sheet the human sent: check, cut, bake
+        from production.assets import sheets
+        take = Path(a.file) if a.file else None                      # --file another take, --only figure ids from it
+        only = [x for x in (a.only or "").split(",") if x] or None
+        pick = {f: int(n) for f, n in (x.split("=") for x in (a.pick or "").split(",") if x)} or None   # fused figures
+        for sid in [a.char, *a.ids]:
+            info = sheets.inspect(sid, take)
+            print(sid, {k: v for k, v in info.items() if k != "crops"})
+            if info["problems"] and not (a.force or pick):
+                raise SystemExit(f"{sid}: not imported ({'; '.join(info['problems'])}); --force to import anyway")
+            flip = {x for x in (a.flip or "").split(",") if x}                  # right pose, facing the wrong way
+            sheets.import_sheet(sid, path=take, only=only, pick=pick, flip=flip)
+            print("preview:", sheets.preview(sid, path=take) if take else sheets.preview(sid))
+    elif a.action == "prompts":
+        from production.assets import sheets
+        bad = sheets.problems()
+        if bad:
+            raise SystemExit(chr(10).join(bad))
+        print("wrote", sheets.write_doc())
+    elif a.action == "redo":                                          # all sheets sent: put every noted wrong figure on combined sheets
+        from production.assets import sheets
+        open_ = [b["id"] for b in sheets.redo_batches() if sheets.batch_sheet(b["id"])["status"] != "done"]
+        if open_ and not a.force:
+            raise SystemExit(f"combined sheets {open_} are still being made (their ids would change); --force to plan again")
+        for b in sheets.plan_redo():
+            print(b["id"], b["char"], " ".join(f"{sid}/{fid}" for sid, fid in b["figures"]))
+        print("wrote", sheets.write_doc())
+    elif a.action == "make":
+        for iid in a.ids:
+            print(a.char, iid, "->", assets.make(a.char, iid, a.provider))
+    elif a.action == "import":
+        assets.import_inbox()
+    elif a.action == "derive":
+        for ch in chars:
+            assets.derive(ch)
+    elif a.action == "approve":
+        for iid in a.ids:
+            print(importer.approve(a.char, iid, not a.revoke))
+    elif a.action == "sheet":
+        for ch in chars:
+            print(assets.sheet(ch))
+    elif a.action == "sheets":
+        for ch in chars:
+            for spec in catalog.load()["characters"][ch].get("sheets", []):
+                importer.import_sheet(ch, spec)
+
+
 def main():
     p = argparse.ArgumentParser(prog="stopscroll")
     sp = p.add_subparsers(dest="cmd", required=True)
     i = sp.add_parser("ingest"); i.add_argument("query", nargs="?", default=""); i.add_argument("--source", default="all", choices=["all", *sources.ADAPTERS]); i.add_argument("-n", type=int, default=2); i.add_argument("--page", type=int, default=1); i.add_argument("--portrait", action="store_true"); i.add_argument("--plan", action="store_true", help="print the next best queries"); i.set_defaults(f=cmd_ingest)
     mk = sp.add_parser("make"); mk.add_argument("--brief"); mk.add_argument("--format"); mk.add_argument("--max-clips", type=int, default=None); mk.set_defaults(f=cmd_make)
-    nc = sp.add_parser("niche"); nc.add_argument("key", help="niche key (a) or list"); nc.add_argument("--count", type=int, default=1); nc.add_argument("--reset", action="store_true", help="forget used pairs/photos/hooks"); nc.add_argument("--like", help="rebuild the same pairs as an earlier day folder"); nc.add_argument("--long", help="a2 only: build the long-form video from config/niche_a2_long/<key>.json"); nc.set_defaults(f=cmd_niche)
+    nc = sp.add_parser("niche"); nc.add_argument("key", help="niche key (a) or list"); nc.add_argument("--count", type=int, default=1); nc.add_argument("--reset", action="store_true", help="forget used pairs/photos/hooks"); nc.add_argument("--like", help="rebuild the same pairs as an earlier day folder"); nc.add_argument("--long", help="a2 only: build the long-form video from config/niche_a2_long/<key>.json"); nc.add_argument("--4k", dest="uhd", action="store_true", help="long only: also write video_4k.mp4 (3840x2160 HEVC upload copy)");  nc.set_defaults(f=cmd_niche)
     tr = sp.add_parser("trending"); tr.add_argument("--regions", nargs="*"); tr.add_argument("--per", type=int, default=5); tr.add_argument("--fetch", nargs="*", help="video ids to download into RIGHTS_HOLD"); tr.add_argument("--no-charts", action="store_true", help="skip the trending charts, search raw-footage queries only"); tr.add_argument("--any", action="store_true", help="include edited/captioned videos (default: raw only)"); tr.add_argument("--screen", action="store_true", help="after --fetch, reject clips with burned-in text/watermarks"); tr.set_defaults(f=cmd_trending)
     tg = sp.add_parser("triage"); tg.add_argument("ids", type=int, nargs="*"); tg.set_defaults(f=cmd_triage)
     sp.add_parser("status").set_defaults(f=cmd_status)
@@ -523,6 +592,14 @@ def main():
     wt = sp.add_parser("watch"); wt.add_argument("ids", type=int, nargs="*"); wt.set_defaults(f=cmd_watch)
     ls = sp.add_parser("listen"); ls.add_argument("ids", type=int, nargs="*"); ls.set_defaults(f=cmd_listen)
     pk = sp.add_parser("package"); pk.add_argument("folder"); pk.set_defaults(f=cmd_package)
+    asx = sp.add_parser("assets", help="character pose/action library")
+    asx.add_argument("action", choices=["status", "check", "providers", "prompts", "take", "redo", "make", "import", "derive", "approve", "sheet", "sheets"])
+    asx.add_argument("char", nargs="?", help="prof | marie"); asx.add_argument("ids", nargs="*")
+    asx.add_argument("--provider"); asx.add_argument("--force", action="store_true"); asx.add_argument("--revoke", action="store_true")
+    asx.add_argument("--file", help="take: another picture of the sheet (a redo)"); asx.add_argument("--only", help="take: figure ids, a,b")
+    asx.add_argument("--pick", help="take, figures fused together: id=shape number left to right, a=1,b=2")
+    asx.add_argument("--flip", help="take: figure ids to mirror left-right (right pose, wrong way), a,b")
+    asx.set_defaults(f=cmd_assets)
     a = p.parse_args()
     a.f(a)
 

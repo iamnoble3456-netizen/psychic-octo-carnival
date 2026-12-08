@@ -1,0 +1,667 @@
+{
+ "char": "marie",
+ "seed": {
+  "box": [
+   172,
+   248,
+   258,
+   284
+  ],
+  "tilt": -7.13
+ },
+ "poses": {
+  "idle": {
+   "mouth": [
+    172,
+    248,
+    258,
+    284
+   ],
+   "match": 1.0,
+   "tilt": -7.13
+  },
+  "point": {
+   "mouth": [
+    178,
+    258,
+    264,
+    294
+   ],
+   "match": 0.964,
+   "tilt": -7.13
+  },
+  "explain": {
+   "mouth": [
+    176,
+    259,
+    267,
+    297
+   ],
+   "match": 0.837,
+   "tilt": -7.13
+  },
+  "explain2": {
+   "mouth": [
+    176,
+    260,
+    267,
+    298
+   ],
+   "match": 0.818,
+   "tilt": -7.13
+  },
+  "think": {
+   "mouth": [
+    191,
+    256,
+    273,
+    290
+   ],
+   "match": 0.819,
+   "tilt": -7.13
+  },
+  "think2": {
+   "mouth": [
+    184,
+    259,
+    275,
+    297
+   ],
+   "match": 0.952,
+   "tilt": -7.13
+  },
+  "shock": {
+   "mouth": null,
+   "match": 0.633,
+   "tilt": -7.13,
+   "no_lipsync": "drawn"
+  },
+  "laugh": {
+   "mouth": [
+    186,
+    250,
+    264,
+    283
+   ],
+   "match": 0.704,
+   "tilt": -7.13
+  },
+  "cheer": {
+   "mouth": [
+    246,
+    287,
+    324,
+    320
+   ],
+   "match": 0.631,
+   "tilt": -7.13
+  },
+  "shrug": {
+   "mouth": [
+    250,
+    260,
+    336,
+    296
+   ],
+   "match": 0.933,
+   "tilt": -7.13
+  },
+  "facepalm": {
+   "mouth": [
+    172,
+    275,
+    250,
+    308
+   ],
+   "match": 0.65,
+   "tilt": -7.13
+  },
+  "sad": {
+   "mouth": [
+    180,
+    260,
+    271,
+    298
+   ],
+   "match": 0.908,
+   "tilt": -7.13
+  },
+  "stern": {
+   "mouth": [
+    188,
+    260,
+    279,
+    298
+   ],
+   "match": 0.93,
+   "tilt": -7.13
+  },
+  "thumbs_up": {
+   "mouth": [
+    205,
+    267,
+    287,
+    301
+   ],
+   "match": 0.93,
+   "tilt": -7.13
+  },
+  "hands_hips": {
+   "mouth": [
+    180,
+    248,
+    266,
+    284
+   ],
+   "match": 0.835,
+   "tilt": -7.13
+  },
+  "arms_crossed": {
+   "mouth": [
+    170,
+    248,
+    256,
+    284
+   ],
+   "match": 0.877,
+   "tilt": -7.13
+  },
+  "phone_ear": {
+   "mouth": [
+    200,
+    266,
+    286,
+    302
+   ],
+   "match": 0.932,
+   "tilt": -7.13
+  },
+  "wave": {
+   "mouth": [
+    201,
+    264,
+    283,
+    298
+   ],
+   "match": 0.932,
+   "tilt": -7.13
+  },
+  "walk1": {
+   "mouth": [
+    223,
+    267,
+    305,
+    301
+   ],
+   "match": 0.947,
+   "tilt": -7.13
+  },
+  "walk2": {
+   "mouth": [
+    223,
+    265,
+    305,
+    299
+   ],
+   "match": 0.926,
+   "tilt": -7.13
+  },
+  "run1": {
+   "mouth": [
+    254,
+    230,
+    332,
+    263
+   ],
+   "match": 0.714,
+   "tilt": -7.13
+  },
+  "count1": {
+   "mouth": [
+    180,
+    258,
+    266,
+    294
+   ],
+   "match": 0.976,
+   "tilt": -7.13
+  },
+  "count2": {
+   "mouth": [
+    178,
+    257,
+    269,
+    295
+   ],
+   "match": 0.962,
+   "tilt": -7.13
+  },
+  "finger_up": {
+   "mouth": [
+    190,
+    259,
+    281,
+    297
+   ],
+   "match": 0.836,
+   "tilt": -7.13
+  },
+  "idle_lean": {
+   "mouth": [
+    174,
+    252,
+    260,
+    288
+   ],
+   "match": 0.959,
+   "tilt": -7.13
+  },
+  "adjust_glasses": {
+   "mouth": null,
+   "match": 0.639,
+   "tilt": -7.13,
+   "no_lipsync": "hidden"
+  },
+  "listen": {
+   "mouth": [
+    182,
+    253,
+    268,
+    289
+   ],
+   "match": 0.929,
+   "tilt": -7.13
+  },
+  "wink_thumb": {
+   "mouth": [
+    187,
+    254,
+    269,
+    288
+   ],
+   "match": 0.78,
+   "tilt": -7.13
+  },
+  "walk_1": {
+   "mouth": [
+    220,
+    257,
+    306,
+    293
+   ],
+   "match": 0.969,
+   "tilt": -7.13
+  },
+  "walk_2": {
+   "mouth": [
+    180,
+    255,
+    266,
+    291
+   ],
+   "match": 0.965,
+   "tilt": -7.13
+  },
+  "walk_3": {
+   "mouth": [
+    196,
+    256,
+    282,
+    292
+   ],
+   "match": 0.969,
+   "tilt": -7.13
+  },
+  "walk_4": {
+   "mouth": [
+    180,
+    255,
+    266,
+    291
+   ],
+   "match": 0.968,
+   "tilt": -7.13
+  },
+  "bow_2": {
+   "mouth": [
+    224,
+    268,
+    310,
+    304
+   ],
+   "match": 0.923,
+   "tilt": -7.13
+  },
+  "bow_3": {
+   "mouth": [
+    348,
+    203,
+    426,
+    236
+   ],
+   "match": 0.648,
+   "tilt": -7.13
+  },
+  "hand_heart": {
+   "mouth": [
+    180,
+    257,
+    266,
+    293
+   ],
+   "match": 0.967,
+   "tilt": -7.13
+  },
+  "wave_big": {
+   "mouth": [
+    226,
+    292,
+    304,
+    325
+   ],
+   "match": 0.703,
+   "tilt": -7.13
+  },
+  "giggle": {
+   "mouth": null,
+   "match": 0.714,
+   "tilt": -7.13,
+   "no_lipsync": "drawn"
+  },
+  "clap": {
+   "mouth": [
+    176,
+    257,
+    267,
+    295
+   ],
+   "match": 0.783,
+   "tilt": -7.13
+  },
+  "run_1": {
+   "mouth": [
+    261,
+    275,
+    356,
+    315
+   ],
+   "match": 0.877,
+   "tilt": -7.13
+  },
+  "run_2": {
+   "mouth": [
+    347,
+    278,
+    442,
+    318
+   ],
+   "match": 0.883,
+   "tilt": -7.13
+  },
+  "run_3": {
+   "mouth": null,
+   "match": 0.842,
+   "tilt": -7.13,
+   "no_lipsync": "drawn"
+  },
+  "run_4": {
+   "mouth": null,
+   "match": 0.674,
+   "tilt": -7.13,
+   "no_lipsync": "drawn"
+  },
+  "phone_1": {
+   "mouth": [
+    182,
+    258,
+    273,
+    296
+   ],
+   "match": 0.787,
+   "tilt": -7.13
+  },
+  "phone_2": {
+   "mouth": [
+    166,
+    253,
+    252,
+    289
+   ],
+   "match": 0.894,
+   "tilt": -7.13
+  },
+  "phone_3": {
+   "mouth": [
+    180,
+    257,
+    266,
+    293
+   ],
+   "match": 0.957,
+   "tilt": -7.13
+  },
+  "phone_4": {
+   "mouth": [
+    175,
+    258,
+    270,
+    298
+   ],
+   "match": 0.704,
+   "tilt": -7.13
+  },
+  "phone_5": {
+   "mouth": [
+    166,
+    253,
+    252,
+    289
+   ],
+   "match": 0.92,
+   "tilt": -7.13
+  },
+  "talk_hands": {
+   "mouth": [
+    176,
+    257,
+    267,
+    295
+   ],
+   "match": 0.885,
+   "tilt": -7.13
+  },
+  "late_tap": {
+   "mouth": [
+    178,
+    263,
+    264,
+    299
+   ],
+   "match": 0.907,
+   "tilt": -7.13
+  },
+  "sneak": {
+   "mouth": [
+    256,
+    273,
+    342,
+    309
+   ],
+   "match": 0.766,
+   "tilt": -7.13
+  },
+  "bump_ready": {
+   "mouth": [
+    224,
+    258,
+    310,
+    294
+   ],
+   "match": 0.906,
+   "tilt": -7.13
+  },
+  "bump": {
+   "mouth": [
+    326,
+    297,
+    404,
+    330
+   ],
+   "match": 0.77,
+   "tilt": -7.13
+  },
+  "victory": {
+   "mouth": [
+    198,
+    263,
+    276,
+    296
+   ],
+   "match": 0.844,
+   "tilt": -7.13
+  },
+  "giggle_run": {
+   "mouth": null,
+   "match": 0.687,
+   "tilt": -7.13,
+   "no_lipsync": "drawn"
+  },
+  "wave_both": {
+   "mouth": [
+    248,
+    293,
+    326,
+    326
+   ],
+   "match": 0.684,
+   "tilt": -7.13
+  },
+  "mug_sip": {
+   "mouth": null,
+   "match": 0.714,
+   "tilt": -7.13,
+   "no_lipsync": "drawn"
+  },
+  "yawn": {
+   "mouth": null,
+   "match": 0.675,
+   "tilt": -7.13,
+   "no_lipsync": "hidden"
+  },
+  "jump_1": {
+   "mouth": null,
+   "match": 0.67,
+   "tilt": -7.13,
+   "no_lipsync": "drawn"
+  },
+  "jump_2": {
+   "mouth": null,
+   "match": 0.669,
+   "tilt": -7.13,
+   "no_lipsync": "drawn"
+  },
+  "jump_3": {
+   "mouth": [
+    245,
+    273,
+    340,
+    313
+   ],
+   "match": 0.764,
+   "tilt": -7.13
+  },
+  "dance_1": {
+   "mouth": null,
+   "match": 0.783,
+   "tilt": -7.13,
+   "no_lipsync": "drawn"
+  },
+  "flask": {
+   "mouth": [
+    178,
+    258,
+    269,
+    296
+   ],
+   "match": 0.774,
+   "tilt": -7.13
+  },
+  "test_tube": {
+   "mouth": [
+    182,
+    267,
+    260,
+    300
+   ],
+   "match": 0.754,
+   "tilt": -7.13
+  },
+  "goggles": {
+   "mouth": [
+    170,
+    245,
+    256,
+    281
+   ],
+   "match": 0.96,
+   "tilt": -7.13
+  },
+  "magnifier": {
+   "mouth": [
+    178,
+    257,
+    269,
+    295
+   ],
+   "match": 0.765,
+   "tilt": -7.13
+  },
+  "eureka": {
+   "mouth": null,
+   "match": 0.646,
+   "tilt": -7.13,
+   "no_lipsync": "drawn"
+  },
+  "watch_tap": {
+   "mouth": [
+    176,
+    254,
+    262,
+    290
+   ],
+   "match": 0.941,
+   "tilt": -7.13
+  },
+  "umbrella": {
+   "mouth": [
+    260,
+    368,
+    346,
+    404
+   ],
+   "match": 0.932,
+   "tilt": -7.13
+  },
+  "shopping": {
+   "mouth": [
+    142,
+    244,
+    228,
+    280
+   ],
+   "match": 1.0,
+   "tilt": -1.4,
+   "manual": true
+  },
+  "keys": {
+   "mouth": [
+    170,
+    252,
+    261,
+    290
+   ],
+   "match": 0.966,
+   "tilt": -7.13
+  }
+ }
+}

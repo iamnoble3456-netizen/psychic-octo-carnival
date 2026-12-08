@@ -1,0 +1,21 @@
+{
+ "char": "marie",
+ "id": "bow_3",
+ "size": [
+  441,
+  713
+ ],
+ "foot": [
+  148,
+  710
+ ],
+ "source": {
+  "provider": "nano_banana",
+  "sheet": "M11",
+  "figure": 2,
+  "sequence": false,
+  "redo": "R7"
+ },
+ "raw": "assets/raw/marie/sheet_R7_R7_up.png",
+ "approved": false
+}

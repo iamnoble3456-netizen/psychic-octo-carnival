@@ -1,0 +1,20 @@
+{
+ "char": "prof",
+ "id": "book_show",
+ "size": [
+  398,
+  832
+ ],
+ "foot": [
+  190,
+  829
+ ],
+ "source": {
+  "provider": "nano_banana",
+  "sheet": "P16",
+  "figure": 3,
+  "sequence": false
+ },
+ "raw": "assets/raw/prof/sheet_P16.png",
+ "approved": false
+}

@@ -1,0 +1,20 @@
+{
+ "char": "prof",
+ "id": "sit_think",
+ "size": [
+  393,
+  838
+ ],
+ "foot": [
+  205,
+  835
+ ],
+ "source": {
+  "provider": "nano_banana",
+  "sheet": "P18",
+  "figure": 3,
+  "sequence": false
+ },
+ "raw": "assets/raw/prof/sheet_P18.png",
+ "approved": false
+}

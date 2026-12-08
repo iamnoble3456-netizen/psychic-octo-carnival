@@ -1,0 +1,21 @@
+{
+ "char": "marie",
+ "id": "keys",
+ "size": [
+  370,
+  820
+ ],
+ "foot": [
+  174,
+  817
+ ],
+ "source": {
+  "provider": "nano_banana",
+  "sheet": "M14",
+  "figure": 5,
+  "sequence": false,
+  "redo": "R6"
+ },
+ "raw": "assets/raw/marie/sheet_R6_R6_up.png",
+ "approved": false
+}

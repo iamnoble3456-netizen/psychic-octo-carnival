@@ -1,0 +1,21 @@
+{
+ "char": "prof",
+ "id": "adjust_glasses",
+ "size": [
+  345,
+  830
+ ],
+ "foot": [
+  180,
+  827
+ ],
+ "source": {
+  "provider": "nano_banana",
+  "sheet": "P05",
+  "figure": 2,
+  "sequence": false,
+  "redo": "R5"
+ },
+ "raw": "assets/raw/prof/sheet_R5_R5_up.png",
+ "approved": false
+}

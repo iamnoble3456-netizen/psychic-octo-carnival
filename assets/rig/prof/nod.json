@@ -1,0 +1,20 @@
+{
+ "char": "prof",
+ "id": "nod",
+ "size": [
+  354,
+  815
+ ],
+ "foot": [
+  189,
+  812
+ ],
+ "source": {
+  "provider": "nano_banana",
+  "sheet": "P06",
+  "figure": 5,
+  "sequence": false
+ },
+ "raw": "assets/raw/prof/sheet_P06.png",
+ "approved": false
+}

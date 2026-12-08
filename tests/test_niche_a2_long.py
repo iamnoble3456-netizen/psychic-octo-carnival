@@ -146,3 +146,69 @@ def test_stick_touches_text_before_its_first_letter_and_pictures_inside():
     assert px > box[0]
     tx, _ = G.aim_point(box, "R", text=True)
     assert box[2] < tx < box[2] + G.RING_PAD[0]
+
+
+def test_music_bed_has_no_holes(tmp_path):
+    """A pause inside a song must not leave silence in the long-form bed (anxiety-stress pilot, 2026-12-06)."""
+    import numpy as np
+    import soundfile as sf
+    sr = 48000
+    t = np.arange(sr * 20) / sr
+    x = 0.2 * np.sin(2 * np.pi * 330 * t)
+    x[sr * 8:int(sr * 10.5)] = 0                                    # a 2.5 s pause in the song
+    src, dst = tmp_path / "raw.wav", tmp_path / "bed.wav"
+    sf.write(str(src), np.stack([x, x], 1).astype("float32"), sr)
+    L.bed_without_holes(src, dst, 15.0)
+    y, _ = sf.read(str(dst), dtype="float32")
+    y = y.mean(axis=1)
+    assert abs(len(y) / sr - 15.0) < 0.05
+    w = sr // 4
+    lv = [20 * np.log10(np.sqrt((y[i:i + w] ** 2).mean()) + 1e-9) for i in range(0, sr * 11, w)]
+    assert min(lv[2:]) > -30                                        # music all the way (fade-out starts at 12 s)
+
+
+def test_final_audio_is_the_measured_one(tmp_path):
+    """The last AAC encode moves the true peak (pilot: -1.1 dBFS became +0.4 after the length trim): finish_audio must leave a file
+    that was measured under PEAK_MAX and cut to the picture length."""
+    import subprocess
+    import numpy as np
+    import soundfile as sf
+    from production import loudness
+    sr = 48000
+    t = np.arange(int(sr * 6.5)) / sr
+    x = 0.3 * np.sin(2 * np.pi * 220 * t)
+    x[sr * 2:sr * 2 + 40] = 0.999 * np.sign(np.sin(2 * np.pi * 3000 * t[:40]))   # a sharp transient at full scale
+    wav, mp4 = tmp_path / "a.wav", tmp_path / "v.mp4"
+    sf.write(str(wav), np.stack([x, x], 1).astype("float32"), sr)
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", "color=c=black:s=64x64:r=30:d=6", "-i", str(wav),
+                    "-map", "0:v", "-map", "1:a", "-c:v", "libx264", "-c:a", "aac", "-b:a", "192k", str(mp4)], check=True)
+    before = loudness.measure(mp4)
+    assert before["peak"] > L.PEAK_MAX
+    loud = L.finish_audio(mp4, 6.0, before)
+    assert loud["peak"] <= L.PEAK_MAX and loud["trim"] > 0
+    assert loudness.measure(mp4)["peak"] == loud["peak"]
+    dur = float(subprocess.run(["ffprobe", "-v", "error", "-select_streams", "a", "-show_entries", "stream=duration", "-of", "csv=p=0",
+                                str(mp4)], capture_output=True, text=True).stdout.strip())
+    assert abs(dur - 6.0) < 0.05
+
+
+def test_end_fade_is_not_a_dropout():
+    """The music's own fade-out after the last word passes; a gap mid-video, or one over the last words, still fails."""
+    from production import niche_a2_long as L
+    gap = lambda t: {"check": "audio_gap", "severity": "fail", "detail": f"silence from {t}s (music/voice dropped out)"}
+    got = L.end_fade_ok([gap(584.16), gap(300.0)], 585.27, 582.9)
+    assert [i["severity"] for i in got] == ["ok", "fail"]
+    assert "fade-out" in got[0]["detail"]
+    assert L.end_fade_ok([gap(584.16)], 585.27, 584.9)[0]["severity"] == "fail"     # voice still talking there
+
+
+def test_4k_upload_copy(tmp_path):
+    import subprocess
+    src = tmp_path / "s.mp4"
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", "testsrc=size=1920x1080:rate=30:duration=1", "-f", "lavfi",
+                    "-i", "sine=duration=1", "-c:v", "libx264", "-c:a", "aac", "-shortest", str(src)], check=True)
+    out = L.make_4k(src, tmp_path / "v4k.mp4")
+    p = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "stream=codec_type,codec_name,width,height", "-of", "csv=p=0", str(out)],
+                       capture_output=True, text=True).stdout.split()
+    assert any("hevc" in x and "3840" in x and "2160" in x for x in p)
+    assert any(x.startswith("aac") for x in p)                             # the measured audio is copied, not re-encoded

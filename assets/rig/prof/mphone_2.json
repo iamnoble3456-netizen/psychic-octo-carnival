@@ -1,0 +1,20 @@
+{
+ "char": "prof",
+ "id": "mphone_2",
+ "size": [
+  380,
+  837
+ ],
+ "foot": [
+  193,
+  834
+ ],
+ "source": {
+  "provider": "nano_banana",
+  "sheet": "P08",
+  "figure": 2,
+  "sequence": true
+ },
+ "raw": "assets/raw/prof/sheet_P08.png",
+ "approved": false
+}

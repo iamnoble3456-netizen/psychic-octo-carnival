@@ -1,0 +1,20 @@
+{
+ "char": "marie",
+ "id": "bow_2",
+ "size": [
+  362,
+  821
+ ],
+ "foot": [
+  163,
+  818
+ ],
+ "source": {
+  "provider": "nano_banana",
+  "sheet": "M11",
+  "figure": 1,
+  "sequence": true
+ },
+ "raw": "assets/raw/marie/sheet_M11.png",
+ "approved": false
+}

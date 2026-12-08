@@ -1,0 +1,20 @@
+{
+ "char": "marie",
+ "id": "hands_hips",
+ "size": [
+  338,
+  825
+ ],
+ "foot": [
+  178,
+  822
+ ],
+ "source": {
+  "provider": "nano_banana",
+  "sheet": "M04",
+  "figure": 3,
+  "sequence": false
+ },
+ "raw": "assets/raw/marie/sheet_M04.png",
+ "approved": false
+}

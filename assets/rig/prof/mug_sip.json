@@ -1,0 +1,20 @@
+{
+ "char": "prof",
+ "id": "mug_sip",
+ "size": [
+  346,
+  835
+ ],
+ "foot": [
+  194,
+  832
+ ],
+ "source": {
+  "provider": "nano_banana",
+  "sheet": "P15",
+  "figure": 3,
+  "sequence": true
+ },
+ "raw": "assets/raw/prof/sheet_P15.png",
+ "approved": false
+}

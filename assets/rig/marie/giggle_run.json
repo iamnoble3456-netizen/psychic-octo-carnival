@@ -1,0 +1,20 @@
+{
+ "char": "marie",
+ "id": "giggle_run",
+ "size": [
+  442,
+  828
+ ],
+ "foot": [
+  342,
+  825
+ ],
+ "source": {
+  "provider": "nano_banana",
+  "sheet": "M10",
+  "figure": 5,
+  "sequence": true
+ },
+ "raw": "assets/raw/marie/sheet_M10.png",
+ "approved": false
+}

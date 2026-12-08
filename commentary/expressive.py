@@ -57,16 +57,37 @@ def validate_tags(lines: list[dict], wpm: float = 140) -> list[str]:
     return bad
 
 
+# who speaks -> Kokoro voice used for the reference clip and the fallback (None = the channel voice, am_michael). The prof is the
+# default speaker, so his lines keep their old cache keys and old videos re-voice identically.
+SPEAKERS = {"prof": None, "marie": "bf_emma"}
+
+
+def who_of(line: dict) -> str:
+    return line.get("who") or "prof"
+
+
+def voice_key(line: dict) -> str:
+    """Key of a voiced line in synth_lines() results: the text for the prof (as before), "<who>|text" for anyone else."""
+    w = who_of(line)
+    return line["say"] if w == "prof" else f"{w}|{line['say']}"
+
+
 def key_for(line: dict) -> str:
-    return hashlib.sha1(json.dumps([VERSION, line["say"], line.get("emotion"), line.get("act")]).encode()).hexdigest()[:12]
+    parts = [VERSION, line["say"], line.get("emotion"), line.get("act")]
+    if who_of(line) != "prof":
+        parts.append(who_of(line))
+    return hashlib.sha1(json.dumps(parts).encode()).hexdigest()[:12]
 
 
-def reference() -> Path:
-    if not REF.exists():
+def reference(who: str = "prof") -> Path:
+    if who not in SPEAKERS:
+        raise KeyError(f"no voice for speaker {who!r}")
+    ref = REF if who == "prof" else REF.with_name(f"ref_{SPEAKERS[who]}.wav")
+    if not ref.exists():
         from commentary import voice
-        REF.parent.mkdir(parents=True, exist_ok=True)
-        voice.synth(REF_TEXT, REF, 1.0)
-    return REF
+        ref.parent.mkdir(parents=True, exist_ok=True)
+        voice.synth(REF_TEXT, ref, 1.0, SPEAKERS[who])
+    return ref
 
 
 def run_batch(jobs: list[dict], out_dir: Path, log=print) -> dict:
@@ -157,7 +178,7 @@ def synth_lines(lines: list[dict], vdir: Path, log=print) -> dict:
         f = vdir / f"x_{k}.wav"
         meta = vdir / f"x_{k}.json"
         if f.exists() and meta.exists():
-            out[l["say"]] = {"wav": str(f), "engine": json.loads(meta.read_text(encoding="utf-8"))["engine"]}
+            out[voice_key(l)] = {"wav": str(f), "engine": json.loads(meta.read_text(encoding="utf-8"))["engine"]}
         else:
             todo[k] = l
     if todo and available():
@@ -167,7 +188,8 @@ def synth_lines(lines: list[dict], vdir: Path, log=print) -> dict:
                 break
             log(f"  expressive voice: {len(todo)} line(s), take {attempt + 1}")
             jobs = [{"id": k, "text": text_for(l), "exaggeration": params(l.get("emotion"))[0], "cfg_weight": params(l.get("emotion"))[1],
-                     "seed": 1000 * attempt + int(k[:4], 16) % 997, "turbo": bool(l.get("act"))} for k, l in todo.items()]
+                     "seed": 1000 * attempt + int(k[:4], 16) % 997, "turbo": bool(l.get("act")),
+                     **({"ref_wav": str(reference(who_of(l)))} if who_of(l) != "prof" else {})} for k, l in todo.items()]
             res = run_batch(jobs, tmp, log)
             for k in list(todo):
                 w = tmp / f"{k}.wav"
@@ -177,14 +199,14 @@ def synth_lines(lines: list[dict], vdir: Path, log=print) -> dict:
                     pace(f, todo[k]["say"])
                     eng = "chatterbox-turbo" if todo[k].get("act") else "chatterbox"
                     (vdir / f"x_{k}.json").write_text(json.dumps({"engine": eng, "take": attempt + 1}), encoding="utf-8")
-                    out[todo[k]["say"]] = {"wav": str(f), "engine": eng}
+                    out[voice_key(todo[k])] = {"wav": str(f), "engine": eng}
                     del todo[k]
     for k, l in todo.items():                                   # Kokoro for whatever Chatterbox could not say cleanly
         from commentary import voice
         f = vdir / f"x_{k}.wav"
-        voice.synth(l["say"], f, 1.0)
+        voice.synth(l["say"], f, 1.0, SPEAKERS.get(who_of(l)))
         (vdir / f"x_{k}.json").write_text(json.dumps({"engine": "kokoro"}), encoding="utf-8")
-        out[l["say"]] = {"wav": str(f), "engine": "kokoro"}
+        out[voice_key(l)] = {"wav": str(f), "engine": "kokoro"}
     return out
 
 

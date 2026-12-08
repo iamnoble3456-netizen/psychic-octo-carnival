@@ -1,0 +1,20 @@
+{
+ "char": "prof",
+ "id": "jump_2",
+ "size": [
+  490,
+  834
+ ],
+ "foot": [
+  276,
+  831
+ ],
+ "source": {
+  "provider": "nano_banana",
+  "sheet": "P19",
+  "figure": 2,
+  "sequence": true
+ },
+ "raw": "assets/raw/prof/sheet_P19_P19_v2.png",
+ "approved": false
+}

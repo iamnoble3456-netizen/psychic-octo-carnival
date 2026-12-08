@@ -1,0 +1,21 @@
+{
+ "char": "prof",
+ "id": "drink_hold",
+ "size": [
+  375,
+  864
+ ],
+ "foot": [
+  193,
+  861
+ ],
+ "source": {
+  "provider": "nano_banana",
+  "sheet": "P10",
+  "figure": 1,
+  "sequence": false,
+  "redo": "R4"
+ },
+ "raw": "assets/raw/prof/sheet_R4.png",
+ "approved": false
+}

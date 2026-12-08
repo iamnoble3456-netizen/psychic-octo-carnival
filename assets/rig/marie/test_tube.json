@@ -1,0 +1,20 @@
+{
+ "char": "marie",
+ "id": "test_tube",
+ "size": [
+  366,
+  825
+ ],
+ "foot": [
+  167,
+  822
+ ],
+ "source": {
+  "provider": "nano_banana",
+  "sheet": "M12",
+  "figure": 2,
+  "sequence": false
+ },
+ "raw": "assets/raw/marie/sheet_M12.png",
+ "approved": false
+}

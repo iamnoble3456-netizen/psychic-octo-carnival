@@ -13,6 +13,7 @@ from __future__ import annotations
 import datetime
 import hashlib
 import json
+import math
 import re
 import subprocess
 from functools import lru_cache
@@ -34,7 +35,9 @@ MUSIC_GAIN = 0.16
 SAY_MAX = 240
 FULL = {"title", "table", "art"}            # full-canvas scene types (teacher hidden)
 BREAKS = FULL | {"ex"}                       # a big picture on screen: counts as a visual break for the 60 s rule
-TYPES = FULL | {"talk", "card", "pair", "myth", "quote", "question", "outro", "ex"}   # ex = "you've seen this" everyday scene
+TYPES = FULL | {"talk", "card", "pair", "myth", "quote", "question", "outro", "ex", "duo", "diagram"}   # ex = "you've seen this"
+                                                                    # everyday scene; duo = a Marie bit (production/duo.py);
+                                                                    # diagram = a chalk diagram that draws itself (production/diagram.py, style 2)
 ENC = ["-c:v", "h264_nvenc", "-preset", "p5", "-cq", "20", "-pix_fmt", "yuv420p", "-r", str(FPS), "-g", str(FPS * 2)]   # every chunk
 
 # layout
@@ -85,7 +88,11 @@ def est_sec(text: str) -> float:
 def scene_est(s: dict) -> float:
     if s["type"] == "title" and not s.get("lines"):
         return TITLE_SEC
-    return sum(est_sec(l["say"]) + LINE_GAP for l in s.get("lines", [])) + SCENE_GAP
+    extra = 0.0
+    if s["type"] == "duo":
+        from production import duo
+        extra = duo.extra_sec(s)
+    return sum(est_sec(l["say"]) + LINE_GAP for l in s.get("lines", [])) + SCENE_GAP + extra
 
 
 def break_gaps(durs: list[float], full: list[bool]) -> list[float]:
@@ -97,6 +104,24 @@ def break_gaps(durs: list[float], full: list[bool]) -> list[float]:
         else:
             run += d
     return gaps + [run]
+
+
+OUTRO_PACE = 1.12                            # style 2: the sign-off (comment / shorts / subscribe) is said a little faster
+
+
+def style(sc: dict) -> int:
+    """Script style. 1 = the first long videos (dark-traits): rebuild exactly as they were. 2 = faster sign-off and sound effects that
+    fit the words (production/sfx_cues.py). New scripts use 2."""
+    return int(sc.get("style", 1))
+
+
+def apply_style(sc: dict) -> dict:
+    if style(sc) >= 2:
+        for s in sc["scenes"]:
+            if s["type"] == "outro":
+                for l in s.get("lines", []):
+                    l.setdefault("pace", OUTRO_PACE)
+    return sc
 
 
 def validate_script(sc: dict, rows: list[dict] | None = None, chars: dict | None = None) -> list[str]:
@@ -175,7 +200,21 @@ def validate_script(sc: dict, rows: list[dict] | None = None, chars: dict | None
             bad.append(f"{where}: myth needs myth, fact and at least 2 lines")
         if s["type"] == "quote" and (not s.get("quote") or s.get("src") is None or not 0 <= s["src"] < len(src)):
             bad.append(f"{where}: quote needs the quote and its src index")
+        if s["type"] == "diagram":
+            from production import diagram as DG
+            if style(sc) < 2:
+                bad.append(f"{where}: diagrams need \"style\": 2")
+            dg = s.get("diagram") or {}
+            facts = [l["say"] for l in lines if l.get("fact") and l.get("src")]
+            bad += [f"{where}: {x}" for x in DG.problems(dg, facts, len(lines), s.get("at"))]
+            for x in DG.texts(dg):
+                if N.BANNED.search(str(x)):
+                    bad.append(f"{where}: banned word '{N.BANNED.search(str(x)).group(0)}' in the diagram")
     from commentary import expressive
+    from production import duo
+    bad += duo.validate(sc["scenes"], est_sec, scene_est)
+    from production import sfx_cues
+    bad += sfx_cues.problems(sc)
     bad += expressive.validate_tags([l for s in sc["scenes"] for l in s.get("lines", [])])
     if chapters < 3:
         bad.append("needs at least 3 chapter titles (YouTube chapters)")
@@ -353,8 +392,12 @@ def paste_card(im, path: str, cx: int, cy: int, w: int, k: float = 1.0, dim: boo
     im.paste(lay, (int(cx - lay.width / 2), int(cy - lay.height / 2)), lay)
 
 
-def caption(im, text: str, full: bool, keys: tuple, band: tuple | None = None) -> None:
-    """Lower-third caption: white Arial Black with a dark edge, the episode's key words in yellow (band = x-range beside the teacher)."""
+HOT_POP = 0.08                                  # style 2: the word being said grows this much and springs back
+
+
+def caption(im, text: str, full: bool, keys: tuple, band: tuple | None = None, hot: int = -1, hot_age: float = 0.0) -> None:
+    """Lower-third caption: white Arial Black with a dark edge, the episode's key words in yellow (band = x-range beside the teacher).
+    hot (style 2): index of the word being said in `text`; it turns yellow and pops (motion.spring), hot_age s after it began."""
     from PIL import ImageDraw
     if not text:
         return
@@ -367,14 +410,32 @@ def caption(im, text: str, full: bool, keys: tuple, band: tuple | None = None) -
     if full:
         bw = max(f.getlength(l) for l in lines) + 70
         d.rounded_rectangle([(x0 + x1) / 2 - bw / 2, y - 14, (x0 + x1) / 2 + bw / 2, y + lh * len(lines) + 10], radius=22, fill=(14, 24, 19))
+    wi, later = 0, None
     for l in lines:
         x = (x0 + x1) / 2 - f.getlength(l) / 2
         for w in l.split(" "):
             key = re.sub(r"[^a-z']", "", w.lower())
-            hot = any(key.startswith(k) for k in keys) and len(key) >= 4
-            d.text((x, y), w, font=f, fill=YELLOW if hot else (255, 255, 255), stroke_width=5, stroke_fill=(10, 16, 12))
+            kw = any(key.startswith(k) for k in keys) and len(key) >= 4
+            if wi == hot:                                                  # drawn last, on top of its neighbours
+                later = (x, y, w)
+            else:
+                d.text((x, y), w, font=f, fill=YELLOW if kw else (255, 255, 255), stroke_width=5, stroke_fill=(10, 16, 12))
             x += f.getlength(w + " ")
+            wi += 1
         y += lh
+    if later:
+        from production import motion
+        x, y, w = later
+        k = 1 + HOT_POP * (1 - motion.spring(hot_age, freq=3.2, damping=0.5)) if hot_age < 0.6 else 1.0
+        fk = font(F_HEAD, max(8, int(round(CAP_SIZE * k))))
+        bb = f.getbbox("Hg")                                               # the line's ink band, so every word's box sits alike
+        cx, cy = x + f.getlength(w) / 2, y + (bb[1] + bb[3]) / 2
+        tw, hh = fk.getlength(w), (bb[3] - bb[1]) * k
+        pad = 10 * k
+        d.rounded_rectangle([cx - tw / 2 - pad, cy - hh / 2 - pad * 0.6, cx + tw / 2 + pad, cy + hh / 2 + pad * 0.6], radius=12 * k,
+                            fill=YELLOW, outline=(10, 16, 12), width=3)
+        bk = fk.getbbox("Hg")
+        d.text((cx - tw / 2, cy - (bk[1] + bk[3]) / 2), w, font=fk, fill=(18, 22, 20))
 
 
 def header(im, sp: dict, chapter: str, t: float, brand: bool = True, side_mix: float = 0.0) -> None:
@@ -565,6 +626,16 @@ def paint(im, s: dict, sp: dict, t: float, panel=PANEL) -> None:
         lay = text_layer(s.get("label", ""), F_CHALK, 50, CHALK, px1 - px0 - 40)
         paste_written(im, lay, pcx - lay.width // 2, b[3] + 22, ts - 0.5)
         return
+    if typ == "diagram":
+        from production import diagram as DG
+        if s.get("dia_dir"):
+            m = DG.meta(s["dia_dir"])
+            appear = DG.appear_times([line_start(a) for a in _at(s, len(m["marks"]))])
+            i = DG.frame_index(m, appear, t)
+            if i >= 0:
+                fr = DG.frame(s["dia_dir"], i)
+                im.paste(fr, (px0, py0), fr)
+        return
     if typ == "question":
         k = pop(ts / 0.4)
         q = text_layer("?", F_HEAD, int(240 * max(0.2, k)), YELLOW, 400, stroke=6)
@@ -660,10 +731,15 @@ def items(s: dict, panel) -> list[tuple[str, tuple, int]]:
         out.append(("q", (pcx - lay.width / 2, py0 + 330, pcx + lay.width / 2, py0 + 330 + lay.height), 0))
     elif typ == "ex":
         out.append(("pic", ex_box(panel), 0))
+    elif typ == "diagram":                                     # the drawing's own outline (meta bbox), else the panel
+        from production import diagram as DG
+        bx = DG.meta(s["dia_dir"]).get("bbox") if s.get("dia_dir") else None
+        out.append(("dia", (px0 + bx[0], py0 + bx[1], px0 + bx[2], py0 + bx[3]) if bx else (px0 + 60, py0 + 60, px1 - 60, py1 - 80), 0))
     return out
 
 
-PICTURE_ITEMS = ("x", "y", "card", "pic", "quote")         # touched inside their edge; everything else is a line of text
+PICTURE_ITEMS = ("x", "y", "card", "pic", "quote")         # touched inside their edge; everything else (a diagram too) is aimed like
+                                                           # a line of text: the tip stops just before its words
 
 
 def line_target(s: dict, j: int) -> str | None:
@@ -674,8 +750,8 @@ def line_target(s: dict, j: int) -> str | None:
     typ = s["type"]
     if typ == "pair":
         return l.get("focus")
-    if typ in ("ex", "quote", "question") and j == 0:
-        return {"ex": "pic", "quote": "quote", "question": "q"}[typ]
+    if typ in ("ex", "quote", "question", "diagram") and j == 0:
+        return {"ex": "pic", "quote": "quote", "question": "q", "diagram": "dia"}[typ]
     if typ == "myth":
         f = s.get("flip", 1)
         return "myth" if j == 0 else ("fact" if j == f else None)
@@ -704,20 +780,28 @@ def render_frames(job: dict) -> int:
         panel = G.panel_at(mix)
         paint(im, s, sp, t, panel)
         if not full and sp["t_pose"][f]:
-            if sp["ring"][f]:
+            if sp["ring"][f] and s["type"] != "diagram":   # a diagram draws itself: a ring round it would circle empty board
                 G.chalk_ring(im, sp["ring"][f], (t - sp["ring_t0"][f]) / 0.4)
             G.draw_teacher(im, {"pose": sp["t_pose"][f], "vis": sp["vis"][f], "mirror": sp["t_mirror"][f], "cx": sp["t_cx"][f],
                                 "t_vis": t - sp["vis_t0"][f], "age": t - sp["pose_t0"][f], "lvl": sp["lvl"][f], "walk": sp["t_walk"][f],
                                 "aim": sp["t_aim"][f], "aim_age": t - (sp["t_aim_t0"][f] or t),
-                                "tap_age": t - (sp["ring_t0"][f] or t) + 0.25})
+                                "tap_age": t - (sp["ring_t0"][f] or t) + 0.25, "blink": sp["blink"][f] if sp.get("blink") else 0.0,
+                                "nod": sp["nod"][f] if sp.get("nod") else 0.0})
+        if not full and sp.get("m_pose") and (sp["m_pose"][f] or sp["bubble"][f]):
+            from production import duo
+            duo.draw(im, sp, f, t)
         z = sp["zoom"][f]
         if z > 1.001:                                 # camera push: crop around the focus, scale back up
             fx, fy = sp["zfocus"][f]
             cw, ch = W / z, H / z
             x0 = min(max(fx - cw / 2, 0), W - cw); y0 = min(max(fy - ch / 2, 0), H - ch)
             im = im.resize((W, H), Image.BILINEAR, box=(x0, y0, x0 + cw, y0 + ch))
+        if sp.get("finish"):                          # colour finish (production/finish.py), under the text
+            from production import finish
+            im = finish.apply(im)
         header(im, sp, "" if full else sp["chapter_at"][f], t, brand=not full, side_mix=mix)
-        caption(im, sp["cap"][f], full, keys, G.caps_at(mix))
+        hot = sp["cap_hot"][f] if sp.get("cap_hot") else (-1, 0.0)
+        caption(im, sp["cap"][f], full, keys, G.caps_at(mix), hot[0], t - hot[1])
         im.save(Path(job["dir"]) / f"f{f - job['base']:05d}.jpg", quality=90)
     return job["f1"] - job["f0"]
 
@@ -749,20 +833,23 @@ def art_for(sc: dict, out: Path, log=print) -> tuple[dict, list[str]]:
     want = [s for s in sc["scenes"] if s["type"] == "art"]
     if not want:
         return {}, []
-    ok, why = G.available()
-    if not ok:
-        return {}, [f"no full-screen drawings: {why}"]
+    ok, why = G.available()                                          # ComfyUI off: pictures made before are still used (cached)
     files, flags = {}, []
     try:
         for s in want:
             for i in range(A.ART_TRIES):
                 dest = A.ART_DIR / f"long_{hashlib.sha1(s['art'].encode()).hexdigest()[:10]}_{i}.png"
+                if not ok and not (dest.exists() and dest.stat().st_size > 10_000):
+                    break
                 try:
                     files.setdefault(s["art"], []).append(G.generate(s["art"], dest, i, size=(1920, 1088)))
                 except Exception as e:
                     log(f"  drawing failed: {str(e)[:80]}"); break
     finally:
-        G.free()
+        if ok:
+            G.free()
+    if not ok and not files:
+        return {}, [f"no full-screen drawings: {why}"]
     picked = {}
     for s in want:
         for c in files.get(s["art"], []):
@@ -828,10 +915,10 @@ def gesture_cycle(l: dict, s: dict, j: int) -> list[str]:
     return [p for p in seq if p in have] or ["idle"]
 
 
-def teacher_track(scenes: list[dict], voiced: dict, nfr: int, spans: dict) -> dict:
+def teacher_track(scenes: list[dict], voiced: dict, nfr: int, spans: dict, cues: dict | None = None) -> dict:
     """Per-frame teacher state + panel slide + stick aim + chalk rings + camera, from the laid-out scenes."""
     import numpy as np
-    from production import stage as G, teacher, visemes
+    from production import duo, stage as G, teacher, visemes
     tr = {k: [None] * nfr for k in ("pose", "mirror", "cx", "walk", "aim", "aim_t0", "ring", "ring_t0", "zoom", "focus")}
     side_mix = [0.0] * nfr
     vis = ["rest"] * nfr
@@ -852,6 +939,13 @@ def teacher_track(scenes: list[dict], voiced: dict, nfr: int, spans: dict) -> di
                 side_mix[f] = 0.0 if side == "L" else 1.0
             was_vis = False
             continue
+        if s["type"] == "duo":                                      # a Marie bit: production/duo.track fills these frames
+            for f in range(f0, f1):
+                side_mix[f] = 0.0 if side == "L" else 1.0
+                if not was_vis:
+                    vt0, was_vis = f / FPS, True
+                vis_t0[f] = vt0
+            continue
         want = scene_side(s, k_panel); k_panel += 1
         lines = s.get("lines", [])
         # side changes: at the scene start and at lines that switch sides (pairs)
@@ -865,11 +959,12 @@ def teacher_track(scenes: list[dict], voiced: dict, nfr: int, spans: dict) -> di
                 plan.append((lines[j]["start"] - 0.35, ns)); cur = ns
         # mouth + loudness for the scene's lines
         for l in lines:
-            v = voiced[l["say"]]
+            v = voiced[duo.vkey(l)]
             nf = int(v["dur"] * FPS)
             lv = teacher.levels(v["data"], v["sr"], nf, FPS)
-            sp_ = spans.get(l["say"]) or []
-            vv = visemes.frames(sp_, lv, FPS) if sp_ else visemes.from_loudness(lv)
+            sp_ = spans.get(duo.vkey(l)) or []
+            cu = (cues or {}).get(duo.vkey(l))                     # style >= 2: Rhubarb's cues from the recording
+            vv = visemes.frames(sp_, lv, FPS, segs=cu) if (sp_ or cu) else visemes.from_loudness(lv)
             b = int(round(l["start"] * FPS))
             for k2 in range(nf):
                 if b + k2 < nfr:
@@ -945,25 +1040,86 @@ WALK_MIRROR = {"R": False, "L": True}           # walk sprites: which way they f
 
 def word_spans_for(scenes: list[dict], voiced: dict, vdir: Path) -> dict:
     """{line text: [(word, start, end), ...]} heard by Whisper, cached next to the voice files."""
-    from production import visemes
+    from production import duo, visemes
     out = {}
     for s in scenes:
         for l in s.get("lines", []):
-            v = voiced[l["say"]]
+            vk = duo.vkey(l)                                         # = the text for the prof (old cache files still match)
+            v = voiced[vk]
             key = hashlib.sha1((l["say"] + "|" + str(v.get("wav", "")) + f"|{v['dur']:.3f}").encode()).hexdigest()[:12]
             f = vdir / f"spans_{key}.json"
             if f.exists():
-                out[l["say"]] = [tuple(x) for x in json.loads(f.read_text(encoding="utf-8"))]
+                out[vk] = [tuple(x) for x in json.loads(f.read_text(encoding="utf-8"))]
                 continue
             try:
                 sp = visemes.word_spans(v["data"], v["sr"])
             except Exception:
                 sp = []
-            out[l["say"]] = sp
+            out[vk] = sp
             if sp and v.get("wav"):
                 vdir.mkdir(parents=True, exist_ok=True)
                 f.write_text(json.dumps(sp), encoding="utf-8")
     return out
+
+
+def cap_hot_track(scenes: list[dict], spans: dict, cap: list[str], nfr: int) -> list:
+    """[word index in the caption piece on screen, time that word began] per frame ((-1, 0) = none); production/captions.py."""
+    from production import captions, duo
+    out = [(-1, 0.0)] * nfr
+    for s in scenes:
+        for l in s.get("lines", []):
+            sp = spans.get(duo.vkey(l)) or []
+            n = len(l["say"].split())
+            if not sp or not l.get("pieces"):
+                continue
+            for f in range(max(0, int(l["start"] * FPS)), min(nfr, int((l["start"] + sp[-1][2] + 0.3) * FPS) + 1)):
+                wi, a = captions.hot(sp, n, f / FPS - l["start"])
+                if wi < 0 or cap[f] not in l["pieces"]:
+                    continue
+                j = captions.in_piece(wi, l["pieces"].index(cap[f]), l["pieces"])
+                if j >= 0:
+                    out[f] = (j, l["start"] + a)
+    return out
+
+
+NOD_PX = 7.0                                    # style 2: the head dips this far (px at 1080p) at the start of a stressed word
+NOD_SEC = 0.3
+NOD_MIN_LETTERS = 7                             # a "stressed" word: a long one (they carry the meaning in these scripts)
+
+
+def nod_track(scenes: list[dict], spans: dict, nfr: int) -> tuple[list[float], list[float]]:
+    """(prof, marie) extra dy per frame: a small dip at the start of every long word each of them says."""
+    from production import duo
+    prof, marie = [0.0] * nfr, [0.0] * nfr
+    for s in scenes:
+        for l in s.get("lines", []):
+            arr = marie if duo.who(l) == "marie" else prof
+            for w, a, _ in spans.get(duo.vkey(l)) or []:
+                if len(re.sub(r"[^A-Za-z]", "", w)) < NOD_MIN_LETTERS:
+                    continue
+                t0 = l["start"] + a
+                for f in range(int(t0 * FPS), int((t0 + NOD_SEC) * FPS) + 1):
+                    if 0 <= f < nfr:
+                        arr[f] = max(arr[f], NOD_PX * math.sin(math.pi * min(1.0, max(0.0, (f / FPS - t0) / NOD_SEC))))
+    return prof, marie
+
+
+def mouth_cues_for(scenes: list[dict], voiced: dict, vdir: Path) -> dict:
+    """{line key: [(t0, t1, viseme), ...]} from Rhubarb (style >= 2), cached next to the voice files; {} without Rhubarb."""
+    from concurrent.futures import ThreadPoolExecutor
+    from production import duo, visemes
+    if not visemes.have_rhubarb():
+        return {}
+    jobs = {}
+    for s in scenes:
+        for l in s.get("lines", []):
+            vk = duo.vkey(l)
+            v = voiced[vk]
+            key = hashlib.sha1(("rh1|" + l["say"] + "|" + str(v.get("wav", "")) + f"|{v['dur']:.3f}").encode()).hexdigest()[:12]
+            jobs[vk] = (v, l["say"], vdir / f"rhubarb_{key}.json")
+    with ThreadPoolExecutor(6) as ex:
+        res = dict(zip(jobs, ex.map(lambda j: visemes.rhubarb_segments(j[0]["data"], j[0]["sr"], j[1], j[0].get("wav"), j[2]), jobs.values())))
+    return {k: v for k, v in res.items() if v}
 
 
 def chalk_tap(sr: int):
@@ -1034,20 +1190,23 @@ def life_for(sc: dict, out: Path, log=print) -> tuple[dict, list[str]]:
     want = [s for s in sc["scenes"] if s["type"] == "ex"]
     if not want:
         return {}, []
-    ok, why = G.available()
-    if not ok:
-        return {}, [f"no everyday-scene pictures: {why}"]
+    ok, why = G.available()                                          # ComfyUI off: pictures made before are still used (cached)
     files = {}
     try:
         for s in want:
             for i in range(A.ART_TRIES):
                 dest = A.ART_DIR / f"life_{hashlib.sha1(s['life'].encode()).hexdigest()[:10]}_{i}.png"
+                if not ok and not (dest.exists() and dest.stat().st_size > 10_000):
+                    break
                 try:
                     files.setdefault(s["life"], []).append(G.generate(s["life"], dest, i, size=(1024, 576), style="life"))
                 except Exception as e:
                     log(f"  picture failed: {str(e)[:80]}"); break
     finally:
-        G.free()
+        if ok:
+            G.free()
+    if not ok and not files:
+        return {}, [f"no everyday-scene pictures: {why}"]
     picked, flags = {}, []
     for s in want:
         for c in files.get(s["life"], []):
@@ -1069,7 +1228,7 @@ def life_for(sc: dict, out: Path, log=print) -> tuple[dict, list[str]]:
 # ---- timeline -----------------------------------------------------------------------------------------------------------------------
 def default_pose(s: dict, j: int) -> tuple[str, bool]:
     typ = s["type"]
-    if typ in ("card", "pair", "table"):
+    if typ in ("card", "pair", "table", "diagram"):
         return ("point", False)
     if typ == "myth":
         return ("shrug", False) if j < s.get("flip", 1) else ("point", False)
@@ -1082,21 +1241,27 @@ def default_pose(s: dict, j: int) -> tuple[str, bool]:
 
 def lay_out(sc: dict, voiced: dict) -> tuple[list[dict], float]:
     """Scenes with start/end and lines with start/end/dur on one clock."""
+    from production import duo
     t, out = 0.4, []
     for s in sc["scenes"]:
         s = json.loads(json.dumps(s))
         s["start"] = round(t, 3)
+        if s["type"] == "duo":
+            t += duo.LEAD[s["bit"]]                                  # she walks in / the phone rings
         if s["type"] == "title" and not s.get("lines"):
             t += TITLE_SEC
         else:
             if s["type"] in ("title", "art"):
                 t += 0.6                                             # let the picture land before the voice
             for j, l in enumerate(s.get("lines", [])):
-                dur = voiced[l["say"]]["dur"]
+                dur = voiced[duo.vkey(l)]["dur"]
                 l.update(start=round(t, 3), end=round(t + dur, 3), dur=dur)
-                l["pose"] = l.get("pose") or default_pose(s, j)[0]
+                if s["type"] != "duo":
+                    l["pose"] = l.get("pose") or default_pose(s, j)[0]
                 t += dur + LINE_GAP
             t += SCENE_GAP - LINE_GAP
+            if s["type"] == "duo":
+                t += duo.TAIL[s["bit"]]
             if s["type"] == "art":
                 t += 0.5
         s["end"] = round(t, 3)
@@ -1108,30 +1273,32 @@ def voice_lines(sc: dict, vdir: Path, log=print) -> dict:
     """Voice every distinct line once (cached by text + speed in vdir)."""
     import soundfile as sf
     from commentary import expressive, voice
+    from production import duo
     out = {}
+    parts = [p for s in sc["scenes"] for l in s.get("lines", []) for p in duo.voice_parts(l)]   # one take per speaker
     if EXPRESSIVE and expressive.available():                       # Chatterbox with emotion; Kokoro for any line it cannot say cleanly
         uniq = {}
-        for s in sc["scenes"]:
-            for l in s.get("lines", []):
-                uniq.setdefault(l["say"], l)
+        for l in parts:
+            uniq.setdefault(expressive.voice_key(l), l)
         got = expressive.synth_lines(list(uniq.values()), vdir, log)
         for say, g in got.items():
             data, sr = sf.read(g["wav"], dtype="float32")
             if data.ndim > 1:
                 data = data.mean(axis=1)
             out[say] = {"wav": g["wav"], "dur": len(data) / sr, "data": data, "sr": sr, "engine": g["engine"]}
-        return out
-    for s in sc["scenes"]:
-        for l in s.get("lines", []):
-            say = l["say"]
-            if say in out:
-                continue
-            wav = vdir / f"{hashlib.sha1(f'{say}|{SPEED}'.encode()).hexdigest()[:12]}.wav"
-            if not wav.exists():
-                voice.synth(say, wav, SPEED)
-            data, sr = sf.read(str(wav), dtype="float32")
-            out[say] = {"wav": str(wav), "dur": len(data) / sr, "data": data, "sr": sr}
-    return out
+        return duo.finish_voices(sc["scenes"], out)
+    for l in parts:
+        say, vk = l["say"], expressive.voice_key(l)
+        if vk in out:
+            continue
+        name = expressive.SPEAKERS.get(expressive.who_of(l))
+        tag = f"{say}|{SPEED}" + (f"|{name}" if name else "")       # the prof's files keep their old names
+        wav = vdir / f"{hashlib.sha1(tag.encode()).hexdigest()[:12]}.wav"
+        if not wav.exists():
+            voice.synth(say, wav, SPEED, name)
+        data, sr = sf.read(str(wav), dtype="float32")
+        out[vk] = {"wav": str(wav), "dur": len(data) / sr, "data": data, "sr": sr}
+    return duo.finish_voices(sc["scenes"], out)
 
 
 def fmt_ts(t: float) -> str:
@@ -1195,35 +1362,90 @@ def stream_secs(path: Path) -> dict:
 
 
 PEAK_MAX = -1.0                                # dBFS true peak left after the loudness fit (QC fails above -0.5)
+PEAK_ROOM = 0.6                                # extra dB taken off when a trim is needed: the final audio trim re-encodes once more
+BED_SPARE = 30.0                               # s of extra music made, so cutting quiet passages out still leaves enough
+HOLE_DB, HOLE_SEC = -45, 0.15                  # quiet passages inside a song are cut down to ~0.2 s (ffmpeg keeps stop_duration + stop_silence)
 
 
-def trim_peak(path: Path, db: float) -> dict:
-    """Lower the audio of `path` by `db` dB in place (video copied); returns the new loudness measure."""
-    from production import loudness
-    tmp = path.with_suffix(".pk.mp4")
-    _ff(["ffmpeg", "-y", "-i", str(path), "-map", "0:v", "-map", "0:a", "-af", f"volume=-{db:.2f}dB", "-c:v", "copy", "-c:a", "aac",
-         "-ar", "48000", "-b:a", "192k", "-movflags", "+faststart", str(tmp)], "peak trim")
-    tmp.replace(path)
-    return {**loudness.measure(path), "trim": round(db, 2)}
+def bed_without_holes(src: Path, dst: Path, secs: float) -> None:
+    """Some songs have quiet passages (a 2 s pause near the end of one track). Landing in a pause between lines, they left real silence
+    in the anxiety-stress pilot (QC audio_gap at 9:04). Cut every quiet passage down to about 0.2 s (so the join
+    is soft), then trim to length with the usual 3 s fade-out. Long-form only: other niches keep their own bed."""
+    _ff(["ffmpeg", "-y", "-i", str(src), "-af",
+         f"silenceremove=stop_periods=-1:stop_duration={HOLE_SEC}:stop_threshold={HOLE_DB}dB:stop_silence=0.05:detection=rms,"
+         f"atrim=0:{secs:.3f},afade=t=out:st={max(0.0, secs - 3):.3f}:d=3", "-ar", "48000", "-ac", "2", "-c:a", "pcm_s16le", str(dst)],
+        "music bed holes")
 
 
-def trim_audio(path: Path, secs: float) -> None:
+END_FADE = 1.5                                 # s: a silence that starts this close to the end is the music's planned fade-out
+
+
+def end_fade_ok(qc: list[dict], secs: float, voice_end: float) -> list[dict]:
+    """The music bed fades out over its last 3 s; when the last word ends early enough, the quietest part of that fade sits under
+    the -50 dB silence line (anxiety-stress pilot: 'silence from 584.16 s' in a 585.27 s video). That is the planned ending, not
+    music dropping out: such an audio_gap (starting within END_FADE of the end and after the last spoken word) is passed as ok. Any
+    other gap still fails. Long-form only; the shared checker is unchanged."""
+    out = []
+    for i in qc:
+        m = re.match(r"silence from ([\d.]+)s", i.get("detail", "")) if i.get("check") == "audio_gap" else None
+        if m and float(m[1]) >= max(secs - END_FADE, voice_end):
+            i = {**i, "severity": "ok", "detail": i["detail"].replace("(music/voice dropped out)", "(the music's fade-out)")}
+        out.append(i)
+    return out
+
+
+def trim_audio(path: Path, secs: float, down_db: float = 0.0) -> None:
     """The music mix and the loudness pass each re-encode AAC, which pads the end (measured +69 ms on an 8.9 min video): cut the audio
-    to the exact picture length so the streams end together (one AAC frame, 21 ms, of rounding remains)."""
+    to the exact picture length so the streams end together (one AAC frame, 21 ms, of rounding remains). down_db > 0 also lowers the
+    level in the same encode (true-peak fix)."""
     tmp = path.with_name(path.stem + ".trim.mp4")
-    _ff(["ffmpeg", "-y", "-i", str(path), "-map", "0:v", "-map", "0:a", "-c:v", "copy", "-af", f"atrim=0:{secs:.3f}", "-c:a", "aac",
+    af = (f"volume=-{down_db:.2f}dB," if down_db > 0 else "") + f"atrim=0:{secs:.3f}"
+    _ff(["ffmpeg", "-y", "-i", str(path), "-map", "0:v", "-map", "0:a", "-c:v", "copy", "-af", af, "-c:a", "aac",
          "-ar", "48000", "-b:a", "192k", "-movflags", "+faststart", str(tmp)], "audio trim")
     tmp.replace(path)
 
 
-def make(key: str, log=print, workers: int = 6) -> dict:
+def finish_audio(path: Path, secs: float, loud: dict, tries: int = 3) -> dict:
+    """Last audio encode(s): cut to the picture length, and if the true peak is over PEAK_MAX, lower the level IN that same encode and
+    measure the result again. Every AAC encode moves a sharp transient's inter-sample peak (anxiety-stress pilot: -1.1 dBFS after a peak
+    trim became +0.4 after the length trim), so the file that is measured is the file that is kept. A file already under the limit gets
+    exactly one length-trim encode, as before."""
+    from production import loudness
+    down, total = 0.0, 0.0
+    for _ in range(tries):
+        if loud["peak"] > PEAK_MAX:
+            down = loud["peak"] - PEAK_MAX + PEAK_ROOM
+        trim_audio(path, secs, down)
+        total += down
+        loud = {**loudness.measure(path), "trim": round(total, 2)}
+        if loud["peak"] <= PEAK_MAX:
+            break
+        down = 0.0
+    return loud
+
+
+UHD = (3840, 2160)
+ENC_4K = ["-c:v", "hevc_nvenc", "-preset", "p7", "-tune", "hq", "-rc", "vbr", "-cq", "18", "-b:v", "0", "-profile:v", "main",
+          "-pix_fmt", "yuv420p", "-tag:v", "hvc1", "-g", str(FPS * 2)]
+
+
+def make_4k(src: Path, dst: Path) -> Path:
+    """The upload copy at 3840x2160: the finished video upscaled once (Lanczos + light sharpening), HEVC, the audio copied as is
+    (its loudness was measured on the final encode). YouTube serves 4K uploads with its higher-bitrate codec, which keeps the chalk
+    and the line art crisp; the review copy and every QC check stay on the 1080p video."""
+    _ff(["ffmpeg", "-y", "-i", str(src), "-vf", f"scale={UHD[0]}:{UHD[1]}:flags=lanczos,unsharp=5:5:0.35:5:5:0.0", *ENC_4K,
+         "-c:a", "copy", "-movflags", "+faststart", str(dst)], "4k")
+    return dst
+
+
+def make(key: str, log=print, workers: int = 6, uhd: bool = False) -> dict:
     """Build one long review video from config/niche_a2_long/<key>.json. Returns {'status', 'folder', 'seconds', 'qc', ...}."""
     import numpy as np
     import soundfile as sf
     from concurrent.futures import ProcessPoolExecutor
-    from production import a2_sync, bgm, diffshort as D, loudness, niche_a2 as A, stage as G
+    from production import a2_sync, bgm, diffshort as D, duo as DUO, loudness, niche_a2 as A, stage as G
     from qc import inspector
-    sc = load_script(key)
+    sc = apply_style(load_script(key))
     rows = A.bank()
     bad = validate_script(sc, rows)
     if bad:
@@ -1245,6 +1467,10 @@ def make(key: str, log=print, workers: int = 6) -> dict:
         watcher.unload()
     except Exception:
         pass
+    for s in sc["scenes"]:                                           # chalk diagrams (manim), drawn once and cached
+        if s["type"] == "diagram":
+            from production import diagram as DG
+            s["dia_dir"] = str(DG.render(s["diagram"], log))
     for s in sc["scenes"]:                                           # a drawing that did not pass -> a chapter-style card with its label
         if s["type"] == "art":
             if s["art"] in arts:
@@ -1254,7 +1480,7 @@ def make(key: str, log=print, workers: int = 6) -> dict:
     log(f"long {key}: voice")
     voiced = voice_lines(sc, S.WORK / "niche_a2_long" / "voice", log)
     from collections import Counter
-    eng = Counter(v.get("engine", "kokoro") for v in voiced.values())
+    eng = Counter(v.get("engine", "kokoro") for v in voiced.values() if not v.get("derived"))
     log(f"  voice engines: {dict(eng)}")
     if eng.get("kokoro") and len(eng) > 1:
         flags.append(f"voice: {eng['kokoro']} line(s) fell back to Kokoro (Chatterbox take not clean) - listen for the change of tone")
@@ -1269,12 +1495,12 @@ def make(key: str, log=print, workers: int = 6) -> dict:
     for s in scenes:
         if s["type"] in ("title", "art", "table"):
             put(D._synth_sfx("whoosh", sr), s["start"], 0.7)
-        if s["type"] in ("card", "pair"):
+        if s["type"] in ("card", "pair", "diagram"):
             put(D._synth_sfx("pop", sr), s["start"] + 0.05, 0.6)
         if s["type"] == "myth":
             put(D._synth_sfx("hit", sr), s["lines"][min(s.get("flip", 1), len(s["lines"]) - 1)]["start"], 0.5)
         for l in s.get("lines", []):
-            v = voiced[l["say"]]
+            v = voiced[DUO.vkey(l)]
             data = v["data"] if v["sr"] == sr else np.interp(np.linspace(0, len(v["data"]) - 1, int(len(v["data"]) * sr / v["sr"])),
                                                               np.arange(len(v["data"])), v["data"]).astype("float32")
             put(data, l["start"])
@@ -1292,7 +1518,7 @@ def make(key: str, log=print, workers: int = 6) -> dict:
             chapter = f"{ch_no}. {s['text']}"
         full = s["type"] in FULL
         for l in s.get("lines", []):
-            v = voiced[l["say"]]
+            v = voiced[DUO.vkey(l)]
             pieces, est = cap_pieces(l["say"], v["dur"])
             l["pieces"], l["cts"] = a2_sync.time_pieces(l["say"], pieces, est, v["data"], v["sr"], v["dur"], numbers=True)
         for f in range(bounds[si], bounds[si + 1]):
@@ -1312,13 +1538,35 @@ def make(key: str, log=print, workers: int = 6) -> dict:
                 cap[f] = txt
     log(f"long {key}: lip-sync (word timing)")
     spans = word_spans_for(scenes, voiced, S.WORK / "niche_a2_long" / "voice")
-    tk = teacher_track(scenes, voiced, nfr, spans)
+    cues = mouth_cues_for(scenes, voiced, S.WORK / "niche_a2_long" / "voice") if style(sc) >= 2 else {}
+    tk = teacher_track(scenes, voiced, nfr, spans, cues)
+    if style(sc) >= 2:                                                 # the word being said pops in the caption
+        tk["cap_hot"] = cap_hot_track(scenes, spans, cap, nfr)
+    if any(s["type"] == "duo" for s in scenes):                       # Marie's bits (only then: other videos' specs are unchanged)
+        tk = DUO.track(scenes, voiced, spans, nfr, tk, cues)
+        for name, tt, g in tk.pop("sfx"):
+            put(DUO.sfx(name, sr), tt, g)
+    if style(sc) >= 2:                                                 # blinks (production/eyes.py): the prof and Marie blink apart
+        from production import eyes
+        tk["blink"] = eyes.blink_track(nfr, FPS, seed=11)
+        if tk.get("m_pose"):
+            tk["m_blink"] = eyes.blink_track(nfr, FPS, seed=29)
+        tk["nod"], m_nod = nod_track(scenes, spans, nfr)
+        if tk.get("m_pose"):
+            tk["m_nod"] = m_nod
     zoom, zfocus = [1.0] * nfr, [[W / 2, H / 2]] * nfr
     for f in range(nfr):
         s = scenes[scene_at[f]]
         zoom[f] = camera(f / FPS, s)
         a = tk["t_aim"][f]
         zfocus[f] = a if a else ([W / 2, H / 2] if s["type"] in FULL else [sum(G.panel_at(tk["side_mix"][f])[0::2]) / 2, 480])
+    cues = []
+    if style(sc) >= 2:                                                 # sound effects that fit the words
+        from production import sfx_cues
+        cues = sfx_cues.plan(scenes, spans, DUO.vkey)
+        for c in cues:
+            put(sfx_cues.sound(c["sound"], sr), c["t"], sfx_cues.GAIN)
+        log(f"  sound cues: {len(cues)} ({', '.join(sorted({c['sound'] for c in cues}))})")
     for tt in tk["taps"]:
         put(chalk_tap(sr), tt, 0.5)
     for tt in tk["steps"]:
@@ -1327,7 +1575,9 @@ def make(key: str, log=print, workers: int = 6) -> dict:
     keys = sorted({w.lower()[:6] for s in scenes for w in [s.get("term"), s.get("x"), s.get("y")] if w} | {k.lower()[:6] for k in sc.get("keys", [])})
     chapters = chapters_of(scenes, sc.get("intro_chapter", "Intro"))
     bg = board(BASE / "board_v2.png")
+    from production import finish
     spec = {"scenes": [{k: v for k, v in dict(s, cards=cards).items()} for s in scenes], "total": total, "bg": str(bg), "keys": keys,
+            "finish": bool(finish.ENABLED and style(sc) >= 2),
             "chapters": chapters, "scene_at": scene_at, "chapter_at": chapter_at, "cap": cap, "zoom": zoom, "zfocus": zfocus,
             **{k: v for k, v in tk.items() if k not in ("taps", "steps")}}
     sf.write(str(out / "voice.wav"), np.clip(mix, -1, 1), sr)
@@ -1361,15 +1611,15 @@ def make(key: str, log=print, workers: int = 6) -> dict:
          "-ar", "48000", "-ac", "2", "-b:a", "192k", "-t", f"{nfr / FPS:.3f}", str(raw)], "mux")
     final = out / "video.mp4"
     bed = out / "bed.wav"
-    used = bgm.make_bed(nfr / FPS, bed)
+    bed_raw = out / "bed_raw.wav"
+    used = bgm.make_bed(nfr / FPS + BED_SPARE, bed_raw)
+    bed_without_holes(bed_raw, bed, nfr / FPS)
     bgm.mix_under(raw, bed, final, gain=MUSIC_GAIN)
-    loud = loudness.fit(final)
-    if loud["peak"] > PEAK_MAX:                  # AAC adds inter-sample overshoot after the limiter: trim once by the excess
-        loud = trim_peak(final, loud["peak"] - PEAK_MAX)
-    trim_audio(final, nfr / FPS)
+    loud = finish_audio(final, nfr / FPS, loudness.fit(final))
     # ---- checks
     timeline = [{"start": l["start"], "duration": l["dur"], "text": l["say"]} for s in scenes for l in s.get("lines", [])]
-    qc = inspector.qc_final(final, nfr / FPS, f"a2long:{key}", timeline, 1, 1, min_sec=MIN_SEC)
+    qc = end_fade_ok(inspector.qc_final(final, nfr / FPS, f"a2long:{key}", timeline, 1, 1, min_sec=MIN_SEC), nfr / FPS,
+                     max(l["start"] + l["duration"] for l in timeline))
     if nfr / FPS > MAX_SEC:
         qc.append({"check": "too_long", "severity": "fail", "detail": f"{nfr / FPS:.0f}s > {MAX_SEC}s"})
     st = stream_secs(final)
@@ -1385,6 +1635,7 @@ def make(key: str, log=print, workers: int = 6) -> dict:
     except Exception as e:
         qc.append({"check": "static_run", "severity": "warn", "detail": f"could not measure: {str(e)[:80]}"})
     qc += stage_checks(scenes, tk, nfr)
+    qc += DUO.checks(scenes, tk, nfr, nfr / FPS)
     unmatched = sum(1 for x in a2_sync.report if not x["ok"])
     if unmatched:
         flags.append(f"captions: {unmatched} line(s) could not be matched to the voice, timed by estimate: "
@@ -1394,18 +1645,21 @@ def make(key: str, log=print, workers: int = 6) -> dict:
     credits += list(bgm.attributions(used))
     fails = [i for i in qc if i.get("severity") == "fail"]
     status = "OK" if not fails else "FAILED QC"
+    if uhd:
+        log(f"long {key}: 4K upload copy")
+        make_4k(final, out / "video_4k.mp4")
     thumb = thumbnail(sc, cards, bg, out / "thumbnail.jpg")
     _contact(out, scenes, final)
     meta = {"key": key, "date": date, "status": status, "seconds": round(nfr / FPS, 2), "title": sc["title"],
             "description": description(sc, chapters, credits), "pinned_comment": sc["pinned_comment"], "category": "Education",
             "tags": sc.get("tags", []), "chapters": [{"t": fmt_ts(c["t"]), "title": c["title"]} for c in chapters],
             "thumbnail": str(thumb), "wpm": round(words / speech * 60) if speech else None, "loudness": loud, "qc": qc,
-            "flags": flags, "caption_sync": {"lines_split": len(a2_sync.report), "unmatched": unmatched}, "sources": sc["sources"],
+            "flags": flags, "sfx_cues": cues, "caption_sync": {"lines_split": len(a2_sync.report), "unmatched": unmatched}, "sources": sc["sources"],
             "rows": sc["rows"], "shorts_line": sc.get("shorts_line", "")}
     (out / "meta.json").write_text(json.dumps(meta, indent=1, ensure_ascii=False, default=str), encoding="utf-8")
     (out / "script.json").write_text(json.dumps({"timeline": timeline}, indent=1, ensure_ascii=False), encoding="utf-8")
     (out / "credits.txt").write_text("\n".join(credits), encoding="utf-8")
-    for x in (silent, raw, bed, out / "voice.wav", spec_path, out / "chunks.txt"):
+    for x in (silent, raw, bed, bed_raw, out / "voice.wav", spec_path, out / "chunks.txt"):
         x.unlink(missing_ok=True)
     for x in chunk_dir.glob("*.mp4"):
         x.unlink()

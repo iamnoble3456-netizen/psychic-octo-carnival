@@ -1,0 +1,20 @@
+{
+ "char": "prof",
+ "id": "behind_back",
+ "size": [
+  366,
+  838
+ ],
+ "foot": [
+  194,
+  835
+ ],
+ "source": {
+  "provider": "nano_banana",
+  "sheet": "P05",
+  "figure": 3,
+  "sequence": false
+ },
+ "raw": "assets/raw/prof/sheet_P05.png",
+ "approved": false
+}

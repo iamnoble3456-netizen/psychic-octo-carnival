@@ -1,0 +1,20 @@
+{
+ "char": "marie",
+ "id": "stern",
+ "size": [
+  372,
+  826
+ ],
+ "foot": [
+  177,
+  823
+ ],
+ "source": {
+  "provider": "nano_banana",
+  "sheet": "M03",
+  "figure": 5,
+  "sequence": false
+ },
+ "raw": "assets/raw/marie/sheet_M03.png",
+ "approved": false
+}

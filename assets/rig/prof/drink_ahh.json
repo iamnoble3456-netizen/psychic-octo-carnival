@@ -1,0 +1,21 @@
+{
+ "char": "prof",
+ "id": "drink_ahh",
+ "size": [
+  351,
+  830
+ ],
+ "foot": [
+  176,
+  827
+ ],
+ "source": {
+  "provider": "nano_banana",
+  "sheet": "P10",
+  "figure": 1,
+  "sequence": false,
+  "redo": "R8"
+ },
+ "raw": "assets/raw/prof/sheet_R8_R8_up.png",
+ "approved": false
+}

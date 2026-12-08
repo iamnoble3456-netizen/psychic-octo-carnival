@@ -21,6 +21,7 @@ KEYS = {
     "europeana": "EUROPEANA_API_KEY",
     "gemini": "GEMINI_API_KEY",
     "jamendo": "JAMENDO_CLIENT_ID",
+    "viggle": "VIGGLE_API_KEY",        # optional: only `cli.py assets make` uses it, never a video build
 }
 
 

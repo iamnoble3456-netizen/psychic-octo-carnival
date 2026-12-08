@@ -1,0 +1,20 @@
+{
+ "char": "marie",
+ "id": "jump_1",
+ "size": [
+  442,
+  723
+ ],
+ "foot": [
+  142,
+  720
+ ],
+ "source": {
+  "provider": "nano_banana",
+  "sheet": "M15",
+  "figure": 1,
+  "sequence": true
+ },
+ "raw": "assets/raw/marie/sheet_M15.png",
+ "approved": false
+}

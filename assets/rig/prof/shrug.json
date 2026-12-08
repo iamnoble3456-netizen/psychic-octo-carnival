@@ -1,0 +1,21 @@
+{
+ "char": "prof",
+ "id": "shrug",
+ "size": [
+  511,
+  837
+ ],
+ "foot": [
+  257,
+  834
+ ],
+ "source": {
+  "provider": "nano_banana",
+  "sheet": "P03",
+  "figure": 2,
+  "sequence": false,
+  "redo": "R3"
+ },
+ "raw": "assets/raw/prof/sheet_R3.png",
+ "approved": false
+}

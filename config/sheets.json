@@ -1,0 +1,1660 @@
+{
+ "version": 2,
+ "about": "Every character sheet the human makes in Nano Banana, one at a time. Each sheet has its own file with its own prompt: assets/identity/sheets/<ID>.md (python cli.py assets prompts; index in assets/identity/sheets/README.md). Sheets marked sequence are the key frames of one movement in order: the app plays them like a flip-book (each drawing held a few frames, small moves in between), so it looks like a video. One row of figures per sheet, left to right; the importer slices a sheet by this list, so the ORDER matters. Every pose is drawn new at full size: the first sheets were small (prof figures about 280 px, Marie about 190 px) and looked soft when enlarged.",
+ "format": {
+  "aspect": "16:9",
+  "resolution": "4K (2K only if 4K is not offered; never 1K)",
+  "min_figure_px": 900,
+  "figures": "1 row, 3 to 5 figures",
+  "file": "assets/inbox/sheets/<ID>.png"
+ },
+ "chars": {
+  "prof": {
+   "name": "Prof Brainstein",
+   "ref": "assets/identity/sheets/ref_prof.png",
+   "old_sheet": "assets/identity/v2/poses.jpg",
+   "identity": [
+    "Head: very big (more than a third of his whole height), round face, rosy cheeks, a small round nose.",
+    "Hair: he is BALD on top (a high, shiny forehead and crown); a big wild cloud of spiky white hair grows from the sides and back of his head and sticks out far to the left and right.",
+    "Eyebrows: big bushy white eyebrows.",
+    "Glasses: round glasses with THICK dark-brown frames, always on his nose.",
+    "Moustache: a big bushy white walrus moustache that covers his upper lip; no beard; a small mouth below it.",
+    "Clothes: a brown tweed suit jacket closed with two buttons, two flap pockets, a darker brown oval patch on each elbow, white shirt cuffs showing at the wrists; a white shirt collar; a blue bow tie with a small white pattern; dark grey-brown trousers; brown leather shoes.",
+    "Build: a short, chunky old man with short legs.",
+    "Style: a clean modern children's 2D cartoon, like an animated TV show: thick dark-brown outlines, flat cel shading with one shadow tone, bright clean colours, soft rosy cheeks."
+   ]
+  },
+  "marie": {
+   "name": "Dr. Marie Curie-ous",
+   "ref": "assets/identity/sheets/ref_marie.png",
+   "old_sheet": "assets/identity/marie/poses_v1.webp",
+   "identity": [
+    "Head: very big (about a third of her whole height), round kind grandmother face, rosy cheeks, a small warm smile.",
+    "Hair: white curly hair pinned up in a big fluffy round bun on top of her head, short curls at the sides.",
+    "Glasses: round glasses with THICK brown frames, always on her nose.",
+    "Clothes: a long white lab coat, open at the front, with a square pocket on each side; under it a navy-blue top with a small stand-up collar; a small gold oval pendant at the collar; a long dark-grey pleated skirt to below the knees; grey stockings; black ankle boots with a small heel.",
+    "Build: a short, chunky old lady, a little shorter than the professor.",
+    "Style: a clean modern children's 2D cartoon, like an animated TV show: thick dark-brown outlines, flat cel shading with one shadow tone, bright clean colours, soft rosy cheeks."
+   ]
+  }
+ },
+ "views": {
+  "front": "Every figure faces the viewer (front or a slight three-quarter turn). Any arm that points or reaches out goes toward the RIGHT side of the picture.",
+  "right": "Every figure is in three-quarter side view, facing and moving toward the RIGHT side of the picture. In this view the arm and the leg NEARER to the viewer are drawn on top of the body; the far arm and the far leg are partly hidden behind it.",
+  "back": "The view of each figure is exactly as written for it."
+ },
+ "props": {
+  "glass": "a plain drinking glass of light-blue water, drawn as a SOLID cartoon shape: pale blue water, a white rim and white highlights, NOT see-through (nothing behind it shows through), no logo, no label",
+  "mug": "a plain white coffee mug, no logo, no text",
+  "mobile": "a plain black smartphone, no logo",
+  "deskphone": "an old-fashioned plain red telephone with a curly cord, on a small round wooden side table",
+  "tray": "a small round silver tray with two plain glasses of light-blue water (solid cartoon shapes, not see-through)",
+  "stool": "a plain wooden stool"
+ },
+ "sheets": [
+  {
+   "id": "P01",
+   "char": "prof",
+   "wave": 1,
+   "name": "Teaching hands",
+   "view": "front",
+   "goal": "Prof Brainstein teaching a lesson to the viewer: 5 separate standing poses, each a different teaching hand gesture.",
+   "frames": [
+    [
+     "explain",
+     "Standing, facing the viewer. One arm reaches out toward the right side of the picture with the elbow almost straight and the hand LOW, at WAIST height (level with his jacket buttons, below his elbow), open, palm up, as if presenting something. The other arm relaxed at his side. Friendly smile, mouth a little open as if talking."
+    ],
+    [
+     "explain2",
+     "Both hands open, palms up, held out in front of his chest with the elbows bent, as if holding a big idea between them. Eyebrows up, mouth open, talking."
+    ],
+    [
+     "count1",
+     "One hand raised beside his shoulder with exactly ONE finger up (the index finger), the other fingers folded down. The other arm at his side. Looking at the viewer, smiling."
+    ],
+    [
+     "count2",
+     "The same pose as figure 3, but exactly TWO fingers up (index and middle finger)."
+    ],
+    [
+     "count3",
+     "The same pose as figure 3, but exactly THREE fingers up (index, middle and ring finger)."
+    ]
+   ],
+   "check": [
+    "Figures 3, 4, 5 show exactly 1, 2 and 3 fingers.",
+    "The open hand in figure 1 reaches toward the right of the picture."
+   ],
+   "status": "done",
+   "takes": {
+    "explain2 count1 count2 count3": "P01.png",
+    "explain": "redo/R2.png"
+   }
+  },
+  {
+   "id": "P02",
+   "char": "prof",
+   "wave": 1,
+   "name": "Pointing",
+   "view": "front",
+   "goal": "Prof Brainstein pointing at things on a board that stands on the RIGHT side of the picture: 5 separate pointing poses.",
+   "frames": [
+    [
+     "point",
+     "Body turned a little toward the right. One arm stretched straight out sideways toward the right side of the picture at shoulder height, index finger pointing, the other fingers folded. He looks where he points."
+    ],
+    [
+     "point_up",
+     "The same, but the arm points up and to the right at 45 degrees, at something high. He looks up at it."
+    ],
+    [
+     "point_down",
+     "The same, but the arm points down and to the right at 45 degrees, at something low. He looks down at it."
+    ],
+    [
+     "finger_up",
+     "Facing the viewer, one index finger raised straight up beside his head, eyebrows raised, mouth open as if making an important point."
+    ],
+    [
+     "grip",
+     "Body turned a little toward the right. One arm held out toward the right at waist height, the hand closed in a loose, EMPTY fist with the thumb on top, shaped as if it could hold a thin stick, but NOTHING is in it: no stick, no pen, nothing sticking out of the fist above or below it. The other arm relaxed at his side, that hand open."
+    ]
+   ],
+   "check": [
+    "Figures 1-3 and 5 point or reach to the RIGHT of the picture.",
+    "Figure 5 holds NO stick."
+   ],
+   "status": "done",
+   "takes": {
+    "point point_up point_down finger_up": "P02.png",
+    "grip": "redo/R5_up.png"
+   }
+  },
+  {
+   "id": "P03",
+   "char": "prof",
+   "wave": 1,
+   "name": "Thinking",
+   "view": "front",
+   "goal": "Prof Brainstein thinking and reacting with attitude: 5 separate standing poses.",
+   "frames": [
+    [
+     "think",
+     "One hand on his chin (thumb under the chin, index finger along the cheek), the other arm across his body holding that elbow. Eyes looking up and to the side, thinking."
+    ],
+    [
+     "think2",
+     "One hand scratching the back of his head, one eye squinting, a puzzled half-smile."
+    ],
+    [
+     "facepalm",
+     "One hand covering his eyes and forehead, that elbow kept down in front of his chest (not raised out to the side), head bowed a little, an embarrassed smile below the hand. His glasses stay on his nose under the hand."
+    ],
+    [
+     "shrug",
+     "Shoulders raised up toward his ears, both elbows bent and close to his sides, both palms turned up at waist height, the hands staying within the width of his body; eyebrows up, mouth in a small puzzled shape (who knows?)."
+    ],
+    [
+     "arms_crossed",
+     "Arms crossed over his chest, standing tall, chin up a little, confident smile."
+    ]
+   ],
+   "check": [
+    "Glasses stay on his nose in every figure (also under the hand in figure 3)."
+   ],
+   "status": "done",
+   "takes": {
+    "think think2": "P03.png",
+    "facepalm": "redo/R3.png",
+    "arms_crossed": "redo/R3.png",
+    "shrug": "redo/R3.png"
+   }
+  },
+  {
+   "id": "P04",
+   "char": "prof",
+   "wave": 1,
+   "name": "Emotions",
+   "view": "front",
+   "goal": "Prof Brainstein showing 5 strong, clear emotions, one per standing figure.",
+   "frames": [
+    [
+     "laugh",
+     "Laughing hard: head tilted BACK so his chin points up, eyes squeezed shut, mouth wide open in a big laugh, one hand on his belly."
+    ],
+    [
+     "shock",
+     "Shocked: both hands on his cheeks, eyes wide behind the glasses, mouth a big round O shape, hair sticking out even more."
+    ],
+    [
+     "sad",
+     "Sad: shoulders slumped, head down a little, eyebrows tilted up in the middle, a small frown, arms hanging."
+    ],
+    [
+     "stern",
+     "Stern but kind: frowning eyebrows, one index finger raised beside his face (telling off), the other hand on his hip. No lines or marks around the finger."
+    ],
+    [
+     "cheer",
+     "Cheering: both fists punched up above his head, big open smile, happy eyes."
+    ]
+   ],
+   "check": [
+    "Each face reads clearly from far away: laugh, shock, sad, stern, cheer."
+   ],
+   "status": "done",
+   "takes": {
+    "shock": "redo/R1.png",
+    "sad": "redo/R1.png",
+    "stern": "redo/R1.png",
+    "cheer": "redo/R1.png",
+    "laugh": "redo/R1.png"
+   }
+  },
+  {
+   "id": "P05",
+   "char": "prof",
+   "wave": 1,
+   "name": "Standing",
+   "view": "front",
+   "goal": "Prof Brainstein standing calmly while he talks: 5 quiet, natural in-between poses with small differences, so he never looks frozen.",
+   "frames": [
+    [
+     "idle",
+     "Standing relaxed, facing the viewer, arms down at his sides, feet a little apart, friendly closed-mouth smile."
+    ],
+    [
+     "idle_lean",
+     "Weight on one leg, hip a little out, one hand in his trouser pocket, the other arm relaxed, an easy smile."
+    ],
+    [
+     "behind_back",
+     "Standing straight, both hands clasped behind his back (hands hidden), chest out, pleased smile."
+    ],
+    [
+     "adjust_glasses",
+     "Pushing his glasses up his nose: the tip of his index finger on the BRIDGE of the glasses, in the middle between the two lenses, the other arm at his side, focused look."
+    ],
+    [
+     "listen",
+     "Head tilted to one side, one hand cupped behind his ear, eyebrows raised, listening with a small smile."
+    ]
+   ],
+   "check": [
+    "Figure 1 is the clean neutral pose: both arms down, no gesture."
+   ],
+   "status": "done",
+   "takes": {
+    "idle idle_lean behind_back listen": "P05.png",
+    "adjust_glasses": "redo/R5_up.png"
+   }
+  },
+  {
+   "id": "P06",
+   "char": "prof",
+   "wave": 1,
+   "name": "More gestures",
+   "view": "front",
+   "goal": "Prof Brainstein: 5 more expressive gestures for teaching, one per standing figure.",
+   "frames": [
+    [
+     "steeple",
+     "Fingertips of both hands touching in front of his chest (a steeple), a thoughtful little smile, eyes half closed."
+    ],
+    [
+     "point_viewer",
+     "Leaning a little forward, pointing straight at the viewer (the finger toward the camera, slightly foreshortened), cheeky grin."
+    ],
+    [
+     "wink_thumb",
+     "Winking one eye, a big thumbs-up held at chest height, grin."
+    ],
+    [
+     "hands_hips",
+     "Both hands on his hips, elbows out, chest proud, big satisfied smile."
+    ],
+    [
+     "nod",
+     "Head tipped down in a nod, eyes closed, smiling, hands relaxed at his sides (agreeing)."
+    ]
+   ],
+   "check": [
+    "Figure 2 points at the viewer, not to the side."
+   ],
+   "status": "done",
+   "takes": {
+    "steeple point_viewer wink_thumb hands_hips nod": "P06.png"
+   }
+  },
+  {
+   "id": "P07",
+   "char": "prof",
+   "wave": 1,
+   "name": "Walk",
+   "view": "right",
+   "sequence": true,
+   "goal": "An animation sprite sheet of Prof Brainstein walking toward the right side of the picture: the 4 key frames of ONE walk cycle, three-quarter side view. Played in a loop they make a smooth, cheerful walk.",
+   "frames": [
+    [
+     "walk_1",
+     "WIDE STEP (step A): the leg on the LEFT of the picture is stretched far behind him, only its toes touching the ground; the leg on the RIGHT steps far forward, heel down, toes up. His NEAR arm swings BACK: it is drawn on top of the side of his jacket, the hand behind his hip on the LEFT. His far arm swings forward: only its hand shows in front of his body on the RIGHT, the upper arm hidden behind his chest."
+    ],
+    [
+     "walk_2",
+     "FEET TOGETHER (passing): he stands straight and tall on one leg, that foot flat under his body; the other foot is lifted a little off the ground right beside it, knee bent, its toes pointing down. Both arms hang close to his sides. The two feet are CLOSE TOGETHER, not a step. The lifted foot is the one BEHIND (on the left)."
+    ],
+    [
+     "walk_3",
+     "WIDE STEP (step B): his feet far apart in a big step. His NEAR arm swings FORWARD and crosses IN FRONT of his body: the whole sleeve is drawn ON TOP of the front of his jacket, the hand in front of his belly, reaching toward the RIGHT. His far arm swings BACK and is HIDDEN behind his body: NO hand sticks out behind him."
+    ],
+    [
+     "walk_4",
+     "FEET TOGETHER (passing): he stands straight and tall on one leg, that foot flat under his body; the other foot is lifted a little off the ground right beside it, knee bent, its toes pointing down. Both arms hang close to his sides. The two feet are CLOSE TOGETHER, not a step. The lifted foot is the one IN FRONT (on the right)."
+    ]
+   ],
+   "rules": [
+    "Figures 1 and 3 MUST look different above the waist: in figure 1 one hand sticks out BEHIND him on the left; in figure 3 NO hand sticks out behind him and one sleeve crosses the FRONT of his body.",
+    "Figures 2 and 4 have the feet close together under the body.",
+    "Both feet clearly visible in every figure.",
+    "The same friendly face in every frame, looking ahead to the right."
+   ],
+   "check": [
+    "Figure 1: a hand sticks out behind him (left). Figure 3: a sleeve crosses the front of him body, no hand behind him.",
+    "Figures 2 and 4: feet close together; 2 lifts the back foot, 4 the front foot."
+   ],
+   "status": "redo: he looked at the viewer instead of ahead to the right; figure 3 had a hand behind him; figures 2 and 4 were the same picture",
+   "missing": {
+    "walk_1": {
+     "why": "his face looked at the viewer, not ahead to the right",
+     "add": "His face is in side view looking ahead to the RIGHT (nose pointing right), not at the viewer.",
+     "later": true
+    },
+    "walk_2": {
+     "why": "his face looked at the viewer; the same picture as walk_4 (0.99)",
+     "add": "His face is in side view looking ahead to the RIGHT (nose pointing right), not at the viewer. The lifted foot is the one BEHIND him on the LEFT, its heel up so we see the sole.",
+     "later": true
+    },
+    "walk_3": {
+     "why": "a hand stuck out behind him; his face looked at the viewer",
+     "add": "His face is in side view looking ahead to the RIGHT (nose pointing right), not at the viewer.",
+     "later": true
+    },
+    "walk_4": {
+     "why": "his face looked at the viewer; the same picture as walk_2 (0.99)",
+     "add": "His face is in side view looking ahead to the RIGHT (nose pointing right), not at the viewer. The lifted foot is the one IN FRONT on the RIGHT, its knee forward and toes pointing down.",
+     "later": true
+    }
+   }
+  },
+  {
+   "id": "P08",
+   "char": "prof",
+   "wave": 1,
+   "name": "Mobile phone call",
+   "view": "front",
+   "sequence": true,
+   "props": [
+    "mobile"
+   ],
+   "goal": "An animation sprite sheet of Prof Brainstein answering his mobile phone: 5 key frames of ONE action, left to right: he hears it ring, takes it out of his jacket, answers it, laughs on the call, puts it away.",
+   "frames": [
+    [
+     "mphone_1",
+     "He hears a ring: startled face, eyebrows up, one hand reaching into the inside pocket of his jacket (the hand half hidden under the jacket). No phone visible yet."
+    ],
+    [
+     "mphone_2",
+     "He holds the phone in front of his face with one hand, the screen toward him, looking at it with raised eyebrows, curious who is calling."
+    ],
+    [
+     "mphone_3",
+     "The phone pressed to his ear, mouth open answering the call, eyebrows up, the free hand relaxed at his side."
+    ],
+    [
+     "mphone_4",
+     "The phone at his ear, laughing, eyes closed, the free hand on his belly."
+    ],
+    [
+     "mphone_5",
+     "Sliding the phone back into the inside pocket of his jacket, smiling at the viewer."
+    ]
+   ],
+   "rules": [
+    "The phone is the same plain black smartphone with no logo in figures 2 to 5, and it is not visible in figure 1."
+   ],
+   "check": [
+    "No phone in figure 1; the same phone in 2-5.",
+    "The phone is at his ear in 3 and 4."
+   ],
+   "status": "done",
+   "takes": {
+    "mphone_1 mphone_2 mphone_3 mphone_4 mphone_5": "P08.png"
+   }
+  },
+  {
+   "id": "P09",
+   "char": "prof",
+   "wave": 1,
+   "name": "Desk phone call",
+   "view": "front",
+   "sequence": true,
+   "props": [
+    "deskphone"
+   ],
+   "goal": "An animation sprite sheet of Prof Brainstein answering an old red desk telephone that stands on a small round side table beside him: 5 key frames of ONE action, left to right.",
+   "frames": [
+    [
+     "dphone_1",
+     "Standing next to the table, turned toward the telephone, surprised, eyebrows up, hands at his sides. No ring lines, no marks, no exclamation marks around the phone or his head."
+    ],
+    [
+     "dphone_2",
+     "Reaching with one hand for the receiver: his open hand just ABOVE the receiver, fingers not touching it yet, a small gap between his fingers and the receiver."
+    ],
+    [
+     "dphone_3",
+     "The receiver held to his ear, the curly cord hanging down to the telephone, mouth open answering the call."
+    ],
+    [
+     "dphone_4",
+     "The receiver at his ear, listening, warm smile, the free hand on his hip."
+    ],
+    [
+     "dphone_5",
+     "Putting the receiver back down onto the telephone, smiling at the viewer."
+    ]
+   ],
+   "rules": [
+    "In every figure the small round wooden side table with the old-fashioned red telephone stands on the RIGHT of him, at the same distance, height and size, its top at his waist height.",
+    "The curly cord always connects the receiver to the telephone."
+   ],
+   "check": [
+    "The table is in the same place next to him in all 5.",
+    "The cord is connected in 3 and 4."
+   ],
+   "keep_loose": true,
+   "status": "redo: figure 1 had ring lines and an exclamation mark; figure 2 already gripped the receiver; 3, 4 and 5 are done (made small, enlarged)",
+   "takes": {
+    "dphone_3 dphone_4 dphone_5": "P09.png"
+   },
+   "missing": {
+    "dphone_1": {
+     "why": "ring lines around the phone and an exclamation mark by his head",
+     "later": true
+    },
+    "dphone_2": {
+     "why": "his hand already gripped the receiver; it must be just about to grab it",
+     "later": true
+    }
+   }
+  },
+  {
+   "id": "P10",
+   "char": "prof",
+   "wave": 1,
+   "name": "Drinking water",
+   "view": "right",
+   "sequence": true,
+   "props": [
+    "glass"
+   ],
+   "goal": "An animation sprite sheet of Prof Brainstein drinking a glass of water he was just given: 5 key frames of ONE action, three-quarter side view facing right.",
+   "frames": [
+    [
+     "drink_hold",
+     "Holding a full glass of water at chest height with both hands, looking at the viewer with a grateful smile."
+    ],
+    [
+     "drink_raise",
+     "Lifting the glass with one hand toward his mouth, eyes on the glass."
+    ],
+    [
+     "drink_sip",
+     "Drinking: the glass at his lips under the moustache, head tilted back a little, eyes closed."
+    ],
+    [
+     "drink_ahh",
+     "The glass lowered to chest height in one hand, after a big drink: The glass is drawn in two solid parts: pale blue water fills only the BOTTOM QUARTER of the glass; the top three quarters of the glass are plain solid WHITE (empty). Nothing see-through. Both eyes closed, a big refreshed open-mouth smile, his other hand on his belly."
+    ],
+    [
+     "drink_offer",
+     "Holding the glass out forward with one arm at chest height, giving it back, polite smile, his face turned three-quarters, NOT a side profile, so both lenses of his glasses are in front of his face and nothing of the background shows through them. The glass is drawn in two solid parts: pale blue water fills only the BOTTOM QUARTER of the glass; the top three quarters of the glass are plain solid WHITE (empty). Nothing see-through."
+    ]
+   ],
+   "rules": [
+    "The same plain glass of light-blue water in every figure (a solid cartoon shape, not see-through), no logo, no label.",
+    "Full in figures 1-2, half full in figures 4-5."
+   ],
+   "check": [
+    "The glass is clearly visible in every figure.",
+    "Half full after the sip."
+   ],
+   "status": "done",
+   "takes": {
+    "drink_raise drink_sip": "P10.png",
+    "drink_hold": "redo/R4.png",
+    "drink_ahh": "redo/R8_up.png",
+    "drink_offer": "redo/R8_up.png"
+   }
+  },
+  {
+   "id": "P11",
+   "char": "prof",
+   "wave": 1,
+   "name": "Bow and goodbye",
+   "view": "right",
+   "sequence": true,
+   "goal": "An animation sprite sheet of Prof Brainstein bowing politely and then saying goodbye: 5 key frames, three-quarter side view facing right.",
+   "frames": [
+    [
+     "bow_2",
+     "Half bow: upper body bent forward from the hips about 20 degrees (clearly leaning), hands at his sides, eyes on the floor, smiling."
+    ],
+    [
+     "bow_3",
+     "DEEP BOW, his body seen from the SIDE so the bend is clear: he bends forward from the hips until his back is a straight slope at 45 degrees; his head is in front of his body, LOWER than his shoulders, the top of his head pointing forward to the right; his legs stay straight and upright; his hands folded together in front of his belly; eyes closed, smiling."
+    ],
+    [
+     "hand_heart",
+     "Standing up straight again, one hand flat on his heart, thankful smile."
+    ],
+    [
+     "wave_big",
+     "Waving goodbye with one hand high above his shoulder, big open smile."
+    ],
+    [
+     "salute",
+     "A cheerful two-finger salute from the edge of his eyebrow, winking."
+    ]
+   ],
+   "check": [
+    "Figure 2 is a real deep bow from the hips."
+   ],
+   "status": "redo: the half bow barely leaned and the deep bow was not 45 degrees; heart, wave and salute are done",
+   "takes": {
+    "hand_heart wave_big salute": "P11.png",
+    "bow_2": "redo/R3.png"
+   },
+   "missing": {
+    "bow_3": {
+     "why": "R8: one lens hung out past his face and showed the green through it; still not a full 45-degree bend"
+    }
+   },
+   "note": "2026-12-07: bow_2 came out facing LEFT on R3; mirrored on import (--flip bow_2), the human agreed."
+  },
+  {
+   "id": "P12",
+   "char": "prof",
+   "wave": 1,
+   "name": "Nudged aside",
+   "view": "right",
+   "sequence": true,
+   "goal": "An animation sprite sheet of Prof Brainstein being playfully bumped aside by a friend (the friend is NOT drawn): 5 key frames of him stumbling toward the right and recovering. Funny, never hurt.",
+   "frames": [
+    [
+     "stumble_1",
+     "Just bumped from behind: body jolted forward toward the right, one foot stepping forward, arms flung out to the sides, surprised face with an open mouth. His glasses sit at a slant on his nose (the whole frame tilted, still exactly TWO round lenses joined by one bridge, nothing else)."
+    ],
+    [
+     "stumble_2",
+     "Hopping on one foot toward the right, the other leg kicked up, arms flailing, a funny alarmed face, mouth open."
+    ],
+    [
+     "stumble_3",
+     "Both feet down again, knees bent, arms stretched out to the sides, catching his balance."
+    ],
+    [
+     "stumble_4",
+     "Standing, laughing in embarrassment with his mouth OPEN, eyes squeezed shut, one hand scratching the back of his head behind his ear. His big wild cloud of white hair is just as BIG as in every other figure: the hand is UNDER the hair, the hair is not flattened."
+    ],
+    [
+     "stumble_5",
+     "Straightening his jacket with both hands at the lapels, chin up, dignified again."
+    ]
+   ],
+   "check": [
+    "Only the professor in the picture."
+   ],
+   "status": "done",
+   "takes": {
+    "stumble_2 stumble_3 stumble_5": "P12.png",
+    "stumble_4": "redo/R8_up.png",
+    "stumble_1": "redo/R8_up.png"
+   },
+   "note": "2026-12-07: stumble_1 on R8 has only slightly tilted glasses; the human kept it."
+  },
+  {
+   "id": "P13",
+   "char": "prof",
+   "wave": 1,
+   "name": "At the board",
+   "view": "back",
+   "sequence": true,
+   "goal": "An animation sprite sheet of Prof Brainstein turning to write on a chalkboard (the board is NOT drawn): 5 key frames of ONE action.",
+   "frames": [
+    [
+     "turn_3q",
+     "Three-quarter view, his body turning toward the right side of the picture, looking right."
+    ],
+    [
+     "back",
+     "Seen from behind: his back to the viewer, the white hair seen from behind, hands at his sides, looking up at an imaginary board."
+    ],
+    [
+     "write_1",
+     "Seen from behind, one arm raised high, writing with a small piece of white chalk on the imaginary board."
+    ],
+    [
+     "write_2",
+     "Seen from behind and a little from the side, still writing with the chalk, but turning his head back over his shoulder to smile at the viewer."
+    ],
+    [
+     "chalk_dust",
+     "Facing the viewer again, clapping his hands together, a small puff of chalk dust between his hands drawn as a SOLID white cartoon cloud with a thin outline (not misty), pleased."
+    ]
+   ],
+   "check": [
+    "No board drawn.",
+    "Figures 2-4 are seen from behind."
+   ],
+   "keep_loose": true,
+   "status": "redo: faded copies of his head were drawn above every figure and fused with them",
+   "missing": {
+    "turn_3q": {
+     "why": "a faded copy of his head was drawn above him and fused with the figure (and touched the top edge)",
+     "later": true
+    },
+    "back": {
+     "why": "a faded copy of his head was drawn above him and fused with the figure (and touched the top edge)",
+     "later": true
+    },
+    "write_1": {
+     "why": "a faded copy of his head was drawn above him and fused with the figure (and touched the top edge)",
+     "later": true
+    },
+    "write_2": {
+     "why": "a faded copy of his head was drawn above him and fused with the figure (and touched the top edge)",
+     "later": true
+    },
+    "chalk_dust": {
+     "why": "a faded copy of his head was drawn above him and fused with the figure (and touched the top edge)",
+     "later": true
+    }
+   }
+  },
+  {
+   "id": "M01",
+   "char": "marie",
+   "wave": 1,
+   "name": "Teaching hands",
+   "view": "front",
+   "goal": "Dr. Marie Curie-ous teaching a lesson to the viewer: 5 separate standing poses, each a different teaching gesture.",
+   "frames": [
+    [
+     "explain",
+     "Standing, facing the viewer. One hand open, palm up, held out at waist height toward the right side of the picture, presenting something. The other hand relaxed. Friendly smile, mouth a little open as if talking."
+    ],
+    [
+     "explain2",
+     "Both hands open, palms up, in front of her chest with the elbows bent, eyebrows up, talking."
+    ],
+    [
+     "count1",
+     "One hand raised beside her shoulder with exactly ONE finger up, the other fingers folded. Smiling at the viewer."
+    ],
+    [
+     "count2",
+     "The same pose as figure 3, but exactly TWO fingers up."
+    ],
+    [
+     "point",
+     "Body turned a little toward the right, one arm stretched straight out toward the right side of the picture at shoulder height, index finger pointing. She looks where she points."
+    ]
+   ],
+   "check": [
+    "Figures 3 and 4 show exactly 1 and 2 fingers.",
+    "Figure 5 points to the RIGHT."
+   ],
+   "status": "done"
+  },
+  {
+   "id": "M02",
+   "char": "marie",
+   "wave": 1,
+   "name": "Thinking",
+   "view": "front",
+   "goal": "Dr. Marie Curie-ous thinking and reacting: 5 separate standing poses.",
+   "frames": [
+    [
+     "think",
+     "One hand on her chin, the other arm across her body holding that elbow, eyes looking up, thinking."
+    ],
+    [
+     "think2",
+     "Tapping her temple with one index finger, a clever, knowing smile."
+    ],
+    [
+     "shrug",
+     "Shoulders raised, both palms up at waist height, eyebrows up, a puzzled little smile (who knows?)."
+    ],
+    [
+     "facepalm",
+     "One hand over her eyes, head shaking a little, an amused smile below the hand."
+    ],
+    [
+     "finger_up",
+     "One index finger raised beside her head, eyebrows up, mouth open as if about to share something interesting."
+    ]
+   ],
+   "check": [
+    "Glasses stay on in every figure."
+   ],
+   "status": "done"
+  },
+  {
+   "id": "M03",
+   "char": "marie",
+   "wave": 1,
+   "name": "Emotions",
+   "view": "front",
+   "goal": "Dr. Marie Curie-ous showing 5 strong, clear emotions, one per standing figure.",
+   "frames": [
+    [
+     "laugh",
+     "Laughing hard: head tilted far BACK (chin up, face toward the sky), eyes squeezed shut, mouth wide open, one hand on her belly."
+    ],
+    [
+     "giggle",
+     "Giggling with one hand over her mouth, eyes closed in happy curves, shoulders up."
+    ],
+    [
+     "shock",
+     "Shocked: both hands on her cheeks, eyes wide behind the glasses, mouth a small round O shape."
+    ],
+    [
+     "sad",
+     "Sad: hands clasped in front, head down a little, eyebrows tilted up in the middle, small frown."
+    ],
+    [
+     "stern",
+     "Stern but kind: frowning eyebrows, one index finger raised and wagging (telling off), the other hand on her hip."
+    ]
+   ],
+   "check": [
+    "Each face reads clearly from far away.",
+    "Figure 1: the head is clearly tilted back, chin up."
+   ],
+   "status": "done",
+   "takes": {
+    "laugh": "redo/M03_v2.png (head tilted back)",
+    "giggle shock sad stern": "M03.png (the redo's giggle used both hands)"
+   }
+  },
+  {
+   "id": "M04",
+   "char": "marie",
+   "wave": 1,
+   "name": "Standing",
+   "view": "front",
+   "goal": "Dr. Marie Curie-ous standing calmly: 5 quiet, natural poses with small differences, used while she talks or listens.",
+   "frames": [
+    [
+     "idle",
+     "Standing relaxed, facing the viewer, hands folded in front of her waist, feet a little apart, warm closed-mouth smile."
+    ],
+    [
+     "idle_lean",
+     "Weight on ONE leg: that hip pushed out to the side, the other knee bent and that foot resting on its toes; both hands in her lab-coat pockets, relaxed smile."
+    ],
+    [
+     "hands_hips",
+     "Both hands on her hips, elbows out, confident grin."
+    ],
+    [
+     "arms_crossed",
+     "Arms crossed over her chest, amused smile, one eyebrow up."
+    ],
+    [
+     "adjust_glasses",
+     "Pushing her glasses up with one finger, smart look, the other hand at her side."
+    ]
+   ],
+   "check": [
+    "Figure 1 is the clean neutral pose.",
+    "Figure 2: clearly standing on one leg (hip out, other knee bent)."
+   ],
+   "status": "done",
+   "takes": {
+    "idle_lean": "redo/M04_v2.png (standing on one leg)",
+    "idle hands_hips arms_crossed adjust_glasses": "M04.png (idle is the mouth seed; the redo's adjust_glasses held the frame side, not one finger)"
+   }
+  },
+  {
+   "id": "M05",
+   "char": "marie",
+   "wave": 1,
+   "name": "Happy",
+   "view": "front",
+   "goal": "Dr. Marie Curie-ous in 5 happy, warm poses, one per standing figure.",
+   "frames": [
+    [
+     "cheer",
+     "Cheering: both fists up above her head, big open smile."
+    ],
+    [
+     "wink_thumb",
+     "Winking one eye with a big thumbs-up at chest height, grin."
+    ],
+    [
+     "clap",
+     "Clapping her hands in front of her chest, eyes closed, delighted."
+    ],
+    [
+     "listen",
+     "Head tilted to one side, listening, soft smile, hands together in front."
+    ],
+    [
+     "hand_heart",
+     "One hand flat on her heart, thankful, touched smile."
+    ]
+   ],
+   "check": [
+    "Hands clearly visible in 1-3."
+   ],
+   "status": "done"
+  },
+  {
+   "id": "M06",
+   "char": "marie",
+   "wave": 1,
+   "name": "Walk",
+   "view": "right",
+   "sequence": true,
+   "goal": "An animation sprite sheet of Dr. Marie Curie-ous walking toward the right side of the picture: the 4 key frames of ONE walk cycle, three-quarter side view. Played in a loop they make a brisk, happy walk.",
+   "frames": [
+    [
+     "walk_1",
+     "WIDE STEP (step A): the leg on the LEFT of the picture is stretched far behind her, only its toes touching the ground; the leg on the RIGHT steps far forward, heel down, toes up. Her NEAR arm swings BACK: it is drawn on top of the side of her lab coat, the hand behind her hip on the LEFT. Her far arm swings forward: only its hand shows in front of her body on the RIGHT, the upper arm hidden behind her chest."
+    ],
+    [
+     "walk_2",
+     "FEET TOGETHER (passing): she stands straight and tall on one leg, that foot flat under her body; the other foot is lifted a little off the ground right beside it, knee bent, its toes pointing down. Both arms hang close to her sides. The two feet are CLOSE TOGETHER, not a step. The lifted foot is the one BEHIND (on the left)."
+    ],
+    [
+     "walk_3",
+     "WIDE STEP (step B, the OPPOSITE arms of figure 1): legs as wide as figure 1. Her NEAR arm now swings FORWARD and crosses IN FRONT of her body: the whole sleeve is drawn ON TOP of the front of her lab coat and navy top, the hand in front of her belly, reaching toward the RIGHT. Her far arm swings BACK and is HIDDEN behind her body (no hand sticks out behind her)."
+    ],
+    [
+     "walk_4",
+     "FEET TOGETHER (passing): she stands straight and tall on one leg, that foot flat under her body; the other foot is lifted a little off the ground right beside it, knee bent, its toes pointing down. Both arms hang close to her sides. The two feet are CLOSE TOGETHER, not a step. The lifted foot is the one IN FRONT (on the right)."
+    ]
+   ],
+   "rules": [
+    "Figures 1 and 3 MUST look different above the waist: in figure 1 one hand sticks out BEHIND her on the left; in figure 3 NO hand sticks out behind her and one sleeve crosses the FRONT of her body.",
+    "Figures 2 and 4 have the feet close together under the body.",
+    "Both boots clearly visible below the skirt in every figure.",
+    "The same face in every frame, looking ahead to the right."
+   ],
+   "check": [
+    "Figure 1: a hand sticks out behind her (left). Figure 3: a sleeve crosses the front of her body, no hand behind her.",
+    "Figures 2 and 4: feet close together; 2 lifts the back foot, 4 the front foot."
+   ],
+   "status": "done",
+   "takes": {
+    "walk_1 walk_2 walk_4": "redo/M06_v3.png",
+    "walk_3": "redo/M06_v5.png (the first take with the visible-cue prompt: sleeve across the front, no hand behind)"
+   }
+  },
+  {
+   "id": "M07",
+   "char": "marie",
+   "wave": 1,
+   "name": "Run",
+   "view": "right",
+   "sequence": true,
+   "goal": "An animation sprite sheet of Dr. Marie Curie-ous running off playfully toward the right side of the picture: the 4 key frames of ONE run cycle, three-quarter side view.",
+   "frames": [
+    [
+     "run_1",
+     "PUSH OFF (stride A): the knee on the RIGHT of the picture raised HIGH in front of her, the other foot behind her on the LEFT pushing off the ground on its toes. Her NEAR arm swings BACK, drawn on top of the side of her coat, the fist behind her on the LEFT; her far arm forward, only its fist showing in front of her chest. Lab coat flying back, giggling."
+    ],
+    [
+     "run_2",
+     "IN THE AIR: both boots off the ground, legs apart, body leaning forward toward the right, coat flying back, happy."
+    ],
+    [
+     "run_3",
+     "PUSH OFF (stride B, the OPPOSITE arms of figure 1): her NEAR knee raised HIGH in front (drawn on top of the skirt), the far foot behind her pushing off. Her NEAR arm now swings FORWARD and crosses IN FRONT of her body: the whole sleeve drawn ON TOP of her coat and navy top, the fist near her chin; her far arm swings back HIDDEN behind her body (no fist behind her). Coat flying back, giggling."
+    ],
+    [
+     "run_4",
+     "IN THE AIR, GIGGLING: both boots off the ground, legs apart, body leaning forward toward the right, coat flying back, her face looking ahead to the right like her body. The fingertips of one hand touch her lips, in FRONT of her open smiling mouth (the hand is at her mouth, NOT at her ear, cheek or chin); the other arm swings back."
+    ]
+   ],
+   "check": [
+    "Figure 1: fist behind her. Figure 3: sleeve across the front, no fist behind.",
+    "Figure 4: face in side view, ONE lens seen, nose pointing LEFT; fingertips touching her lips.",
+    "All 4 run to the right."
+   ],
+   "status": "done",
+   "takes": {
+    "run_1 run_2": "redo/M07_v2.png",
+    "run_3": "redo/M07_v3.png",
+    "run_4": "redo/R6_up.png"
+   },
+   "rules": [
+    "Figures 1 and 3 MUST look different above the waist: in figure 1 a fist sticks out BEHIND her on the left; in figure 3 NO fist behind her and one sleeve crosses the FRONT of her body.",
+    "Both boots visible in every figure.",
+    "Figures 2 and 4 are both in the air: in figure 4 one hand is at her lips, in figure 2 it is not."
+   ]
+  },
+  {
+   "id": "M08",
+   "char": "marie",
+   "wave": 1,
+   "name": "Phone call",
+   "view": "front",
+   "props": [
+    "mobile"
+   ],
+   "goal": "An animation sprite sheet of Dr. Marie Curie-ous calling the professor on her mobile phone because he is late for dinner: 5 key frames, left to right, the phone at her ear in EVERY figure.",
+   "frames": [
+    [
+     "phone_1",
+     "Holding the phone to her ear, happy face, mouth open in a cheerful greeting, the free hand giving a little wave."
+    ],
+    [
+     "phone_2",
+     "Phone at her ear, talking, the free hand open and gesturing as she explains."
+    ],
+    [
+     "phone_3",
+     "Phone at her ear, the free hand on her hip, eyes rolled up, impatient but still smiling."
+    ],
+    [
+     "phone_4",
+     "Phone at her ear, laughing, eyes closed, the free hand over her mouth."
+    ],
+    [
+     "phone_5",
+     "Phone STILL at her ear; her free arm raised in front of her chest with the small gold wristwatch turned toward the viewer, she looks at the watch, eyebrows raised, a teasing scolding look (he is late)."
+    ]
+   ],
+   "rules": [
+    "The phone is at her ear in ALL 5 figures: the same plain black smartphone, no logo, always in the same hand at the same ear.",
+    "She wears a small gold wristwatch on the wrist of her FREE hand in every figure."
+   ],
+   "check": [
+    "Phone at the ear in all 5 (count them).",
+    "The wristwatch shows in figure 5.",
+    "No written words or speech bubbles anywhere."
+   ],
+   "kept": [
+    [
+     "talk_hands",
+     "From the first M08 (figure 2): talking with both hands, no phone."
+    ],
+    [
+     "late_tap",
+     "From the first M08 (figure 5): tapping her watch, no phone."
+    ]
+   ],
+   "sequence": true,
+   "status": "done",
+   "takes": {
+    "phone_2": "redo/R6_up.png",
+    "phone_5": "redo/R6_up.png"
+   }
+  },
+  {
+   "id": "M09",
+   "char": "marie",
+   "wave": 1,
+   "name": "Bringing water",
+   "view": "right",
+   "sequence": true,
+   "props": [
+    "tray",
+    "glass"
+   ],
+   "goal": "An animation sprite sheet of Dr. Marie Curie-ous bringing water to the professor (he is NOT drawn): 5 key frames, three-quarter side view facing right: she walks in with a tray, then hands over a glass.",
+   "frames": [
+    [
+     "tray_walk_1",
+     "WIDE STEP (step A): the boot on the LEFT of the picture stretched far behind her on its toes, the boot on the RIGHT far forward, heel down, toes up; the skirt hem swings forward. She holds the tray level in front of her with both hands, two glasses on it, careful happy face."
+    ],
+    [
+     "tray_walk_2",
+     "FEET TOGETHER (passing): she stands straight and tall on one leg, that boot flat under her body; the other boot lifted a little right beside it, knee bent. The boots are CLOSE TOGETHER, not a step. Tray level, two glasses."
+    ],
+    [
+     "tray_walk_3",
+     "WIDE STEP (step B): the NEAR boot (drawn on top, fully visible) now steps far forward on the RIGHT, heel down, toes up; the far boot is stretched behind her on the LEFT, partly hidden behind the skirt and the near leg. Tray level, two glasses."
+    ],
+    [
+     "tray_offer",
+     "Standing still, the tray balanced flat on one hand; the other hand holds one glass of water out forward toward the RIGHT, offering it, warm smile, mouth a little open."
+    ],
+    [
+     "tray_hold",
+     "Standing, the tray in one hand with only ONE glass left on it, the other arm relaxed, smiling."
+    ]
+   ],
+   "rules": [
+    "Figures 1 and 3 are wide steps; in figure 3 the boot in front is drawn on top and fully visible, in figure 1 the boot behind is. Figure 2 has the boots close together.",
+    "Both boots clearly visible below the skirt in every figure.",
+    "The same tray and the same plain glasses of light-blue water (solid cartoon shapes, not see-through, no logo) in every figure.",
+    "Two glasses in figures 1-3; in figure 4 one is on the tray and one in her hand; in figure 5 only one glass is left."
+   ],
+   "check": [
+    "Figures 1, 2, 3 have clearly different legs: wide step / feet together / other wide step.",
+    "Glass count: 2, 2, 2, 1+1 (one in hand), 1."
+   ],
+   "status": "redo: figures 1, 2 and 3 are the same step (98% the same outline)",
+   "missing": {
+    "tray_walk_1": {
+     "why": "the three walking steps came out as the same step (98% the same outline)",
+     "add": "Both boots clearly visible below the skirt.",
+     "later": true
+    },
+    "tray_walk_2": {
+     "why": "the three walking steps came out as the same step (98% the same outline)",
+     "add": "Both boots clearly visible below the skirt.",
+     "later": true
+    },
+    "tray_walk_3": {
+     "why": "the three walking steps came out as the same step (98% the same outline)",
+     "add": "Both boots clearly visible below the skirt.",
+     "later": true
+    }
+   }
+  },
+  {
+   "id": "M10",
+   "char": "marie",
+   "wave": 1,
+   "name": "Playful nudge",
+   "view": "right",
+   "sequence": true,
+   "goal": "An animation sprite sheet of Dr. Marie Curie-ous playfully bumping the professor aside with her hip (he is NOT drawn): 5 key frames, three-quarter side view facing right. Funny and gentle.",
+   "frames": [
+    [
+     "sneak",
+     "Tiptoeing toward the right on the toes of her boots, a sneaky grin, one finger on her lips (be quiet)."
+    ],
+    [
+     "bump_ready",
+     "Leaning back, her hip pulled back away from the right, arms up, cheeky grin, ready to bump."
+    ],
+    [
+     "bump",
+     "HIP BUMP, her body three-quarters toward the RIGHT, her face and the front of her lab coat seen: she swings her HIP out sideways toward the RIGHT edge of the picture, so the side of her coat at hip height sticks out furthest to the right; her upper body tilts back to the LEFT, so her body makes a curve like a bracket; both arms up and out to the sides, hands open and touching nothing; laughing."
+    ],
+    [
+     "victory",
+     "Standing on the spot, hands on her hips, chin up, victorious grin."
+    ],
+    [
+     "giggle_run",
+     "Starting to run off toward the right, but her HEAD turned back over her shoulder: her face points to the LEFT edge of the picture (nose pointing LEFT), giggling with one hand over her mouth."
+    ]
+   ],
+   "check": [
+    "Only Marie in the picture.",
+    "Figure 3 is a hip bump to the RIGHT: the hip leads, the hands do not push."
+   ],
+   "status": "done",
+   "takes": {
+    "bump": "redo/R9_up.png"
+   },
+   "note": "2026-12-07: bump came out facing the viewer with her hips out to the LEFT on R9; the human kept it, mirrored on import (--flip bump)."
+  },
+  {
+   "id": "M11",
+   "char": "marie",
+   "wave": 1,
+   "name": "Bow and goodbye",
+   "view": "right",
+   "sequence": true,
+   "goal": "An animation sprite sheet of Dr. Marie Curie-ous bowing and saying goodbye: 4 key frames, three-quarter side view facing right.",
+   "frames": [
+    [
+     "bow_2",
+     "Half bow: upper body bent forward from the hips about 20 degrees (clearly leaning), hands folded in front, smiling."
+    ],
+    [
+     "bow_3",
+     "Deep bow: upper body bent forward from the hips to 45 degrees, her back a straight diagonal line, her head down at the height where her chest is when she stands up straight, eyes closed, hands folded in front."
+    ],
+    [
+     "wave_big",
+     "Standing up straight, waving goodbye with one hand high, big smile."
+    ],
+    [
+     "wave_both",
+     "Waving with both hands above her shoulders, very happy."
+    ]
+   ],
+   "check": [
+    "Figure 2 is a real deep bow: the back is a 45-degree diagonal, the head much lower than in figure 1."
+   ],
+   "status": "done",
+   "takes": {
+    "bow_3": "redo/R7_up.png"
+   }
+  },
+  {
+   "id": "X01",
+   "char": "props",
+   "wave": 1,
+   "name": "Props",
+   "view": "front",
+   "goal": "A prop sheet: 5 separate everyday objects used by two cartoon characters.",
+   "frames": [
+    [
+     "glass",
+     "A plain drinking glass full of light-blue water, drawn as a SOLID cartoon shape (pale blue water, white rim and highlights, NOT see-through), seen from the front, slightly from above. No logo, no label."
+    ],
+    [
+     "mug",
+     "A plain white coffee mug with a handle on the right, two small curly wisps of steam above it drawn as SOLID white cartoon shapes with a thin outline (not misty). No logo, no text."
+    ],
+    [
+     "mobile",
+     "A plain black smartphone standing upright, seen from the front, dark screen. No logo."
+    ],
+    [
+     "deskphone",
+     "An old-fashioned plain red telephone with its receiver on top and a curly cord, standing on a small round wooden side table with three legs."
+    ],
+    [
+     "tray",
+     "A small round silver serving tray with two plain glasses of light-blue water on it (solid cartoon shapes, not see-through), seen slightly from above."
+    ]
+   ],
+   "rules": [
+    "All objects drawn at the same scale as they would be next to a person: the glass, mug and phone small, the side table big (about waist height of a person)."
+   ],
+   "check": [
+    "No logos or text anywhere.",
+    "The side table is clearly bigger than the other objects."
+   ],
+   "keep_loose": true,
+   "status": "redo: the mug's steam was misty and see-through; glass, phone, desk phone and tray are done",
+   "takes": {
+    "glass mobile deskphone tray": "X01.png"
+   },
+   "missing": {
+    "mug": {
+     "why": "the steam was misty, greenish and see-through",
+     "later": true
+    }
+   }
+  },
+  {
+   "id": "P14",
+   "char": "prof",
+   "wave": 2,
+   "name": "Run",
+   "view": "right",
+   "sequence": true,
+   "goal": "An animation sprite sheet of Prof Brainstein running in a hurry toward the right side of the picture: the 4 key frames of ONE run cycle, three-quarter side view.",
+   "frames": [
+    [
+     "run_1",
+     "PUSH OFF (stride A): the knee on the RIGHT of the picture lifted HIGH, up to his belt, in front of him; the other foot behind him on the LEFT pushing off the ground on its toes. His NEAR arm swings BACK, drawn on top of the side of his jacket, the fist behind him on the LEFT; his far arm forward, only its fist showing in front of his chest. Hair flying back, worried hurry."
+    ],
+    [
+     "run_2",
+     "IN THE AIR: both feet off the ground, legs apart, body leaning forward toward the right, worried face."
+    ],
+    [
+     "run_3",
+     "PUSH OFF (stride B): his NEAR knee lifted HIGH, up to his belt, in front; the far foot behind pushing off. His NEAR arm swings FORWARD and crosses IN FRONT of his body: the whole sleeve drawn ON TOP of his jacket, the fist near his chin; his far arm swings back HIDDEN behind his body: NO fist or hand sticks out behind him."
+    ],
+    [
+     "run_4",
+     "IN THE AIR again, holding his glasses on his nose with one hand, worried, leaning forward toward the right."
+    ]
+   ],
+   "check": [
+    "Figure 1: fist behind him. Figure 3: sleeve across the front, no fist behind."
+   ],
+   "rules": [
+    "Figures 1 and 3 MUST look different above the waist: in figure 1 a fist sticks out BEHIND him on the left; in figure 3 NO fist behind him and one sleeve crosses the FRONT of his body."
+   ],
+   "status": "redo: figure 1 was a long stride, not a high knee; figure 3 had a hand behind him; 2 and 4 are done (enlarged)",
+   "takes": {
+    "run_2 run_4": "P14.png"
+   },
+   "missing": {
+    "run_1": {
+     "why": "a long stride with the knee low; the knee must be lifted high",
+     "later": true
+    },
+    "run_3": {
+     "why": "a hand stuck out behind him; the knee was low",
+     "later": true
+    }
+   }
+  },
+  {
+   "id": "P15",
+   "char": "prof",
+   "wave": 2,
+   "name": "Coffee",
+   "view": "right",
+   "sequence": true,
+   "props": [
+    "mug"
+   ],
+   "goal": "An animation sprite sheet of Prof Brainstein trying a cup of coffee that is too hot: 5 key frames, three-quarter side view facing right.",
+   "frames": [
+    [
+     "mug_hold",
+     "Holding a white coffee mug at his chest with BOTH hands around it, happy. The steam is two small curly wisps drawn as SOLID white cartoon shapes with a thin outline (not misty, not see-through)."
+    ],
+    [
+     "mug_blow",
+     "Blowing on the hot coffee, cheeks puffed, lips pursed under the moustache. The steam is two small curly wisps drawn as SOLID white cartoon shapes with a thin outline (not misty, not see-through)."
+    ],
+    [
+     "mug_sip",
+     "Sipping from the mug, eyes closed."
+    ],
+    [
+     "mug_hot",
+     "Eyes wide, tongue out, fanning his mouth with his free hand: too hot!"
+    ],
+    [
+     "mug_happy",
+     "Holding the mug UP high beside his head, like a toast, a big satisfied smile."
+    ]
+   ],
+   "rules": [
+    "The same plain white mug with no logo in every figure."
+   ],
+   "check": [
+    "The mug is in every figure."
+   ],
+   "keep_loose": true,
+   "status": "redo: the steam was misty and see-through; figure 1 used one hand; figure 5 did not hold the mug up; sip and too-hot are done",
+   "takes": {
+    "mug_sip mug_hot": "P15.png"
+   },
+   "missing": {
+    "mug_hold": {
+     "why": "one hand on the mug, not both; the steam was misty and see-through",
+     "later": true
+    },
+    "mug_blow": {
+     "why": "the steam was misty and see-through",
+     "later": true
+    },
+    "mug_happy": {
+     "why": "the mug stayed at his chest, not held up; misty steam",
+     "later": true
+    }
+   }
+  },
+  {
+   "id": "P16",
+   "char": "prof",
+   "wave": 2,
+   "name": "Reading",
+   "view": "front",
+   "goal": "Prof Brainstein reading and checking notes: 5 separate standing poses.",
+   "frames": [
+    [
+     "book_read",
+     "Holding a thick brown book open in both hands, reading, his glasses slid LOW down to the tip of his nose, his eyes looking over the top of them."
+    ],
+    [
+     "book_page",
+     "Turning a page of the open book with one hand."
+    ],
+    [
+     "book_show",
+     "Holding the open book up toward the viewer, showing a page, pointing at it."
+    ],
+    [
+     "clip_read",
+     "Reading a clipboard held in one hand, the other hand on his chin."
+    ],
+    [
+     "clip_tick",
+     "Ticking a box on the clipboard with a pencil, satisfied smile."
+    ]
+   ],
+   "check": [
+    "No readable words on the book or clipboard (just lines)."
+   ],
+   "status": "done",
+   "takes": {
+    "book_page book_show clip_read clip_tick": "P16.png",
+    "book_read": "redo/R5_up.png"
+   }
+  },
+  {
+   "id": "P17",
+   "char": "prof",
+   "wave": 2,
+   "name": "Everyday moments",
+   "view": "front",
+   "goal": "Prof Brainstein in 5 small, funny everyday moments, one per standing figure.",
+   "frames": [
+    [
+     "watch_check",
+     "Looking at the wristwatch on his raised wrist, worried eyebrows."
+    ],
+    [
+     "yawn",
+     "A big yawn, mouth wide open, both arms stretched up."
+    ],
+    [
+     "sneeze",
+     "A big sneeze into his bent elbow, eyes squeezed shut, head jerked forward."
+    ],
+    [
+     "clean_glasses",
+     "Cleaning his glasses with a white handkerchief: in this figure ONLY, the glasses are OFF his face, held in his hands in front of his chest; his eyes are bare and squinting."
+    ],
+    [
+     "no_glasses",
+     "Squinting and feeling around with both hands out in front of him: in this figure ONLY, his glasses are not on his nose but pushed up on top of his head in his white hair; his eyes are bare."
+    ]
+   ],
+   "check": [
+    "Figures 4 and 5 show him WITHOUT glasses on the nose."
+   ],
+   "keep_loose": true,
+   "status": "done",
+   "takes": {
+    "sneeze": "P17.png",
+    "watch_check": "redo/R2.png",
+    "yawn": "redo/R2.png",
+    "clean_glasses": "redo/R2.png",
+    "no_glasses": "redo/R2.png"
+   }
+  },
+  {
+   "id": "P18",
+   "char": "prof",
+   "wave": 2,
+   "name": "Sitting on a stool",
+   "view": "front",
+   "props": [
+    "stool"
+   ],
+   "goal": "Prof Brainstein sitting on a plain wooden stool: 5 separate poses.",
+   "frames": [
+    [
+     "sit",
+     "Sitting on the stool, hands on his knees, smiling at the viewer."
+    ],
+    [
+     "sit_explain",
+     "Sitting on the stool, explaining with one open hand held out toward the right."
+    ],
+    [
+     "sit_think",
+     "Sitting on the stool, hand on his chin, thinking."
+    ],
+    [
+     "sit_laugh",
+     "Sitting on the stool, laughing, one hand slapping his knee. No lines or marks around the knee or hand."
+    ],
+    [
+     "sit_up",
+     "Standing up from the stool, hands pushing on his knees, halfway up."
+    ]
+   ],
+   "rules": [
+    "The same plain wooden stool in every figure, same size."
+   ],
+   "check": [
+    "The stool is under him in all 5."
+   ],
+   "status": "redo: sit laugh had motion lines by the knee; the other four are done",
+   "takes": {
+    "sit sit_explain sit_think sit_up": "P18.png"
+   },
+   "missing": {
+    "sit_laugh": {
+     "why": "motion lines around his knee",
+     "later": true
+    }
+   }
+  },
+  {
+   "id": "P19",
+   "char": "prof",
+   "wave": 2,
+   "name": "Celebrate",
+   "view": "front",
+   "sequence": true,
+   "goal": "An animation sprite sheet of Prof Brainstein celebrating: a jump (3 frames) and a little happy dance (2 frames).",
+   "frames": [
+    [
+     "jump_1",
+     "Crouching, knees bent, arms down, excited, ready to jump."
+    ],
+    [
+     "jump_2",
+     "Jumping high in the air, both fists up, legs tucked, big smile."
+    ],
+    [
+     "jump_3",
+     "Landing, knees bent, arms out, big smile."
+    ],
+    [
+     "dance_1",
+     "A little happy dance, his body and face turned straight to the viewer: the arm on the LEFT side of the picture raised high above his head with the hand open, the leg on the LEFT side of the picture kicked out sideways, big open smile."
+    ],
+    [
+     "dance_2",
+     "The same happy dance as dance_1, mirrored left-right (made from dance_1's drawing by the importer, not drawn again)."
+    ]
+   ],
+   "check": [
+    "Figure 2 is clearly off the ground.",
+    "Figures 4 and 5 are mirror images: raised arm and kicked leg swap sides."
+   ],
+   "keep_loose": true,
+   "status": "done",
+   "takes": {
+    "jump_1 jump_2 jump_3": "redo/P19_v2.png",
+    "dance_1": "redo/R5_up.png",
+    "dance_2": "redo/R5_up.png"
+   },
+   "note": "2026-12-07: the model put the raised arm and kicked leg on the same side in three takes; the human agreed that this is a fine dance, and to mirror it for dance_2 (assets take R5 --pick dance_1=4,dance_2=4 --flip dance_2)."
+  },
+  {
+   "id": "M12",
+   "char": "marie",
+   "wave": 2,
+   "name": "Science",
+   "view": "front",
+   "goal": "Dr. Marie Curie-ous doing science: 5 separate standing poses.",
+   "frames": [
+    [
+     "flask",
+     "Holding up a round glass flask with bubbling PURPLE liquid and a few purple bubbles rising out of it, delighted."
+    ],
+    [
+     "test_tube",
+     "Looking closely at a test tube held up to her eye, one eye squinting, the tube half full of bright pink liquid."
+    ],
+    [
+     "goggles",
+     "White-framed safety goggles pushed UP onto her forehead, resting above her eyebrows (the goggle lenses pale blue, solid); her own round glasses with THICK brown frames still on her nose below them, her eyes clearly seen; thumbs up, proud smile."
+    ],
+    [
+     "magnifier",
+     "Looking through a big magnifying glass, one eye looking huge through the lens."
+    ],
+    [
+     "eureka",
+     "One index finger raised, eyes wide and sparkling, mouth open in delight: she just had a great idea."
+    ]
+   ],
+   "check": [
+    "No labels or text on the flask or tube.",
+    "The liquids are purple and pink, never green (green is cut away with the background)."
+   ],
+   "keep_loose": true,
+   "status": "done",
+   "takes": {
+    "flask": "redo/M12_v3.png",
+    "goggles": "redo/R7_up.png"
+   }
+  },
+  {
+   "id": "M13",
+   "char": "marie",
+   "wave": 2,
+   "name": "Tea and coffee",
+   "view": "right",
+   "sequence": true,
+   "props": [
+    "mug"
+   ],
+   "goal": "Dr. Marie Curie-ous enjoying a hot drink: 5 key frames, three-quarter side view facing right.",
+   "frames": [
+    [
+     "mug_hold",
+     "Holding a plain white mug with both hands at chest height, cosy smile. Above the mug, two small curly wisps of steam drawn as SOLID white cartoon shapes with a thin dark outline (not see-through, not misty)."
+    ],
+    [
+     "mug_sip",
+     "Sipping from the mug, eyes closed."
+    ],
+    [
+     "mug_offer",
+     "Offering the mug: her near arm stretched STRAIGHT out forward toward the RIGHT, the elbow straight, the mug held out at arm's length in that hand as if handing it to someone; the other arm relaxed at her side; warm smile."
+    ],
+    [
+     "cup_saucer",
+     "Holding a plain white teacup on its saucer at chest height: one hand holds the saucer underneath; the OTHER hand holds the teacup by its handle, and the little finger of THAT SAME hand sticks out (the posh pinky). No other hand signs. Posh smile."
+    ],
+    [
+     "cup_sip",
+     "Sipping tea, eyes closed: the teacup at her lips, held by its handle in one hand, and the little finger of THAT SAME hand sticks out (the posh pinky); the other hand holds the saucer below it at chest height. No other hand signs."
+    ]
+   ],
+   "check": [
+    "No logos on the mug or cup."
+   ],
+   "keep_loose": true,
+   "missing": {
+    "mug_hold": {
+     "why": "the steam was see-through and greenish, so it would be cut away with the green screen",
+     "later": true
+    },
+    "mug_offer": {
+     "why": "her elbow was bent and the mug stayed close to her chest; offering needs the arm stretched out",
+     "later": true
+    },
+    "cup_saucer": {
+     "why": "the little finger was a hand sign on her free hand, not the pinky of the hand holding the cup",
+     "later": true
+    },
+    "cup_sip": {
+     "why": "the little finger was a hand sign on her free hand, not the pinky of the hand holding the cup",
+     "later": true
+    }
+   },
+   "status": "redo: only the mug sip is done; steam see-through, the offer arm bent, and the posh pinky was a sign on the free hand",
+   "takes": {
+    "mug_sip": "M13.png"
+   }
+  },
+  {
+   "id": "M14",
+   "char": "marie",
+   "wave": 2,
+   "name": "Everyday moments",
+   "view": "front",
+   "goal": "Dr. Marie Curie-ous in 5 everyday moments, one per standing figure.",
+   "frames": [
+    [
+     "watch_tap",
+     "Tapping her wristwatch with one finger, eyebrows up, a teasing scolding look (someone is late)."
+    ],
+    [
+     "yawn",
+     "Yawning politely behind one hand, eyes closed."
+    ],
+    [
+     "umbrella",
+     "Holding an open plain red umbrella above her head, smiling."
+    ],
+    [
+     "shopping",
+     "Holding a brown paper shopping bag with two paper HANDLES, the handles in ONE hand, the bag hanging down beside her leg on the RIGHT side of the picture; her other arm raised in a small happy wave. A long golden loaf of bread sticks out of the top of the bag, one red apple beside it, nothing else in the bag (no vegetables, no leaves). Happy smile."
+    ],
+    [
+     "keys",
+     "Holding up a bunch of silver keys in her hand on the RIGHT side of the picture, the arm raised beside her shoulder, jingling them, playful grin; the other arm relaxed at her side."
+    ]
+   ],
+   "check": [
+    "No shop names or logos on the bag."
+   ],
+   "status": "done",
+   "takes": {
+    "watch_tap yawn umbrella": "M14.png",
+    "keys": "redo/R6_up.png",
+    "shopping": "redo/R9_up.png"
+   },
+   "note": "2026-12-07: shopping came out with the bag on the LEFT side on R9; mirrored on import (--flip shopping)."
+  },
+  {
+   "id": "M15",
+   "char": "marie",
+   "wave": 2,
+   "name": "Celebrate",
+   "view": "front",
+   "sequence": true,
+   "goal": "An animation sprite sheet of Dr. Marie Curie-ous celebrating: a jump (3 frames) and a little dance (1 frame).",
+   "frames": [
+    [
+     "jump_1",
+     "Crouching, knees bent, excited, ready to jump."
+    ],
+    [
+     "jump_2",
+     "Jumping in the air, arms up, lab coat flying, big smile."
+    ],
+    [
+     "jump_3",
+     "Landing, knees bent, big smile."
+    ],
+    [
+     "dance_1",
+     "A little happy dance, her body and face turned STRAIGHT to the viewer (a full front view, both feet and both coat pockets seen): the arm on the LEFT side of the picture raised high above her head with the hand open, the leg on the LEFT side of the picture kicked out sideways to the left, she stands on the other leg. Big smile."
+    ]
+   ],
+   "check": [
+    "Figure 2 is clearly off the ground."
+   ],
+   "status": "done",
+   "takes": {
+    "jump_1 jump_2 jump_3": "M15.png",
+    "dance_1": "redo/R9_up.png"
+   },
+   "note": "2026-12-07: R9 drew the raised arm (right of the picture) and the kicked leg (left) on opposite sides, facing the viewer; taken as it is."
+  },
+  {
+   "id": "X02",
+   "char": "props",
+   "wave": 2,
+   "name": "More props",
+   "view": "front",
+   "goal": "A prop sheet: 5 separate everyday objects used by two cartoon characters.",
+   "frames": [
+    [
+     "stool",
+     "A plain wooden stool with four legs, seen slightly from the front."
+    ],
+    [
+     "lunchbox",
+     "A plain blue lunch box with a handle, closed."
+    ],
+    [
+     "cake",
+     "A small round birthday cake with white icing and one lit candle on top."
+    ],
+    [
+     "parcel",
+     "A cardboard parcel tied with string in a cross."
+    ],
+    [
+     "plant",
+     "A small potted plant in a terracotta pot with dark TEAL-blue leaves and pink flowers, with a small yellow watering can next to it."
+    ]
+   ],
+   "rules": [
+    "All at the same scale as next to a person: the stool is the biggest (knee height of a person)."
+   ],
+   "check": [
+    "No logos or text anywhere."
+   ],
+   "status": "done",
+   "takes": {
+    "stool lunchbox cake parcel plant": "X02.png"
+   }
+  }
+ ],
+ "touchups": {
+  "about": "Per baked figure (<char>/<id>): [x0, y0, x1, y1] boxes in baked pixels where a pale-yellow strip the model painted into a gap is recoloured from the drawing around it (sheets.green_cast_spots). Re-applied on every import.",
+  "prof/laugh": [
+   [
+    319,
+    620,
+    326,
+    647
+   ]
+  ]
+ }
+}

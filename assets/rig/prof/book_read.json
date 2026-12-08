@@ -1,0 +1,21 @@
+{
+ "char": "prof",
+ "id": "book_read",
+ "size": [
+  363,
+  823
+ ],
+ "foot": [
+  181,
+  820
+ ],
+ "source": {
+  "provider": "nano_banana",
+  "sheet": "P16",
+  "figure": 3,
+  "sequence": false,
+  "redo": "R5"
+ },
+ "raw": "assets/raw/prof/sheet_R5_R5_up.png",
+ "approved": false
+}

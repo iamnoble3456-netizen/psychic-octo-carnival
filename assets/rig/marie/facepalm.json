@@ -1,0 +1,20 @@
+{
+ "char": "marie",
+ "id": "facepalm",
+ "size": [
+  352,
+  826
+ ],
+ "foot": [
+  169,
+  823
+ ],
+ "source": {
+  "provider": "nano_banana",
+  "sheet": "M02",
+  "figure": 4,
+  "sequence": false
+ },
+ "raw": "assets/raw/marie/sheet_M02.png",
+ "approved": false
+}

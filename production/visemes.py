@@ -2,9 +2,16 @@
 The words and their times come from faster-whisper (the same model as production/a2_sync.py); each word's sounds come from Kokoro's own
 espeak phonemizer; each sound maps to a mouth (Preston Blair style); vowels get twice the time of consonants inside the word's span.
 Loudness gates it: when the voice is quiet the mouth rests, so pauses and breaths close it. Every shape is held >= 2 frames (no flicker),
-except M/B/P which always shows for at least one frame (lips must meet on those)."""
+except M/B/P which always shows for at least one frame (lips must meet on those).
+
+Rhubarb Lip Sync (tools/rhubarb/, MIT) reads the voice recording itself (plus the known line text) and gives exact mouth cues; scripts
+of style >= 2 use it (rhubarb_segments), the Whisper timing above stays the fallback and keeps old videos identical."""
+import json
 import re
+import subprocess
+import tempfile
 from functools import lru_cache
+from pathlib import Path
 
 import numpy as np
 
@@ -23,6 +30,19 @@ MAP = [
     ("t", "ee"), ("d", "ee"), ("n", "ee"), ("k", "e"), ("ɡ", "e"), ("g", "e"), ("ŋ", "e"), ("h", "e"), ("ʔ", "rest"),
 ]
 SKIP = set("ˈˌːˑ.-, ")
+
+ROOT = Path(__file__).resolve().parent.parent
+RHUBARB = ROOT / "tools" / "rhubarb" / "Rhubarb-Lip-Sync-1.14.0-Windows" / "rhubarb.exe"
+# Rhubarb's Preston Blair shapes -> our 9 mouths, one to one (checked by eye on both characters, 2026-12-07)
+RHUBARB_MAP = {"A": "mbp",   # closed lips: M, B, P
+               "B": "ee",    # clenched teeth: K, S, T, EE
+               "C": "e",     # open: EH, AE
+               "D": "a",     # wide open: AA
+               "E": "o",     # rounded: AO, ER
+               "F": "u",     # puckered: OO, W
+               "G": "fv",    # upper teeth on the lower lip: F, V
+               "H": "l",     # tongue up: L
+               "X": "rest"}  # silence
 
 
 @lru_cache(maxsize=1)
@@ -86,10 +106,10 @@ def timeline(spans: list[tuple[str, float, float]]) -> list[tuple[float, float, 
     return seg
 
 
-def frames(spans, levels: list[float], fps: int = 30, quiet: float = 0.10) -> list[str]:
-    """Viseme per frame for one line (len(levels) frames)."""
+def frames(spans, levels: list[float], fps: int = 30, quiet: float = 0.10, segs=None) -> list[str]:
+    """Viseme per frame for one line (len(levels) frames). segs: ready (t0, t1, viseme) cues (Rhubarb) instead of the word spans."""
     n = len(levels)
-    seg = timeline(spans)
+    seg = list(segs) if segs else timeline(spans)
     out = ["rest"] * n
     j = 0
     for f in range(n):
@@ -130,3 +150,37 @@ def from_loudness(levels: list[float]) -> list[str]:
     for v in levels:
         out.append("a" if v > 0.75 else "e" if v > 0.45 else "ee" if v > 0.2 else "rest")
     return smooth(out)
+
+
+def have_rhubarb() -> bool:
+    return RHUBARB.exists()
+
+
+def rhubarb_segments(data, sr: int, text: str = "", wav: str | None = None, cache: Path | None = None) -> list[tuple[float, float, str]]:
+    """(t0, t1, viseme) cues read from the recording by Rhubarb (the line text helps it). Cached in `cache` (a .json path) if given.
+    Returns [] when Rhubarb is missing or fails, so callers fall back to the Whisper timing."""
+    if cache is not None and Path(cache).exists():
+        return [tuple(x) for x in json.loads(Path(cache).read_text(encoding="utf-8"))]
+    if not have_rhubarb():
+        return []
+    with tempfile.TemporaryDirectory() as td:
+        src = Path(wav) if wav and Path(wav).exists() else None
+        if src is None:
+            import soundfile as sf
+            src = Path(td) / "line.wav"
+            sf.write(str(src), np.asarray(data, dtype="float32"), sr, subtype="PCM_16")
+        out = Path(td) / "cues.json"
+        cmd = [str(RHUBARB), "--quiet", "-f", "json", "--extendedShapes", "GHX", "-o", str(out)]
+        if text.strip():
+            dlg = Path(td) / "dialog.txt"
+            dlg.write_text(text, encoding="utf-8")
+            cmd += ["-d", str(dlg)]
+        r = subprocess.run(cmd + [str(src)], capture_output=True, text=True)
+        if r.returncode != 0 or not out.exists():
+            return []
+        cues = json.loads(out.read_text(encoding="utf-8")).get("mouthCues", [])
+    seg = [(float(c["start"]), float(c["end"]), RHUBARB_MAP.get(c["value"], "rest")) for c in cues if c["end"] > c["start"]]
+    if cache is not None and seg:
+        Path(cache).parent.mkdir(parents=True, exist_ok=True)
+        Path(cache).write_text(json.dumps(seg), encoding="utf-8")
+    return seg

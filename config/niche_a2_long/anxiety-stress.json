@@ -1,0 +1,850 @@
+{
+  "key": "anxiety-stress",
+  "style": 2,
+  "title": "Stress vs Anxiety vs Burnout vs Phobia: What's the Real Difference?",
+  "cluster": "emotions",
+  "hook_line": "Stressed, anxious, burnt out, or scared? Four words everyone uses for a bad week. Here is what psychology actually says, with every source listed below.",
+  "intro_chapter": "Stressed or anxious?",
+  "rows": [
+    "anxiety|stress",
+    "burnout|stress",
+    "fear|phobia"
+  ],
+  "keys": [
+    "stress",
+    "anxiety",
+    "burnout",
+    "fear",
+    "phobia",
+    "worry"
+  ],
+  "tags": [
+    "stress vs anxiety",
+    "burnout",
+    "fear vs phobia",
+    "anxiety",
+    "psychology",
+    "whats the difference"
+  ],
+  "thumb": {
+    "x": "Stress",
+    "y": "Anxiety",
+    "text": "NOT THE SAME?"
+  },
+  "pinned_comment": "Homework: your heart races the night before a big exam. Stress or anxiety? Now it still races a week after the exam is over. Which one is it now? Make your case below. The best answer gets pinned.",
+  "shorts_line": "Every pair in this lesson has its own 60-second Short on the channel: search the channel for What's the difference.",
+  "sources": [
+    "https://www.nimh.nih.gov/health/publications/so-stressed-out-fact-sheet",
+    "https://dictionary.apa.org/stress",
+    "https://dictionary.apa.org/anxiety",
+    "https://www.nimh.nih.gov/health/topics/anxiety-disorders",
+    "https://www.nhs.uk/mental-health/conditions/generalised-anxiety-disorder/overview/",
+    "https://dictionary.apa.org/fear",
+    "https://dictionary.apa.org/phobia",
+    "https://www.nhs.uk/mental-health/conditions/phobias/overview/",
+    "https://www.who.int/news/item/28-05-2019-burn-out-an-occupational-phenomenon-international-classification-of-diseases",
+    "https://dictionary.apa.org/burnout",
+    "https://www.nhs.uk/mental-health/self-help/guides-tools-and-activities/tips-to-reduce-stress/"
+  ],
+  "scenes": [
+    {
+      "type": "question",
+      "q": "Stressed or anxious?",
+      "lines": [
+        {
+          "say": "Your heart is racing, your mind will not stop, and you cannot sleep. Are you stressed, or are you anxious?",
+          "emotion": "curious"
+        },
+        {
+          "say": "Most people use the two words for the same thing. And most people are mixing them up.",
+          "emotion": "surprised"
+        },
+        {
+          "say": "Today we sort out four words for a bad week. Stress, anxiety, burnout, and phobia.",
+          "emotion": "excited"
+        }
+      ]
+    },
+    {
+      "type": "pair",
+      "x": "Stress",
+      "y": "Anxiety",
+      "lines": [
+        {
+          "say": "Here is the version most people carry around. Stress is when you are busy.",
+          "focus": "x"
+        },
+        {
+          "say": "And anxiety is when you are worried.",
+          "focus": "y"
+        },
+        {
+          "say": "That is not wrong. But it misses the one detail that really separates them. Keep it in mind: what happens when the problem is gone?"
+        }
+      ]
+    },
+    {
+      "type": "ex",
+      "label": "The night before the exam",
+      "life": "a student at a desk at night surrounded by open books and a desk lamp, holding their head in both hands, a clock on the wall",
+      "pan": 1,
+      "lines": [
+        {
+          "say": "You have seen this. The night before a big exam. Books everywhere, a racing heart, and the clock moving far too fast."
+        },
+        {
+          "say": "Hold on to that picture. We will come back to it at the end."
+        }
+      ]
+    },
+    {
+      "type": "title",
+      "kicker": "Chapter 1",
+      "text": "What stress really is"
+    },
+    {
+      "type": "quote",
+      "quote": "the physiological or psychological response to internal or external stressors",
+      "by": "APA Dictionary of Psychology",
+      "src": 1,
+      "lines": [
+        {
+          "say": "Start with the dictionary psychologists use. The APA defines stress as the physiological or psychological response to internal or external stressors.",
+          "fact": true,
+          "src": [
+            1
+          ]
+        },
+        {
+          "say": "A stressor is the cause. Stress is your reaction to it.",
+          "emotion": "calm"
+        }
+      ]
+    },
+    {
+      "type": "talk",
+      "words": [
+        "Stress",
+        "A response to a cause",
+        "Like a big test or an argument",
+        "Goes away when it is solved",
+        "Can be positive or negative"
+      ],
+      "at": [
+        0,
+        0,
+        1,
+        2,
+        3
+      ],
+      "lines": [
+        {
+          "say": "The National Institute of Mental Health puts it simply. Stress is a response to an external cause, like taking a big test or arguing with a friend.",
+          "fact": true,
+          "src": [
+            0
+          ]
+        },
+        {
+          "say": "And here is the key detail. Stress generally goes away once the situation is resolved.",
+          "fact": true,
+          "src": [
+            0
+          ],
+          "emotion": "serious"
+        },
+        {
+          "say": "It can even be positive. The same fact sheet says stress can be positive or negative, like the push before a race.",
+          "fact": true,
+          "src": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "type": "ex",
+      "label": "The deadline sprint",
+      "life": "an office worker typing very fast on a laptop with papers flying off the desk and a big wall clock behind them, warm office light",
+      "pan": -1,
+      "lines": [
+        {
+          "say": "You know this one too. The report is due at five, and you are typing faster than you ever have."
+        },
+        {
+          "say": "At five past five it is sent. And the tension slowly drains away."
+        }
+      ]
+    },
+    {
+      "type": "talk",
+      "words": [
+        "What stress feels like",
+        "Tension, uneasiness",
+        "Headaches, body pain",
+        "Loss of sleep"
+      ],
+      "lines": [
+        {
+          "say": "What does it feel like? NIMH lists worry, uneasiness, tension, headaches or body pain, and loss of sleep.",
+          "fact": true,
+          "src": [
+            0
+          ]
+        },
+        {
+          "say": "And the APA adds that stress can touch nearly every system of the body, from a pounding heart to a dry mouth.",
+          "fact": true,
+          "src": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "type": "duo",
+      "bit": "call",
+      "lines": [
+        {
+          "who": "marie",
+          "via": "phone",
+          "say": "Hello Prof Brainstein! I am at the restaurant, waiting for you.",
+          "emotion": "warm"
+        },
+        {
+          "who": "prof",
+          "say": "Ten more minutes, dear. I am explaining stress.",
+          "emotion": "surprised"
+        },
+        {
+          "who": "marie",
+          "via": "phone",
+          "say": "Well, you are causing me some right now.",
+          "emotion": "warm",
+          "act": "[chuckle]"
+        }
+      ]
+    },
+    {
+      "type": "title",
+      "kicker": "Chapter 2",
+      "text": "What anxiety really is"
+    },
+    {
+      "type": "card",
+      "term": "Anxiety",
+      "points": [
+        "Apprehension, dread",
+        "Tense muscles, fast heartbeat",
+        "Can stay with no threat"
+      ],
+      "lines": [
+        {
+          "say": "Now anxiety. The APA describes it as an emotion of apprehension, with the body tensed up as if danger were coming.",
+          "fact": true,
+          "src": [
+            2
+          ]
+        },
+        {
+          "say": "Muscles tighten, breathing speeds up, and the heart beats faster.",
+          "fact": true,
+          "src": [
+            2
+          ]
+        },
+        {
+          "say": "And NIMH adds the part that matters most. Anxiety can occur even if there is no current threat.",
+          "fact": true,
+          "src": [
+            0
+          ],
+          "emotion": "serious"
+        }
+      ]
+    },
+    {
+      "type": "ex",
+      "label": "Wide awake at 3 a.m.",
+      "life": "a person lying awake in bed at night staring at the ceiling, a small storm cloud of scribbles floating above the pillow, moonlight through the window",
+      "pan": 1,
+      "lines": [
+        {
+          "say": "You have probably met this one. The day went fine. Nothing is wrong. And at three in the morning, your mind is still running."
+        }
+      ]
+    },
+    {
+      "type": "myth",
+      "myth": "Anxiety is just a lot of stress.",
+      "fact": "Anxiety can stay after the stress is gone.",
+      "flip": 1,
+      "lines": [
+        {
+          "say": "So here is a myth worth breaking. Anxiety is just a lot of stress.",
+          "emotion": "curious"
+        },
+        {
+          "say": "NIMH describes anxiety as a persistent feeling of apprehension or dread that does not go away, even when there is no immediate threat.",
+          "fact": true,
+          "src": [
+            0
+          ]
+        },
+        {
+          "say": "Stress fades when the cause is solved. Anxiety can stay after the cause is gone. That is the detail from the start."
+        }
+      ]
+    },
+    {
+      "type": "art",
+      "label": "The cloud that stays",
+      "art": "a small figure walking out of a rainstorm into bright sunshine while one little grey cloud keeps following above its head",
+      "lines": [
+        {
+          "say": "Picture it like this. The storm is over, the sun is out, and one small cloud keeps following you."
+        },
+        {
+          "say": "Feeling anxious now and then is a normal part of life, NIMH says. Everybody gets that cloud sometimes.",
+          "fact": true,
+          "src": [
+            3
+          ],
+          "emotion": "warm"
+        }
+      ]
+    },
+    {
+      "type": "talk",
+      "words": [
+        "When it becomes a disorder",
+        "Does not go away",
+        "Felt in many situations",
+        "About 1 in 3 at some point"
+      ],
+      "lines": [
+        {
+          "say": "But in an anxiety disorder, the anxiety does not go away, is felt in many situations, and can get worse over time.",
+          "fact": true,
+          "src": [
+            3
+          ]
+        },
+        {
+          "say": "And it is common. About a third of adolescents and adults in the United States experience an anxiety disorder at some point in their lives.",
+          "fact": true,
+          "src": [
+            3
+          ],
+          "emotion": "serious"
+        },
+        {
+          "say": "The best known is generalised anxiety disorder. The NHS describes it as feeling very anxious about lots of different things.",
+          "fact": true,
+          "src": [
+            4
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pair",
+      "x": "Stress",
+      "y": "Anxiety",
+      "note": "A response to a cause  vs  a reaction that can stay",
+      "note_at": 2,
+      "lines": [
+        {
+          "say": "So, side by side. Stress is generally a response to an external cause.",
+          "focus": "x",
+          "fact": true,
+          "src": [
+            0
+          ]
+        },
+        {
+          "say": "Anxiety is generally internal, your reaction to stress, and it can be constant even with no immediate threat.",
+          "focus": "y",
+          "fact": true,
+          "src": [
+            0
+          ]
+        },
+        {
+          "say": "One answers the problem in front of you. The other can keep going on its own."
+        }
+      ]
+    },
+    {
+      "type": "duo",
+      "bit": "visit",
+      "lines": [
+        {
+          "who": "marie",
+          "say": "You have been talking for ages. Here, water. The fact sheet says go easy on caffeine.",
+          "fact": true,
+          "src": [
+            0
+          ],
+          "emotion": "warm"
+        },
+        {
+          "who": "prof",
+          "say": "Thank you, dear!",
+          "emotion": "excited"
+        }
+      ]
+    },
+    {
+      "type": "title",
+      "kicker": "Chapter 3",
+      "text": "Fear vs phobia"
+    },
+    {
+      "type": "pair",
+      "x": "Fear",
+      "y": "Phobia",
+      "lines": [
+        {
+          "say": "Two more words that get swapped all the time. Fear and phobia."
+        },
+        {
+          "say": "The APA calls fear a basic, intense emotion set off by the detection of an imminent threat. It is short, and it is about now.",
+          "focus": "x",
+          "fact": true,
+          "src": [
+            5
+          ]
+        },
+        {
+          "say": "That is also how the APA separates fear from anxiety. Fear is about a clear danger right now. Anxiety looks ahead to something vaguer.",
+          "fact": true,
+          "src": [
+            2,
+            5
+          ]
+        },
+        {
+          "say": "A phobia, the APA says, is a persistent and irrational fear of a specific situation, object or activity.",
+          "focus": "y",
+          "fact": true,
+          "src": [
+            6
+          ]
+        },
+        {
+          "say": "And the thing is either avoided, or put up with in marked distress.",
+          "focus": "y",
+          "fact": true,
+          "src": [
+            6
+          ]
+        }
+      ]
+    },
+    {
+      "type": "ex",
+      "label": "The spider in the bath",
+      "life": "a person in pyjamas standing on a small stool in a bathroom pointing at a tiny spider at the bottom of the bathtub, towel on the floor",
+      "pan": -1,
+      "lines": [
+        {
+          "say": "A spider in the bath makes most people jump. That is fear, and it passes."
+        },
+        {
+          "say": "Checking every room for spiders before you can relax is a different story."
+        }
+      ]
+    },
+    {
+      "type": "talk",
+      "words": [
+        "Common phobias",
+        "Dogs, insects, snakes",
+        "Flying, heights, small spaces",
+        "Going outside, meeting people"
+      ],
+      "lines": [
+        {
+          "say": "The NHS calls phobias an anxiety condition, usually set off by a particular object or situation.",
+          "fact": true,
+          "src": [
+            7
+          ]
+        },
+        {
+          "say": "Animals like dogs, insects or snakes. Situations like flying, heights or small spaces.",
+          "fact": true,
+          "src": [
+            7
+          ]
+        },
+        {
+          "say": "Some affect life more, like agoraphobia, a fear around going outside, and social anxiety.",
+          "fact": true,
+          "src": [
+            7
+          ]
+        },
+        {
+          "say": "Most phobias develop in childhood, the teenage years or young adulthood, and talking therapies such as CBT can help.",
+          "fact": true,
+          "src": [
+            7
+          ],
+          "emotion": "warm"
+        }
+      ]
+    },
+    {
+      "type": "art",
+      "label": "One small step",
+      "art": "a small figure taking one careful step onto a short wooden bridge over a shallow stream, a friendly second figure waiting on the other side with an open hand",
+      "lines": [
+        {
+          "say": "The good news is in the name of the treatment. Step by step, people learn the thing is not as dangerous as it feels."
+        }
+      ]
+    },
+    {
+      "type": "title",
+      "kicker": "Chapter 4",
+      "text": "Burnout"
+    },
+    {
+      "type": "quote",
+      "quote": "a syndrome conceptualized as resulting from chronic workplace stress that has not been successfully managed",
+      "by": "World Health Organization",
+      "src": 8,
+      "lines": [
+        {
+          "say": "Now the word everyone uses on a Friday. Burnout.",
+          "emotion": "curious"
+        },
+        {
+          "say": "The World Health Organization describes it as a syndrome resulting from chronic workplace stress that has not been successfully managed.",
+          "fact": true,
+          "src": [
+            8
+          ]
+        }
+      ]
+    },
+    {
+      "type": "card",
+      "term": "Burnout",
+      "points": [
+        "Exhaustion",
+        "Distance, cynicism about the job",
+        "Getting less done"
+      ],
+      "lines": [
+        {
+          "say": "The WHO gives it three signs. Feeling drained and exhausted.",
+          "fact": true,
+          "src": [
+            8
+          ]
+        },
+        {
+          "say": "Feeling distant or cynical about your job.",
+          "fact": true,
+          "src": [
+            8
+          ]
+        },
+        {
+          "say": "And reduced professional efficacy. In plain words, getting less done.",
+          "fact": true,
+          "src": [
+            8
+          ]
+        }
+      ]
+    },
+    {
+      "type": "ex",
+      "label": "The fifth coffee by noon",
+      "life": "a tired office worker slumped at a desk beside a row of five empty coffee cups, a wilted plant and a tall stack of folders",
+      "pan": 1,
+      "lines": [
+        {
+          "say": "You may know this desk. The fifth coffee by noon, and still nothing feels worth starting."
+        }
+      ]
+    },
+    {
+      "type": "duo",
+      "bit": "takeover",
+      "lines": [
+        {
+          "who": "marie",
+          "say": "Let me take this part, dear. The WHO says burnout is an occupational phenomenon, not a medical condition.",
+          "fact": true,
+          "src": [
+            8
+          ],
+          "emotion": "excited"
+        },
+        {
+          "who": "marie",
+          "say": "And it should not describe other areas of life. So being tired of your family group chat is not burnout.",
+          "fact": true,
+          "src": [
+            8
+          ],
+          "emotion": "warm"
+        },
+        {
+          "who": "prof",
+          "say": "Hey! That was my best joke!",
+          "emotion": "surprised"
+        }
+      ]
+    },
+    {
+      "type": "diagram",
+      "lines": [
+        {
+          "say": "She is right, of course. The APA adds that burnout comes from performing at a high level under prolonged stress or overwork.",
+          "fact": true,
+          "src": [
+            9
+          ]
+        },
+        {
+          "say": "It is most common in jobs that care for people, like social work and teaching.",
+          "fact": true,
+          "src": [
+            9
+          ]
+        },
+        {
+          "say": "So stress is the pressure. Burnout is what months of unmanaged work stress can leave behind."
+        }
+      ],
+      "diagram": {
+        "kind": "flow",
+        "boxes": [
+          "Work stress",
+          "Months, unmanaged",
+          "Burnout"
+        ]
+      },
+      "at": [
+        0,
+        0,
+        2
+      ]
+    },
+    {
+      "type": "title",
+      "kicker": "Chapter 5",
+      "text": "When to get help"
+    },
+    {
+      "type": "table",
+      "cols": [
+        "Stress",
+        "Anxiety",
+        "Burnout",
+        "Phobia"
+      ],
+      "rows": [
+        [
+          "Cause",
+          "Something in front of you",
+          "Can stay with no threat",
+          "Work stress not managed",
+          "One object or situation"
+        ],
+        [
+          "Lasts",
+          "Fades when solved",
+          "Can persist",
+          "Builds over months",
+          "Persistent"
+        ],
+        [
+          "Official?",
+          "A normal response",
+          "Disorder if it persists",
+          "Work issue, not illness",
+          "An anxiety condition"
+        ]
+      ],
+      "lines": [
+        {
+          "say": "Here are all four in one table, from the sources in the description.",
+          "fact": true,
+          "src": [
+            0,
+            3,
+            7,
+            8
+          ]
+        },
+        {
+          "say": "Stress fades when the cause is solved. Anxiety can stay. Burnout belongs to work. And a phobia sticks to one thing."
+        }
+      ]
+    },
+    {
+      "type": "talk",
+      "words": [
+        "Talk to a professional if",
+        "It gets in the way of life",
+        "You start avoiding things",
+        "It never seems to stop"
+      ],
+      "lines": [
+        {
+          "say": "So when is it time to talk to someone? NIMH says when stress gets in the way of everyday life, makes you avoid things, or seems to be always present.",
+          "fact": true,
+          "src": [
+            0
+          ],
+          "emotion": "serious"
+        },
+        {
+          "say": "The NHS says a GP may diagnose generalised anxiety disorder if you have felt anxious a lot of the time for at least six months.",
+          "fact": true,
+          "src": [
+            4
+          ]
+        },
+        {
+          "say": "And there is real help. Talk therapy and medication are the two main treatments for anxiety.",
+          "fact": true,
+          "src": [
+            0
+          ],
+          "emotion": "warm"
+        }
+      ]
+    },
+    {
+      "type": "talk",
+      "words": [
+        "What helps",
+        "Move your body",
+        "Keep a sleep routine",
+        "Less caffeine",
+        "Three good things a day"
+      ],
+      "lines": [
+        {
+          "say": "And for everyday stress, a few things the sources agree on. Be active, and stick to a sleep routine.",
+          "fact": true,
+          "src": [
+            0,
+            10
+          ]
+        },
+        {
+          "say": "Go easy on caffeine, and reach out to friends or family who help you cope.",
+          "fact": true,
+          "src": [
+            0,
+            10
+          ]
+        },
+        {
+          "say": "One small habit from the NHS. Each evening, write down three things that went well.",
+          "fact": true,
+          "src": [
+            10
+          ],
+          "emotion": "warm"
+        }
+      ]
+    },
+    {
+      "type": "ex",
+      "label": "A walk and a talk",
+      "life": "two friends walking a small dog together along a park path lined with autumn trees, one friend listening closely while the other talks",
+      "pan": -1,
+      "lines": [
+        {
+          "say": "And sometimes the best tool is the oldest one. A walk, and a friend who listens."
+        }
+      ]
+    },
+    {
+      "type": "art",
+      "label": "The lesson in three lines",
+      "art": "a figure at a school desk looking at three small chalk cards laid out in a row under a warm lamp, a big question mark floating above its head",
+      "lines": [
+        {
+          "say": "So, the lesson in three lines."
+        },
+        {
+          "say": "One. Stress is a response to a cause, and it fades when the cause is solved. Anxiety can stay when the cause is gone."
+        },
+        {
+          "say": "Two. Fear is about a danger right now. A phobia is a lasting fear of one thing that people avoid."
+        },
+        {
+          "say": "Three. Burnout is about work, and it is not a medical condition. And if any of it will not go away, talk to a professional."
+        }
+      ]
+    },
+    {
+      "type": "pair",
+      "x": "Stress",
+      "y": "Anxiety",
+      "lines": [
+        {
+          "say": "Now, homework. Back to the night before the exam.",
+          "emotion": "excited"
+        },
+        {
+          "say": "Your heart is racing the night before. Stress, or anxiety?",
+          "focus": "x",
+          "emotion": "curious"
+        },
+        {
+          "say": "Now it is still racing a week after the exam is over. Which one is it now?",
+          "focus": "y",
+          "emotion": "curious"
+        }
+      ]
+    },
+    {
+      "type": "duo",
+      "bit": "duo_outro",
+      "lines": [
+        {
+          "who": "marie",
+          "say": "That is why he is always late for dinner.",
+          "emotion": "warm"
+        },
+        {
+          "who": "both",
+          "say": "See you next class!",
+          "emotion": "excited"
+        }
+      ]
+    },
+    {
+      "type": "outro",
+      "words": [
+        "COMMENT",
+        "WATCH THE SHORTS",
+        "SUBSCRIBE"
+      ],
+      "lines": [
+        {
+          "say": "Write your answer in the comments. The best one gets pinned.",
+          "emotion": "warm"
+        },
+        {
+          "say": "Every pair from today has its own sixty-second Short on the channel, if you want a quick review."
+        },
+        {
+          "say": "And subscribe, because next class, we take on two more words people mix up every day."
+        }
+      ]
+    }
+  ]
+}

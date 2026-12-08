@@ -1,0 +1,20 @@
+{
+ "char": "marie",
+ "id": "clap",
+ "size": [
+  326,
+  825
+ ],
+ "foot": [
+  175,
+  822
+ ],
+ "source": {
+  "provider": "nano_banana",
+  "sheet": "M05",
+  "figure": 3,
+  "sequence": false
+ },
+ "raw": "assets/raw/marie/sheet_M05.png",
+ "approved": false
+}

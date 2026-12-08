@@ -1,0 +1,22 @@
+{
+ "char": "prof",
+ "id": "bow_2",
+ "size": [
+  414,
+  839
+ ],
+ "foot": [
+  120,
+  836
+ ],
+ "source": {
+  "provider": "nano_banana",
+  "sheet": "P11",
+  "figure": 4,
+  "sequence": false,
+  "redo": "R3",
+  "flipped": true
+ },
+ "raw": "assets/raw/prof/sheet_R3.png",
+ "approved": false
+}

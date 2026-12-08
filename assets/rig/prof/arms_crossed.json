@@ -1,0 +1,21 @@
+{
+ "char": "prof",
+ "id": "arms_crossed",
+ "size": [
+  353,
+  845
+ ],
+ "foot": [
+  189,
+  842
+ ],
+ "source": {
+  "provider": "nano_banana",
+  "sheet": "P03",
+  "figure": 3,
+  "sequence": false,
+  "redo": "R3"
+ },
+ "raw": "assets/raw/prof/sheet_R3.png",
+ "approved": false
+}

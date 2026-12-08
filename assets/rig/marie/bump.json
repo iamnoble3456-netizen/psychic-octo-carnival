@@ -1,0 +1,22 @@
+{
+ "char": "marie",
+ "id": "bump",
+ "size": [
+  541,
+  819
+ ],
+ "foot": [
+  282,
+  816
+ ],
+ "source": {
+  "provider": "nano_banana",
+  "sheet": "M10",
+  "figure": 1,
+  "sequence": false,
+  "redo": "R9",
+  "flipped": true
+ },
+ "raw": "assets/raw/marie/sheet_R9_R9_up.png",
+ "approved": false
+}

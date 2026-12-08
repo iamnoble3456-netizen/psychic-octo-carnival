@@ -16,3 +16,4 @@ config/secrets/
 qc/qc_report.json
 
 assets/models/
+tools/rhubarb/

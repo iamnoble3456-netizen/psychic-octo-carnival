@@ -1,0 +1,20 @@
+{
+ "char": "marie",
+ "id": "late_tap",
+ "size": [
+  348,
+  827
+ ],
+ "foot": [
+  176,
+  824
+ ],
+ "source": {
+  "provider": "nano_banana",
+  "sheet": "M08",
+  "figure": 5,
+  "sequence": false
+ },
+ "raw": "assets/raw/marie/sheet_M08.png",
+ "approved": false
+}

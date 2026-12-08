@@ -1,0 +1,20 @@
+{
+ "char": "prof",
+ "id": "idle_lean",
+ "size": [
+  359,
+  850
+ ],
+ "foot": [
+  177,
+  847
+ ],
+ "source": {
+  "provider": "nano_banana",
+  "sheet": "P05",
+  "figure": 2,
+  "sequence": false
+ },
+ "raw": "assets/raw/prof/sheet_P05.png",
+ "approved": false
+}

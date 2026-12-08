@@ -1,0 +1,21 @@
+{
+ "char": "prof",
+ "id": "grip",
+ "size": [
+  433,
+  831
+ ],
+ "foot": [
+  188,
+  828
+ ],
+ "source": {
+  "provider": "nano_banana",
+  "sheet": "P02",
+  "figure": 1,
+  "sequence": false,
+  "redo": "R5"
+ },
+ "raw": "assets/raw/prof/sheet_R5_R5_up.png",
+ "approved": false
+}

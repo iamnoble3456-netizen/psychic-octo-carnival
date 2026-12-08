@@ -1,0 +1,21 @@
+{
+ "char": "prof",
+ "id": "no_glasses",
+ "size": [
+  390,
+  836
+ ],
+ "foot": [
+  90,
+  833
+ ],
+ "source": {
+  "provider": "nano_banana",
+  "sheet": "P17",
+  "figure": 5,
+  "sequence": false,
+  "redo": "R2"
+ },
+ "raw": "assets/raw/prof/sheet_R2.png",
+ "approved": false
+}

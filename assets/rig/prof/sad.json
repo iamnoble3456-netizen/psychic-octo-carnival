@@ -1,0 +1,21 @@
+{
+ "char": "prof",
+ "id": "sad",
+ "size": [
+  333,
+  823
+ ],
+ "foot": [
+  158,
+  820
+ ],
+ "source": {
+  "provider": "nano_banana",
+  "sheet": "P04",
+  "figure": 3,
+  "sequence": false,
+  "redo": "R1"
+ },
+ "raw": "assets/raw/prof/sheet_R1.png",
+ "approved": false
+}

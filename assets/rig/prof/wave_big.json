@@ -1,0 +1,20 @@
+{
+ "char": "prof",
+ "id": "wave_big",
+ "size": [
+  433,
+  839
+ ],
+ "foot": [
+  304,
+  836
+ ],
+ "source": {
+  "provider": "nano_banana",
+  "sheet": "P11",
+  "figure": 4,
+  "sequence": true
+ },
+ "raw": "assets/raw/prof/sheet_P11.png",
+ "approved": false
+}

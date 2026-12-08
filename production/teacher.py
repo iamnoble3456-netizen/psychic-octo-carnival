@@ -149,3 +149,41 @@ def bell_image(angle: float, height: int) -> Image.Image:
     cv = Image.new("RGBA", (2 * R, 2 * R), (0, 0, 0, 0))
     cv.paste(b, (R - b.width // 2, R - 8), b)               # pivot = top centre of the bell, placed in the middle of the canvas
     return cv.rotate(angle, resample=Image.BICUBIC, center=(R, R))
+
+
+# ---- teacher v2 in the Shorts (9 drawn mouths, blinks, nods): the long videos' full-body prof (production/teacher2.py) -------------
+V2_H = 1100                         # full-figure height in the Short (sprites ~897 px, x1.23): about the old waist-up teacher's size
+V2_SHOW = 0.62                      # how much of him shows above the bottom edge: his hair stays under the lowest caption line
+                                    # even at the top of a punch or a hop (looked at 2026-12-07)
+V2_POSE = {"point": "point_up"}     # in a Short the cards are above him: the raised arm reaches them, the level one points at the desk
+
+
+@lru_cache(maxsize=640)
+def _v2(pose: str, vis: str, mirror: bool, height: int, blink: float):
+    """(sprite, shadow) of teacher2 `pose` with mouth `vis` and the eyelids `blink` closed, at this height."""
+    from PIL import ImageFilter
+    from production import eyes, teacher2
+    hi = teacher2.compose(pose, vis)
+    if blink > 0.02:
+        lid = eyes.lid("prof", pose, blink)
+        if lid is not None:
+            hi = hi.copy()
+            hi.alpha_composite(lid)
+    if mirror:
+        hi = hi.transpose(Image.FLIP_LEFT_RIGHT)
+    sp = hi.resize((round(hi.width * height / hi.height), height), Image.LANCZOS)
+    sh = Image.new("RGBA", sp.size, (0, 0, 0, 0))
+    sh.putalpha(sp.getchannel("A").point(lambda v: int(v * 0.38)).filter(ImageFilter.GaussianBlur(10)))
+    return sp, sh
+
+
+def draw2(im: Image.Image, pose: str, vis: str, mirror: bool, cx: int, t: float, age: float, walk: float, lvl: float,
+          frame_h: int, blink: float = 0.0, nod: float = 0.0, base_h: int = V2_H) -> None:
+    """Teacher v2 in a Short: same entrance / punch / breathing / hop / voice bob as `draw`, plus a nod dip on long words."""
+    scale, dy = motion(t, age, walk, lvl, pose)
+    h = max(40, int(round(base_h * scale / 4)) * 4)
+    sp, sh = _v2(V2_POSE.get(pose, pose), vis, mirror, h, round(blink, 1))
+    x = cx - sp.width // 2
+    y = frame_h - int(sp.height * V2_SHOW) + int(round(dy + nod))
+    im.paste(sh, (x + 4, y + 10), sh)
+    im.paste(sp, (x, y), sp)

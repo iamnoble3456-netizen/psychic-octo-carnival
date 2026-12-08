@@ -1,0 +1,20 @@
+{
+ "char": "prof",
+ "id": "think2",
+ "size": [
+  406,
+  829
+ ],
+ "foot": [
+  237,
+  826
+ ],
+ "source": {
+  "provider": "nano_banana",
+  "sheet": "P03",
+  "figure": 2,
+  "sequence": false
+ },
+ "raw": "assets/raw/prof/sheet_P03.png",
+ "approved": false
+}

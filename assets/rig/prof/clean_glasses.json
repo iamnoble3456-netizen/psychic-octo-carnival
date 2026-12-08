@@ -1,0 +1,21 @@
+{
+ "char": "prof",
+ "id": "clean_glasses",
+ "size": [
+  341,
+  837
+ ],
+ "foot": [
+  175,
+  834
+ ],
+ "source": {
+  "provider": "nano_banana",
+  "sheet": "P17",
+  "figure": 4,
+  "sequence": false,
+  "redo": "R2"
+ },
+ "raw": "assets/raw/prof/sheet_R2.png",
+ "approved": false
+}

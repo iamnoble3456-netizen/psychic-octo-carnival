@@ -1,0 +1,19 @@
+{
+ "char": "marie",
+ "id": "wave",
+ "size": [
+  421,
+  837
+ ],
+ "foot": [
+  219,
+  834
+ ],
+ "source": {
+  "provider": "sheet",
+  "file": "assets/identity/marie/poses_v1.webp",
+  "figure": 1
+ },
+ "raw": null,
+ "approved": false
+}

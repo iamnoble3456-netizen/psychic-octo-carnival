@@ -1,0 +1,25 @@
+{
+ "about": "Who can make new character pictures and moves, tried in this order (free first). Used only by `cli.py assets make`; a video build never calls any of these. Add a provider = add production/assets/providers/<name>.py + a line here.",
+ "providers": [
+  {
+   "name": "inbox",
+   "enabled": true,
+   "kinds": [
+    "still",
+    "action"
+   ],
+   "cost": "free",
+   "note": "files dropped in assets/inbox/<char>/<id>.<ext>; Nano Banana sheets go to assets/inbox/sheets/<ID>.png (config/sheets.json)"
+  },
+  {
+   "name": "viggle_api",
+   "enabled": true,
+   "kinds": [
+    "action",
+    "still"
+   ],
+   "cost": "1 credit per character-second",
+   "note": "needs VIGGLE_API_KEY"
+  }
+ ]
+}

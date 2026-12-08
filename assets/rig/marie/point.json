@@ -1,0 +1,20 @@
+{
+ "char": "marie",
+ "id": "point",
+ "size": [
+  378,
+  826
+ ],
+ "foot": [
+  159,
+  823
+ ],
+ "source": {
+  "provider": "nano_banana",
+  "sheet": "M01",
+  "figure": 5,
+  "sequence": false
+ },
+ "raw": "assets/raw/marie/sheet_M01.png",
+ "approved": false
+}

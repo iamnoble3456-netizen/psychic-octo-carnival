@@ -1,0 +1,20 @@
+{
+ "char": "marie",
+ "id": "idle_lean",
+ "size": [
+  312,
+  826
+ ],
+ "foot": [
+  186,
+  823
+ ],
+ "source": {
+  "provider": "nano_banana",
+  "sheet": "M04",
+  "figure": 2,
+  "sequence": false
+ },
+ "raw": "assets/raw/marie/sheet_M04_M04_v2.png",
+ "approved": false
+}

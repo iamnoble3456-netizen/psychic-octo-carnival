@@ -1,0 +1,20 @@
+{
+ "char": "marie",
+ "id": "walk_1",
+ "size": [
+  444,
+  817
+ ],
+ "foot": [
+  213,
+  814
+ ],
+ "source": {
+  "provider": "nano_banana",
+  "sheet": "M06",
+  "figure": 1,
+  "sequence": true
+ },
+ "raw": "assets/raw/marie/sheet_M06_M06_v3.png",
+ "approved": false
+}

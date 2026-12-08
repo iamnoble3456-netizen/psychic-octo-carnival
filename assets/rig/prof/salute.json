@@ -1,0 +1,20 @@
+{
+ "char": "prof",
+ "id": "salute",
+ "size": [
+  392,
+  838
+ ],
+ "foot": [
+  266,
+  835
+ ],
+ "source": {
+  "provider": "nano_banana",
+  "sheet": "P11",
+  "figure": 5,
+  "sequence": true
+ },
+ "raw": "assets/raw/prof/sheet_P11.png",
+ "approved": false
+}

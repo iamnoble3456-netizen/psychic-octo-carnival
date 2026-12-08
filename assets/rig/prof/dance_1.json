@@ -1,0 +1,21 @@
+{
+ "char": "prof",
+ "id": "dance_1",
+ "size": [
+  417,
+  830
+ ],
+ "foot": [
+  293,
+  827
+ ],
+ "source": {
+  "provider": "nano_banana",
+  "sheet": "P19",
+  "figure": 4,
+  "sequence": false,
+  "redo": "R5"
+ },
+ "raw": "assets/raw/prof/sheet_R5_R5_up.png",
+ "approved": false
+}

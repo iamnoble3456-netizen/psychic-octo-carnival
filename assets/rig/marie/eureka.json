@@ -1,0 +1,20 @@
+{
+ "char": "marie",
+ "id": "eureka",
+ "size": [
+  385,
+  827
+ ],
+ "foot": [
+  178,
+  824
+ ],
+ "source": {
+  "provider": "nano_banana",
+  "sheet": "M12",
+  "figure": 5,
+  "sequence": false
+ },
+ "raw": "assets/raw/marie/sheet_M12.png",
+ "approved": false
+}

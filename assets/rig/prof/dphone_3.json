@@ -1,0 +1,20 @@
+{
+ "char": "prof",
+ "id": "dphone_3",
+ "size": [
+  563,
+  840
+ ],
+ "foot": [
+  259,
+  837
+ ],
+ "source": {
+  "provider": "nano_banana",
+  "sheet": "P09",
+  "figure": 3,
+  "sequence": true
+ },
+ "raw": "assets/raw/prof/sheet_P09.png",
+ "approved": false
+}

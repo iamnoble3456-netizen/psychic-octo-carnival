@@ -1,0 +1,900 @@
+{
+ "version": 1,
+ "about": "The one list of every pose, action and mouth the characters can use, now and later. Builders ask for ids from here only; production/assets/catalog.py resolves an id to a file on disk, walking 'fallback' until one exists, so a missing picture never stops a video. Nothing here is fetched at render time: providers (production/assets/providers) make raw files once, the importer bakes them into assets/rig/<char>/ and assets/actions/<char>/, and those files are kept in the repo for good.",
+ "characters": {
+  "prof": {
+   "name": "Prof Brainstein",
+   "height_ratio": 1.0,
+   "mouth_anchor": "moustache",
+   "legacy_dir": "assets/teacher2",
+   "look": "chunky big-head cartoon professor, wild white hair, white moustache, round glasses, brown suit jacket over white shirt, bold dark-brown outline, cel shading"
+  },
+  "marie": {
+   "name": "Dr. Marie Curie-ous",
+   "height_ratio": 0.95,
+   "mouth_anchor": "mouth",
+   "look": "chunky big-head cartoon older woman scientist, curly white hair in a bun, round brown glasses, white lab coat over a navy top, long black skirt, black boots, bold dark-brown outline, cel shading",
+   "sheets": [
+    {
+     "file": "assets/identity/marie/poses_v1.webp",
+     "note": "figures 7 and 8 hold branded cans: never used",
+     "order": [
+      "idle",
+      "wave",
+      "phone_ear",
+      "point",
+      "walk1",
+      "walk2",
+      null,
+      null,
+      "explain",
+      "arms_crossed",
+      "hands_hips",
+      "laugh",
+      "shrug",
+      "run1",
+      "thumbs_up",
+      "cheer"
+     ]
+    }
+   ]
+  }
+ },
+ "uses": {
+  "teach": "default talking pose while explaining",
+  "point": "aiming the stick at an on-screen item",
+  "react": "a short reaction on one line (emotion tag)",
+  "lip": "base pose for lip-sync",
+  "move": "entering, leaving or crossing the stage",
+  "life:call": "phone-call interlude",
+  "life:visit": "partner visits, brings drinks, explains a part",
+  "life:cameo": "partner appears for one line",
+  "life:takeover": "playful nudge, partner teaches, prof returns, partner runs off",
+  "life:duo_outro": "both say the last line together and laugh",
+  "intro": "opening",
+  "outro": "sign-off"
+ },
+ "roots": [
+  "idle",
+  "mouth_rest"
+ ],
+ "items": [
+  {
+   "id": "idle",
+   "kind": "still",
+   "uses": [
+    "teach",
+    "lip"
+   ],
+   "fallback": null,
+   "make": {
+    "from": "sheet"
+   }
+  },
+  {
+   "id": "point",
+   "kind": "still",
+   "uses": [
+    "point",
+    "teach"
+   ],
+   "fallback": "explain",
+   "make": {
+    "from": "sheet"
+   }
+  },
+  {
+   "id": "point_up",
+   "kind": "still",
+   "uses": [
+    "point"
+   ],
+   "fallback": "point",
+   "make": {
+    "from": "sheet"
+   }
+  },
+  {
+   "id": "point_down",
+   "kind": "still",
+   "uses": [
+    "point"
+   ],
+   "fallback": "point",
+   "make": {
+    "from": "action",
+    "act": "stands facing the camera and points down and to the side with one straight arm, then holds still",
+    "at": 0.8
+   }
+  },
+  {
+   "id": "explain",
+   "kind": "still",
+   "uses": [
+    "teach",
+    "lip"
+   ],
+   "fallback": "idle",
+   "make": {
+    "from": "sheet"
+   }
+  },
+  {
+   "id": "explain2",
+   "kind": "still",
+   "uses": [
+    "teach",
+    "lip"
+   ],
+   "fallback": "explain",
+   "make": {
+    "from": "sheet"
+   }
+  },
+  {
+   "id": "count_fingers",
+   "kind": "still",
+   "uses": [
+    "teach"
+   ],
+   "fallback": "explain",
+   "make": {
+    "from": "action",
+    "act": "faces the camera and counts on the fingers of one raised hand, one, two, three, then holds",
+    "at": 0.7
+   }
+  },
+  {
+   "id": "book",
+   "kind": "still",
+   "uses": [
+    "teach"
+   ],
+   "fallback": "idle",
+   "make": {
+    "from": "sheet"
+   }
+  },
+  {
+   "id": "clipboard",
+   "kind": "still",
+   "uses": [
+    "teach"
+   ],
+   "fallback": "book",
+   "make": {
+    "from": "action",
+    "act": "holds a plain clipboard at chest height and reads it, then looks up at the camera",
+    "at": 0.6
+   }
+  },
+  {
+   "id": "think",
+   "kind": "still",
+   "uses": [
+    "teach",
+    "react"
+   ],
+   "fallback": "idle",
+   "make": {
+    "from": "sheet"
+   }
+  },
+  {
+   "id": "think2",
+   "kind": "still",
+   "uses": [
+    "react"
+   ],
+   "fallback": "think",
+   "make": {
+    "from": "sheet"
+   }
+  },
+  {
+   "id": "shock",
+   "kind": "still",
+   "uses": [
+    "react"
+   ],
+   "fallback": "idle",
+   "make": {
+    "from": "sheet"
+   }
+  },
+  {
+   "id": "laugh",
+   "kind": "still",
+   "uses": [
+    "react",
+    "life:duo_outro"
+   ],
+   "fallback": "cheer",
+   "make": {
+    "from": "sheet"
+   }
+  },
+  {
+   "id": "cheer",
+   "kind": "still",
+   "uses": [
+    "react",
+    "outro"
+   ],
+   "fallback": "idle",
+   "make": {
+    "from": "sheet"
+   }
+  },
+  {
+   "id": "shrug",
+   "kind": "still",
+   "uses": [
+    "react",
+    "teach"
+   ],
+   "fallback": "explain2",
+   "make": {
+    "from": "sheet"
+   }
+  },
+  {
+   "id": "facepalm",
+   "kind": "still",
+   "uses": [
+    "react",
+    "life:call"
+   ],
+   "fallback": "think2",
+   "make": {
+    "from": "action",
+    "act": "slowly raises one hand and covers the forehead and eyes with the palm, head tilted down, then holds",
+    "at": 0.75
+   }
+  },
+  {
+   "id": "sad",
+   "kind": "still",
+   "uses": [
+    "react"
+   ],
+   "fallback": "think",
+   "make": {
+    "from": "action",
+    "act": "lowers the shoulders and head, looking down sadly with arms hanging, then holds",
+    "at": 0.7
+   }
+  },
+  {
+   "id": "stern",
+   "kind": "still",
+   "uses": [
+    "react"
+   ],
+   "fallback": "arms_crossed",
+   "make": {
+    "from": "action",
+    "act": "frowns and wags one index finger at the camera as a warning, then holds the finger up",
+    "at": 0.6
+   }
+  },
+  {
+   "id": "wink",
+   "kind": "still",
+   "uses": [
+    "react",
+    "outro"
+   ],
+   "fallback": "thumbs_up",
+   "make": {
+    "from": "action",
+    "act": "smiles, gives a thumbs up with one hand and winks at the camera, then holds",
+    "at": 0.7
+   }
+  },
+  {
+   "id": "thumbs_up",
+   "kind": "still",
+   "uses": [
+    "react",
+    "outro"
+   ],
+   "fallback": "cheer",
+   "make": {
+    "from": "action",
+    "act": "smiles and gives a big thumbs up toward the camera with one arm, then holds",
+    "at": 0.7
+   }
+  },
+  {
+   "id": "hands_hips",
+   "kind": "still",
+   "uses": [
+    "react",
+    "life:takeover"
+   ],
+   "fallback": "idle",
+   "make": {
+    "from": "action",
+    "act": "puts both hands on the hips in a confident stance, then holds",
+    "at": 0.7
+   }
+  },
+  {
+   "id": "arms_crossed",
+   "kind": "still",
+   "uses": [
+    "react"
+   ],
+   "fallback": "idle",
+   "make": {
+    "from": "action",
+    "act": "crosses both arms over the chest, then holds",
+    "at": 0.7
+   }
+  },
+  {
+   "id": "phone_ear",
+   "kind": "still",
+   "uses": [
+    "life:call"
+   ],
+   "fallback": "think",
+   "make": {
+    "from": "action",
+    "action": "phone_pickup",
+    "at": 0.9
+   }
+  },
+  {
+   "id": "phone_oops",
+   "kind": "still",
+   "uses": [
+    "life:call"
+   ],
+   "fallback": "shock",
+   "make": {
+    "from": "action",
+    "act": "holds a phone to one ear with eyes wide and the free hand on the cheek, surprised, then holds",
+    "at": 0.7
+   }
+  },
+  {
+   "id": "phone_look",
+   "kind": "still",
+   "uses": [
+    "life:call"
+   ],
+   "fallback": "phone_ear",
+   "make": {
+    "from": "action",
+    "act": "holds a phone in front of the chest and looks down at the screen, then holds",
+    "at": 0.6
+   }
+  },
+  {
+   "id": "drink_hold",
+   "kind": "still",
+   "uses": [
+    "life:visit"
+   ],
+   "fallback": "idle",
+   "make": {
+    "from": "action",
+    "act": "stands holding a plain unlabelled bottle at chest height in one hand, then holds",
+    "at": 0.6
+   }
+  },
+  {
+   "id": "drink_sip",
+   "kind": "still",
+   "uses": [
+    "life:visit"
+   ],
+   "fallback": "drink_hold",
+   "make": {
+    "from": "action",
+    "action": "sipping",
+    "at": 0.5
+   }
+  },
+  {
+   "id": "drink_offer",
+   "kind": "still",
+   "uses": [
+    "life:visit"
+   ],
+   "fallback": "explain",
+   "make": {
+    "from": "action",
+    "action": "hand_drink",
+    "at": 0.7
+   }
+  },
+  {
+   "id": "watch_check",
+   "kind": "still",
+   "uses": [
+    "life:call",
+    "outro"
+   ],
+   "fallback": "think",
+   "make": {
+    "from": "action",
+    "act": "raises one wrist and looks at a wristwatch, then holds",
+    "at": 0.7
+   }
+  },
+  {
+   "id": "bow",
+   "kind": "still",
+   "standing": false,
+   "uses": [
+    "outro",
+    "life:duo_outro"
+   ],
+   "fallback": "wave",
+   "make": {
+    "from": "action",
+    "action": "bowing",
+    "at": 0.5
+   }
+  },
+  {
+   "id": "wave",
+   "kind": "still",
+   "uses": [
+    "intro",
+    "outro"
+   ],
+   "fallback": "idle",
+   "make": {
+    "from": "sheet"
+   }
+  },
+  {
+   "id": "wave2",
+   "kind": "still",
+   "uses": [
+    "intro",
+    "outro"
+   ],
+   "fallback": "wave",
+   "make": {
+    "from": "sheet"
+   }
+  },
+  {
+   "id": "stumble",
+   "kind": "still",
+   "standing": false,
+   "uses": [
+    "life:takeover"
+   ],
+   "fallback": "shock",
+   "make": {
+    "from": "action",
+    "action": "stumble_aside",
+    "at": 0.4
+   }
+  },
+  {
+   "id": "sit_desk",
+   "kind": "still",
+   "standing": false,
+   "uses": [
+    "teach"
+   ],
+   "fallback": "idle",
+   "make": {
+    "from": "action",
+    "act": "half-sits casually on the edge of an unseen desk with one foot on the floor and hands resting on the knee, then holds",
+    "at": 0.7
+   }
+  },
+  {
+   "id": "walk1",
+   "kind": "still",
+   "uses": [
+    "move"
+   ],
+   "fallback": "idle",
+   "make": {
+    "from": "sheet"
+   }
+  },
+  {
+   "id": "walk2",
+   "kind": "still",
+   "uses": [
+    "move"
+   ],
+   "fallback": "walk1",
+   "make": {
+    "from": "sheet"
+   }
+  },
+  {
+   "id": "walk3",
+   "kind": "still",
+   "uses": [
+    "move"
+   ],
+   "fallback": "walk1",
+   "make": {
+    "from": "sheet"
+   }
+  },
+  {
+   "id": "run1",
+   "kind": "still",
+   "uses": [
+    "move"
+   ],
+   "fallback": "walk1",
+   "make": {
+    "from": "action",
+    "action": "run_in",
+    "at": 0.3
+   }
+  },
+  {
+   "id": "run2",
+   "kind": "still",
+   "uses": [
+    "move"
+   ],
+   "fallback": "run1",
+   "make": {
+    "from": "action",
+    "action": "run_in",
+    "at": 0.45
+   }
+  },
+  {
+   "id": "walk_in",
+   "kind": "action",
+   "uses": [
+    "move",
+    "life:visit",
+    "life:cameo"
+   ],
+   "fallback": "walk1",
+   "seconds": 3,
+   "loop": false,
+   "make": {
+    "viggle_template": "1402c438-91f4-47ea-aadf-d223d576ef51",
+    "act": "walks in from the left side of the frame in side view to the centre, turns to face the camera and stops"
+   }
+  },
+  {
+   "id": "walk_out",
+   "kind": "action",
+   "uses": [
+    "move",
+    "life:visit",
+    "life:cameo"
+   ],
+   "fallback": "walk1",
+   "seconds": 3,
+   "loop": false,
+   "make": {
+    "act": "turns from facing the camera to side view and walks out of frame to the right"
+   }
+  },
+  {
+   "id": "run_in",
+   "kind": "action",
+   "uses": [
+    "move",
+    "life:takeover"
+   ],
+   "fallback": "walk_in",
+   "seconds": 2,
+   "loop": false,
+   "make": {
+    "viggle_template": "1675967a-8f14-46fc-9097-69afc07e9605",
+    "act": "runs in quickly from the left side of the frame in side view and stops at the centre facing the camera"
+   }
+  },
+  {
+   "id": "run_off",
+   "kind": "action",
+   "uses": [
+    "move",
+    "life:takeover"
+   ],
+   "fallback": "walk_out",
+   "seconds": 2,
+   "loop": false,
+   "make": {
+    "act": "laughs, turns to side view and runs quickly out of frame to the right"
+   }
+  },
+  {
+   "id": "laughing",
+   "kind": "action",
+   "uses": [
+    "react",
+    "life:duo_outro",
+    "life:takeover"
+   ],
+   "fallback": "laugh",
+   "seconds": 3,
+   "loop": true,
+   "make": {
+    "act": "laughs heartily facing the camera, shoulders shaking, one hand on the belly"
+   }
+  },
+  {
+   "id": "celebrating",
+   "kind": "action",
+   "uses": [
+    "react",
+    "outro"
+   ],
+   "fallback": "cheer",
+   "seconds": 3,
+   "loop": false,
+   "make": {
+    "act": "celebrates happily facing the camera, pumping both fists in the air twice"
+   }
+  },
+  {
+   "id": "bowing",
+   "kind": "action",
+   "uses": [
+    "outro",
+    "life:duo_outro"
+   ],
+   "fallback": "bow",
+   "seconds": 3,
+   "loop": false,
+   "make": {
+    "act": "stands turned three-quarters to the camera, bends the whole upper body forward from the hips to a deep 45 degree bow with hands at the sides, holds it for a moment, then straightens up again (a deep, clearly visible bow, not a nod)"
+   }
+  },
+  {
+   "id": "waving_bye",
+   "kind": "action",
+   "uses": [
+    "outro"
+   ],
+   "fallback": "wave",
+   "seconds": 3,
+   "loop": true,
+   "make": {
+    "act": "faces the camera and waves goodbye with one raised hand, smiling"
+   }
+  },
+  {
+   "id": "nodding",
+   "kind": "action",
+   "uses": [
+    "react",
+    "teach"
+   ],
+   "fallback": "idle",
+   "seconds": 2,
+   "loop": true,
+   "make": {
+    "act": "faces the camera and nods the head yes twice, otherwise still"
+   }
+  },
+  {
+   "id": "head_shake",
+   "kind": "action",
+   "uses": [
+    "react",
+    "teach"
+   ],
+   "fallback": "idle",
+   "seconds": 2,
+   "loop": true,
+   "make": {
+    "act": "faces the camera and shakes the head no twice, otherwise still"
+   }
+  },
+  {
+   "id": "phone_pickup",
+   "kind": "action",
+   "uses": [
+    "life:call"
+   ],
+   "fallback": "phone_ear",
+   "seconds": 3,
+   "loop": false,
+   "make": {
+    "viggle_template": "8b78cc0b-b667-42ba-840f-d3d13947dc61",
+    "act": "takes a phone from a pocket, looks at it, and lifts it to one ear to answer, then holds"
+   }
+  },
+  {
+   "id": "sipping",
+   "kind": "action",
+   "uses": [
+    "life:visit"
+   ],
+   "fallback": "drink_sip",
+   "seconds": 3,
+   "loop": false,
+   "make": {
+    "viggle_template": "3a056486-ff4c-4164-9384-e64d7fd36790",
+    "act": "holds a plain unlabelled bottle, lifts it and takes a sip, then lowers it"
+   }
+  },
+  {
+   "id": "carry_drinks_in",
+   "kind": "action",
+   "chars": [
+    "marie"
+   ],
+   "uses": [
+    "life:visit"
+   ],
+   "fallback": "walk_in",
+   "seconds": 3,
+   "loop": false,
+   "make": {
+    "act": "walks in from the left side of the frame carrying two plain unlabelled bottles, one in each hand, and stops at the centre smiling"
+   }
+  },
+  {
+   "id": "hand_drink",
+   "kind": "action",
+   "uses": [
+    "life:visit"
+   ],
+   "fallback": "drink_offer",
+   "seconds": 2,
+   "loop": false,
+   "make": {
+    "act": "turns to the right and holds out a plain unlabelled bottle at arm's length to hand it over, then holds"
+   }
+  },
+  {
+   "id": "hip_bump",
+   "kind": "action",
+   "chars": [
+    "marie"
+   ],
+   "uses": [
+    "life:takeover"
+   ],
+   "fallback": "hands_hips",
+   "seconds": 2,
+   "loop": false,
+   "make": {
+    "act": "steps to the right and gives a playful sideways hip bump, then puts a hand over the mouth and giggles"
+   }
+  },
+  {
+   "id": "stumble_aside",
+   "kind": "action",
+   "uses": [
+    "life:takeover"
+   ],
+   "fallback": "stumble",
+   "seconds": 2,
+   "loop": false,
+   "make": {
+    "act": "gets bumped from the left, stumbles comically sideways to the right with arms flailing and exits the frame"
+   }
+  },
+  {
+   "id": "run_back_in",
+   "kind": "action",
+   "chars": [
+    "prof"
+   ],
+   "uses": [
+    "life:takeover"
+   ],
+   "fallback": "run_in",
+   "seconds": 2,
+   "loop": false,
+   "make": {
+    "act": "runs back in from the right side of the frame, stops at the centre and straightens the jacket"
+   }
+  },
+  {
+   "id": "mouth_rest",
+   "kind": "mouth",
+   "uses": [
+    "lip"
+   ],
+   "fallback": null,
+   "make": {
+    "from": "sheet"
+   }
+  },
+  {
+   "id": "mouth_mbp",
+   "kind": "mouth",
+   "uses": [
+    "lip"
+   ],
+   "fallback": "mouth_rest",
+   "make": {
+    "from": "sheet"
+   }
+  },
+  {
+   "id": "mouth_a",
+   "kind": "mouth",
+   "uses": [
+    "lip"
+   ],
+   "fallback": "mouth_rest",
+   "make": {
+    "from": "sheet"
+   }
+  },
+  {
+   "id": "mouth_e",
+   "kind": "mouth",
+   "uses": [
+    "lip"
+   ],
+   "fallback": "mouth_a",
+   "make": {
+    "from": "sheet"
+   }
+  },
+  {
+   "id": "mouth_ee",
+   "kind": "mouth",
+   "uses": [
+    "lip"
+   ],
+   "fallback": "mouth_e",
+   "make": {
+    "from": "sheet"
+   }
+  },
+  {
+   "id": "mouth_o",
+   "kind": "mouth",
+   "uses": [
+    "lip"
+   ],
+   "fallback": "mouth_a",
+   "make": {
+    "from": "sheet"
+   }
+  },
+  {
+   "id": "mouth_u",
+   "kind": "mouth",
+   "uses": [
+    "lip"
+   ],
+   "fallback": "mouth_o",
+   "make": {
+    "from": "sheet"
+   }
+  },
+  {
+   "id": "mouth_fv",
+   "kind": "mouth",
+   "uses": [
+    "lip"
+   ],
+   "fallback": "mouth_mbp",
+   "make": {
+    "from": "sheet"
+   }
+  },
+  {
+   "id": "mouth_l",
+   "kind": "mouth",
+   "uses": [
+    "lip"
+   ],
+   "fallback": "mouth_e",
+   "make": {
+    "from": "sheet"
+   }
+  }
+ ]
+}

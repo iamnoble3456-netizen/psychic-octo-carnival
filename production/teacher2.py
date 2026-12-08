@@ -330,7 +330,7 @@ def _fill_specks(solid: Image.Image, max_area: int = HOLE_MAX) -> Image.Image:
     return Image.fromarray(out)
 
 
-def polish(im: Image.Image) -> Image.Image:
+def polish(im: Image.Image, blur: float = 1.1) -> Image.Image:
     """Clean cut-out edge (the human, 2026-12-06: "the cutting ... needs to be good and complete polished"). Keying the green sheets
     turned the anti-aliased dark outline into a 2-3 px light-tan fringe with stair steps. Re-ink the outer rings with the sheet's own
     line colour (only where they are lighter than ink, so the drawing's inner lines stay) and round the silhouette into a smooth,
@@ -349,7 +349,7 @@ def polish(im: Image.Image) -> Image.Image:
         band = prev & ~r & (lum > 75)
         rgb[band] = rgb[band] * (1 - w) + ink * w
         prev = r
-    soft = solid.filter(ImageFilter.GaussianBlur(1.1))
+    soft = solid.filter(ImageFilter.GaussianBlur(blur))          # 1.1 for 3x sheet art; bigger for art enlarged more (rounds its stair steps)
     alpha = np.clip((np.asarray(soft).astype("float32") - 128) * 2.2 + 128, 0, 255)
     a[..., 3] = np.minimum(alpha, np.where(inside, 255, alpha))
     return Image.fromarray(np.dstack([rgb, a[..., 3]]).clip(0, 255).astype("uint8"), "RGBA")

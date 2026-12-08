@@ -1,0 +1,19 @@
+{
+ "char": "marie",
+ "id": "walk1",
+ "size": [
+  428,
+  830
+ ],
+ "foot": [
+  199,
+  827
+ ],
+ "source": {
+  "provider": "sheet",
+  "file": "assets/identity/marie/poses_v1.webp",
+  "figure": 4
+ },
+ "raw": null,
+ "approved": false
+}

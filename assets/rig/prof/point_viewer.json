@@ -1,0 +1,20 @@
+{
+ "char": "prof",
+ "id": "point_viewer",
+ "size": [
+  354,
+  833
+ ],
+ "foot": [
+  191,
+  830
+ ],
+ "source": {
+  "provider": "nano_banana",
+  "sheet": "P06",
+  "figure": 2,
+  "sequence": false
+ },
+ "raw": "assets/raw/prof/sheet_P06.png",
+ "approved": false
+}

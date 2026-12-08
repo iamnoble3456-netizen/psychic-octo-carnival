@@ -1,0 +1,20 @@
+{
+ "char": "marie",
+ "id": "sneak",
+ "size": [
+  396,
+  833
+ ],
+ "foot": [
+  181,
+  830
+ ],
+ "source": {
+  "provider": "nano_banana",
+  "sheet": "M10",
+  "figure": 1,
+  "sequence": true
+ },
+ "raw": "assets/raw/marie/sheet_M10.png",
+ "approved": false
+}

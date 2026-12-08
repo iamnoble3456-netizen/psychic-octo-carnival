@@ -37,7 +37,7 @@ def make_write_task(clip_id: int, previous_summary: str = "") -> Path:
 _KOKORO = None
 
 
-def _synth_kokoro(text: str, out: Path, speed: float | None = None):
+def _synth_kokoro(text: str, out: Path, speed: float | None = None, voice_name: str | None = None):
     """Local Kokoro-82M (ONNX). Natural prosody; used when settings.VOICE_BACKEND == 'kokoro'."""
     global _KOKORO
     import soundfile as sf
@@ -45,16 +45,17 @@ def _synth_kokoro(text: str, out: Path, speed: float | None = None):
     if _KOKORO is None:
         kd = S.WORK / "voices" / "kokoro"
         _KOKORO = Kokoro(str(kd / "kokoro-v1.0.onnx"), str(kd / "voices-v1.0.bin"))
-    samples, sr = _KOKORO.create(text, voice=S.KOKORO_VOICE, speed=speed or S.KOKORO_SPEED, lang="en-us")
+    samples, sr = _KOKORO.create(text, voice=voice_name or S.KOKORO_VOICE, speed=speed or S.KOKORO_SPEED, lang="en-us")
     sf.write(str(out), samples, sr)
 
 
-def synth(text: str, out: Path, speed: float | None = None) -> float:
+def synth(text: str, out: Path, speed: float | None = None, voice_name: str | None = None) -> float:
+    """voice_name: a Kokoro voice for a second character (None = the channel voice). Piper has one voice only."""
     out.parent.mkdir(parents=True, exist_ok=True)
     out.unlink(missing_ok=True)
     if S.VOICE_BACKEND == "kokoro":
         try:
-            _synth_kokoro(text, out, speed)
+            _synth_kokoro(text, out, speed, voice_name)
         except Exception as e:  # fall back to Piper rather than lose the line
             store.agent_inbox("tts_fallback", f"kokoro failed ({e}); using piper for {text[:40]!r}")
             out.unlink(missing_ok=True)

@@ -33,7 +33,7 @@ def test_reroll_then_kokoro_fallback_and_cache(tmp_path, monkeypatch):
     monkeypatch.setattr(X, "run_batch", fake_batch)
     monkeypatch.setattr(X, "heard_ok", lambda text, wav: "good" in text)      # the 'bad' line never comes out clean
     from commentary import voice
-    monkeypatch.setattr(voice, "synth", lambda text, out, speed=None: _wav(out))
+    monkeypatch.setattr(voice, "synth", lambda text, out, speed=None, voice_name=None: _wav(out))
     lines = [{"say": "A good line.", "emotion": "warm"}, {"say": "A bad line.", "emotion": "calm"}]
     r = X.synth_lines(lines, tmp_path / "v", log=lambda *a: None)
     assert r["A good line."]["engine"] == "chatterbox" and r["A bad line."]["engine"] == "kokoro"

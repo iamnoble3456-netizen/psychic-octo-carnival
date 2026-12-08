@@ -1,0 +1,20 @@
+{
+ "char": "marie",
+ "id": "shrug",
+ "size": [
+  490,
+  827
+ ],
+ "foot": [
+  248,
+  824
+ ],
+ "source": {
+  "provider": "nano_banana",
+  "sheet": "M02",
+  "figure": 3,
+  "sequence": false
+ },
+ "raw": "assets/raw/marie/sheet_M02.png",
+ "approved": false
+}

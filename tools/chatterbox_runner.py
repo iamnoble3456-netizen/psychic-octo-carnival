@@ -37,7 +37,8 @@ def main(job_path: str) -> None:
         try:
             m = model(bool(l.get("turbo")))
             torch.manual_seed(int(l.get("seed", 0)))
-            kw = {"audio_prompt_path": ref} if ref else {}
+            r = l.get("ref_wav") or ref                                      # a line may bring its own speaker's voice
+            kw = {"audio_prompt_path": r} if r else {}
             if l.get("turbo"):
                 wav = m.generate(l["text"], **kw)
             else:

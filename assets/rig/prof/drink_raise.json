@@ -1,0 +1,20 @@
+{
+ "char": "prof",
+ "id": "drink_raise",
+ "size": [
+  398,
+  834
+ ],
+ "foot": [
+  199,
+  831
+ ],
+ "source": {
+  "provider": "nano_banana",
+  "sheet": "P10",
+  "figure": 2,
+  "sequence": true
+ },
+ "raw": "assets/raw/prof/sheet_P10.png",
+ "approved": false
+}

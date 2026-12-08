@@ -1,0 +1,20 @@
+{
+ "char": "prof",
+ "id": "explain2",
+ "size": [
+  355,
+  837
+ ],
+ "foot": [
+  206,
+  834
+ ],
+ "source": {
+  "provider": "nano_banana",
+  "sheet": "P01",
+  "figure": 2,
+  "sequence": false
+ },
+ "raw": "assets/raw/prof/sheet_P01.png",
+ "approved": false
+}

@@ -1,0 +1,21 @@
+{
+ "char": "marie",
+ "id": "dance_1",
+ "size": [
+  523,
+  824
+ ],
+ "foot": [
+  323,
+  821
+ ],
+ "source": {
+  "provider": "nano_banana",
+  "sheet": "M15",
+  "figure": 3,
+  "sequence": false,
+  "redo": "R9"
+ },
+ "raw": "assets/raw/marie/sheet_R9_R9_up.png",
+ "approved": false
+}

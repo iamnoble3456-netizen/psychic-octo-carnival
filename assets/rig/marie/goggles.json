@@ -1,0 +1,21 @@
+{
+ "char": "marie",
+ "id": "goggles",
+ "size": [
+  401,
+  820
+ ],
+ "foot": [
+  168,
+  817
+ ],
+ "source": {
+  "provider": "nano_banana",
+  "sheet": "M12",
+  "figure": 3,
+  "sequence": false,
+  "redo": "R7"
+ },
+ "raw": "assets/raw/marie/sheet_R7_R7_up.png",
+ "approved": false
+}

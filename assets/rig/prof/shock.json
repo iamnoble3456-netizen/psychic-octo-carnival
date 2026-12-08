@@ -1,0 +1,21 @@
+{
+ "char": "prof",
+ "id": "shock",
+ "size": [
+  358,
+  846
+ ],
+ "foot": [
+  189,
+  843
+ ],
+ "source": {
+  "provider": "nano_banana",
+  "sheet": "P04",
+  "figure": 2,
+  "sequence": false,
+  "redo": "R1"
+ },
+ "raw": "assets/raw/prof/sheet_R1.png",
+ "approved": false
+}
