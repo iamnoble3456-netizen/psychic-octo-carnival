@@ -267,6 +267,7 @@ def test_make_builds_with_sources_debate_last_and_marks_pairs_used(monkeypatch, 
     assert v["status"] == "OK" and seen[0]["n"] == 4 and seen[0]["wall"] == "WHAT'S THE DIFFERENCE?"
     assert seen[0]["pairs"][0]["debate"]
     meta = json.loads((tmp_path / res["date"] / "01" / "meta.json").read_text(encoding="utf-8"))
+    assert meta["marie"] == []                                                       # a solo Short says so
     assert meta["pairs"][-1]["debate"] and len(meta["title"]) <= 100 and meta["category"] == "Education"
     assert meta["pinned_comment"] and "wrong" in meta["pinned_comment"]
     for p in meta["pairs"]:

@@ -111,7 +111,8 @@ def test_make_builds_n_videos_marks_used_and_never_queues(monkeypatch, tmp_path)
         built.append((name, [p["a"] for p in pairs], hook, max_sec, Path(out_dir), cta))
         Path(out_dir).mkdir(parents=True, exist_ok=True)
         (Path(out_dir) / "short.mp4").write_bytes(b"x")
-        return {"path": str(Path(out_dir) / "short.mp4"), "seconds": 50.0, "qc": [], "pairs_used": len(pairs), "pairs_used_list": None}
+        return {"path": str(Path(out_dir) / "short.mp4"), "seconds": 50.0, "qc": [], "pairs_used": len(pairs), "pairs_used_list": None,
+                "marie": [{"kind": "tag", "t0": 47.0, "t1": 50.0, "say": "x"}] if marie == "tag" else []}
     monkeypatch.setattr(D, "build_v2", fake_build)
     monkeypatch.setattr(N, "_contact", lambda f: None); monkeypatch.setattr(N, "_photo_sheet", lambda f, p: None)
     def posts():
@@ -127,6 +128,7 @@ def test_make_builds_n_videos_marks_used_and_never_queues(monkeypatch, tmp_path)
     assert len(used["pairs"]) == 9 and len(used["hooks"]) == 3
     assert len(used["ctas"]) == 3 and used["ctas"] == [b[5]["title"] for b in built] and len({b[5]["title"] for b in built}) == 3   # each video got its own sign-off
     meta1 = json.loads((tmp_path / res["date"] / "01" / "meta.json").read_text(encoding="utf-8"))
+    assert meta1["marie"] == [{"kind": "tag", "t0": 47.0, "t1": 50.0, "say": "x"}]          # her moment is kept with the video
     assert meta1["cta"]["title"] == built[0][5]["title"] and "end call" in (tmp_path / res["date"] / "summary.md").read_text(encoding="utf-8")
     assert (tmp_path / res["date"] / "summary.md").exists() and (tmp_path / res["date"] / "01" / "meta.json").exists()
     assert posts() == before                                                      # review only: nothing queued

@@ -562,7 +562,8 @@ def make(count: int = 1, per_video: int | None = None, seed: int | None = None, 
                 "category": "Education", "qc": r["qc"], "notes": notes, "caption_sync": sync,
                 "pairs": [{k: p[k] for k in ("x", "y", "a", "b", "key", "say_x", "say_y", "def_x", "def_y", "diff", "debate", "sources", "credits", "flags")}
                           for p in (built[i] for i in order(built))],
-                "unused_pairs": [p["key"] for p in pairs[r["pairs_used"]:]]}
+                "unused_pairs": [p["key"] for p in pairs[r["pairs_used"]:]],
+                "marie": r.get("marie") or []}
         (folder / "meta.json").write_text(json.dumps(meta, indent=1, ensure_ascii=False), encoding="utf-8")
         N._tidy(folder); N._contact(folder); N._photo_sheet(folder, built)
         if status == "OK":

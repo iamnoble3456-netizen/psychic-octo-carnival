@@ -250,7 +250,8 @@ def make(count: int = 1, per_video: int | None = None, seed: int | None = None, 
         meta = {"no": no, "date": date, "status": status, "seconds": r["seconds"], "hook": spoken_hook, "cta": r.get("cta") or {"title": cta["title"]},
                 "title": make_title(len(built)), "description": _description(spoken_hook, built), "qc": r["qc"], "notes": notes,
                 "pairs": [{k: p[k] for k in ("a", "b", "key", "belief", "truth", "proof", "sources", "credits", "flags")} for p in built],
-                "unused_pairs": [p["key"] for p in pairs[r["pairs_used"]:]]}
+                "unused_pairs": [p["key"] for p in pairs[r["pairs_used"]:]],
+                "marie": r.get("marie") or []}
         (folder / "meta.json").write_text(json.dumps(meta, indent=1, ensure_ascii=False), encoding="utf-8")
         N._tidy(folder); N._contact(folder); N._photo_sheet(folder, built)
         if status == "OK":

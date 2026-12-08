@@ -132,7 +132,8 @@ def test_make_builds_with_sources_and_marks_facts_used(monkeypatch, tmp_path):
         seen.append(dict(name=name, n=len(pairs), hook=hook, gain=music_gain, wall=wall, speeds=speeds, badge=badge, tl=tl, cta=cta))
         Path(out_dir).mkdir(parents=True, exist_ok=True)
         (Path(out_dir) / "short.mp4").write_bytes(b"x")
-        return {"path": str(Path(out_dir) / "short.mp4"), "seconds": 48.0, "qc": [], "pairs_used": len(pairs), "cta": {"title": cta["title"], "lines": []}}
+        return {"path": str(Path(out_dir) / "short.mp4"), "seconds": 48.0, "qc": [], "pairs_used": len(pairs), "cta": {"title": cta["title"], "lines": []},
+                "marie": [{"kind": marie, "t0": 3.7, "t1": 6.0}]}
     monkeypatch.setattr(D, "build_v2", fake_build)
     monkeypatch.setattr(N, "_contact", lambda f: None); monkeypatch.setattr(N, "_photo_sheet", lambda f, p: None)
     before = store.conn().execute("SELECT COUNT(*) FROM posts").fetchone()[0]
@@ -142,6 +143,7 @@ def test_make_builds_with_sources_and_marks_facts_used(monkeypatch, tmp_path):
     assert asked_bright and all(asked_bright)                                               # only A1 asks for the stricter, brighter photo screen
     assert seen[0]["speeds"]["fact"] < 1.1 and seen[0]["gain"] <= 0.25                     # calmer voice, quieter music than Niche A
     meta = json.loads((tmp_path / res["date"] / "01" / "meta.json").read_text(encoding="utf-8"))
+    assert meta["marie"] == [{"kind": "pop", "t0": 3.7, "t1": 6.0}]                   # her pop-in is kept with the video
     assert meta["title"].endswith("| STOP SCROLLING") and len(meta["title"]) <= 100 and "{" not in meta["hook"] and meta["hook"] in meta["description"]
     for p in meta["pairs"]:
         assert len(p["sources"]) >= 2 and p["belief"] and p["truth"] and p["proof"]

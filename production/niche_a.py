@@ -507,7 +507,8 @@ def make(count: int = 1, per_video: int | None = None, seed: int | None = None, 
                 "title": make_title(built),
                 "description": _description(hook, built), "qc": r["qc"],
                 "pairs": [{k: p[k] for k in ("a", "b", "fact_a", "fact_b", "joke", "credits", "flags")} for p in built],
-                "unused_pairs": [p["key"] for p in pairs[r["pairs_used"]:]]}
+                "unused_pairs": [p["key"] for p in pairs[r["pairs_used"]:]],
+                "marie": r.get("marie") or []}
         (folder / "meta.json").write_text(json.dumps(meta, indent=1, ensure_ascii=False), encoding="utf-8")
         _tidy(folder); _contact(folder); _photo_sheet(folder, built)
         if status == "OK":

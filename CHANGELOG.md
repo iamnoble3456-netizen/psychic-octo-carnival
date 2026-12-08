@@ -120,3 +120,7 @@ iche_a2.header / series_problems, checked after every build (a miss is FAILED QC
   - Stopped the stray processes.
   - Renamed the half-written folders aside (`*_broken_run`, `01_overlap`, `01_interrupted`); nothing deleted.
   - Rule: any render script that uses the process pool keeps its work under the guard.
+- Follow-up (2026-12-08):
+  - each Short's `meta.json` now keeps `"marie"`: her pop-in or tag with times, or `[]` for a solo Short
+  - today's three meta files were backfilled with the windows the code computes
+  - the five leftover render folders of today (`01_interrupted`, `01_overlap`, three `*_broken_run`) were moved to `work/_trash` (not queued; nothing deleted). `cli.py clean` only covers episodes/shorts, not niche folders.
