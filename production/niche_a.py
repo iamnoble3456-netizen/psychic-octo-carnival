@@ -112,13 +112,15 @@ def pick_hook(hooks: list[str], used: dict, rng: random.Random) -> str:
     return rng.choice(fresh)
 
 
-CTA_TITLE_MAX, CTA_LINE_MAX = 16, 62
+CTA_TITLE_MAX, CTA_LINE_MAX, CTA_WORDS_MAX = 16, 44, 8
 CTA_TOKENS = re.compile(r"\{(?!(?:a|b|n)\})[^}]*\}")
+# 2026-12-09 (the human): "stop begging": the sign-off is ONE short line (a question, a challenge, a share) and never asks for the subscribe.
+BEGGING = re.compile(r"(?i)\b(subscrib\w*|please|don'?t forget|smash|hit the|like and|follow|detention|or i\b|call your parents|repeat the year)")
 
 
 def validate_cta(c: dict, pairs: list[dict] | None = None) -> list[str]:
-    """Problems with one sign-off (empty list = fine): short chalk title, 2-3 spoken lines that each fit two caption lines (checked with the
-    names of every pair in `pairs`, default the bank), known icons, and the last line is the subscribe ask."""
+    """Problems with one sign-off (empty list = fine): short chalk title and exactly ONE spoken line, at most CTA_WORDS_MAX words, that fits two
+    caption lines (checked with the names of every pair in `pairs`, default the bank), a known icon, and no begging (no subscribe ask)."""
     from production import diffshort as D
     if not isinstance(c, dict) or not isinstance(c.get("title"), str) or not c["title"].strip():
         return ["missing title"]
@@ -126,25 +128,23 @@ def validate_cta(c: dict, pairs: list[dict] | None = None) -> list[str]:
     if len(c["title"]) > CTA_TITLE_MAX:
         bad.append(f"title longer than {CTA_TITLE_MAX} characters")
     lines = c.get("lines")
-    if not isinstance(lines, list) or not 2 <= len(lines) <= 3:
-        return bad + ["needs 2 or 3 lines"]
+    if not isinstance(lines, list) or len(lines) != 1:
+        return bad + ["needs exactly 1 line (the whole sign-off must stay under 5 s)"]
     if any(not (isinstance(x, (list, tuple)) and len(x) == 2 and all(isinstance(y, str) and y.strip() for y in x)) for x in lines):
         return bad + ["every line must be [text, icon]"]
     for text, icon in lines:
         if icon not in D.CTA_ICONS:
             bad.append(f"unknown icon '{icon}'")
-        if len(text) > CTA_LINE_MAX:
-            bad.append(f"line too long ({len(text)} > {CTA_LINE_MAX}): {text}")
+        if icon == "subscribe" or BEGGING.search(text):
+            bad.append(f"begging (no subscribe ask, no 'please', no threats): {text}")
+        if len(text) > CTA_LINE_MAX or len(text.split()) > CTA_WORDS_MAX:
+            bad.append(f"line too long (max {CTA_WORDS_MAX} words, {CTA_LINE_MAX} characters): {text}")
         if not text.endswith((".", "!", "?")):
             bad.append(f"line must end with punctuation: {text}")
         if CTA_TOKENS.search(text):
             bad.append(f"unknown {{token}} in: {text}")
         if BANNED.search(text):
             bad.append(f"unsafe or off-brand word in: {text}")
-    if lines[-1][1] != "subscribe":
-        bad.append("the last line must carry the subscribe icon")
-    if not any("subscribe" in t.lower() for t, _ in lines):
-        bad.append("the sign-off never says subscribe")
     for p in pairs if pairs is not None else bank():                      # the names it will speak must still fit two caption lines
         for text, _ in D.fill_cta(c, p, 3):
             if D.layout(text) is None:

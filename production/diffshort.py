@@ -187,9 +187,11 @@ RED, YELLOW = (220, 30, 30), (255, 221, 0)
 FPS = 30
 KIND_SPEED = {"hook": 1.12, "setup": 1.22, "fact": 1.2, "joke": 1.04, "outro": 1.12}
 BELL_SEC = 1.3
-OUTRO = [("Okay class, that's all for today.", "wave"),                  # after the bell he holds the waving sign-off pose to the end
-         ("If you learned something, say present in the comments.", "wave"),
-         ("Subscribe, and come back tomorrow, or it's detention for everyone.", "wave")]
+# 2026-12-09 (the human): open straight on the point (the voice starts on frame 0, the board and the teacher are already in place, no
+# pop-in or fade) and end on ONE short line, no begging, the whole sign-off at most CTA_MAX_SEC. The bell rings under that line.
+CTA_MAX_SEC = 5.0                                     # from the first sign-off word to the last frame (QC fails a Short over it)
+CTA_HOLD_SEC = 0.6                                    # the board holds after the last word so the video does not cut mid-breath
+OUTRO = [("Comment present if you learned something.", "wave")]
 
 # ---- the sign-off call to action. A CTA = {"title": chalk headline on the board, "lines": [[spoken line, icon], ...], "keys": [highlighted words]}.
 # Lines may use {a} {b} (the last pair's names) and {n} (how many pairs the video kept, as a word). The icon is what pops up on the board
@@ -201,8 +203,7 @@ CTA_ICONS = {"bell": None,                                                      
              "replay": ("WATCH AGAIN", (120, 200, 255), (20, 20, 20)),
              "subscribe": ("SUBSCRIBE", RED, "white")}
 CTA_KEYS = {"present", "subscribe", "detention", "comment", "comments", "share", "homework"}
-DEFAULT_CTA = {"title": "CLASS DISMISSED!", "keys": [],
-               "lines": [[OUTRO[0][0], "bell"], [OUTRO[1][0], "comment"], [OUTRO[2][0], "subscribe"]]}
+DEFAULT_CTA = {"title": "CLASS DISMISSED!", "keys": [], "lines": [[OUTRO[0][0], "comment"]]}
 
 
 def fill_cta(cta: dict, pair: dict, n: int) -> list[tuple[str, str]]:
@@ -237,12 +238,17 @@ def timeline_v2(pairs: list[dict], hook: str, speeds=KIND_SPEED, outro: bool = F
     return out
 
 
+def sign_off_sec(lt: list[dict], total: float) -> float:
+    """Seconds from the first sign-off item (bell or outro line) to the end of the video; 0 when there is none."""
+    t0 = next((s["start"] for s in lt if s["kind"] in ("bell", "outro")), None)
+    return 0.0 if t0 is None else round(total - t0, 2)
+
+
 def outro_items(pairs: list[dict], cta: dict | None = None) -> list[dict]:
-    """School bell first (silent item, the bell sound is mixed in), then the sign-off lines of `cta` (default: the classic one)."""
+    """The sign-off lines of `cta` (default: the classic one). No silent bell beat any more: the bell sound rings under the first line."""
     cta = cta or DEFAULT_CTA
     last = pairs[-1] if pairs else {"a": "", "b": ""}
-    out = [dict(text="", kind="bell", show="", pose="idle", pair=-1, oi=0, icon="bell", title=cta["title"])]
-    out += [dict(text=t, kind="outro", show="", pose="wave", pair=-1, oi=i + 1, icon=ic, title=cta["title"],
+    out = [dict(text=t, kind="outro", show="", pose="wave", pair=-1, oi=i + 1, icon=ic, title=cta["title"],
                  names=[last["a"], last["b"]], keys=list(cta.get("keys", [])))
             for i, (t, ic) in enumerate(fill_cta(cta, last, len(pairs)))]
     return out
@@ -546,7 +552,7 @@ def _plaque(im, a: dict) -> None:
     ld.text((300, 36), pq["label"], font=_font_cached(34), fill=(214, 224, 206), anchor="mm")
     big = pq["big"]
     size = next((s for s in (84, 72, 64, 56, 48) if ld.textlength(big, font=_font_cached(s)) <= 540), 48)
-    k = ease_out_back((a["t"] - a["item_t0"]) / 0.3) if pq.get("pop") else 1.0
+    k = ease_out_back((a["t"] - a["item_t0"]) / 0.3) if pq.get("pop") and a.get("kind") != "hook" else 1.0   # the opening plaque is already up
     ld.text((300, 116), big, font=_font_cached(max(24, int(size * (0.55 + 0.45 * min(k, 1.15))))), fill=ink, anchor="mm")
     im.paste(lay, (W // 2 - 300, 272), lay)
 
@@ -562,7 +568,7 @@ def _outro_art(im, d, a: dict, t: float):
     f_t = next((_font_cached(s) for s in (92, 84, 76, 68, 60, 54) if d.textlength(title, font=_font_cached(s)) <= 960), _font_cached(54))
     tl = Image.new("RGBA", (W, 150), (0, 0, 0, 0))
     ImageDraw.Draw(tl).text((W / 2, 75), title, font=f_t, fill=CHALK_YELLOW, anchor="mm")
-    k = ease_out_back(age / 0.3) if a["kind"] == "bell" else 1.0
+    k = ease_out_back(age / 0.3) if a["kind"] == "bell" or (a["kind"] == "outro" and a.get("oi") == 1) else 1.0
     if k < 0.999:
         kk = max(0.2, k)
         s = tl.resize((max(1, int(W * kk)), max(1, int(150 * kk))), Image.LANCZOS)
@@ -570,7 +576,7 @@ def _outro_art(im, d, a: dict, t: float):
     im.paste(tl, (0, 478), tl)
     icon = a.get("icon") or "bell"
     if icon == "bell" or icon not in CTA_ICONS:
-        ring = max(0.0, 1 - age / BELL_SEC) if a["kind"] == "bell" else 0.0
+        ring = max(0.0, 1 - age / BELL_SEC) if a["kind"] == "bell" or a.get("oi") == 1 else 0.0
         ang = 26 * math.sin(2 * math.pi * 6.5 * age) * ring
         b = teacher.bell_image(ang, 300)
         im.paste(b, (W // 2 - b.width // 2, 640 - b.height // 2), b)
@@ -857,12 +863,14 @@ def build_v2(name: str, pairs: list[dict], hook: str, brand: str = "STOP SCROLLI
     def lay(items):
         t, out_l = 0.0, []
         for s in items:
-            pre = 0.35 if s["kind"] == "joke" else 0.3 if s["kind"] == "hook" else 0.25 if s["kind"] == "outro" and s["oi"] == 1 else 0.0
+            pre = 0.35 if s["kind"] == "joke" else 0.0 if s["kind"] == "hook" else 0.15 if s["kind"] == "outro" and s["oi"] == 1 else 0.0
             s = dict(s, start=round(t + pre, 3))
-            post = 0.75 if s["kind"] == "joke" else 0.45 if s["kind"] == "hook" else 0.15 if s["kind"] == "bell" else 0.12
+            post = 0.75 if s["kind"] == "joke" else 0.2 if s["kind"] == "hook" else 0.15 if s["kind"] == "bell" else 0.12
             s["end"] = round(s["start"] + s["dur"], 3)
             s["next"] = round(s["end"] + post, 3)
             t = s["next"]; out_l.append(s)
+        if out_l and out_l[-1]["kind"] in ("outro", "bell"):
+            t = round(out_l[-1]["end"] + CTA_HOLD_SEC, 3)
         return out_l, t
     keep = len(pairs)
     while True:
@@ -881,7 +889,7 @@ def build_v2(name: str, pairs: list[dict], hook: str, brand: str = "STOP SCROLLI
                    icon=last.get("icon"), title=last.get("title"), hold=True)
         voice_all([tag])
         lt2, total2 = lay(tl + [tag])
-        if total2 <= max_sec:                                          # never at the cost of a pair
+        if total2 <= max_sec and sign_off_sec(lt2, total2) <= CTA_MAX_SEC:    # never at the cost of a pair, never past the sign-off cap
             tl, lt, total = tl + [tag], lt2, total2
             tg = lt[-1]
             tg["hold_t0"] = lt[-2]["start"]                            # the sign-off picture stays as it is (no new pop)
@@ -905,16 +913,15 @@ def build_v2(name: str, pairs: list[dict], hook: str, brand: str = "STOP SCROLLI
     for s in lt:
         put(s["data"], s["start"])
         if s["kind"] == "hook":
-            put(_synth_sfx("hit", sr), s["start"])
-            put(_synth_sfx("whoosh", sr), 0.0, 0.8)                                   # the teacher pops up
+            put(_synth_sfx("hit", sr), s["start"])                                    # no entrance whoosh: he is already there
         elif s["kind"] == "setup" and s["text"].startswith("This is"):
             first = not any(x for x in lt if x["pair"] == s["pair"] and x["kind"] == "setup" and x["start"] < s["start"])
             put(_synth_sfx("whoosh", sr), s["start"] - 0.12) if first else None
             put(_synth_sfx("pop", sr), s["start"] + 0.02, 0.8)
         elif s["kind"] == "joke":
             put(rim, s["end"] + 0.05)
-        elif s["kind"] == "bell":
-            put(bell, s["start"])
+        elif s["kind"] == "bell" or (s["kind"] == "outro" and s.get("oi") == 1 and s.get("who") != "marie"):
+            put(bell, s["start"] - (0.0 if s["kind"] == "bell" else 0.15), 0.6 if s["kind"] == "outro" else 1.0)   # the bell rings under the line
         elif s["kind"] == "outro" and s.get("icon") in CTA_ICONS and CTA_ICONS[s["icon"]] and not s.get("hold"):
             put(_synth_sfx("pop", sr), s["start"] + 0.02, 0.8)                         # the COMMENT / SUBSCRIBE pill pops onto the board
         if s.get("card"):
@@ -1013,7 +1020,7 @@ def build_v2(name: str, pairs: list[dict], hook: str, brand: str = "STOP SCROLLI
         elif cur["kind"] == "hook" and cur["show"] == "":
             slot_t0, show = {}, ""                                          # a title beat: no photos yet
         elif cur["kind"] == "hook":
-            slot_t0, show = {"a": 0.0, "b": 0.0}, "ab"                    # photos pop with the teacher's entrance, before the first word
+            slot_t0, show = {"a": -2.0, "b": -2.0}, "ab"                  # photos already in place on frame 0 (no pop, no fade)
         else:
             slot_t0 = {"a": sa, "b": sb if cur["show"] == "ab" or t >= sb else None}
             show = cur["show"]
@@ -1054,10 +1061,15 @@ def build_v2(name: str, pairs: list[dict], hook: str, brand: str = "STOP SCROLLI
     loud = loudness.fit(final)                                        # Shorts play at about -14 LUFS; mix_under leaves them near -17
     timeline = [{"start": s["start"], "duration": s["dur"], "text": s["text"]} for s in lt]
     issues = inspector.qc_final(final, total, f"diff2:{name}", timeline, 1, 1, max_sec=S.SHORT_MAX_SEC)
+    so = sign_off_sec(lt, total)
+    if so > CTA_MAX_SEC:
+        issues.append({"check": "sign_off_too_long", "severity": "fail", "detail": f"sign-off {so:.1f} s > {CTA_MAX_SEC} s"})
+    if lt and lt[0]["start"] > 0.05:
+        issues.append({"check": "slow_open", "severity": "fail", "detail": f"first word at {lt[0]['start']:.2f} s (must start on frame 0)"})
     credits = [c for p in used_pairs for c in p.get("credits", [])] + list(bgm.attributions(used))
     (out / "script.json").write_text(json.dumps({"lines": [s["text"] for s in lt], "timeline": timeline, "pairs_used": keep}, indent=1), encoding="utf-8")
     (out / "credits.txt").write_text("\n".join(credits), encoding="utf-8")
-    sign_off = {"title": next((s["title"] for s in lt if s["kind"] == "bell"), ""), "lines": [s["text"] for s in lt if s["kind"] == "outro" and s.get("who") != "marie"]}
+    sign_off = {"title": next((s["title"] for s in lt if s["kind"] in ("bell", "outro")), ""), "seconds": sign_off_sec(lt, total), "lines": [s["text"] for s in lt if s["kind"] == "outro" and s.get("who") != "marie"]}
     marie_used = [{k: v for k, v in c.items() if k in ("kind", "t0", "t1", "say")} for c in mplan]
     return {"path": str(final), "seconds": round(total, 1), "qc": issues, "pairs_used": keep, "script": timeline, "loudness": loud, "cta": sign_off,
             "marie": marie_used}

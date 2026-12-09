@@ -293,7 +293,7 @@ def test_pexels_search_retries_after_a_timeout(monkeypatch):
 # ---- the sign-off: every video gets its own call to action
 def _cta(**kw):
     c = {"title": "HOMEWORK TIME!", "keys": ["homework"],
-         "lines": [["Class dismissed. Homework time.", "bell"], ["Comment which pair fooled you.", "comment"], ["Subscribe, or the homework doubles.", "subscribe"]]}
+         "lines": [["Homework: comment which pair fooled you.", "comment"]]}
     c.update(kw)
     return c
 
@@ -303,19 +303,23 @@ def test_every_configured_cta_is_valid_unique_and_fits_with_every_bank_name():
     assert all(N.validate_cta(c) == [] for c in ctas), {c["title"]: N.validate_cta(c) for c in ctas if N.validate_cta(c)}
     assert len({c["title"] for c in ctas}) == len(ctas)
     assert len({tuple(t for t, _ in c["lines"]) for c in ctas}) == len(ctas)
-    assert {ic for c in ctas for _, ic in c["lines"]} >= {"bell", "comment", "subscribe", "share", "replay"}     # variety, not one shape
+    assert {ic for c in ctas for _, ic in c["lines"]} >= {"bell", "comment", "share", "replay"}     # variety, not one shape
+    assert not any(ic == "subscribe" or "subscribe" in t.lower() for c in ctas for t, ic in c["lines"])   # 2026-12-09: no begging
 
 
 def test_validate_cta_rejects_bad_sign_offs():
     assert N.validate_cta(_cta()) == []
     assert N.validate_cta(_cta(title="THIS TITLE IS FAR TOO LONG!"))
-    assert N.validate_cta(_cta(lines=[["Only one line.", "subscribe"]]))                               # needs 2-3 lines
-    assert N.validate_cta(_cta(lines=[["Hi.", "bell"], ["Comment.", "comment"]]))                       # last line must subscribe
-    assert N.validate_cta(_cta(lines=[["Hi.", "party"], ["Subscribe.", "subscribe"]]))                  # unknown icon
-    assert N.validate_cta(_cta(lines=[["Hi {who}.", "bell"], ["Subscribe.", "subscribe"]]))             # unknown token
-    assert N.validate_cta(_cta(lines=[["You are stupid.", "bell"], ["Subscribe.", "subscribe"]]))       # off-brand word
-    assert N.validate_cta(_cta(lines=[["No punctuation", "bell"], ["Subscribe.", "subscribe"]]))
-    assert N.validate_cta(_cta(lines=[["Comment " + "words " * 12 + "now.", "comment"], ["Subscribe.", "subscribe"]]))
+    assert N.validate_cta(_cta(lines=[["Hi.", "bell"], ["Comment.", "comment"]]))                       # exactly one line
+    assert N.validate_cta(_cta(lines=[["Subscribe for more.", "comment"]]))                             # begging: no subscribe ask
+    assert N.validate_cta(_cta(lines=[["Comment now, please.", "comment"]]))                            # begging: no please
+    assert N.validate_cta(_cta(lines=[["Comment, or I call your parents.", "comment"]]))                # begging: no threats
+    assert N.validate_cta(_cta(lines=[["Tap the pill.", "subscribe"]]))                                 # no subscribe pill either
+    assert N.validate_cta(_cta(lines=[["Hi.", "party"]]))                                               # unknown icon
+    assert N.validate_cta(_cta(lines=[["Hi {who}.", "bell"]]))                                          # unknown token
+    assert N.validate_cta(_cta(lines=[["You are stupid.", "bell"]]))                                    # off-brand word
+    assert N.validate_cta(_cta(lines=[["No punctuation", "bell"]]))
+    assert N.validate_cta(_cta(lines=[["Comment " + "words " * 12 + "now.", "comment"]]))              # too long to say in 3 s
 
 
 def test_cta_rotation_avoids_recent_sign_offs(monkeypatch, tmp_path):

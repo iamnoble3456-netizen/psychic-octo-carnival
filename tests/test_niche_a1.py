@@ -54,7 +54,7 @@ def test_every_hook_and_sign_off_is_valid():
     bad = dict(cfg["ctas"][0]); bad.pop("takeaway")
     assert "missing takeaway" in A.validate_cta(bad, rows)
     assert A.validate_cta(dict(cfg["ctas"][0], takeaway="x" * 80), rows)
-    twice = dict(cfg["ctas"][0], takeaway="That is the lesson, class. Think again.")
+    twice = dict(cfg["ctas"][0], takeaway=cfg["ctas"][0]["lines"][0][0])          # same opening words as its one sign-off line
     assert any("same words" in p for p in A.validate_cta(twice, rows))               # never say the same opening twice in a row
 
 
@@ -89,8 +89,8 @@ def test_timeline_corrects_each_myth_then_takeaway_then_sign_off():
         assert belief["raw_pose"] and not truth.get("raw_pose")
     assert tl[10]["text"] == cta["takeaway"] and tl[10]["kind"] == "setup"
     outro = tl[11:]
-    assert outro[0]["kind"] == "bell" and [x["kind"] for x in outro[1:]] == ["outro"] * len(cta["lines"])
-    assert outro[-1]["icon"] == "subscribe" and outro[0]["title"] == cta["title"]
+    assert [x["kind"] for x in outro] == ["outro"] * len(cta["lines"]) == ["outro"]        # one sign-off line, no silent bell beat
+    assert outro[-1]["icon"] != "subscribe" and outro[0]["title"] == cta["title"]
     assert not any(x["kind"] == "joke" for x in tl)                                    # serious: no jokes, no rimshot
 
 

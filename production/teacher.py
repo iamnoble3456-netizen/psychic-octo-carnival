@@ -74,7 +74,7 @@ def ease_out_back(x: float) -> float:
     return 1 + c3 * (x - 1) ** 3 + c1 * (x - 1) ** 2
 
 
-ENTRANCE_SEC = 0.45
+ENTRANCE_SEC = 0.0                 # 2026-12-09 (the human): no grow-in; he is already standing there on frame 0 (was 0.45)
 
 
 def motion(t: float, age: float, walk: float, lvl: float, pose: str) -> tuple[float, float]:
@@ -84,7 +84,7 @@ def motion(t: float, age: float, walk: float, lvl: float, pose: str) -> tuple[fl
     e = ease_out_back(t / ENTRANCE_SEC) if t < ENTRANCE_SEC else 1.0
     scale = (0.35 + 0.65 * e) if t < ENTRANCE_SEC else 1.0
     dy = (1 - e) * 150 if t < ENTRANCE_SEC else 0.0
-    if t >= ENTRANCE_SEC:
+    if t >= ENTRANCE_SEC and t > 0.2:
         amp = 0.10 if pose == "shock" else 0.06
         scale *= 1 + amp * max(0.0, 1 - age / 0.18) ** 2
     scale *= 1 + 0.012 * np.sin(2 * np.pi * t / 2.6)

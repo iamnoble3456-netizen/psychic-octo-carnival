@@ -109,12 +109,12 @@ def test_identity_art_is_cut_and_transparent():
     assert T.bell_image(10, 120).width == T.bell_image(10, 120).height
 
 
-def test_outro_is_last_with_bell_and_sign_off():
+def test_outro_is_last_one_line_no_silent_bell_no_begging():
     from production import diffshort as D
     pairs = [dict(a="Frog", b="Toad", fact_a="x.", fact_b="y.", joke="z.")] * 2
     tl = D.timeline_v2(pairs, "Hook.", outro=True)
-    assert [s["kind"] for s in tl[-4:]] == ["bell", "outro", "outro", "outro"]
-    assert "detention" in tl[-1]["text"].lower() and "present" in tl[-2]["text"].lower()
+    assert tl[-1]["kind"] == "outro" and tl[-2]["kind"] == "joke"                  # 2026-12-09: one sign-off line, the bell rings under it
+    assert "present" in tl[-1]["text"].lower() and "subscribe" not in tl[-1]["text"].lower()
     assert all(s["kind"] not in ("bell", "outro") for s in D.timeline_v2(pairs, "Hook."))
 
 
@@ -140,20 +140,26 @@ def test_outro_keeps_the_waving_pose_after_the_bell():
     pairs = [dict(a="Frog", b="Toad", fact_a="x.", fact_b="y.", joke="z.")]
     tl = D.timeline_v2(pairs, "Hook.", outro=True)
     outro = [s for s in tl if s["kind"] == "outro"]
-    assert len(outro) == 3 and all(T.pose_for("outro", s["pose"]) == ("wave", False) for s in outro)
+    assert len(outro) == 1 and all(T.pose_for("outro", s["pose"]) == ("wave", False) for s in outro)
 
 
 def test_custom_sign_off_fills_names_count_and_icons():
     from production import diffshort as D
-    cta = {"title": "PICK ONE!", "keys": ["pick"],
-           "lines": [["Quick poll.", "bell"], ["{a} or {b}? Comment it. Out of {n}.", "comment"], ["Subscribe.", "subscribe"]]}
+    cta = {"title": "PICK ONE!", "keys": ["pick"], "lines": [["{a} or {b}? Comment it. Out of {n}.", "comment"]]}
     pairs = [dict(a="Frog", b="Toad", fact_a="x.", fact_b="y.", joke="z."), dict(a="Wolf", b="Coyote", fact_a="x.", fact_b="y.", joke="z.")]
-    tail = D.timeline_v2(pairs, "Hook.", outro=True, cta=cta)[-4:]
-    assert [s["icon"] for s in tail] == ["bell", "bell", "comment", "subscribe"] and all(s["title"] == "PICK ONE!" for s in tail)
-    assert tail[2]["text"] == "Wolf or Coyote? Comment it. Out of two."          # names of the last pair, count of the pairs kept
-    assert D.timeline_v2(pairs[:1], "Hook.", outro=True, cta=cta)[-2]["text"] == "Frog or Toad? Comment it. Out of one."
+    tail = D.timeline_v2(pairs, "Hook.", outro=True, cta=cta)[-1:]
+    assert [s["icon"] for s in tail] == ["comment"] and tail[0]["title"] == "PICK ONE!" and tail[0]["oi"] == 1
+    assert tail[0]["text"] == "Wolf or Coyote? Comment it. Out of two."          # names of the last pair, count of the pairs kept
+    assert D.timeline_v2(pairs[:1], "Hook.", outro=True, cta=cta)[-1]["text"] == "Frog or Toad? Comment it. Out of one."
     default = D.timeline_v2(pairs, "Hook.", outro=True)                             # no cta given = the classic sign-off
-    assert [s["text"] for s in default[-3:]] == [t for t, _ in D.OUTRO] and default[-1]["icon"] == "subscribe"
+    assert [s["text"] for s in default[-1:]] == [t for t, _ in D.OUTRO] and default[-1]["icon"] == "comment"
+
+
+def test_sign_off_seconds_counts_from_the_first_sign_off_item():
+    from production import diffshort as D
+    lt = [dict(kind="hook", start=0.0), dict(kind="joke", start=10.0), dict(kind="outro", start=20.0)]
+    assert D.sign_off_sec(lt, 23.1) == 3.1 and D.sign_off_sec(lt[:2], 23.1) == 0.0
+    assert D.CTA_MAX_SEC <= 5.0
 
 
 def test_sign_off_pills_render_for_every_icon(tmp_path):
@@ -252,7 +258,7 @@ def test_mouth_box_covers_the_open_jaw():
 def test_teacher_motion_entrance_punch_hop_and_bob():
     from production import teacher as T
     s0, dy0 = T.motion(0.0, 5.0, 0.0, 0.0, "idle")
-    assert s0 < 0.5 and dy0 > 100                               # starts small and below the desk
+    assert 0.98 < s0 < 1.02 and abs(dy0) < 1                    # 2026-12-09: already standing on frame 0 (no grow-in)
     s1, dy1 = T.motion(T.ENTRANCE_SEC + 1.0, 5.0, 0.0, 0.0, "idle")
     assert 0.98 < s1 < 1.02 and abs(dy1) < 1                    # settles on the full size
     t = T.ENTRANCE_SEC + 1.0
@@ -346,3 +352,9 @@ def test_loudness_fit_reaches_target(tmp_path):
     after = L.measure(f)
     assert before["lufs"] < -20 and abs(after["lufs"] - L.TARGET) <= 1.0 and after["peak"] <= -1.0 and out["lufs"] == after["lufs"]
     assert not list(tmp_path.glob("*.pre.mp4")) and not list(tmp_path.glob("*.fit.mp4"))
+
+
+def test_teacher_is_already_standing_on_frame_0():
+    from production import teacher as T
+    scale, dy = T.motion(0.0, 0.0, 1.0, 0.0, "idle")                                 # 2026-12-09: no grow-in, no rise from below
+    assert abs(scale - 1.0) < 0.02 and abs(dy) < 1.0

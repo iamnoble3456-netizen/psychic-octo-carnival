@@ -107,7 +107,7 @@ def test_timeline_signature_line_every_pair_and_debate_last():
         assert [say_x["show"], say_y["show"]] == ["a", "ab"] and dx["pose"] == "left" and dy["pose"] == "right"
     assert body[-5]["pair"] == 0 and body[-5]["plaque"]["label"] == "PAIR 4 OF 4 · YOU DECIDE"     # the debate pair is spoken last
     outro = [x for x in tl if x["kind"] in ("bell", "outro")]
-    assert outro[0]["kind"] == "bell" and outro[-1]["icon"] == "subscribe"
+    assert [x["kind"] for x in outro] == ["outro"] and outro[-1]["icon"] != "subscribe"         # one line, no begging
 
 
 def test_choose_puts_debate_first_and_never_repeats_a_word_stem_or_character():
