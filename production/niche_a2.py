@@ -23,7 +23,7 @@ from pathlib import Path
 from urllib.parse import urlparse
 
 from config import settings as S
-from production import niche_a as N, niches
+from production import cooldown, niche_a as N, niches
 
 BANK = S.ROOT / "config" / "niche_a2_pairs.json"
 CHARS = S.ROOT / "config" / "niche_a2_characters.json"
@@ -458,10 +458,11 @@ def _pick(items: list, recent: list, key, rng: random.Random):
     return rng.choice(fresh)
 
 
-def choose(pool: list[dict], per: int) -> tuple[list[dict], list[dict]]:
+def choose(pool: list[dict], per: int, part: dict[str, set[str]] | None = None) -> tuple[list[dict], list[dict]]:
     """One video's rows from the front of `pool`: a debate row FIRST (it survives any length cut) then rows whose words are new to the video.
-    Returns (chosen, rest of the pool)."""
+    `part` (cooldown.partners): rows that already shared a video are never put together again. Returns (chosen, rest of the pool)."""
     pool = list(pool)
+    part = part or {}
     deb = next((r for r in pool if r.get("debate")), None)
     chosen = [deb] if deb else []
     if deb:
@@ -469,7 +470,7 @@ def choose(pool: list[dict], per: int) -> tuple[list[dict], list[dict]]:
     spare = []
     while len(chosen) < per and pool:
         r = pool.pop(0)
-        if overlaps(r, chosen):
+        if overlaps(r, chosen) or cooldown.clash(pair_key(r), [pair_key(q) for q in chosen], part):
             spare.append(r); continue
         chosen.append(r)
     return chosen, spare + pool
@@ -504,7 +505,8 @@ def make(count: int = 1, per_video: int | None = None, seed: int | None = None, 
         count = len(plan)
     rows = bank()
     by_key = {pair_key(r): r for r in rows}
-    pool = [r for r in rows if pair_key(r) not in used["pairs"] and not validate_pair(r, chars)]
+    gone = cooldown.blocked(used, date)                           # a row comes back after the cooldown, see production/cooldown.py
+    pool = [r for r in rows if pair_key(r) not in gone and not validate_pair(r, chars)]
     rng.shuffle(pool)
     planned = {k for v in plan for k in v} if plan else set()
     taken = set(used["photos"])
@@ -518,7 +520,7 @@ def make(count: int = 1, per_video: int | None = None, seed: int | None = None, 
             chosen = sorted((by_key[k] for k in plan[v] if k in by_key), key=lambda r: not r.get("debate"))   # debate first: survives cuts
             pool = [r for r in pool if pair_key(r) not in planned]
         else:
-            chosen, pool = choose(pool, per)
+            chosen, pool = choose(pool, per, cooldown.partners(used))
         if len(chosen) < 2:
             videos.append({"no": no, "folder": str(folder), "status": "FAILED",
                            "why": "pair bank exhausted: add checked rows to config/niche_a2_pairs.json (or `niche a2 --reset`)"})
@@ -574,7 +576,7 @@ def make(count: int = 1, per_video: int | None = None, seed: int | None = None, 
             used["videos"].append({"date": date, "no": no, "pairs": [p["key"] for p in built]})
             save_used(used)
         else:
-            pool = [x for x in chosen if pair_key(x) not in used["pairs"]] + pool    # a failed video does not use up its pairs
+            pool = [x for x in chosen if pair_key(x) not in cooldown.blocked(used, date)] + pool    # a failed video does not use up its pairs
         videos.append({"no": no, "folder": str(folder), "status": status, "seconds": r["seconds"], "title": meta["title"], "hook": spoken_hook,
                        "cta": meta["cta"], "pairs": [f"{p['x']} / {p['y']}" for p in (built[i] for i in order(built))], "notes": notes,
                        "flags": [f for p in built for f in p["flags"]], "qc_fails": [i["detail"] for i in fails]})

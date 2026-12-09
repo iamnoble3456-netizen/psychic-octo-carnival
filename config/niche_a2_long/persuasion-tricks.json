@@ -1,0 +1,723 @@
+{
+  "key": "persuasion-tricks",
+  "style": 2,
+  "title": "Foot in the Door vs Door in the Face, Anchoring vs Framing: The Tricks That Change Your Mind",
+  "cluster": "influence",
+  "hook_line": "Stores, apps, and even your little brother use these on you every day. Here are eight persuasion tricks psychology has names for, and how to spot each one. Every source is listed below.",
+  "intro_chapter": "Small ask or big ask?",
+  "rows": [
+    "door-in-the-face|foot-in-the-door",
+    "anchoring|framing",
+    "reciprocity|scarcity",
+    "familiarity|mere-exposure-effect"
+  ],
+  "keys": [
+    "foot in the door",
+    "door in the face",
+    "anchoring",
+    "framing",
+    "reciprocity",
+    "scarcity",
+    "mere exposure effect"
+  ],
+  "tags": [
+    "foot in the door",
+    "door in the face",
+    "anchoring vs framing",
+    "scarcity",
+    "persuasion",
+    "psychology"
+  ],
+  "thumb": {
+    "x": "Foot-in-the-door",
+    "y": "Door-in-the-face",
+    "text": "WHICH TRICK?"
+  },
+  "pinned_comment": "Homework: a store shows a jacket at 200, crossed out, now 90, only today. Name every trick hiding in that one price tag. Anchoring? Scarcity? Framing? Make your case below. The best answer gets pinned.",
+  "shorts_line": "Every pair in this lesson has its own 60-second Short on the channel: search the channel for What's the difference.",
+  "sources": [
+    "https://dictionary.apa.org/foot-in-the-door-technique",
+    "https://dictionary.apa.org/door-in-the-face-technique",
+    "https://dictionary.apa.org/anchoring-bias",
+    "https://dictionary.apa.org/framing",
+    "https://dictionary.apa.org/reciprocity-norm",
+    "https://dictionary.apa.org/scarcity",
+    "https://www.psychologytoday.com/us/basics/persuasion",
+    "https://dictionary.apa.org/mere-exposure-effect",
+    "https://greatergood.berkeley.edu/article/item/seven_barriers_to_building_more_meaningful_connections"
+  ],
+  "scenes": [
+    {
+      "type": "question",
+      "q": "Small ask or big ask?",
+      "lines": [
+        {
+          "say": "Want to get a big yes from someone? Should you start with a small ask, or a huge one?",
+          "emotion": "curious"
+        },
+        {
+          "say": "Strangely, psychologists have found that both can work. They are two different tricks with funny names.",
+          "emotion": "surprised"
+        },
+        {
+          "say": "Today we name eight persuasion tricks you meet every day, and how to spot them.",
+          "emotion": "excited"
+        }
+      ]
+    },
+    {
+      "type": "pair",
+      "x": "Foot-in-the-door",
+      "y": "Door-in-the-face",
+      "lines": [
+        {
+          "say": "Here are the first two. Foot in the door sounds like a salesperson's shoe.",
+          "focus": "x"
+        },
+        {
+          "say": "Door in the face sounds like a rude slam.",
+          "focus": "y"
+        },
+        {
+          "say": "They are actually opposites. One starts small, the other starts huge. Let's see how."
+        }
+      ]
+    },
+    {
+      "type": "ex",
+      "label": "Can I borrow a pencil?",
+      "life": "a classroom where one student figure leans over to borrow a pencil from a classmate, a stack of homework sheets waiting on the desk behind",
+      "pan": 1,
+      "lines": [
+        {
+          "say": "You have seen this. Can I borrow a pencil? Sure. Then, can I copy your homework?",
+          "sfx": "pencil"
+        },
+        {
+          "say": "That second question was always the real one. Hold on to it."
+        }
+      ]
+    },
+    {
+      "type": "title",
+      "kicker": "Chapter 1",
+      "text": "Small ask, big ask"
+    },
+    {
+      "type": "quote",
+      "quote": "a two-step procedure for enhancing compliance",
+      "by": "APA Dictionary of Psychology",
+      "src": 0,
+      "lines": [
+        {
+          "say": "The APA describes the foot in the door technique as a two-step procedure for enhancing compliance.",
+          "fact": true,
+          "src": [
+            0
+          ]
+        },
+        {
+          "say": "A minor first request comes immediately before a bigger target request. Agreeing to the first makes people more likely to agree to the second.",
+          "fact": true,
+          "src": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "type": "diagram",
+      "lines": [
+        {
+          "say": "So the steps go like this. First, a small ask.",
+          "fact": true,
+          "src": [
+            0
+          ]
+        },
+        {
+          "say": "You say yes. Easy.",
+          "fact": true,
+          "src": [
+            0
+          ]
+        },
+        {
+          "say": "Then the bigger ask arrives.",
+          "fact": true,
+          "src": [
+            0
+          ]
+        },
+        {
+          "say": "And having said yes once, you are more likely to say yes again.",
+          "fact": true,
+          "src": [
+            0
+          ]
+        }
+      ],
+      "diagram": {
+        "kind": "flow",
+        "boxes": [
+          "Small ask",
+          "Yes",
+          "Bigger ask",
+          "More likely yes"
+        ]
+      },
+      "at": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "type": "card",
+      "term": "Door-in-the-face",
+      "points": [
+        "Huge first ask",
+        "You say no",
+        "Smaller ask wins"
+      ],
+      "lines": [
+        {
+          "say": "Door in the face flips it. The APA says an extreme first request comes immediately before a more moderate target request.",
+          "fact": true,
+          "src": [
+            1
+          ]
+        },
+        {
+          "say": "Rejection of the first request makes people more likely to accept the second.",
+          "fact": true,
+          "src": [
+            1
+          ]
+        },
+        {
+          "say": "Can I borrow fifty? No. Okay, how about five? Sure.",
+          "fact": true,
+          "src": [
+            1
+          ],
+          "emotion": "surprised"
+        }
+      ]
+    },
+    {
+      "type": "art",
+      "label": "The lemonade stand",
+      "art": "a kid figure at a lemonade stand holding up a huge pitcher, then a tiny cup, while a neighbor figure laughs and reaches for a coin",
+      "lines": [
+        {
+          "say": "Picture a kid at a lemonade stand. Want the giant jug? No thanks. Well, how about just one small cup?"
+        },
+        {
+          "say": "After saying no once, saying yes feels fair. That is door in the face."
+        }
+      ]
+    },
+    {
+      "type": "duo",
+      "bit": "call",
+      "lines": [
+        {
+          "say": "Hello Prof Brainstein! Can you pick up some milk?",
+          "who": "marie",
+          "via": "phone",
+          "emotion": "warm"
+        },
+        {
+          "say": "Of course, dear.",
+          "who": "prof",
+          "emotion": "warm"
+        },
+        {
+          "say": "Wonderful. And the groceries for the whole week.",
+          "who": "marie",
+          "via": "phone",
+          "emotion": "warm",
+          "act": "[chuckle]"
+        }
+      ]
+    },
+    {
+      "type": "title",
+      "kicker": "Chapter 2",
+      "text": "Anchoring and framing"
+    },
+    {
+      "type": "quote",
+      "quote": "to give excessive weight to the starting value",
+      "by": "APA Dictionary of Psychology",
+      "src": 2,
+      "lines": [
+        {
+          "say": "Next pair. The APA describes anchoring bias as giving excessive weight to the starting value, or anchor, under conditions of uncertainty.",
+          "fact": true,
+          "src": [
+            2
+          ]
+        },
+        {
+          "say": "The first number you see sticks. Every later number gets judged next to it.",
+          "fact": true,
+          "src": [
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "type": "talk",
+      "words": [
+        "Anchoring",
+        "The first number sticks",
+        "Order changes guesses"
+      ],
+      "at": [
+        0,
+        1,
+        2
+      ],
+      "lines": [
+        {
+          "say": "The APA gives a famous example. People quickly estimate nine times eight times seven, all the way down to one.",
+          "fact": true,
+          "src": [
+            2
+          ]
+        },
+        {
+          "say": "Their estimates tend to be higher than when the same sum is shown starting from one.",
+          "fact": true,
+          "src": [
+            2
+          ]
+        },
+        {
+          "say": "Same math. But the big first number dragged the guess up.",
+          "fact": true,
+          "src": [
+            2
+          ],
+          "emotion": "surprised"
+        }
+      ]
+    },
+    {
+      "type": "ex",
+      "label": "The crossed-out price",
+      "life": "a busy clothing store with a long rack of jackets, a shopper figure holding up one jacket and smiling, other shoppers browsing",
+      "pan": 1,
+      "lines": [
+        {
+          "say": "You know this one. A price tag with a big number crossed out and a smaller one written below."
+        },
+        {
+          "say": "The crossed-out number is the anchor. Next to it, the new price looks like a bargain."
+        }
+      ]
+    },
+    {
+      "type": "card",
+      "term": "Framing",
+      "points": [
+        "Same facts",
+        "Different wrapping",
+        "Changes the judgment"
+      ],
+      "lines": [
+        {
+          "say": "Framing is different. The APA defines it as defining the context around a question or event in a way that influences how it is perceived.",
+          "fact": true,
+          "src": [
+            3
+          ]
+        },
+        {
+          "say": "Same facts, different wrapping.",
+          "fact": true,
+          "src": [
+            3
+          ]
+        },
+        {
+          "say": "Ninety percent fat free and ten percent fat describe the same yogurt. One sounds much healthier.",
+          "fact": true,
+          "src": [
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pair",
+      "x": "Anchoring",
+      "y": "Framing",
+      "lines": [
+        {
+          "say": "So anchoring plants a starting number in your head.",
+          "fact": true,
+          "src": [
+            2
+          ],
+          "focus": "x"
+        },
+        {
+          "say": "Framing chooses the words around the facts.",
+          "fact": true,
+          "src": [
+            3
+          ],
+          "focus": "y"
+        },
+        {
+          "say": "Stores often use both at once. A big crossed-out price, and the words, you save sixty percent."
+        }
+      ]
+    },
+    {
+      "type": "art",
+      "label": "Half full",
+      "art": "a figure at a kitchen table pointing at a glass of water filled exactly to the middle, while a second figure across the table frowns at the same glass",
+      "lines": [
+        {
+          "say": "Picture a glass filled exactly to the middle. Half full or half empty?"
+        },
+        {
+          "say": "Nothing about the water changed. Only the frame did."
+        }
+      ]
+    },
+    {
+      "type": "title",
+      "kicker": "Chapter 3",
+      "text": "Reciprocity and scarcity"
+    },
+    {
+      "type": "card",
+      "term": "Reciprocity",
+      "points": [
+        "You helped me",
+        "I owe you",
+        "Common everywhere"
+      ],
+      "lines": [
+        {
+          "say": "The APA describes the reciprocity norm as the social standard that people who help others will receive equivalent benefits in return.",
+          "fact": true,
+          "src": [
+            4
+          ]
+        },
+        {
+          "say": "The expectation is common in many encounters and relationships, the APA says.",
+          "fact": true,
+          "src": [
+            4
+          ]
+        },
+        {
+          "say": "Free samples work this way. Someone gives you something, and you feel you should give back.",
+          "fact": true,
+          "src": [
+            4
+          ]
+        }
+      ]
+    },
+    {
+      "type": "card",
+      "term": "Scarcity",
+      "points": [
+        "Rare means valuable",
+        "Limited time",
+        "Cialdini's principle"
+      ],
+      "lines": [
+        {
+          "say": "Scarcity is the principle that people assign greater value to resources, opportunities, or information that seem limited or rare.",
+          "fact": true,
+          "src": [
+            5
+          ]
+        },
+        {
+          "say": "The APA notes it is one of six principles of persuasion described by Robert Cialdini.",
+          "fact": true,
+          "src": [
+            5
+          ]
+        },
+        {
+          "say": "Psychology Today lists all six: reciprocity, scarcity, authority, consistency, liking, and consensus.",
+          "fact": true,
+          "src": [
+            6
+          ]
+        }
+      ]
+    },
+    {
+      "type": "ex",
+      "label": "The free sample",
+      "life": "a supermarket aisle where a smiling worker figure hands a tiny cup of juice to a shopper figure, a shelf of the same juice bottles right behind",
+      "pan": 1,
+      "lines": [
+        {
+          "say": "Picture a free sample in the supermarket. A tiny cup of juice, a big smile."
+        },
+        {
+          "say": "Suddenly, walking past the shelf without buying a bottle feels a little rude. That is reciprocity."
+        }
+      ]
+    },
+    {
+      "type": "pair",
+      "x": "Reciprocity",
+      "y": "Scarcity",
+      "lines": [
+        {
+          "say": "So reciprocity works through giving. I gave you something, now you feel you owe me.",
+          "fact": true,
+          "src": [
+            4
+          ],
+          "focus": "x"
+        },
+        {
+          "say": "Scarcity works through fear of missing out. Only three left!",
+          "fact": true,
+          "src": [
+            5
+          ],
+          "focus": "y"
+        },
+        {
+          "say": "One pulls on fairness. The other pulls on panic."
+        }
+      ]
+    },
+    {
+      "type": "duo",
+      "bit": "takeover",
+      "lines": [
+        {
+          "say": "My turn, dear. Psychology Today says when people are told they must do something, they want to do the opposite.",
+          "who": "marie",
+          "fact": true,
+          "src": [
+            6
+          ],
+          "emotion": "excited"
+        },
+        {
+          "say": "So you must not take me out for dessert tonight.",
+          "who": "marie",
+          "emotion": "warm"
+        },
+        {
+          "say": "Hey! Now I want to!",
+          "who": "prof",
+          "emotion": "surprised"
+        }
+      ]
+    },
+    {
+      "type": "title",
+      "kicker": "Chapter 4",
+      "text": "Familiar and liked"
+    },
+    {
+      "type": "quote",
+      "quote": "an increased preference (or liking) for a stimulus as a consequence of repeated exposure",
+      "by": "APA Dictionary of Psychology",
+      "src": 7,
+      "lines": [
+        {
+          "say": "Last pair. The mere exposure effect is the finding that people show an increased preference for something as a consequence of repeated exposure to it.",
+          "fact": true,
+          "src": [
+            7
+          ]
+        },
+        {
+          "say": "It was identified in 1968 by psychologist Robert Zajonc.",
+          "fact": true,
+          "src": [
+            7
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pair",
+      "x": "Mere exposure effect",
+      "y": "Familiarity",
+      "lines": [
+        {
+          "say": "So the mere exposure effect is liking something more just because you have seen it again and again.",
+          "fact": true,
+          "src": [
+            7
+          ],
+          "focus": "x"
+        },
+        {
+          "say": "Familiarity is simply knowing something well. It can feel cozy, but it does not always mean you like it more.",
+          "focus": "y"
+        },
+        {
+          "say": "The APA notes the effect is most likely when there is no negative attitude to begin with. If you dislike a song, hearing it more will not help.",
+          "fact": true,
+          "src": [
+            7
+          ]
+        }
+      ]
+    },
+    {
+      "type": "art",
+      "label": "The catchy jingle",
+      "art": "a family car on a road trip where every figure inside is humming along to the radio, the youngest figure rolling their eyes but smiling",
+      "lines": [
+        {
+          "say": "Picture a jingle you hated on Monday. By Friday, you are humming it."
+        },
+        {
+          "say": "Advertisers love this. Repeat it enough, and it starts to feel like a friend."
+        }
+      ]
+    },
+    {
+      "type": "talk",
+      "words": [
+        "Familiar faces",
+        "Small talk helps",
+        "Better moods"
+      ],
+      "at": [
+        0,
+        1,
+        2
+      ],
+      "lines": [
+        {
+          "say": "Familiarity works with people too. A Greater Good article reports that the average American spends just 34 minutes a day socializing.",
+          "fact": true,
+          "src": [
+            8
+          ]
+        },
+        {
+          "say": "And in one study, people who made small talk on their commute were in better moods afterward than those who sat in solitude.",
+          "fact": true,
+          "src": [
+            8
+          ]
+        },
+        {
+          "say": "The same stranger on the bus every day slowly becomes a friendly face."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "cols": [
+        "How it works",
+        "Spot it"
+      ],
+      "rows": [
+        [
+          "Foot in the door",
+          "Small yes first",
+          "Then a bigger ask"
+        ],
+        [
+          "Door in the face",
+          "Huge ask first",
+          "Then a smaller one"
+        ],
+        [
+          "Anchoring",
+          "First number sticks",
+          "Crossed-out prices"
+        ],
+        [
+          "Scarcity",
+          "Rare seems better",
+          "Only today!"
+        ]
+      ],
+      "lines": [
+        {
+          "say": "Here are four of the tricks in one table, from the sources in the description.",
+          "fact": true,
+          "src": [
+            0,
+            1,
+            2,
+            5
+          ]
+        },
+        {
+          "say": "Next time you shop, see how many you can spot in one minute."
+        }
+      ]
+    },
+    {
+      "type": "ex",
+      "label": "Back to the pencil",
+      "life": "a classroom where one student figure leans over to borrow a pencil from a classmate, a stack of homework sheets waiting on the desk behind",
+      "pan": 1,
+      "lines": [
+        {
+          "say": "So, back to the classroom. A pencil first, then the homework. That was foot in the door."
+        },
+        {
+          "say": "Now you know the trick, you can still say yes to the pencil. And no to the homework.",
+          "emotion": "warm"
+        }
+      ]
+    },
+    {
+      "type": "duo",
+      "bit": "duo_outro",
+      "lines": [
+        {
+          "say": "And that is why he buys everything with a red sale sign.",
+          "who": "marie",
+          "emotion": "warm"
+        },
+        {
+          "say": "See you next class!",
+          "who": "both",
+          "emotion": "excited"
+        }
+      ]
+    },
+    {
+      "type": "outro",
+      "words": [
+        "COMMENT",
+        "WATCH THE SHORTS",
+        "SUBSCRIBE"
+      ],
+      "lines": [
+        {
+          "say": "Write your answer in the comments. The best one gets pinned.",
+          "emotion": "warm"
+        },
+        {
+          "say": "Every pair from today has its own sixty-second Short on the channel, if you want a quick review."
+        },
+        {
+          "say": "And subscribe, because next class, we look at the biases that make us judge people unfairly."
+        }
+      ]
+    }
+  ]
+}

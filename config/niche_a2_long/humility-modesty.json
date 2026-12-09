@@ -1,0 +1,670 @@
+{
+  "key": "humility-modesty",
+  "style": 2,
+  "title": "Humility vs Modesty vs Insecurity vs Humiliation: What's the Real Difference?",
+  "cluster": "self",
+  "hook_line": "Being humble is not the same as being modest, and neither one means thinking badly of yourself. Here is what psychology says about humility, modesty, insecurity and humiliation, with every source listed below.",
+  "intro_chapter": "Humble or modest?",
+  "rows": [
+    "humility|modesty",
+    "humility|insecurity",
+    "humiliation|humility",
+    "complacency|smugness"
+  ],
+  "keys": [
+    "humility",
+    "modesty",
+    "insecurity",
+    "humiliation",
+    "smugness",
+    "complacency"
+  ],
+  "tags": [
+    "humility vs modesty",
+    "humility vs insecurity",
+    "humiliation",
+    "smugness",
+    "psychology",
+    "whats the difference"
+  ],
+  "thumb": {
+    "x": "Humility",
+    "y": "Modesty",
+    "text": "NOT THE SAME?"
+  },
+  "pinned_comment": "Homework: a top student says, oh, I just got lucky on the test. Is that humility, modesty, or insecurity? Could it be fake? Make your case below. The best answer gets pinned.",
+  "shorts_line": "Every pair in this lesson has its own 60-second Short on the channel: search the channel for What's the difference.",
+  "sources": [
+    "https://dictionary.apa.org/humility",
+    "https://dictionary.apa.org/modesty",
+    "https://dictionary.apa.org/humiliation",
+    "https://dictionary.apa.org/insecurity",
+    "https://greatergood.berkeley.edu/topic/humility/definition",
+    "https://www.psychologytoday.com/us/blog/hide-and-seek/201806/whats-the-difference-between-modesty-and-humility",
+    "https://greatergood.berkeley.edu/article/item/how_do_you_know_if_youre_actually_humble",
+    "https://greatergood.berkeley.edu/article/item/five_reasons_why_intellectual_humility_is_good_for_you"
+  ],
+  "scenes": [
+    {
+      "type": "question",
+      "q": "Humble or modest?",
+      "lines": [
+        {
+          "say": "Someone wins a prize and says, oh, it was nothing. Are they humble? Modest? Or secretly proud?",
+          "emotion": "curious"
+        },
+        {
+          "say": "We use humble and modest like twins. A philosopher-psychiatrist says they are actually very different.",
+          "emotion": "surprised"
+        },
+        {
+          "say": "Today we sort out humility, modesty, insecurity, humiliation, and two sneaky cousins: smugness and complacency.",
+          "emotion": "excited"
+        }
+      ]
+    },
+    {
+      "type": "pair",
+      "x": "Humility",
+      "y": "Modesty",
+      "lines": [
+        {
+          "say": "Here is the version most people know. Humility is not bragging.",
+          "focus": "x"
+        },
+        {
+          "say": "And modesty is also not bragging, but politer.",
+          "focus": "y"
+        },
+        {
+          "say": "That misses it. One is about how you see yourself. The other is about how you present yourself."
+        }
+      ]
+    },
+    {
+      "type": "ex",
+      "label": "The science fair",
+      "life": "a school gym with science fair tables, one student figure holding a blue ribbon and shrugging shyly while parents and teachers clap",
+      "pan": 1,
+      "lines": [
+        {
+          "say": "You have seen this. The science fair winner who shrugs and says, it was mostly luck."
+        },
+        {
+          "say": "Is that honest? Or a polite show? Keep that shrug in mind."
+        }
+      ]
+    },
+    {
+      "type": "title",
+      "kicker": "Chapter 1",
+      "text": "What humility really is"
+    },
+    {
+      "type": "quote",
+      "quote": "the quality of being humble, characterized by a low focus on the self",
+      "by": "APA Dictionary of Psychology",
+      "src": 0,
+      "lines": [
+        {
+          "say": "The APA defines humility as the quality of being humble, characterized by a low focus on the self.",
+          "fact": true,
+          "src": [
+            0
+          ]
+        },
+        {
+          "say": "It adds an accurate sense of your accomplishments and worth. Not over, not under.",
+          "fact": true,
+          "src": [
+            0
+          ],
+          "emotion": "calm"
+        }
+      ]
+    },
+    {
+      "type": "card",
+      "term": "Humility",
+      "points": [
+        "Low focus on self",
+        "Accurate, not low",
+        "Knows its limits"
+      ],
+      "lines": [
+        {
+          "say": "Notice: accurate. Humility does not mean thinking you are bad.",
+          "fact": true,
+          "src": [
+            0
+          ]
+        },
+        {
+          "say": "It includes acknowledging your limitations, imperfections, mistakes, and gaps in knowledge.",
+          "fact": true,
+          "src": [
+            0
+          ]
+        },
+        {
+          "say": "A humble person can know they are great at chess, and still say, I could learn from you.",
+          "fact": true,
+          "src": [
+            0
+          ]
+        },
+        {
+          "say": "So humility is not about lowering yourself. It is about seeing clearly, and leaving room for everyone else."
+        }
+      ]
+    },
+    {
+      "type": "art",
+      "label": "The map",
+      "art": "an explorer figure holding a huge map with a big blank area in the middle, pointing at the empty space with a curious smile, mountains in the distance",
+      "lines": [
+        {
+          "say": "Picture an explorer pointing at the blank part of a map and smiling. I do not know what is there. Let's find out."
+        },
+        {
+          "say": "That is humility. Knowing where your knowledge ends, and being curious about it."
+        }
+      ]
+    },
+    {
+      "type": "duo",
+      "bit": "call",
+      "lines": [
+        {
+          "say": "Hello Prof Brainstein! Everyone loved your lecture today.",
+          "who": "marie",
+          "via": "phone",
+          "emotion": "warm"
+        },
+        {
+          "say": "Oh, it was nothing, dear.",
+          "who": "prof",
+          "emotion": "calm"
+        },
+        {
+          "say": "You rehearsed it for three weeks.",
+          "who": "marie",
+          "via": "phone",
+          "emotion": "warm",
+          "act": "[chuckle]"
+        }
+      ]
+    },
+    {
+      "type": "title",
+      "kicker": "Chapter 2",
+      "text": "Modesty"
+    },
+    {
+      "type": "quote",
+      "quote": "absence of self-importance or conceit",
+      "by": "APA Dictionary of Psychology",
+      "src": 1,
+      "lines": [
+        {
+          "say": "The APA defines modesty as the absence of self-importance or conceit.",
+          "fact": true,
+          "src": [
+            1
+          ]
+        },
+        {
+          "say": "Its second sense is about propriety in appearance, dress, demeanor, and social behavior. How you come across.",
+          "fact": true,
+          "src": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "type": "talk",
+      "words": [
+        "Modesty vs humility",
+        "Humility: honest self-knowledge",
+        "Modesty: how you appear",
+        "Modesty can hide vanity"
+      ],
+      "at": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "lines": [
+        {
+          "say": "Psychiatrist Neel Burton argues that modesty and humility are often used interchangeably, but they are actually very different concepts.",
+          "fact": true,
+          "src": [
+            5
+          ]
+        },
+        {
+          "say": "Humility, he writes, is honest self-knowledge.",
+          "fact": true,
+          "src": [
+            5
+          ]
+        },
+        {
+          "say": "To be modest is to protect the ego of others.",
+          "fact": true,
+          "src": [
+            5
+          ]
+        },
+        {
+          "say": "And modesty can conceal vanity. It can be a polite mask.",
+          "fact": true,
+          "src": [
+            5
+          ],
+          "emotion": "surprised"
+        }
+      ]
+    },
+    {
+      "type": "pair",
+      "x": "Humility",
+      "y": "Modesty",
+      "lines": [
+        {
+          "say": "So humility is inside. Burton says to be humble is to subdue our ego so that things are no longer all about us.",
+          "fact": true,
+          "src": [
+            5
+          ],
+          "focus": "x"
+        },
+        {
+          "say": "Modesty is outside. How you present yourself so others do not feel small.",
+          "fact": true,
+          "src": [
+            5
+          ],
+          "focus": "y"
+        },
+        {
+          "say": "You can be modest without being humble, saying it was nothing while secretly thinking you are amazing."
+        }
+      ]
+    },
+    {
+      "type": "ex",
+      "label": "The humble brag",
+      "life": "a figure at a party holding a drink and sighing dramatically to a group of friend figures, a shiny new car visible through the window behind",
+      "pan": 1,
+      "lines": [
+        {
+          "say": "You know this one. Ugh, my new car is just so big, I can never find parking."
+        },
+        {
+          "say": "That is modesty on the outside, bragging on the inside. People usually see right through it."
+        }
+      ]
+    },
+    {
+      "type": "title",
+      "kicker": "Chapter 3",
+      "text": "Humility or insecurity?"
+    },
+    {
+      "type": "quote",
+      "quote": "a feeling of inadequacy, lack of self-confidence, and inability to cope",
+      "by": "APA Dictionary of Psychology",
+      "src": 3,
+      "lines": [
+        {
+          "say": "Now a pair people mix up a lot. The APA defines insecurity as a feeling of inadequacy, lack of self-confidence, and inability to cope.",
+          "fact": true,
+          "src": [
+            3
+          ]
+        },
+        {
+          "say": "Accompanied by general uncertainty and anxiety about your goals, abilities, or relationships.",
+          "fact": true,
+          "src": [
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pair",
+      "x": "Humility",
+      "y": "Insecurity",
+      "lines": [
+        {
+          "say": "So humility sees yourself accurately, strengths included.",
+          "fact": true,
+          "src": [
+            0
+          ],
+          "focus": "x"
+        },
+        {
+          "say": "Insecurity sees yourself as not enough, and worries about it.",
+          "fact": true,
+          "src": [
+            3
+          ],
+          "focus": "y"
+        },
+        {
+          "say": "Humility says, I am good at this, and still learning. Insecurity says, I am probably bad at this, and everyone will notice."
+        }
+      ]
+    },
+    {
+      "type": "myth",
+      "myth": "Humble people think they are worthless.",
+      "fact": "Humility is an accurate view, not a low one.",
+      "flip": 1,
+      "lines": [
+        {
+          "say": "Which brings us to a myth. Humble people think badly of themselves.",
+          "emotion": "curious"
+        },
+        {
+          "say": "Not according to the APA. Humility means an accurate sense of your worth, not an underestimated one.",
+          "fact": true,
+          "src": [
+            0
+          ],
+          "emotion": "serious"
+        },
+        {
+          "say": "Putting yourself down all the time is not humility. It is more likely insecurity. And it deserves kindness, not praise.",
+          "fact": true,
+          "src": [
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "type": "art",
+      "label": "The lighthouse",
+      "art": "a sturdy lighthouse figure on a calm rocky shore, its light reaching far over the water while small boat figures sail safely past",
+      "lines": [
+        {
+          "say": "Picture a lighthouse. It knows it is tall and bright. It does not shrink to make the boats feel better."
+        },
+        {
+          "say": "It just helps them get home. That is humility with real strength."
+        }
+      ]
+    },
+    {
+      "type": "title",
+      "kicker": "Chapter 4",
+      "text": "Intellectual humility"
+    },
+    {
+      "type": "card",
+      "term": "Humility",
+      "points": [
+        "Could I be wrong?",
+        "Learn from others",
+        "Less extreme views"
+      ],
+      "lines": [
+        {
+          "say": "Greater Good describes intellectual humility as the degree to which people recognize that their beliefs might be wrong.",
+          "fact": true,
+          "src": [
+            4
+          ]
+        },
+        {
+          "say": "In a 2018 study, people higher in humility chose to learn more about reasons that opposed their own view.",
+          "fact": true,
+          "src": [
+            7
+          ]
+        },
+        {
+          "say": "Psychologist Mark Leary's simple question to practice it: could I be wrong?",
+          "fact": true,
+          "src": [
+            7
+          ],
+          "emotion": "warm"
+        }
+      ]
+    },
+    {
+      "type": "talk",
+      "words": [
+        "Are you really humble?",
+        "Most think they are above average",
+        "Admit it when wrong"
+      ],
+      "at": [
+        0,
+        1,
+        2
+      ],
+      "lines": [
+        {
+          "say": "Here is a tricky part. Greater Good notes that people robustly rate themselves as higher than average on traits like intelligent and friendly.",
+          "fact": true,
+          "src": [
+            6
+          ]
+        },
+        {
+          "say": "We cannot all be above average. So many of us are less humble than we think.",
+          "fact": true,
+          "src": [
+            6
+          ]
+        },
+        {
+          "say": "The advice from that article is refreshingly simple: when you are wrong, just admit it!",
+          "fact": true,
+          "src": [
+            6
+          ],
+          "emotion": "excited"
+        }
+      ]
+    },
+    {
+      "type": "ex",
+      "label": "The wrong answer",
+      "life": "a classroom where a student figure at the board laughs and erases a math answer, while the teacher figure smiles and classmates nod encouragingly",
+      "pan": 1,
+      "lines": [
+        {
+          "say": "Picture a student at the board who realizes the answer is wrong, laughs, and says: oops, let me fix that."
+        },
+        {
+          "say": "No sulking, no excuses. Just learning out loud. That takes more strength than it looks."
+        }
+      ]
+    },
+    {
+      "type": "duo",
+      "bit": "takeover",
+      "lines": [
+        {
+          "say": "My turn, dear. The article says when you are wrong, just admit it.",
+          "who": "marie",
+          "fact": true,
+          "src": [
+            6
+          ],
+          "emotion": "excited"
+        },
+        {
+          "say": "He has been practicing. He has admitted it twice this year.",
+          "who": "marie",
+          "emotion": "warm"
+        },
+        {
+          "say": "Hey! It was three times!",
+          "who": "prof",
+          "emotion": "surprised"
+        }
+      ]
+    },
+    {
+      "type": "title",
+      "kicker": "Chapter 5",
+      "text": "Humiliation and smugness"
+    },
+    {
+      "type": "pair",
+      "x": "Humiliation",
+      "y": "Humility",
+      "lines": [
+        {
+          "say": "They sound alike, but humiliation is something done to you. The APA defines it as a feeling of shame from being disgraced or deprecated.",
+          "fact": true,
+          "src": [
+            2
+          ],
+          "focus": "x"
+        },
+        {
+          "say": "Humility is something you choose. A calm, honest view of yourself.",
+          "fact": true,
+          "src": [
+            0
+          ],
+          "focus": "y"
+        },
+        {
+          "say": "The APA notes humiliation can hurt a person's self-esteem badly. Never mistake humbling someone for humiliating them. If you are being humiliated by someone, tell an adult you trust.",
+          "fact": true,
+          "src": [
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pair",
+      "x": "Smugness",
+      "y": "Complacency",
+      "lines": [
+        {
+          "say": "And two sneaky cousins. Smugness is being openly pleased with yourself, looking down from a comfy chair.",
+          "focus": "x"
+        },
+        {
+          "say": "Complacency is being so pleased with how things are that you stop trying.",
+          "focus": "y"
+        },
+        {
+          "say": "Smugness is about attitude. Complacency is about effort. Humility protects you from both, because it keeps asking, what could I learn next?"
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "cols": [
+        "Humility",
+        "Modesty",
+        "Insecurity",
+        "Humiliation"
+      ],
+      "rows": [
+        [
+          "What it is",
+          "Accurate self-view",
+          "Not showing off",
+          "Feeling not enough",
+          "Shame from others"
+        ],
+        [
+          "Comes from",
+          "Inside",
+          "How you present",
+          "Inside worry",
+          "Being put down"
+        ],
+        [
+          "Healthy?",
+          "Yes",
+          "Usually",
+          "Needs kindness",
+          "Never okay to cause"
+        ]
+      ],
+      "lines": [
+        {
+          "say": "Here are the four in one table, from the sources in the description.",
+          "fact": true,
+          "src": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "say": "Humility is honest. Modesty is polite. Insecurity is a worry. Humiliation is a wound."
+        }
+      ]
+    },
+    {
+      "type": "ex",
+      "label": "Back to the science fair",
+      "life": "a school gym with science fair tables, one student figure holding a blue ribbon and shrugging shyly while parents and teachers clap",
+      "pan": 1,
+      "lines": [
+        {
+          "say": "So, back to the science fair. It was mostly luck could be modesty. Or insecurity."
+        },
+        {
+          "say": "A humble answer might be: thank you, I worked hard, and my teacher helped a lot. Honest, and kind.",
+          "emotion": "warm"
+        }
+      ]
+    },
+    {
+      "type": "duo",
+      "bit": "duo_outro",
+      "lines": [
+        {
+          "say": "And that is why he says he is the second best professor here.",
+          "who": "marie",
+          "emotion": "warm"
+        },
+        {
+          "say": "See you next class!",
+          "who": "both",
+          "emotion": "excited"
+        }
+      ]
+    },
+    {
+      "type": "outro",
+      "words": [
+        "COMMENT",
+        "WATCH THE SHORTS",
+        "SUBSCRIBE"
+      ],
+      "lines": [
+        {
+          "say": "Write your answer in the comments. The best one gets pinned.",
+          "emotion": "warm"
+        },
+        {
+          "say": "Every pair from today has its own sixty-second Short on the channel, if you want a quick review."
+        },
+        {
+          "say": "And subscribe, because next class, we look at impostor syndrome, and why some of the most capable people feel like frauds."
+        }
+      ]
+    }
+  ]
+}

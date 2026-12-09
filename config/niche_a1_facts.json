@@ -2329,5 +2329,2231 @@
   "sa": "body",
   "sb": "body",
   "checked": true
+ },
+ {
+  "a": "Lemming",
+  "b": "Vole",
+  "qa": "lemming",
+  "qb": "vole",
+  "sa": "body",
+  "sb": "body",
+  "trait_a": "small furry rodent with short tail",
+  "trait_b": "small rodent with round ears",
+  "belief": "You think lemmings jump off cliffs together.",
+  "truth": "They do not. A 1958 Disney film staged the scene.",
+  "proof": "The filmmakers pushed them off a cliff for the camera.",
+  "sources": [
+   "https://www.britannica.com/story/do-lemmings-really-commit-mass-suicide",
+   "https://www.smithsonianmag.com/smart-news/lemmings-do-not-explode-or-throw-themselves-cliffs-180953475/",
+   "https://www.livescience.com/animals/land-mammals/do-lemmings-actually-jump-off-of-cliffs"
+  ],
+  "checked": true,
+  "note": "Lemming numbers boom every few years and some drown while dispersing; that is not deliberate."
+ },
+ {
+  "a": "Earthworm",
+  "b": "Flatworm",
+  "qa": "earthworm",
+  "qb": "planarian flatworm",
+  "sa": "body",
+  "sb": "body",
+  "trait_a": "long pink segmented worm",
+  "trait_b": "flat worm with a pointed head",
+  "belief": "You think a worm cut in half becomes two worms.",
+  "truth": "It does not. At most, one half of an earthworm survives.",
+  "proof": "Some flatworms can regrow from both halves. Earthworms cannot.",
+  "sources": [
+   "https://www.livescience.com/38371-two-worms-worm-cut-in-half.html",
+   "https://www.sciencefocus.com/nature/this-is-what-really-happens-if-you-cut-a-worm-in-two"
+  ],
+  "checked": true,
+  "note": "Which half survives depends on where the cut is (the head part may regrow a tail if cut behind the saddle); the line avoids naming the end."
+ },
+ {
+  "a": "Hippo",
+  "b": "Pygmy hippo",
+  "qa": "hippopotamus",
+  "qb": "pygmy hippo",
+  "sa": "body",
+  "sb": "body",
+  "trait_a": "huge grey body and wide mouth",
+  "trait_b": "small dark hippo",
+  "belief": "You think that red stuff on a hippo is sweat.",
+  "truth": "It is not sweat. Special glands make a red and orange fluid.",
+  "proof": "It works as a natural sunscreen and fights germs.",
+  "sources": [
+   "https://www.nature.com/news/2004/040524/full/news040524-7.html",
+   "https://www.scientificamerican.com/article/do-hippopotamuses-actuall/"
+  ],
+  "checked": true,
+  "note": "Whether it also helps cooling is disputed; the line only claims sunscreen and germ-fighting."
+ },
+ {
+  "a": "Koala",
+  "b": "Wombat",
+  "qa": "koala",
+  "qb": "wombat",
+  "sa": "body",
+  "sb": "body",
+  "trait_a": "grey fur and big fluffy ears",
+  "trait_b": "stocky brown body and small ears",
+  "belief": "You think eucalyptus makes koalas sleepy and dizzy.",
+  "truth": "It does not. The leaves just give them very little energy.",
+  "proof": "So koalas sleep most of the day to save energy.",
+  "sources": [
+   "https://www.nationalgeographic.com/animals/mammals/facts/koala",
+   "https://www.wwf.org.uk/node/44956"
+  ],
+  "checked": true,
+  "note": "The sources explain the long sleep by the low-energy diet; neither mentions intoxication."
+ },
+ {
+  "a": "Gorilla",
+  "b": "Orangutan",
+  "qa": "gorilla",
+  "qb": "orangutan",
+  "sa": "body",
+  "sb": "body",
+  "trait_a": "big black ape with broad chest",
+  "trait_b": "ape with long orange hair",
+  "belief": "You think gorillas beat their chests with fists.",
+  "truth": "They do not. They use cupped hands, like a drum.",
+  "proof": "The sound tells rivals how big the gorilla is.",
+  "sources": [
+   "https://www.nationalgeographic.com/animals/article/why-do-gorillas-beat-their-chests",
+   "https://www.smithsonianmag.com/smart-news/gorillas-beat-their-chests-communicate-each-other-180977477",
+   "https://www.mpg.de/16678047/0407-evan-gorillas-do-not-bluff-when-they-chest-beat"
+  ],
+  "checked": true
+ },
+ {
+  "a": "Tarantula",
+  "b": "Wolf spider",
+  "qa": "tarantula",
+  "qb": "wolf spider",
+  "sa": "body",
+  "sb": "body",
+  "trait_a": "big hairy spider",
+  "trait_b": "brown spider with big eyes",
+  "belief": "You think tarantula bites are very dangerous.",
+  "truth": "Most are not. The bite usually hurts like a bee sting.",
+  "proof": "Their itchy body hairs bother people more than bites.",
+  "sources": [
+   "https://www.burkemuseum.org/blog/myth-tarantulas-are-dangerous-humans",
+   "https://medlineplus.gov/ency/article/002855.htm"
+  ],
+  "checked": true,
+  "note": "A few Old World species (Australia, India) have stronger venom, and a rare allergic reaction can be serious."
+ },
+ {
+  "a": "Cobra",
+  "b": "Python",
+  "qa": "cobra snake",
+  "qb": "python snake",
+  "sa": "body",
+  "sb": "body",
+  "trait_a": "snake with a spread hood",
+  "trait_b": "thick patterned snake",
+  "belief": "You think the snake charmer's music makes cobras dance.",
+  "truth": "It does not. The cobra follows the flute's movement.",
+  "proof": "A raised cobra is watching a threat, not dancing.",
+  "sources": [
+   "https://www.npr.org/transcripts/139086119",
+   "https://gizmodo.com/5871001/can-snakes-really-be-charmed-by-music",
+   "https://en.wikipedia.org/wiki/Snake_charming"
+  ],
+  "checked": true,
+  "note": "How much snakes sense sound and vibration is debated; the line only claims they follow the movement."
+ },
+ {
+  "a": "Alligator",
+  "b": "Caiman",
+  "qa": "alligator",
+  "qb": "caiman",
+  "sa": "body",
+  "sb": "body",
+  "trait_a": "wide rounded snout",
+  "trait_b": "bony ridge between the eyes",
+  "belief": "You think crocodile tears are just a saying.",
+  "truth": "They are real. These reptiles tear up while they eat.",
+  "proof": "Scientists filmed alligators and caimans crying at meals.",
+  "sources": [
+   "https://archive.news.ufl.edu/articles/2007/10/researchers-no-faking-it-crocodile-tears-are-real.html",
+   "https://www.sciencedaily.com/releases/2007/10/071003151131.htm"
+  ],
+  "checked": true,
+  "note": "The cause (jaw movement pushing air through the sinuses) is a hypothesis; the tears are not emotional."
+ },
+ {
+  "a": "Frog",
+  "b": "Tree frog",
+  "qa": "frog",
+  "qb": "tree frog",
+  "sa": "body",
+  "sb": "body",
+  "trait_a": "green frog with long legs",
+  "trait_b": "small frog with sticky toe pads",
+  "belief": "You think a frog stays put in slowly heating water.",
+  "truth": "It does not. A frog jumps out when the water gets too warm.",
+  "proof": "The old 1800s tests that said otherwise do not hold up.",
+  "sources": [
+   "https://www.wtamu.edu/~cbaird/sq/2012/12/08/why-can-you-boil-a-frog-without-it-jumping-out-to-safety-if-you-raise-the-temperature-slowly/",
+   "https://gizmodo.com/frogs-are-not-okay-with-being-slowly-boiled-alive-meta-1493614589"
+  ],
+  "checked": true
+ },
+ {
+  "a": "Goldfish",
+  "b": "Carp",
+  "qa": "goldfish",
+  "qb": "carp fish",
+  "sa": "body",
+  "sb": "body",
+  "trait_a": "small orange fish",
+  "trait_b": "big bronze fish",
+  "belief": "You think goldfish only grow as big as their tank.",
+  "truth": "Not quite. Dirty water in small tanks stunts them.",
+  "proof": "A stunted goldfish is a stressed fish, not a happy one.",
+  "sources": [
+   "https://spca.nz/advice-and-welfare/article/debunking-goldfish-myths",
+   "https://cosmosmagazine.com/biology/do-fish-really-grow-to-the-size-of-their-tank"
+  ],
+  "checked": true,
+  "note": "Genetics also limits size; whether stunting alone causes lasting harm is disputed (SPCA says it is a sign of sickness)."
+ },
+ {
+  "a": "Dolphin",
+  "b": "Beluga",
+  "qa": "bottlenose dolphin",
+  "qb": "beluga whale",
+  "sa": "body",
+  "sb": "body",
+  "trait_a": "grey dolphin with a beak",
+  "trait_b": "white whale with a round head",
+  "belief": "You think dolphins sleep the way we do.",
+  "truth": "They do not. They rest one half of the brain at a time.",
+  "proof": "The awake half keeps watch while the other half sleeps.",
+  "sources": [
+   "https://www.scientificamerican.com/article/meet-the-animals-that-literally-sleep-with-one-eye-open/",
+   "https://pubmed.ncbi.nlm.nih.gov/27471418/",
+   "https://news.cnrs.fr/opinions/cetaceans-keep-an-eye-open"
+  ],
+  "checked": true,
+  "note": "Half-brain sleep is confirmed by EEG; the link between one closed eye and sleep is less certain, so the line does not mention the eye."
+ },
+ {
+  "a": "Jellyfish",
+  "b": "Lion's mane",
+  "qa": "jellyfish",
+  "qb": "lions mane jellyfish",
+  "sa": "body",
+  "sb": "body",
+  "trait_a": "see-through jellyfish with tentacles",
+  "trait_b": "big red jellyfish with long tentacles",
+  "belief": "You think a jellyfish on the beach cannot sting.",
+  "truth": "It can. Wet tentacles can still fire their stingers.",
+  "proof": "Even loose pieces of tentacle can sting you.",
+  "sources": [
+   "https://www.discoverwildlife.com/animal-facts/marine-animals/jellyfish-sting-even-when-theyre-dead",
+   "https://www.smithsonianmag.com/legacy_blog/whats-behind-that-jellyfish-sting/",
+   "https://my.clevelandclinic.org/health/diseases/17821-jellyfish-stings"
+  ],
+  "checked": true
+ },
+ {
+  "a": "Jellyfish",
+  "b": "Moon jelly",
+  "qa": "jellyfish",
+  "qb": "moon jellyfish",
+  "sa": "body",
+  "sb": "body",
+  "trait_a": "see-through jellyfish with tentacles",
+  "trait_b": "clear jelly with four rings",
+  "belief": "You think peeing on a jellyfish sting helps.",
+  "truth": "It does not. It can make the sting hurt even more.",
+  "proof": "Rinse with sea water instead, and do not rub it.",
+  "sources": [
+   "https://www.noaa.gov/stories/fact-vs-fiction-3-things-you-thought-you-knew-about-jellyfish",
+   "https://www.livescience.com/34012-pee-jellyfish-sting.html",
+   "https://health.clevelandclinic.org/pee-jellyfish-sting"
+  ],
+  "checked": true,
+  "note": "First aid depends on the species (vinegar helps for some, not all); the line only gives NOAA's general advice."
+ },
+ {
+  "a": "Lobster",
+  "b": "Crayfish",
+  "qa": "lobster",
+  "qb": "crayfish",
+  "sa": "body",
+  "sb": "body",
+  "trait_a": "big claws and a long tail",
+  "trait_b": "small freshwater lobster shape",
+  "belief": "You think lobsters can live forever.",
+  "truth": "They cannot. Molting gets harder as they grow bigger.",
+  "proof": "Old lobsters can wear out from shedding their shell.",
+  "sources": [
+   "https://www.smithsonianmag.com/science-nature/dont-listen-to-the-buzz-lobsters-arent-actually-immortal-88450872/",
+   "https://indianapublicmedia.org/amomentofscience/lobsters-long-lives.php",
+   "https://www.mcgill.ca/oss/node/9168"
+  ],
+  "checked": true
+ },
+ {
+  "a": "Tick",
+  "b": "Flea",
+  "qa": "tick insect",
+  "qb": "flea insect",
+  "sa": "body",
+  "sb": "body",
+  "trait_a": "small round eight-legged bug",
+  "trait_b": "tiny dark jumping insect",
+  "belief": "You think ticks jump onto you from trees.",
+  "truth": "They cannot jump or fly. They wait on tips of grass.",
+  "proof": "They grab on with their front legs as you brush past.",
+  "sources": [
+   "https://www.cdc.gov/ticks/life_cycle_and_hosts.html",
+   "https://npic.orst.edu/pest/tick/index.html",
+   "https://today.uconn.edu/2017/06/tick-hikers-guide-galaxy"
+  ],
+  "checked": true
+ },
+ {
+  "a": "Bumblebee",
+  "b": "Carpenter bee",
+  "qa": "bumblebee",
+  "qb": "carpenter bee",
+  "sa": "body",
+  "sb": "body",
+  "trait_a": "round fuzzy bee",
+  "trait_b": "big shiny black bee",
+  "belief": "You think science says bumblebees should not fly.",
+  "truth": "It does not. That idea treated bees like airplanes.",
+  "proof": "Their wings bend, twist and sweep, unlike a plane's.",
+  "sources": [
+   "https://www.livescience.com/33075-how-bees-fly.html",
+   "https://www.snopes.com/fact-check/bumblebees-cant-fly/",
+   "https://www.thenakedscientists.com/articles/interviews/myth-bees-shouldnt-be-able-fly"
+  ],
+  "checked": true
+ },
+ {
+  "a": "Earwig",
+  "b": "Beetle",
+  "qa": "earwig",
+  "qb": "beetle",
+  "sa": "body",
+  "sb": "body",
+  "trait_a": "brown insect with pincers on the tail",
+  "trait_b": "hard shiny beetle",
+  "belief": "You think earwigs crawl into people's ears.",
+  "truth": "Almost never. There is no sign they seek out ears.",
+  "proof": "The name likely comes from earwigs found on ears of grain.",
+  "sources": [
+   "https://bohart.ucdavis.edu/sites/g/files/dgvnsk4616/files/media/documents/note_02_earwigs.pdf",
+   "https://www.the-scientist.com/the-earwigs-tale-43480"
+  ],
+  "checked": true,
+  "note": "Bohart says one may wander into an ear by accident, looking for a dark shelter; centuries of records show almost no cases."
+ },
+ {
+  "a": "Butterfly",
+  "b": "Luna moth",
+  "qa": "butterfly",
+  "qb": "luna moth",
+  "sa": "body",
+  "sb": "body",
+  "trait_a": "colorful butterfly wings",
+  "trait_b": "pale green moth with long tails",
+  "belief": "You think touching a butterfly's wings stops it flying.",
+  "truth": "It does not. Losing some wing scales won't ground it.",
+  "proof": "That powder on your fingers is made of tiny wing scales.",
+  "sources": [
+   "https://bohart.ucdavis.edu/sites/g/files/dgvnsk4616/files/media/documents/note_38_urbanmyths.pdf",
+   "https://ucanr.edu/node/156107"
+  ],
+  "checked": true,
+  "note": "Wings are still delicate and can tear; the line only says lost scales do not stop flight."
+ },
+ {
+  "a": "Praying mantis",
+  "b": "Stick insect",
+  "qa": "praying mantis",
+  "qb": "stick insect",
+  "sa": "body",
+  "sb": "body",
+  "trait_a": "green insect with grabbing front legs",
+  "trait_b": "insect shaped like a twig",
+  "belief": "You think female mantises always eat their mates.",
+  "truth": "Most do not. It is mostly hungry females that do it.",
+  "proof": "It was first seen in labs, where females were often starving.",
+  "sources": [
+   "https://www.sciencenews.org/blog/wild-things/starving-mantis-females-lie-make-meal-male",
+   "https://link.springer.com/article/10.1007/BF01947506",
+   "https://pmc.ncbi.nlm.nih.gov/articles/PMC3338837"
+  ],
+  "checked": true,
+  "note": "It is real but not universal; the wild rate is poorly measured, so the line gives no percentage."
+ },
+ {
+  "a": "Horse",
+  "b": "Pony",
+  "qa": "horse",
+  "qb": "pony",
+  "sa": "body",
+  "sb": "body",
+  "trait_a": "tall horse with long legs",
+  "trait_b": "short pony with thick mane",
+  "belief": "You think horses only sleep standing up.",
+  "truth": "They doze standing, but must lie down for deep sleep.",
+  "proof": "In a herd, one horse often stays up to keep watch.",
+  "sources": [
+   "https://www.scientificamerican.com/article/horses-stand-up-to-sleep-but-lie-down-perchance-to-dream/",
+   "https://www.livescience.com/animals/land-mammals/why-do-horses-sleep-standing-up",
+   "https://www.britannica.com/story/why-do-horses-sleep-standing-up"
+  ],
+  "checked": true
+ },
+ {
+  "a": "Pig",
+  "b": "Warthog",
+  "qa": "pig",
+  "qb": "warthog",
+  "sa": "body",
+  "sb": "body",
+  "trait_a": "pink farm pig",
+  "trait_b": "wild pig with tusks and face bumps",
+  "belief": "You think pigs sweat a lot.",
+  "truth": "They barely sweat. They have few working sweat glands.",
+  "proof": "That is why they cool off by rolling in mud.",
+  "sources": [
+   "https://www.livescience.com/32118-do-pigs-sweat.html",
+   "https://extension.missouri.edu/news/sweating-like-a-pig"
+  ],
+  "checked": true
+ },
+ {
+  "a": "Duck",
+  "b": "Goose",
+  "qa": "mallard duck",
+  "qb": "goose",
+  "sa": "body",
+  "sb": "body",
+  "trait_a": "duck with a flat bill",
+  "trait_b": "goose with a long neck",
+  "belief": "You think a duck's quack does not echo.",
+  "truth": "It does. Scientists tested a duck in an echo chamber.",
+  "proof": "The echo is just hard to hear as the quack fades away.",
+  "sources": [
+   "https://gizmodo.com/the-best-duck-experiment-ever-conducted-by-physicists-5951974",
+   "https://www.snopes.com/critters/wild/duckecho.asp"
+  ],
+  "checked": true,
+  "note": "University of Salford acoustics test, 2003 (reported by both sources)."
+ },
+ {
+  "a": "Bald eagle",
+  "b": "Red-tailed hawk",
+  "qa": "bald eagle",
+  "qb": "red tailed hawk",
+  "sa": "body",
+  "sb": "body",
+  "trait_a": "white head and yellow beak",
+  "trait_b": "brown hawk with a reddish tail",
+  "belief": "You think that movie screech is a bald eagle.",
+  "truth": "It is not. It is usually a red-tailed hawk.",
+  "proof": "Real bald eagles make high, weak chirps and whistles.",
+  "sources": [
+   "https://www.audubon.org/news/birdist-rule-50-learn-live-bird-errors-tv-and-movies",
+   "https://www.nps.gov/cabr/learn/nature/red-tailed-hawk.htm",
+   "https://mdc.mo.gov/blogs/discover-nature-notes/hollywoods-voice-choice-0"
+  ],
+  "checked": true
+ },
+ {
+  "a": "Vulture",
+  "b": "Eagle",
+  "qa": "vulture",
+  "qb": "eagle",
+  "sa": "body",
+  "sb": "body",
+  "trait_a": "bird with a bare head",
+  "trait_b": "eagle with a feathered head",
+  "belief": "You think circling vultures are waiting for something to die.",
+  "truth": "They are not. They ride rising warm air to save energy.",
+  "proof": "From up there, they scan the ground for food.",
+  "sources": [
+   "https://www.livescience.com/animals/birds/why-do-vultures-circle",
+   "https://newsroom.ucla.edu/stories/a-thanksgiving-case-for-the-other-bald-bird",
+   "https://www.nps.gov/miss/learn/nature/turkeyvulture2.htm"
+  ],
+  "checked": true
+ },
+ {
+  "a": "Penguin",
+  "b": "Emperor penguin",
+  "qa": "galapagos penguin",
+  "qb": "emperor penguin",
+  "sa": "body",
+  "sb": "body",
+  "trait_a": "small black and white penguin on rocks",
+  "trait_b": "big penguin with yellow neck",
+  "belief": "You think penguins only live in icy places.",
+  "truth": "Not all. One kind lives on islands at the equator.",
+  "proof": "Galapagos penguins stay cool thanks to cold ocean currents.",
+  "sources": [
+   "https://www.audubon.org/magazine/galapagos-penguin",
+   "https://seaworld.org/animals/facts/birds/galapagos-penguin",
+   "https://www.birdlife.org/americas/news/penguin-paddles-paradise"
+  ],
+  "checked": true
+ },
+ {
+  "a": "Deer",
+  "b": "Goat",
+  "qa": "deer stag antlers",
+  "qb": "goat horns",
+  "sa": "body",
+  "sb": "body",
+  "trait_a": "deer with branched antlers",
+  "trait_b": "goat with curved horns",
+  "belief": "You think antlers and horns are the same thing.",
+  "truth": "They are not. Antlers are bone and fall off every year.",
+  "proof": "Horns are bone covered in keratin, and they stay for life.",
+  "sources": [
+   "https://www.amnh.org/explore/news-blogs/horns-antlers-difference",
+   "https://www.nps.gov/articles/hornsvantlers.htm",
+   "https://www.discoverwildlife.com/mammals/whats-the-difference-between-horns-and-antlers"
+  ],
+  "checked": true,
+  "note": "The pronghorn is an exception (it sheds a horn sheath yearly)."
+ },
+ {
+  "a": "Rhino",
+  "b": "Elephant",
+  "qa": "rhinoceros",
+  "qb": "african elephant",
+  "sa": "body",
+  "sb": "body",
+  "trait_a": "horn on the nose",
+  "trait_b": "trunk and big ears",
+  "belief": "You think a rhino's horn is made of bone.",
+  "truth": "It is not. It is keratin, like your hair and nails.",
+  "proof": "It grows from the skin, not from the skull.",
+  "sources": [
+   "https://www.pbs.org/wnet/nature/rhinoceros-rhino-horn-use-fact-vs-fiction/1178/",
+   "https://rhinoresourcecenter.com/facts/rhino-horns-are-not-what-they-seem/",
+   "https://people.ohio.edu/witmerl/2006_rhino_horn.htm"
+  ],
+  "checked": true
+ },
+ {
+  "a": "Elephant",
+  "b": "Tapir",
+  "qa": "elephant drinking",
+  "qb": "tapir",
+  "sa": "body",
+  "sb": "body",
+  "trait_a": "elephant with trunk",
+  "trait_b": "animal with a short trunk-like snout",
+  "belief": "You think elephants drink through their trunks like a straw.",
+  "truth": "They do not. They suck water partway up the trunk.",
+  "proof": "Then they squirt it into their mouth to swallow it.",
+  "sources": [
+   "https://www.pbs.org/wnet/nature/elephants-africa-tale-trunk/11391",
+   "https://disneyparks.disney.go.com/blog/2012/09/wildlife-wednesdays-do-elephants-drink-through-their-trunks-this-and-other-questions-answered-on-elephant-awareness-day-september-26-at-disneys-animal-kingdom/",
+   "https://www.sciencenews.org/article/elephants-trunk-suction-biophysics-water-airflow"
+  ],
+  "checked": true,
+  "note": "The Disney source is the Animal Kingdom zoological team; Science News covers the 2021 Georgia Tech trunk study."
+ },
+ {
+  "a": "Giraffe",
+  "b": "Zebra",
+  "qa": "giraffe",
+  "qb": "zebra",
+  "sa": "body",
+  "sb": "body",
+  "trait_a": "very long neck and spots",
+  "trait_b": "black and white stripes",
+  "belief": "You think giraffes make no sound at all.",
+  "truth": "They do. Giraffes hum softly at night.",
+  "proof": "Scientists found the hum in night recordings at zoos.",
+  "sources": [
+   "https://www.biomedcentral.com/1756-0500/8/425",
+   "https://www.pbs.org/wgbh/nova/article/giraffes-hum-to-each-other-throughout-the-night-and-zookeepers-never-noticed",
+   "https://time.com/4043387/giraffes-sound-hum"
+  ],
+  "checked": true,
+  "note": "Whether the hum is used to communicate is not settled; the line only says they make it."
+ },
+ {
+  "a": "Armadillo",
+  "b": "Pangolin",
+  "qa": "armadillo",
+  "qb": "pangolin",
+  "sa": "body",
+  "sb": "body",
+  "trait_a": "armored shell with bands",
+  "trait_b": "animal covered in big scales",
+  "belief": "You think every armadillo can roll into a ball.",
+  "truth": "Most cannot. Only the three-banded kinds can do it.",
+  "proof": "Other armadillos run away or hide in burrows instead.",
+  "sources": [
+   "https://www.nationalzoo.si.edu/animals/la-plata-three-banded-armadillo",
+   "https://www.edinburghzoo.org.uk/animals/animal-inhabitants/southern-three-banded-armadillo",
+   "https://mnzoo.org/blog/animals/southern-3-banded-armadillo/"
+  ],
+  "checked": true
+ },
+ {
+  "a": "Bat",
+  "b": "Moth",
+  "qa": "bat flying",
+  "qb": "moth",
+  "sa": "body",
+  "sb": "body",
+  "trait_a": "bat with leathery wings",
+  "trait_b": "fuzzy moth",
+  "belief": "You think bats fly into people's hair.",
+  "truth": "They do not. Bats can sense things as thin as a hair.",
+  "proof": "A bat near your head is chasing bugs, not you.",
+  "sources": [
+   "https://kids.nationalgeographic.com/nature/article/bat-myths-busted",
+   "https://dwr.virginia.gov/wildlife/bats/bat-faqs/",
+   "https://mase.gov.it/pagina/myths-about-bats"
+  ],
+  "checked": true
+ },
+ {
+  "a": "Guinea pig",
+  "b": "Hamster",
+  "qa": "guinea pig",
+  "qb": "hamster",
+  "sa": "body",
+  "sb": "body",
+  "trait_a": "round rodent with no tail",
+  "trait_b": "small rodent with cheek pouches",
+  "belief": "You think guinea pigs are pigs from Guinea.",
+  "truth": "They are neither. They are rodents from South America.",
+  "proof": "Their wild ancestors came from the Andes mountains.",
+  "sources": [
+   "https://www.discoverwildlife.com/mammals/wild-guinea-pigs",
+   "https://www.pdsa.org.uk/what-we-do/blog/10-facts-about-guinea-pigs-that-you-might-not-know"
+  ],
+  "checked": true,
+  "note": "Where the name came from is debated (a coin, Guiana, or 'far away'); the line does not explain the name."
+ },
+ {
+  "a": "Seal",
+  "b": "Sea lion",
+  "qa": "harbor seal pup",
+  "qb": "sea lion",
+  "sa": "body",
+  "sb": "body",
+  "trait_a": "spotted seal with no ear flaps",
+  "trait_b": "sea lion with ear flaps",
+  "belief": "You think a seal pup alone on the beach is lost.",
+  "truth": "Usually not. Its mother is often nearby or out at sea.",
+  "proof": "Stay back, or the mother may not come back for it.",
+  "sources": [
+   "https://www.fisheries.noaa.gov/national/marine-life-distress/how-tell-when-seal-sea-lion-or-fur-seal-needs-help",
+   "https://www.fisheries.noaa.gov/feature-story/share-shore-harbor-seal-pups",
+   "https://www.kuow.org/stories/fisheries-officials-say-leave-seals-alone"
+  ],
+  "checked": true,
+  "note": "If a pup looks injured, call the local stranding hotline; never move or feed it."
+ },
+ {
+  "a": "Walrus",
+  "b": "Elephant seal",
+  "qa": "walrus",
+  "qb": "elephant seal",
+  "sa": "body",
+  "sb": "body",
+  "trait_a": "long tusks and whiskers",
+  "trait_b": "seal with a big floppy nose",
+  "belief": "You think walruses use their tusks just to fight.",
+  "truth": "Not just. They hook them into ice to pull themselves out.",
+  "proof": "Their scientific name means tooth-walker.",
+  "sources": [
+   "https://www.nationalgeographic.com/animals/mammals/facts/walrus",
+   "https://adfg.alaska.gov/static/education/wns/walrus.pdf",
+   "https://www.britannica.com/animal/walrus"
+  ],
+  "checked": true
+ },
+ {
+  "a": "Snake",
+  "b": "Lizard",
+  "qa": "snake",
+  "qb": "lizard",
+  "sa": "body",
+  "sb": "body",
+  "trait_a": "long legless reptile",
+  "trait_b": "lizard with legs",
+  "belief": "You think snakes are deaf.",
+  "truth": "They are not. They feel low sounds through their jaw.",
+  "proof": "Their inner ear picks up vibrations from the ground.",
+  "sources": [
+   "https://www.livescience.com/32252-do-snakes-have-ears.html",
+   "https://pubmed.ncbi.nlm.nih.gov/22189777/",
+   "https://phys.org/news/2008-05-snakes-stereo.html"
+  ],
+  "checked": true,
+  "note": "Snakes are poor at airborne sound but sensitive to low-frequency vibration."
+ },
+ {
+  "a": "Rattlesnake",
+  "b": "Gopher snake",
+  "qa": "rattlesnake",
+  "qb": "gopher snake",
+  "sa": "body",
+  "sb": "body",
+  "trait_a": "snake with a rattle on its tail",
+  "trait_b": "patterned snake with no rattle",
+  "belief": "You think baby rattlesnakes are worse than adults.",
+  "truth": "They are not. Adults carry and inject far more venom.",
+  "proof": "Young rattlesnakes can control their venom, just like adults.",
+  "sources": [
+   "https://news.llu.edu/research/myth-defanged-baby-rattlesnake-bites-arent-more-dangerous-bites-adult-rattlesnakes",
+   "https://wildlife.org/baby-rattlesnakes-dont-pack-more-venom-than-adults/",
+   "https://www.sciencedaily.com/releases/2026/07/260707054123.htm"
+  ],
+  "checked": true,
+  "note": "Any rattlesnake bite is still a medical emergency (Loma Linda University study, Toxins, 2026)."
+ },
+ {
+  "a": "Honeybee",
+  "b": "Wasp",
+  "qa": "honeybee on flower",
+  "qb": "wasp",
+  "sa": "body",
+  "sb": "body",
+  "trait_a": "fuzzy golden bee",
+  "trait_b": "smooth yellow and black wasp",
+  "belief": "You think bees make honey from pollen.",
+  "truth": "They do not. Honey is made from flower nectar.",
+  "proof": "Bees fan their wings to dry the nectar into honey.",
+  "sources": [
+   "https://www.sussex.ac.uk/lasi/documents/pamphlet-howbeesmakeshoney-a4-1page-2011.pdf",
+   "https://britannica.com/science/How-Is-Honey-Made",
+   "https://extension.msstate.edu/blogs/extension-for-real-life/how-honey-made"
+  ],
+  "checked": true
+ },
+ {
+  "a": "Ant",
+  "b": "Termite",
+  "qa": "ant",
+  "qb": "termite",
+  "sa": "body",
+  "sb": "body",
+  "trait_a": "ant with a thin waist",
+  "trait_b": "pale insect with a thick waist",
+  "belief": "You think the ants you see marching are males.",
+  "truth": "They are not. Worker ants are all female.",
+  "proof": "Male ants live short lives, and mostly just mate.",
+  "sources": [
+   "https://theconversation.com/six-amazing-facts-you-need-to-know-about-ants-100478",
+   "https://animaldiversity.org/accounts/Formicidae/",
+   "https://www.popsci.com/six-amazing-facts-about-ants/"
+  ],
+  "checked": true
+ },
+ {
+  "a": "Sheep",
+  "b": "Cow",
+  "qa": "sheep face",
+  "qb": "cow",
+  "sa": "body",
+  "sb": "body",
+  "trait_a": "woolly sheep face",
+  "trait_b": "cow with a big nose",
+  "belief": "You think sheep are not very smart.",
+  "truth": "Think again. Sheep are very good at remembering faces.",
+  "proof": "In one study, sheep knew about 50 faces for over two years.",
+  "sources": [
+   "https://www.nature.com/articles/35102669",
+   "https://www.scientificamerican.com/article/study-shows-sheep-have-ke/",
+   "https://pubmed.ncbi.nlm.nih.gov/29291109/"
+  ],
+  "checked": true
+ },
+ {
+  "a": "Giant panda",
+  "b": "Brown bear",
+  "qa": "giant panda eating bamboo",
+  "qb": "brown bear",
+  "sa": "body",
+  "sb": "body",
+  "trait_a": "black and white bear eating bamboo",
+  "trait_b": "big brown bear",
+  "belief": "You think giant pandas are plant eaters by nature.",
+  "truth": "They are carnivores that eat almost only bamboo.",
+  "proof": "Their gut is still built like a meat eater's.",
+  "sources": [
+   "https://pubmed.ncbi.nlm.nih.gov/31056385/",
+   "https://www.smithsonianmag.com/smart-news/bamboo-fake-meat-giant-pandas-180972101/",
+   "https://wwf.panda.org/discover/knowledge_hub/endangered_species/giant_panda/panda/what_do_pandas_they_eat/"
+  ],
+  "checked": true,
+  "note": "'Carnivore' here = order Carnivora; WWF says about 1% of the diet is other plants and sometimes small animals."
+ },
+ {
+  "a": "Duck",
+  "b": "Swan",
+  "qa": "duck on pond",
+  "qb": "swan",
+  "sa": "body",
+  "sb": "body",
+  "trait_a": "duck on the water",
+  "trait_b": "white swan with long neck",
+  "belief": "You think bread is good food for ducks.",
+  "truth": "It is not. Bread fills them up but gives little nutrition.",
+  "proof": "Oats, seeds or peas are much better for them.",
+  "sources": [
+   "https://wwt.org.uk/wetland-centres/feeding-bread-to-ducks",
+   "https://www.popsci.com/feeding-ducks-bread",
+   "https://www.sustainweb.org/realbread/articles/nov19_should_i_feed_bread_to_ducks_swans/"
+  ],
+  "checked": true,
+  "note": "Whether bread directly causes 'angel wing' is unproven, so the line does not claim it."
+ },
+ {
+  "a": "Hummingbird",
+  "b": "Canada goose",
+  "qa": "ruby throated hummingbird",
+  "qb": "canada goose",
+  "sa": "body",
+  "sb": "body",
+  "trait_a": "tiny bird with long beak",
+  "trait_b": "goose with black neck and white chin",
+  "belief": "You think hummingbirds ride on geese to migrate.",
+  "truth": "They do not. They fly the whole way on their own.",
+  "proof": "Some cross the Gulf of Mexico in one nonstop flight.",
+  "sources": [
+   "https://blog.nature.org/2022/03/22/8-bird-migration-myths-from-past-to-present",
+   "https://home.olemiss.edu/~larryago/hummingbirds/migration.html",
+   "https://www.wxpr.org/natural-resources/2019-11-04/how-do-hummingbirds-migrate"
+  ],
+  "checked": true
+ },
+ {
+  "a": "Pigeon",
+  "b": "Sparrow",
+  "qa": "pigeon",
+  "qb": "house sparrow",
+  "sa": "body",
+  "sb": "body",
+  "trait_a": "grey pigeon",
+  "trait_b": "small brown bird",
+  "belief": "You think wedding rice makes birds explode.",
+  "truth": "It does not. Many wild birds eat rice all the time.",
+  "proof": "Scientists fed birds rice and they were perfectly fine.",
+  "sources": [
+   "https://allaboutbirds.org/news/im-getting-married-next-month-is-it-true-that-rice-causes-birds-stomachs-to-explode",
+   "https://www.livescience.com/32624-does-wedding-rice-make-birds-explode.html",
+   "https://www.snopes.com/fact-check/against-the-grain"
+  ],
+  "checked": true
+ },
+ {
+  "a": "Mouse",
+  "b": "African elephant",
+  "qa": "mouse",
+  "qb": "african elephant",
+  "sa": "body",
+  "sb": "body",
+  "trait_a": "small mouse with big ears",
+  "trait_b": "elephant with big ears",
+  "belief": "You think elephants are scared of mice.",
+  "truth": "They are not. In tests, most elephants ignored them.",
+  "proof": "They may just startle at something darting by their feet.",
+  "sources": [
+   "https://www.livescience.com/33261-elephants-afraid-of-mice-.html",
+   "https://www.snopes.com/fact-check/of-mice-and-then/"
+  ],
+  "checked": true,
+  "note": "A 2006 MythBusters test called it 'plausible'; zoo and circus observations found no fear."
+ },
+ {
+  "a": "Wolf",
+  "b": "Coyote",
+  "qa": "wolf howling",
+  "qb": "coyote",
+  "sa": "body",
+  "sb": "body",
+  "trait_a": "grey wolf",
+  "trait_b": "smaller tan wild dog",
+  "belief": "You think wolves howl at the moon.",
+  "truth": "They do not. Howls help the pack find each other.",
+  "proof": "Scientists found no link between howling and the moon.",
+  "sources": [
+   "https://www.nps.gov/articles/why-wolves-howl.htm",
+   "https://livescience.com/animals/why-do-wolves-howl",
+   "https://explore.britannica.com/explore/savingearth/demystified-why-do-wolves-howl"
+  ],
+  "checked": true
+ },
+ {
+  "a": "Cat",
+  "b": "Cheetah",
+  "qa": "cat",
+  "qb": "cheetah",
+  "sa": "body",
+  "sb": "body",
+  "trait_a": "pet cat",
+  "trait_b": "spotted big cat",
+  "belief": "You think a purring cat is always happy.",
+  "truth": "Not always. Cats also purr when hurt or scared.",
+  "proof": "Purring may help them calm themselves down.",
+  "sources": [
+   "https://www.scientificamerican.com/article/why-do-cats-purr/",
+   "https://www.discoverwildlife.com/mammals/why-cats-purr",
+   "https://cats.org.uk/cats-blog/why-does-my-cat-purr"
+  ],
+  "checked": true,
+  "note": "Purring to heal bones is only a hypothesis; a cat purring in pain needs a vet."
+ },
+ {
+  "a": "Turkey",
+  "b": "Chicken",
+  "qa": "wild turkey",
+  "qb": "chicken hen",
+  "sa": "body",
+  "sb": "body",
+  "trait_a": "turkey with fan tail and wattle",
+  "trait_b": "hen with red comb",
+  "belief": "You think turkeys drown by looking up at the rain.",
+  "truth": "They do not. No such case has ever been recorded.",
+  "proof": "Their eyes are on the sides of the head anyway.",
+  "sources": [
+   "https://www.snopes.com/critters/wild/turkey.asp",
+   "https://extension.illinois.edu/blogs/naturalist-news/2022-11-17-lets-talk-turkey-fact-or-fiction",
+   "https://animals.howstuffworks.com/birds/turkey-drown.htm"
+  ],
+  "checked": true,
+  "note": "Young or domestic turkeys can die of cold in wet weather (hypothermia), not from looking up."
+ },
+ {
+  "a": "Piranha",
+  "b": "Pacu",
+  "qa": "piranha",
+  "qb": "pacu fish",
+  "sa": "body",
+  "sb": "body",
+  "trait_a": "fish with sharp teeth",
+  "trait_b": "fish with square teeth",
+  "belief": "You think piranhas can strip a cow in seconds.",
+  "truth": "Not normally. That famous story was staged.",
+  "proof": "Most of the time, piranhas are scavengers.",
+  "sources": [
+   "https://www.smithsonianmag.com/science-nature/14-fun-facts-about-piranhas-180951948/",
+   "https://animals.howstuffworks.com/animal-facts/piranha-eat-cows.htm",
+   "https://www.popsci.com/environment/article/2009-03/how-long-would-it-take-piranhas-eat-person/"
+  ],
+  "checked": true,
+  "note": "Staged in 1913 for Theodore Roosevelt with starved fish; a hungry school can strip a carcass fast."
+ },
+ {
+  "a": "Mole",
+  "b": "Mole rat",
+  "qa": "mole animal",
+  "qb": "naked mole rat",
+  "sa": "body",
+  "sb": "body",
+  "trait_a": "dark mole with digging paws",
+  "trait_b": "pink wrinkly rodent",
+  "belief": "You think moles are blind.",
+  "truth": "Not fully. Moles can still sense light.",
+  "proof": "It may help them spot holes in their tunnel roofs.",
+  "sources": [
+   "https://www.abdn.ac.uk/news/3449/",
+   "https://pmc.ncbi.nlm.nih.gov/articles/PMC2871828"
+  ],
+  "checked": true,
+  "note": "Mole eyes cannot form images; they only detect light (Iberian mole study)."
+ },
+ {
+  "a": "Swan",
+  "b": "Black swan",
+  "qa": "mute swan",
+  "qb": "black swan",
+  "sa": "body",
+  "sb": "body",
+  "trait_a": "white swan",
+  "trait_b": "black swan with red beak",
+  "belief": "You think swans always stay together for life.",
+  "truth": "Not always. Swan pairs can split up, though rarely.",
+  "proof": "Pairs that fail to raise chicks split up more often.",
+  "sources": [
+   "https://www.npr.org/sections/krulwich/2014/04/22/305582368/introducing-a-divorce-rate-for-birds-and-guess-which-bird-never-ever-divorces",
+   "https://www.discoverwildlife.com/animal-facts/birds/birds-mate-for-life",
+   "https://www.popsci.com/science/do-animals-mate-for-life/"
+  ],
+  "checked": true,
+  "note": "Divorce-rate figures differ between sources (about 3-6% a year), so the line gives no number."
+ },
+ {
+  "a": "Housefly",
+  "b": "Mayfly",
+  "qa": "housefly",
+  "qb": "mayfly",
+  "sa": "body",
+  "sb": "body",
+  "trait_a": "grey fly with red eyes",
+  "trait_b": "delicate insect with long tail threads",
+  "belief": "You think houseflies live for only one day.",
+  "truth": "They do not. An adult housefly lives for weeks.",
+  "proof": "It is some adult mayflies that last only about a day.",
+  "sources": [
+   "https://proof.csmonitor.com/Science/2013/1031/10-common-scientific-misconceptions/Houseflies-live-for-only-24-hours",
+   "https://www.mentalfloss.com/article/55135/do-flies-really-have-24-hour-lifespans"
+  ],
+  "checked": true
+ },
+ {
+  "a": "Moth",
+  "b": "Dragonfly",
+  "qa": "moth at night",
+  "qb": "dragonfly",
+  "sa": "body",
+  "sb": "body",
+  "trait_a": "fuzzy moth",
+  "trait_b": "dragonfly with clear wings",
+  "belief": "You think moths fly to lights because they like them.",
+  "truth": "They do not. Lights scramble their sense of up.",
+  "proof": "They tilt their backs to the light and get stuck circling.",
+  "sources": [
+   "https://www.scientificamerican.com/article/why-insects-are-attracted-to-light-at-night/",
+   "https://pmc.ncbi.nlm.nih.gov/articles/PMC10827719",
+   "https://physicstoday.aip.org/news/why-insects-orbit-light-at-night"
+  ],
+  "checked": true,
+  "note": "Imperial College study, Nature Communications 2024; it covers insects within a few metres of the light."
+ },
+ {
+  "a": "Cow",
+  "b": "Highland cow",
+  "qa": "dairy cow",
+  "qb": "highland cow",
+  "sa": "body",
+  "sb": "body",
+  "trait_a": "black and white cow",
+  "trait_b": "hairy red cow with long horns",
+  "belief": "You think cows lie down when rain is coming.",
+  "truth": "No evidence says so. Cows lie down in any weather.",
+  "proof": "They spend up to half their day lying down anyway.",
+  "sources": [
+   "https://www.metoffice.gov.uk/about-us/news-and-media/media-centre/weather-and-climate-news/2017/do-cows-really-lie-down-when-its-about-to-rain",
+   "https://www.livescience.com/22445-do-cows-really-lie-down-when-it-s-about-to-rain.html",
+   "https://www.sciencefocus.com/nature/is-it-true-that-cows-lie-down-when-its-about-to-rain"
+  ],
+  "checked": true
+ },
+ {
+  "a": "Groundhog",
+  "b": "Prairie dog",
+  "qa": "groundhog",
+  "qb": "prairie dog",
+  "sa": "body",
+  "sb": "body",
+  "trait_a": "chunky brown groundhog",
+  "trait_b": "small tan prairie dog",
+  "belief": "You think groundhogs can predict an early spring.",
+  "truth": "They cannot. Phil was right about 30% of the time.",
+  "proof": "NOAA checked his calls against real U.S. temperatures.",
+  "sources": [
+   "https://www.ncei.noaa.gov/news/groundhog-day-forecasts-and-climate-history",
+   "https://www.cbsnews.com/news/punxsutawney-phil-groundhog-day-predictions-accuracy"
+  ],
+  "checked": true,
+  "note": "NOAA: about 30% over the past 10 years; Stormfax lifetime tally about 39%."
+ },
+ {
+  "a": "Woolly bear",
+  "b": "Tiger moth",
+  "qa": "woolly bear caterpillar",
+  "qb": "isabella tiger moth",
+  "sa": "body",
+  "sb": "body",
+  "trait_a": "fuzzy black and brown caterpillar",
+  "trait_b": "orange-brown moth",
+  "belief": "You think woolly bear stripes predict the winter.",
+  "truth": "They cannot. The bands show age and feeding.",
+  "proof": "More brown bands appear each time it molts.",
+  "sources": [
+   "https://www.weather.gov/arx/woollybear",
+   "https://extension.illinois.edu/blogs/good-growing/2019-10-24-truth-about-woolly-bear-caterpillars",
+   "https://extension.missouri.edu/news/can-the-woolly-bear-caterpillar-predict-the-weather"
+  ],
+  "checked": true
+ },
+ {
+  "a": "Robin",
+  "b": "Blue jay",
+  "qa": "american robin",
+  "qb": "blue jay",
+  "sa": "body",
+  "sb": "body",
+  "trait_a": "bird with an orange chest",
+  "trait_b": "blue crested bird",
+  "belief": "You think birds sleep in their nests every night.",
+  "truth": "Most do not. Nests are mainly for eggs and chicks.",
+  "proof": "Outside nesting season, birds roost in trees and bushes.",
+  "sources": [
+   "https://www.audubon.org/magazine/how-do-birds-spend-cold-winter-nights",
+   "https://medium.com/usfishandwildlifeservicenortheast/do-birds-sleep-in-nests-nope-aa01c9fd26f2",
+   "https://birds.cornell.edu/k12/do-birds-sleep"
+  ],
+  "checked": true
+ },
+ {
+  "a": "Chicken",
+  "b": "Ostrich",
+  "qa": "chicken",
+  "qb": "ostrich",
+  "sa": "body",
+  "sb": "body",
+  "trait_a": "brown hen",
+  "trait_b": "huge long-necked bird",
+  "belief": "You think chickens cannot fly at all.",
+  "truth": "They can. Chickens fly in short bursts to a roost.",
+  "proof": "Their wild cousin, the red junglefowl, flies the same way.",
+  "sources": [
+   "https://www.livescience.com/57139-why-chickens-cannot-fly.html",
+   "https://www.discoverwildlife.com/animal-facts/birds/can-chickens-fly/"
+  ],
+  "checked": true
+ },
+ {
+  "a": "Komodo dragon",
+  "b": "Monitor lizard",
+  "qa": "komodo dragon",
+  "qb": "water monitor lizard",
+  "sa": "body",
+  "sb": "body",
+  "trait_a": "huge grey lizard",
+  "trait_b": "smaller spotted lizard",
+  "belief": "You think Komodo dragons win with a germ-filled mouth.",
+  "truth": "They do not. They have venom glands in the jaw.",
+  "proof": "Tests found fewer mouth germs than in a lion.",
+  "sources": [
+   "https://www.nationalgeographic.com/science/article/the-myth-of-the-komodo-dragons-dirty-mouth",
+   "https://www.popsci.com/science/article/2013-06/animal-fun-facts-does-komodo-dragon-really-kill-bacteria-filled-bite/",
+   "https://www.discovermagazine.com/here-be-dragons-the-mythic-bite-of-the-komodo-6844"
+  ],
+  "checked": true,
+  "note": "PNAS 2009 venom study; 2013 J Zoo Wildl Med study of 16 captive dragons. UT Arlington found some pathogens in wild dragons, so the line says germs are not how they win, not that the mouth is clean."
+ },
+ {
+  "a": "Cockroach",
+  "b": "Flour beetle",
+  "qa": "cockroach",
+  "qb": "flour beetle",
+  "sa": "body",
+  "sb": "body",
+  "trait_a": "shiny brown cockroach",
+  "trait_b": "tiny red-brown beetle",
+  "belief": "You think cockroaches would survive a nuclear war.",
+  "truth": "They would not. Roaches only handle more than us.",
+  "proof": "In tests, flour beetles and fruit flies did better.",
+  "sources": [
+   "https://pursuit.unimelb.edu.au/articles/would-cockroaches-really-survive-a-nuclear-apocalypse",
+   "https://www.livescience.com/32749-could-cockroaches-really-survive-a-nuclear-winter.html",
+   "https://www.mentalfloss.com/article/49752/could-cockroaches-really-survive-nuclear-war"
+  ],
+  "checked": true
+ },
+ {
+  "a": "Earthworm",
+  "b": "Slug",
+  "qa": "earthworm on wet pavement",
+  "qb": "garden slug",
+  "sa": "body",
+  "sb": "body",
+  "trait_a": "pink earthworm",
+  "trait_b": "grey garden slug",
+  "belief": "You think worms come up in rain so they won't drown.",
+  "truth": "Probably not. Worms can live for days underwater.",
+  "proof": "Wet ground lets them travel far without drying out.",
+  "sources": [
+   "https://www.scientificamerican.com/article/why-earthworms-surface-after-rain/",
+   "https://blog.nature.org/2019/04/15/the-real-reason-you-see-earthworms-after-rain",
+   "https://www.sciencefocus.com/nature/why-do-earthworms-surface-after-rain"
+  ],
+  "checked": true,
+  "note": "The real reason is still debated (travel, mole-like vibrations, oxygen); the line says probably not and gives the leading idea."
+ },
+ {
+  "a": "Fawn",
+  "b": "Elk calf",
+  "qa": "white-tailed deer fawn",
+  "qb": "elk calf",
+  "sa": "body",
+  "sb": "body",
+  "trait_a": "spotted baby deer",
+  "trait_b": "spotted baby elk",
+  "belief": "You think a fawn alone in the grass was abandoned.",
+  "truth": "It was not. Its mother leaves it hidden on purpose.",
+  "proof": "She comes back a few times a day to feed it.",
+  "sources": [
+   "https://www.maine.gov/IFW/fish-wildlife/wildlife/living-with-wildlife/orphaned-injured-wildlife/deer-fawns.html",
+   "https://dwr.virginia.gov/blog/if-you-find-a-fawn-leave-it-alone/",
+   "https://www.mass.gov/news/fawn-phases-why-its-normal-to-find-fawns-alone"
+  ],
+  "checked": true
+ },
+ {
+  "a": "Milk snake",
+  "b": "Coral snake",
+  "qa": "milk snake",
+  "qb": "coral snake",
+  "sa": "body",
+  "sb": "body",
+  "trait_a": "red black and yellow banded snake",
+  "trait_b": "red yellow and black banded snake",
+  "belief": "You think milk snakes drink milk from cows.",
+  "truth": "They do not. Their mouths cannot suck milk.",
+  "proof": "They hang around barns to hunt mice and rats.",
+  "sources": [
+   "https://mdc.mo.gov/discover-nature/field-guide/eastern-milksnake",
+   "https://mdc.mo.gov/blogs/discover-nature-notes/snake-myths",
+   "https://portal.ct.gov/deep/wildlife/fact-sheets/eastern-milksnake"
+  ],
+  "checked": true
+ },
+ {
+  "a": "Rattlesnake",
+  "b": "Bull snake",
+  "qa": "western diamondback rattlesnake",
+  "qb": "bull snake",
+  "sa": "body",
+  "sb": "body",
+  "trait_a": "rattlesnake with a rattle",
+  "trait_b": "tan blotched snake",
+  "belief": "You think a rattlesnake always rattles first.",
+  "truth": "It does not. Many stay silent and just stay still.",
+  "proof": "Hiding is their first defense, not the rattle.",
+  "sources": [
+   "https://desertmuseum.org/books/nhsd_rattlesnakes2.php?print=y",
+   "https://tucson.com/news/science/environment/article_fa6e379c-9240-11df-bc07-001cc4c002e0.html",
+   "https://www.bannerhealth.com/healthcareblog/teach-me/invisible-rattlesnakes"
+  ],
+  "checked": true
+ },
+ {
+  "a": "Opossum",
+  "b": "Rat",
+  "qa": "virginia opossum",
+  "qb": "brown rat",
+  "sa": "body",
+  "sb": "body",
+  "trait_a": "grey opossum with a white face",
+  "trait_b": "brown rat",
+  "belief": "You think opossums often carry rabies.",
+  "truth": "They rarely do. Rabies is uncommon in opossums.",
+  "proof": "Their cool body may slow the virus, scientists suggest.",
+  "sources": [
+   "https://wwwnc.cdc.gov/eid/article/29/12/23-0373_article",
+   "https://www.mass.gov/news/opossum-more-like-op-awesome"
+  ],
+  "checked": true,
+  "note": "Low body temperature is the leading idea, not proven; the proof line says 'may'."
+ },
+ {
+  "a": "Seagull",
+  "b": "Albatross",
+  "qa": "herring gull",
+  "qb": "albatross",
+  "sa": "body",
+  "sb": "body",
+  "trait_a": "white and grey gull",
+  "trait_b": "huge white seabird",
+  "belief": "You think seagulls cannot drink seawater.",
+  "truth": "They can. Glands above their eyes pull out the salt.",
+  "proof": "The salty drip runs out of their nostrils.",
+  "sources": [
+   "https://www.allaboutbirds.org/news/?p=31133",
+   "https://www.audubon.org/magazine/how-do-seabirds-drink-salt-water",
+   "https://www.discoverwildlife.com/animal-facts/birds/do-seabirds-drink-saltwater"
+  ],
+  "checked": true,
+  "note": "Gulls prefer fresh water when they can get it."
+ },
+ {
+  "a": "Soldier crab",
+  "b": "Fiddler crab",
+  "qa": "soldier crab",
+  "qb": "fiddler crab",
+  "sa": "body",
+  "sb": "body",
+  "trait_a": "small round blue crab",
+  "trait_b": "crab with one giant claw",
+  "belief": "You think every crab walks sideways.",
+  "truth": "Not all. Soldier crabs march straight forward.",
+  "proof": "A study of 50 crab species found forward walkers too.",
+  "sources": [
+   "https://sslo.cedd.gov.hk/en/exploring-more/nature-conservation/eco-logs/exploring-the-intertidal-zones/marbles-on-the-mudflat/index.html",
+   "https://elifesciences.org/articles/110015v1",
+   "https://discoverwildlife.com/animal-facts/marine-animals/why-do-crabs-walk-sideways"
+  ],
+  "checked": true
+ },
+ {
+  "a": "Alligator",
+  "b": "Gharial",
+  "qa": "american alligator",
+  "qb": "gharial",
+  "sa": "body",
+  "sb": "body",
+  "trait_a": "dark broad-snouted alligator",
+  "trait_b": "reptile with a thin long snout",
+  "belief": "You think you should zigzag away from an alligator.",
+  "truth": "No. Experts say run in a straight line.",
+  "proof": "Zigzagging only shortens the gap between you.",
+  "sources": [
+   "https://adventure.howstuffworks.com/alligator-zigzag.htm",
+   "https://news.yahoo.com/tiktok-just-taught-never-pee-191050867.html"
+  ],
+  "checked": true,
+  "note": "Advice quoted from a retired trapper in Florida Today via Yahoo; alligators rarely chase people at all."
+ },
+ {
+  "a": "White tiger",
+  "b": "Bengal tiger",
+  "qa": "white tiger",
+  "qb": "bengal tiger",
+  "sa": "body",
+  "sb": "body",
+  "trait_a": "white tiger with black stripes",
+  "trait_b": "orange tiger with black stripes",
+  "belief": "You think white tigers are their own species.",
+  "truth": "They are not. They are tigers with a rare gene.",
+  "proof": "Two orange parents can have a white cub.",
+  "sources": [
+   "https://www.worldwildlife.org/stories/the-truth-about-white-tigers",
+   "https://www.livescience.com/rare-white-tiger-born-in-zoo-to-orange-parents.html",
+   "https://www.nationalgeographic.com/science/article/tiger-tiger-burning-bright-just-one-gene-to-make-it-white"
+  ],
+  "checked": true
+ },
+ {
+  "a": "Electric eel",
+  "b": "Moray eel",
+  "qa": "electric eel",
+  "qb": "moray eel",
+  "sa": "body",
+  "sb": "body",
+  "trait_a": "long dark freshwater fish",
+  "trait_b": "spotted eel in a reef",
+  "belief": "You think electric eels are eels.",
+  "truth": "They are not. They are a kind of knifefish.",
+  "proof": "They even gulp air at the surface to breathe.",
+  "sources": [
+   "https://www.britannica.com/animal/Electrophorus-fish-genus",
+   "https://aqua.org/explore/animals/electric-eel",
+   "https://www.smithsonianmag.com/smithsonian-institution/smithsonian-researchers-triple-number-electric-eel-fish-species-including-one-record-setting-shock-ability-180973079/"
+  ],
+  "checked": true
+ },
+ {
+  "a": "Hippo",
+  "b": "Manatee",
+  "qa": "hippopotamus",
+  "qb": "manatee",
+  "sa": "body",
+  "sb": "body",
+  "trait_a": "huge grey hippo",
+  "trait_b": "grey sea cow",
+  "belief": "You think hippo milk is pink.",
+  "truth": "It is not. Hippo milk is white like other milk.",
+  "proof": "Their reddish skin goo started the pink rumor.",
+  "sources": [
+   "https://www.livescience.com/animals/land-mammals/is-hippo-milk-really-pink",
+   "https://www.snopes.com/false-hippopotamus-milk-pink/",
+   "https://animals.howstuffworks.com/animal-facts/is-hippo-milk-pink.htm"
+  ],
+  "checked": true
+ },
+ {
+  "a": "Sea turtle",
+  "b": "Tortoise",
+  "qa": "green sea turtle",
+  "qb": "tortoise",
+  "sa": "body",
+  "sb": "body",
+  "trait_a": "sea turtle with flippers",
+  "trait_b": "tortoise with a domed shell",
+  "belief": "You think every turtle can hide its head in its shell.",
+  "truth": "Not sea turtles. Their flat shells have no room.",
+  "proof": "Their head and flippers always stay outside the shell.",
+  "sources": [
+   "https://ocean.si.edu/ocean-life/reptiles/sea-turtles",
+   "https://www.livescience.com/animals/can-a-turtle-tuck-its-head-all-the-way-inside-its-shell",
+   "https://askdruniverse.wsu.edu/2019/07/19/a/"
+  ],
+  "checked": true
+ },
+ {
+  "a": "Turkey vulture",
+  "b": "Black vulture",
+  "qa": "turkey vulture",
+  "qb": "black vulture",
+  "sa": "body",
+  "sb": "body",
+  "trait_a": "vulture with a red bare head",
+  "trait_b": "vulture with a grey bare head",
+  "belief": "You think birds have almost no sense of smell.",
+  "truth": "Many do. Turkey vultures sniff out their food.",
+  "proof": "In one test they found 71 of 74 hidden carcasses.",
+  "sources": [
+   "https://www.allaboutbirds.org/news/?p=15865",
+   "https://hub.jhu.edu/magazine/2022/spring/bird-smell-whittaker",
+   "https://web.stanford.edu/group/stanfordbirds/text/essays/Avian_Sense.html"
+  ],
+  "checked": true
+ },
+ {
+  "a": "Raccoon",
+  "b": "Ringtail",
+  "qa": "raccoon in daylight",
+  "qb": "ringtail cat",
+  "sa": "body",
+  "sb": "body",
+  "trait_a": "masked grey raccoon",
+  "trait_b": "slim animal with a striped tail",
+  "belief": "You think a raccoon out in daytime must have rabies.",
+  "truth": "Not so. Healthy raccoons go out by day too.",
+  "proof": "Nursing mothers often forage by day for extra food.",
+  "sources": [
+   "https://www.torontowildlifecentre.com/wildlife-emergency-rescue-hotline/conflicts-with-wildlife/common-raccoon-problems/raccoons-out-during-the-day/",
+   "https://wildlife-damage-management.extension.org/nocturnal-animals-and-daylight",
+   "https://www.nassaucountyny.gov/FAQ.aspx?QID=289"
+  ],
+  "checked": true,
+  "note": "Staggering or oblivious behaviour is the warning sign; still never approach one."
+ },
+ {
+  "a": "Mountain goat",
+  "b": "Goat",
+  "qa": "mountain goat",
+  "qb": "domestic goat",
+  "sa": "body",
+  "sb": "body",
+  "trait_a": "shaggy white mountain goat",
+  "trait_b": "farm goat",
+  "belief": "You think mountain goats are goats.",
+  "truth": "They are not true goats. They are goat-antelopes.",
+  "proof": "Their closest kin are the chamois and the goral.",
+  "sources": [
+   "https://www.nationalgeographic.com/animals/mammals/facts/mountain-goat",
+   "https://www.britannica.com/animal/mountain-goat",
+   "https://animals.howstuffworks.com/mammals/mountain-goats-really-goats.htm"
+  ],
+  "checked": true
+ },
+ {
+  "a": "Honeybee",
+  "b": "Mason bee",
+  "qa": "honeybee",
+  "qb": "blue orchard mason bee",
+  "sa": "body",
+  "sb": "body",
+  "trait_a": "striped honeybee",
+  "trait_b": "shiny dark blue bee",
+  "belief": "You think honeybees are native to America.",
+  "truth": "They are not. Settlers brought them from Europe.",
+  "proof": "The first known shipment reached Virginia in 1622.",
+  "sources": [
+   "https://www.usgs.gov/faqs/are-honey-bees-native-north-america",
+   "https://agr.wa.gov/Departments/Insects-Pests-and-Weeds/Insects/Apiary-Pollinators/Pollinator-Health/Bee-Atlas/Native-Bees/Honey-bees",
+   "https://lithub.com/how-bees-came-to-the-united-states-and-changed-our-landscape/"
+  ],
+  "checked": true
+ },
+ {
+  "a": "Bee",
+  "b": "Hoverfly",
+  "qa": "bee on a flower",
+  "qb": "hoverfly",
+  "sa": "body",
+  "sb": "body",
+  "trait_a": "fuzzy striped bee",
+  "trait_b": "striped fly that looks like a bee",
+  "belief": "You think bees see the same colors we do.",
+  "truth": "They do not. Bees cannot see red at all.",
+  "proof": "But they see ultraviolet patterns on flowers we cannot.",
+  "sources": [
+   "https://news.ncsu.edu/2024/07/wms-what-bees-see",
+   "https://www.nature.com/scitable/blog/the-artful-brain/alternate_realities/",
+   "https://earthsky.org/biodiversity/can-bees-see-colors-we-cant"
+  ],
+  "checked": true
+ },
+ {
+  "a": "Barn owl",
+  "b": "Tawny owl",
+  "qa": "barn owl",
+  "qb": "tawny owl",
+  "sa": "body",
+  "sb": "body",
+  "trait_a": "white heart-faced owl",
+  "trait_b": "brown round-faced owl",
+  "belief": "You think all owls hoot.",
+  "truth": "They do not. Barn owls screech instead.",
+  "proof": "The classic hoot comes from owls like the tawny owl.",
+  "sources": [
+   "https://mdc.mo.gov/discover-nature/field-guide/american-barn-owl",
+   "https://www.audubon.org/magazine/10-fun-facts-about-american-barn-owl",
+   "https://allaboutbirds.org/guide/barn_owl"
+  ],
+  "checked": true
+ },
+ {
+  "a": "Jellyfish",
+  "b": "Man o' war",
+  "qa": "jellyfish",
+  "qb": "portuguese man o war",
+  "sa": "body",
+  "sb": "body",
+  "trait_a": "see-through jellyfish",
+  "trait_b": "blue floating bubble with long strings",
+  "belief": "You think jellyfish are a kind of fish.",
+  "truth": "They are not. They have no bones, brain or gills.",
+  "proof": "They are cnidarians, kin to corals and sea anemones.",
+  "sources": [
+   "https://oceanexplorer.noaa.gov/facts/worldjellyfishday.html",
+   "https://floridakeys.noaa.gov/animals/whatrjellies.html",
+   "https://kids.britannica.com/students/article/jellyfish/275144"
+  ],
+  "checked": true,
+  "note": "No-brain/no-gills is standard jellyfish anatomy; the cited pages confirm the cnidarian grouping."
+ },
+ {
+  "a": "Crocodile",
+  "b": "Gharial",
+  "qa": "nile crocodile",
+  "qb": "gharial",
+  "sa": "body",
+  "sb": "body",
+  "trait_a": "crocodile with a pointed snout",
+  "trait_b": "reptile with a thin long snout",
+  "belief": "You think crocodiles have no tongue.",
+  "truth": "They do. It is held down by a skin flap.",
+  "proof": "That is why a crocodile cannot stick its tongue out.",
+  "sources": [
+   "https://www.iflscience.com/there-are-many-differences-between-alligators-and-crocs-but-only-one-can-stick-its-tongue-out-76621",
+   "https://www.scientificamerican.com/article/t-rex-couldnt-stick-out-its-tongue/"
+  ],
+  "checked": true
+ },
+ {
+  "a": "Mute swan",
+  "b": "Canada goose",
+  "qa": "mute swan",
+  "qb": "canada goose",
+  "sa": "body",
+  "sb": "body",
+  "trait_a": "white swan with an orange bill",
+  "trait_b": "brown goose with a black neck",
+  "belief": "You think a swan can break your arm with its wing.",
+  "truth": "Very unlikely. Experts call it mostly show.",
+  "proof": "The real risk is falling over when one charges you.",
+  "sources": [
+   "https://www.countryfile.com/wildlife/birds/can-swans-break-your-arm",
+   "https://www.discoverwildlife.com/animal-facts/birds/could-swan-break-your-arm",
+   "https://canalrivertrust.org.uk/things-to-do/canal-and-river-wildlife/a-spotters-guide-to-waterway-wildlife/identifying-wildlife/wildlife-mythbusting"
+  ],
+  "checked": true,
+  "note": "No measured study; expert opinion plus a rough force estimate. Still keep away from swans."
+ },
+ {
+  "a": "Koala",
+  "b": "Possum",
+  "qa": "koala in a tree",
+  "qb": "common brushtail possum",
+  "sa": "body",
+  "sb": "body",
+  "trait_a": "grey fluffy koala",
+  "trait_b": "grey possum with a bushy tail",
+  "belief": "You think koalas never drink water.",
+  "truth": "They do. Wild koalas lick rain off tree trunks.",
+  "proof": "A 2020 study logged 46 sightings of koalas drinking.",
+  "sources": [
+   "https://sydney.edu.au/news-opinion/news/2020/05/03/tree-trunks-take-a-licking-as-koalas-source-water.html",
+   "https://www.eurekalert.org/news-releases/827470",
+   "https://www.cbc.ca/news/science/how-koalas-drink-1.5555557"
+  ],
+  "checked": true
+ },
+ {
+  "a": "King cobra",
+  "b": "Indian cobra",
+  "qa": "king cobra",
+  "qb": "indian spectacled cobra",
+  "sa": "body",
+  "sb": "body",
+  "trait_a": "long olive snake with a narrow hood",
+  "trait_b": "brown cobra with a wide spotted hood",
+  "belief": "You think the king cobra is the king of cobras.",
+  "truth": "It is not even a true cobra.",
+  "proof": "It has its own group, and its name means snake eater.",
+  "sources": [
+   "https://blog.wcs.org/photo/2018/07/16/king-cobra-in-name-only-world-snake-day-bronx-zoo/",
+   "https://www.mentalfloss.com/animals/reptiles/12-ferocious-facts-about-king-cobras",
+   "https://www.downtoearth.org.in/wildlife-biodiversity/perfect-stranger"
+  ],
+  "checked": true,
+  "note": "Genus Ophiophagus vs true cobras in Naja; DNA suggests it is closer to mambas."
+ },
+ {
+  "a": "Monarch",
+  "b": "Viceroy",
+  "qa": "monarch butterfly",
+  "qb": "viceroy butterfly",
+  "sa": "body",
+  "sb": "body",
+  "trait_a": "orange and black butterfly",
+  "trait_b": "orange butterfly with a black line",
+  "belief": "You think butterflies taste food with their mouths.",
+  "truth": "They taste with their feet first.",
+  "proof": "Mothers drum their feet on leaves to pick egg plants.",
+  "sources": [
+   "https://carleton.ca/biology/cu-faq/do-butterflies-really-taste-through-their-feet/",
+   "https://news.wsu.edu/news/2026/07/23/dr-universe-explains-how-butterflies-taste-with-their-feet/",
+   "https://www.nationalgeographic.com/animals/article/insects-butterflies-anatomy-senses-animals"
+  ],
+  "checked": true
+ },
+ {
+  "a": "Grey squirrel",
+  "b": "Red squirrel",
+  "qa": "grey squirrel burying a nut",
+  "qb": "red squirrel",
+  "sa": "body",
+  "sb": "body",
+  "trait_a": "grey squirrel with a bushy tail",
+  "trait_b": "small red squirrel with ear tufts",
+  "belief": "You think squirrels forget where they bury nuts.",
+  "truth": "Mostly they don't. They find most of them again.",
+  "proof": "Some even sort nuts by type to remember better.",
+  "sources": [
+   "https://www.britannica.com/story/is-it-true-that-squirrels-forget-where-they-bury-about-half-of-their-food",
+   "https://www.scientificamerican.com/podcast/episode/squirrels-chunk-their-buried-treasure/",
+   "https://www.livescience.com/64104-how-do-squirrels-find-buried-nuts.html"
+  ],
+  "checked": true,
+  "note": "Recovery estimates vary (about 85-95%); 2017 Berkeley fox squirrel chunking study."
+ },
+ {
+  "a": "Ladybug",
+  "b": "Harlequin",
+  "qa": "seven spot ladybird",
+  "qb": "harlequin ladybird asian lady beetle",
+  "sa": "body",
+  "sb": "body",
+  "trait_a": "red ladybug with black spots",
+  "trait_b": "orange beetle with many spots",
+  "belief": "You think a ladybug's spots tell its age.",
+  "truth": "They do not. The spots are set from birth.",
+  "proof": "Spot patterns show the species, not the years.",
+  "sources": [
+   "https://www.reconnectwithnature.org/headlines/news/myth-buster-can-you-tell-a-ladybug-s-age-by-its-spots",
+   "https://uwm.edu/field-station/bug-of-the-week/ladybugs-three/",
+   "https://laidbackgardener.blog/2018/04/27/garden-myth-you-can-tell-a-ladybugs-age-by-its-spots/"
+  ],
+  "checked": true,
+  "note": "'From birth' means from the moment the adult leaves the pupa; colours can take a while to set."
+ },
+ {
+  "a": "Great white",
+  "b": "Mako shark",
+  "qa": "great white shark",
+  "qb": "shortfin mako shark",
+  "sa": "body",
+  "sb": "body",
+  "trait_a": "huge grey and white shark",
+  "trait_b": "sleek blue shark",
+  "belief": "You think you can see a great white in an aquarium.",
+  "truth": "You cannot. None has lasted long in a tank.",
+  "proof": "The record is 198 days, at Monterey Bay in 2004.",
+  "sources": [
+   "https://www.mentalfloss.com/article/504168/why-dont-you-see-great-white-sharks-aquariums",
+   "https://www.npr.org/sections/thetwo-way/2016/01/08/462455785/great-white-shark-dies-after-just-3-days-in-captivity-at-japan-aquarium",
+   "https://www.pbs.org/wnet/nature/oceans-in-glass-behind-the-scenes-of-the-monterey-bay-aquarium-tracking-the-great-white/640"
+  ],
+  "checked": true,
+  "note": "Monterey's 2004 shark was released after 198 days; the aquarium ended the program in 2011."
+ },
+ {
+  "a": "Black bear",
+  "b": "Ground squirrel",
+  "qa": "black bear",
+  "qb": "arctic ground squirrel",
+  "sa": "body",
+  "sb": "body",
+  "trait_a": "black bear",
+  "trait_b": "small tan ground squirrel",
+  "belief": "You think bears go into deep hibernation.",
+  "truth": "Not deeply. Their body cools only a few degrees.",
+  "proof": "A hibernating ground squirrel gets almost ice cold.",
+  "sources": [
+   "https://www.mcgill.ca/oss/article/did-you-know/bears-dont-hibernate",
+   "https://www.popsci.com/environment/do-bears-hibernate/",
+   "https://www.bu.edu/synapse/2011/11/27/bearing-the-cold"
+  ],
+  "checked": true,
+  "note": "Researchers debate the word; many call bear winter sleep a lighter torpor. Bears drop about 5 C."
+ },
+ {
+  "a": "House spider",
+  "b": "Cellar spider",
+  "qa": "house spider",
+  "qb": "cellar spider",
+  "sa": "body",
+  "sb": "body",
+  "trait_a": "brown hairy house spider",
+  "trait_b": "thin-legged pale spider",
+  "belief": "You think you swallow spiders in your sleep.",
+  "truth": "You almost surely don't. No case is on record.",
+  "proof": "A breathing, snoring person scares spiders away.",
+  "sources": [
+   "https://www.scientificamerican.com/article/fact-or-fiction-people-swallow-8-spiders-a-year-while-sleeping/",
+   "https://www.burkemuseum.org/collections-and-research/biology/arachnology-and-entomology/spider-myths/myth-you-swallow-spiders",
+   "https://www.britannica.com/story/do-we-really-swallow-spiders-in-our-sleep"
+  ],
+  "checked": true
+ },
+ {
+  "a": "Sloth",
+  "b": "Anteater",
+  "qa": "three-toed sloth",
+  "qb": "giant anteater",
+  "sa": "body",
+  "sb": "body",
+  "trait_a": "shaggy sloth hanging upside down",
+  "trait_b": "anteater with a long snout",
+  "belief": "You think sloths sleep 20 hours a day.",
+  "truth": "Wild ones don't. They sleep about 10 hours.",
+  "proof": "Brain tests on wild sloths in Panama measured it.",
+  "sources": [
+   "https://www.nationalgeographic.com/science/article/portable-brain-activity-recorder-shows-that-sloths-arent-all-that-sleepy",
+   "https://pmc.ncbi.nlm.nih.gov/articles/PMC2610152",
+   "https://livescience.com/2518-sloths-total-sloths.html"
+  ],
+  "checked": true,
+  "note": "2008 EEG study: 9.63 h/day wild vs about 15.85 h in captivity."
+ },
+ {
+  "a": "Hedgehog",
+  "b": "Tenrec",
+  "qa": "european hedgehog",
+  "qb": "lowland streaked tenrec",
+  "sa": "body",
+  "sb": "body",
+  "trait_a": "brown spiny hedgehog",
+  "trait_b": "spiny striped tenrec",
+  "belief": "You think hedgehogs carry fruit on their spines.",
+  "truth": "They do not. That is an old story from old books.",
+  "proof": "They eat mostly beetles and worms, not fruit.",
+  "sources": [
+   "https://www.wildlifeonline.me.uk/animals/article/european-hedgehog-food-feeding-behaviour-folklore",
+   "https://animals.sandiegozoo.org/node/246",
+   "https://www.thesimplethings.com/blog/hedgehog-myths"
+  ],
+  "checked": true,
+  "note": "Leaves or fruit can stick by accident; they do not carry food on purpose."
+ },
+ {
+  "a": "Cottonmouth",
+  "b": "Water snake",
+  "qa": "cottonmouth water moccasin",
+  "qb": "northern water snake",
+  "sa": "body",
+  "sb": "body",
+  "trait_a": "thick dark snake with a white mouth",
+  "trait_b": "banded brown water snake",
+  "belief": "You think cottonmouths chase people.",
+  "truth": "They do not. They mostly try to get away.",
+  "proof": "A snake fleeing past you to water can look like a chase.",
+  "sources": [
+   "https://www.oriannesociety.org/science-of-scales/the-cottonmouth-myth/",
+   "https://www.worldatlas.com/bodies-of-water/do-water-moccasins-really-chase-people.html",
+   "https://www.learnaboutcritters.org/cottonmouths/"
+  ],
+  "checked": true,
+  "note": "Gibbons and Dorcas 2002 field tests: gaping and fleeing were the usual responses."
+ },
+ {
+  "a": "Cottonmouth",
+  "b": "Copperhead",
+  "qa": "cottonmouth swimming",
+  "qb": "copperhead snake",
+  "sa": "body",
+  "sb": "body",
+  "trait_a": "dark snake swimming",
+  "trait_b": "snake with copper bands",
+  "belief": "You think snakes cannot bite underwater.",
+  "truth": "They can. Cottonmouths bite fish underwater.",
+  "proof": "Even harmless water snakes can bite while under water.",
+  "sources": [
+   "https://www.mentalfloss.com/article/66503/11-snake-myths-debunked",
+   "https://bio.davidson.edu/herpcons/Myths/Modern_Myths.html"
+  ],
+  "checked": true
+ },
+ {
+  "a": "African grey",
+  "b": "Cockatoo",
+  "qa": "african grey parrot",
+  "qb": "cockatoo",
+  "sa": "body",
+  "sb": "body",
+  "trait_a": "grey parrot with a red tail",
+  "trait_b": "white parrot with a crest",
+  "belief": "You think parrots only copy sounds.",
+  "truth": "Not always. One African grey named colors and shapes.",
+  "proof": "Alex the parrot could say what two objects had in common.",
+  "sources": [
+   "https://www.audubon.org/magazine/how-irene-pepperberg-revolutionized-our-understanding-of-bird-intelligence",
+   "https://www.npr.org/2007/09/10/14293868/alex-the-parrot-an-apt-student-passes-away",
+   "https://www.apa.org/monitor/2009/02/pepperberg"
+  ],
+  "checked": true,
+  "note": "Mostly from Pepperberg's lab; how much Alex 'understood' is still debated."
+ },
+ {
+  "a": "Toad",
+  "b": "Rat",
+  "qa": "common toad",
+  "qb": "brown rat",
+  "sa": "body",
+  "sb": "body",
+  "trait_a": "brown bumpy toad",
+  "trait_b": "brown rat",
+  "belief": "You think animals can warn us days before a quake.",
+  "truth": "No proof. Days-early warnings are just stories.",
+  "proof": "Some animals feel the first shaking a few seconds early.",
+  "sources": [
+   "https://www.usgs.gov/programs/earthquake-hazards/animals-earthquake-prediction",
+   "https://www.smithsonianmag.com/smithsonian-institution/ask-smithsonian-can-animals-predict-earthquakes-180960079/",
+   "https://www.nationalgeographic.com/animals/article/animals-sense-earthquakes"
+  ],
+  "checked": true,
+  "note": "USGS: animals may sense P waves seconds ahead, but behaviour cannot predict quakes days ahead."
+ },
+ {
+  "a": "Bed bug",
+  "b": "Carpet beetle",
+  "qa": "bed bug",
+  "qb": "carpet beetle",
+  "sa": "body",
+  "sb": "body",
+  "trait_a": "flat reddish-brown bed bug",
+  "trait_b": "tiny round spotted beetle",
+  "belief": "You think bed bugs only live in dirty homes.",
+  "truth": "They do not. Clean homes get them too.",
+  "proof": "They hitch rides from hotels, schools and buses.",
+  "sources": [
+   "https://www.epa.gov/bedbugs/bed-bug-myths",
+   "https://butler.osu.edu/news/10-myths-about-bedbugs-are-just-crawling-foolishness",
+   "https://www.domyown.com/articles/765/print"
+  ],
+  "checked": true
+ },
+ {
+  "a": "Tiger shark",
+  "b": "Bull shark",
+  "qa": "tiger shark",
+  "qb": "bull shark",
+  "sa": "body",
+  "sb": "body",
+  "trait_a": "striped grey shark",
+  "trait_b": "stocky grey shark",
+  "belief": "You think sharks smell prey from a mile away.",
+  "truth": "Not a mile. A quarter mile at best.",
+  "proof": "Even that needs a strong current carrying the scent.",
+  "sources": [
+   "https://www.livescience.com/8797-shark-smell-myth-fishy.html",
+   "https://www.aip.org/inside-science/shark-smell-myth-found-fishy",
+   "https://neaq.org/?p=4614"
+  ],
+  "checked": true
+ },
+ {
+  "a": "Fig wasp",
+  "b": "Yellowjacket",
+  "qa": "fig wasp",
+  "qb": "yellowjacket wasp",
+  "sa": "body",
+  "sb": "body",
+  "trait_a": "tiny black fig wasp",
+  "trait_b": "yellow and black wasp",
+  "belief": "You think wasps never pollinate plants.",
+  "truth": "Some do. Each fig kind needs its own wasp.",
+  "proof": "Fig wasps carry pollen into the fig to lay eggs.",
+  "sources": [
+   "https://www.fs.usda.gov/wildflowers/pollinators/pollinator-of-the-month/fig_wasp.shtml",
+   "https://www.britannica.com/animal/fig-wasp",
+   "https://askabiologist.asu.edu/fig-wasps-pollen"
+  ],
+  "checked": true
+ },
+ {
+  "a": "Snake",
+  "b": "Mouse",
+  "qa": "snake facing a mouse",
+  "qb": "field mouse",
+  "sa": "body",
+  "sb": "body",
+  "trait_a": "green snake",
+  "trait_b": "small brown mouse",
+  "belief": "You think snakes hypnotize their prey.",
+  "truth": "They do not. No evidence shows any spell.",
+  "proof": "Scared prey often freezes, which looks like a trance.",
+  "sources": [
+   "https://bio.davidson.edu/herpcons/Myths/Modern_Myths.html",
+   "https://www.sciencedaily.com/releases/2009/06/090618170024.htm"
+  ],
+  "checked": true
+ },
+ {
+  "a": "Hummingbird",
+  "b": "Oriole",
+  "qa": "ruby-throated hummingbird at a feeder",
+  "qb": "baltimore oriole",
+  "sa": "body",
+  "sb": "body",
+  "trait_a": "tiny green hummingbird",
+  "trait_b": "orange and black songbird",
+  "belief": "You think feeders stop hummingbirds from migrating.",
+  "truth": "They do not. Day length tells them when to go.",
+  "proof": "Leaving feeders up in fall helps late travelers.",
+  "sources": [
+   "https://audubon.org/news/ask-kenn-kaufman-will-my-feeder-keep-birds-migrating",
+   "https://allaboutbirds.org/news/should-i-stop-feeding-birds-in-fall-so-they-can-start-their-migration",
+   "https://blog.nature.org/2022/03/22/8-bird-migration-myths-from-past-to-present"
+  ],
+  "checked": true,
+  "note": "Internal cues (mainly changing day length) drive migration."
+ },
+ {
+  "a": "Shire horse",
+  "b": "Donkey",
+  "qa": "shire horse hoof being shod",
+  "qb": "donkey",
+  "sa": "body",
+  "sb": "body",
+  "trait_a": "brown horse",
+  "trait_b": "grey donkey with long ears",
+  "belief": "You think horseshoe nails hurt the horse.",
+  "truth": "Not if placed right. The hoof wall has no nerves.",
+  "proof": "Nails sit in the outer wall, like trimming a nail.",
+  "sources": [
+   "https://thehorse.com/194132/how-the-horses-hoof-functions/",
+   "https://resources.pangovet.com/pet-health-wellness/horses/do-horses-have-feeling-in-their-hooves",
+   "https://www.chewy.com/education/horse/health-and-wellness/horses-hooves"
+  ],
+  "checked": true,
+  "note": "A misplaced nail into sensitive tissue (quicking) does hurt."
+ },
+ {
+  "a": "Duck",
+  "b": "Coot",
+  "qa": "mallard duck standing on ice",
+  "qb": "eurasian coot",
+  "sa": "body",
+  "sb": "body",
+  "trait_a": "green-headed mallard duck",
+  "trait_b": "black bird with a white beak",
+  "belief": "You think a duck's feet freeze on the ice.",
+  "truth": "They do not. Their legs swap heat like a radiator.",
+  "proof": "Warm vessels heat the cold ones coming back up.",
+  "sources": [
+   "https://www.audubon.org/magazine/how-birds-keep-their-feet-freezing-frigid-temperatures",
+   "https://www.niehs.nih.gov/health/kids/topics/natural-world/wildlife/animals/feet",
+   "https://iwwr.ducks.ca/story/getting-cold-feet/"
+  ],
+  "checked": true,
+  "note": "Feet get near freezing but stay just above it; extreme cold can still injure them."
+ },
+ {
+  "a": "Emperor penguin",
+  "b": "King penguin",
+  "qa": "emperor penguin",
+  "qb": "king penguin",
+  "sa": "body",
+  "sb": "body",
+  "trait_a": "big penguin with yellow ear patches",
+  "trait_b": "penguin with bright orange patches",
+  "belief": "You think emperor penguins mate for life.",
+  "truth": "Most do not. Few pick the same mate next year.",
+  "proof": "One study found only about 15% paired up again.",
+  "sources": [
+   "https://www.livescience.com/are-penguins-really-monogamous",
+   "https://sciencealert.com/shock-discovery-reveals-penguins-dont-mate-for-life-after-all",
+   "https://www.vice.com/en/article/love-is-dead-not-all-penguins-mate-for-life/"
+  ],
+  "checked": true,
+  "note": "15% figure from a 1999 study in The Auk; other penguin species are far more loyal."
+ },
+ {
+  "a": "Sea star",
+  "b": "Brittle star",
+  "qa": "blue sea star linckia",
+  "qb": "brittle star",
+  "sa": "body",
+  "sb": "body",
+  "trait_a": "bright blue sea star",
+  "trait_b": "star with thin wiggly arms",
+  "belief": "You think sea stars have no eyes.",
+  "truth": "They do. Most have an eye at the tip of each arm.",
+  "proof": "Sea stars with eyes found their way home to the reef.",
+  "sources": [
+   "https://www.sciencenews.org/blog/wild-things/finally-evidence-starfishs-eyes-let-it-see",
+   "https://www.nationalgeographic.com/science/article/140107-starfish-sea-star-eyes-coral-reef-ocean-animal-science",
+   "https://earthsky.org/science-wire/starfish-have-eyes-at-the-tips-of-their-arms/"
+  ],
+  "checked": true,
+  "note": "Garm and Nilsson 2013, Proc R Soc B; the eyes are lensless and see crude images."
+ },
+ {
+  "a": "Betta",
+  "b": "Guppy",
+  "qa": "betta fish",
+  "qb": "guppy",
+  "sa": "body",
+  "sb": "body",
+  "trait_a": "blue betta with flowing fins",
+  "trait_b": "small colorful guppy",
+  "belief": "You think a betta fish is happy in a small bowl.",
+  "truth": "It is not. Bettas need a warm, filtered tank.",
+  "proof": "Small bowls stop them swimming and hiding normally.",
+  "sources": [
+   "https://vetmed.illinois.edu/pet-health-columns/betta-fish/",
+   "https://www.nationalgeographic.com/animals/article/betta-fish-pet-stores-care-mistreatment-news",
+   "https://www.petmd.com/fish/care/evr_fi_fish-that-can-live-in-a-bowl"
+  ],
+  "checked": true
+ },
+ {
+  "a": "Crow",
+  "b": "Raven",
+  "qa": "american crow",
+  "qb": "common raven",
+  "sa": "body",
+  "sb": "body",
+  "trait_a": "black crow",
+  "trait_b": "big black raven with a shaggy throat",
+  "belief": "You think crows cannot tell people apart.",
+  "truth": "They can. Crows remember faces for years.",
+  "proof": "Seattle crows kept scolding one mask for five years.",
+  "sources": [
+   "https://nwf.org/Magazines/National-Wildlife/2013/DecJan/Animals/Crows-Recognizing-Faces",
+   "https://www.npr.org/2019/09/13/760666490/crows-are-they-scary-or-just-scary-smart",
+   "https://www.scientificamerican.com/article/crows-show-off-social-skills/"
+  ],
+  "checked": true,
+  "note": "University of Washington mask study (Marzluff); long-term figures are press-reported."
+ },
+ {
+  "a": "Manatee",
+  "b": "Walrus",
+  "qa": "west indian manatee",
+  "qb": "walrus",
+  "sa": "body",
+  "sb": "body",
+  "trait_a": "grey manatee with a paddle tail",
+  "trait_b": "brown walrus with tusks",
+  "belief": "You think manatees are cousins of walruses.",
+  "truth": "They are not. Their closest living kin are elephants.",
+  "proof": "Hyraxes and aardvarks are in the same family tree.",
+  "sources": [
+   "https://oceantoday.noaa.gov/manateeanatomy/",
+   "https://www.smithsonianmag.com/science-nature/14-fun-facts-about-manatees-180950308/",
+   "https://journeynorth.org/tm/manatee/AdaptationsEvol.html"
+  ],
+  "checked": true
+ },
+ {
+  "a": "Moose",
+  "b": "Elk",
+  "qa": "bull moose",
+  "qb": "bull elk",
+  "sa": "body",
+  "sb": "body",
+  "trait_a": "huge dark moose with flat antlers",
+  "trait_b": "tan elk with pointed antlers",
+  "belief": "You think moose are gentle giants.",
+  "truth": "Not always. In Alaska, moose hurt more people than bears.",
+  "proof": "They kick, mostly when a mother guards her calf.",
+  "sources": [
+   "https://www.adfg.alaska.gov/index.cfm?adfg=livewith.aggressivemoose",
+   "https://www.nps.gov/dena/learn/news/moose-danger.htm",
+   "https://www.nps.gov/wrst/planyourvisit/moose-safety.htm"
+  ],
+  "checked": true,
+  "note": "ADF&G: more people injured by moose than bears each year; deaths are rare."
+ },
+ {
+  "a": "Kangaroo",
+  "b": "Emu",
+  "qa": "red kangaroo",
+  "qb": "emu",
+  "sa": "body",
+  "sb": "body",
+  "trait_a": "tall red kangaroo",
+  "trait_b": "tall shaggy emu",
+  "belief": "You think kangaroos cannot move backward.",
+  "truth": "They can, just rarely and awkwardly.",
+  "proof": "Sparring males hop back to dodge a kick.",
+  "sources": [
+   "https://www.discoverwildlife.com/animal-facts/can-kangaroos-walk-backwards",
+   "https://animals.worldatlas.com/animals/which-animals-cannot-walk-backwards-58873.html",
+   "https://tw.sports.yahoo.com/tv/fun/picnic-guest-captures-footage-kangaroo-172357058.html"
+  ],
+  "checked": true,
+  "note": "Graeme Coulson (University of Melbourne) quoted in the Yahoo/Storyful piece."
+ },
+ {
+  "a": "Hamster",
+  "b": "Gerbil",
+  "qa": "syrian hamster",
+  "qb": "gerbil",
+  "sa": "body",
+  "sb": "body",
+  "trait_a": "golden round hamster",
+  "trait_b": "sandy gerbil with a long tail",
+  "belief": "You think hamsters are awake all night.",
+  "truth": "Mostly not. They are busiest at dusk and dawn.",
+  "proof": "Vets call them crepuscular, not truly nocturnal.",
+  "sources": [
+   "https://www.chewy.com/education/small-pet/hamster/hamster-sleep-schedule",
+   "https://www.chewy.com/education/small-pet/hamster/hamsters-fun-facts",
+   "https://thehamsterhouse.com/hamster-info/hamster-sleep/all-about-hamster-sleep"
+  ],
+  "checked": true,
+  "note": "Some sources still call them nocturnal; individuals vary."
+ },
+ {
+  "a": "Blue whale",
+  "b": "Fin whale",
+  "qa": "blue whale",
+  "qb": "fin whale",
+  "sa": "body",
+  "sb": "body",
+  "trait_a": "giant blue-grey whale",
+  "trait_b": "long sleek grey whale",
+  "belief": "You think a blue whale's heart is as big as a car.",
+  "truth": "Not quite. A measured one was golf-cart size.",
+  "proof": "It weighed about 180 kg, far less than old guesses.",
+  "sources": [
+   "https://www.mentalfloss.com/article/67777/first-blue-whale-heart-ever-preserved-size-golf-cart",
+   "https://www.guinnessworldrecords.com/world-records/largest-heart",
+   "https://www.koreatimes.co.kr/world/20150914/worlds-biggest-heart-180kg-of-blue-whale"
+  ],
+  "checked": true,
+  "note": "Royal Ontario Museum 2015 specimen; bigger whales may have bigger hearts."
+ },
+ {
+  "a": "Stingray",
+  "b": "Manta ray",
+  "qa": "southern stingray",
+  "qb": "manta ray",
+  "sa": "body",
+  "sb": "body",
+  "trait_a": "flat grey stingray",
+  "trait_b": "huge black and white manta ray",
+  "belief": "You think stingrays attack people.",
+  "truth": "They do not. They sting only when stepped on.",
+  "proof": "Shuffle your feet in the shallows to warn them off.",
+  "sources": [
+   "https://www.ncbi.nlm.nih.gov/books/NBK539785/",
+   "https://www.smithsonianmag.com/science-nature/when-do-stingrays-strike-180984553/",
+   "https://www.webmd.com/first-aid/what-to-know-about-stingray-stings"
+  ],
+  "checked": true,
+  "note": "Stings are a reflex; injuries are common (hundreds to thousands a year in the US) but rarely serious."
+ },
+ {
+  "a": "Lemur",
+  "b": "Capuchin",
+  "qa": "ring-tailed lemur",
+  "qb": "capuchin monkey",
+  "sa": "body",
+  "sb": "body",
+  "trait_a": "grey lemur with a striped tail",
+  "trait_b": "small brown monkey with a pale face",
+  "belief": "You think lemurs are a kind of monkey.",
+  "truth": "They are not. Lemurs are a separate primate branch.",
+  "proof": "Their wet noses link them to lorises and bushbabies.",
+  "sources": [
+   "https://lemur.duke.edu/discover/research-overview/",
+   "https://www.pbs.org/wnet/nature/group/mammals/lemur",
+   "https://en.wikipedia.org/wiki/Lemur"
+  ],
+  "checked": true,
+  "note": "Strepsirrhine primates (lemurs, lorises, galagos) vs haplorhines (monkeys, apes)."
+ },
+ {
+  "a": "Woodpecker",
+  "b": "Nuthatch",
+  "qa": "great spotted woodpecker",
+  "qb": "nuthatch",
+  "sa": "body",
+  "sb": "body",
+  "trait_a": "black and white woodpecker with red",
+  "trait_b": "small blue-grey bird",
+  "belief": "You think a woodpecker's skull is a shock absorber.",
+  "truth": "It is not. Its head stays stiff like a hammer.",
+  "proof": "A small brain is what keeps it from a concussion.",
+  "sources": [
+   "https://www.audubon.org/magazine/new-study-shakes-long-held-belief-woodpecker-hammering",
+   "https://sciencedaily.com/releases/2022/07/220714145037.htm",
+   "https://www.eurekalert.org/news-releases/957444"
+  ],
+  "checked": true,
+  "note": "Van Wassenbergh et al., Current Biology 2022; how they avoid injury is not fully settled."
+ },
+ {
+  "a": "Scorpion",
+  "b": "Earwig",
+  "qa": "scorpion",
+  "qb": "earwig",
+  "sa": "body",
+  "sb": "body",
+  "trait_a": "scorpion with a curled tail",
+  "trait_b": "brown insect with tail pincers",
+  "belief": "You think scorpions are insects.",
+  "truth": "They are not. Scorpions are arachnids.",
+  "proof": "Insects have six legs; scorpions have eight.",
+  "sources": [
+   "https://australian.museum/learn/species-identification/ask-an-expert/what-do-scorpions-look-like/",
+   "https://entnemdept.ufl.edu/bug_club/bug_ID/non-insect_arthropods.shtml",
+   "https://askabiologist.asu.edu/scorpion-anatomy"
+  ],
+  "checked": true
+ },
+ {
+  "a": "Penguin",
+  "b": "Puffin",
+  "qa": "gentoo penguin walking",
+  "qb": "atlantic puffin",
+  "sa": "body",
+  "sb": "body",
+  "trait_a": "black and white penguin",
+  "trait_b": "puffin with an orange beak",
+  "belief": "You think penguins have no knees.",
+  "truth": "They do. Their knees hide high up under the feathers.",
+  "proof": "Their short-looking legs are mostly tucked inside the body.",
+  "sources": [
+   "https://wonderopolis.org/wonder/do-penguins-have-knees",
+   "https://archive.imascientist.org.uk/antimonyj13-zone/question/do-penguins-have-knees/index.html",
+   "https://birdfact.com/articles/do-penguins-have-knees"
+  ],
+  "checked": true,
+  "note": "Popular-science sources only; standard bird anatomy (femur held horizontal inside the body)."
  }
 ]

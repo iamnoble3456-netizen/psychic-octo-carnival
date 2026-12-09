@@ -1,0 +1,700 @@
+{
+  "key": "impostor-syndrome",
+  "style": 2,
+  "title": "Impostor Syndrome vs Dunning-Kruger vs Spotlight Effect: Why We Misjudge Ourselves",
+  "cluster": "self",
+  "hook_line": "Some brilliant people feel like frauds. Some beginners think they are experts. And everyone thinks the whole room is staring at them. Here is what psychology says, with every source listed below.",
+  "intro_chapter": "Fraud, or expert?",
+  "rows": [
+    "dunning-kruger-effect|impostor-syndrome",
+    "impostor-syndrome|self-doubt",
+    "self-confidence|self-efficacy",
+    "self-consciousness|spotlight-effect"
+  ],
+  "keys": [
+    "impostor syndrome",
+    "dunning-kruger effect",
+    "self-doubt",
+    "self-efficacy",
+    "self-confidence",
+    "spotlight effect",
+    "self-consciousness"
+  ],
+  "tags": [
+    "impostor syndrome",
+    "dunning kruger effect",
+    "spotlight effect",
+    "self-efficacy",
+    "psychology",
+    "whats the difference"
+  ],
+  "thumb": {
+    "x": "Impostor",
+    "y": "Dunning-Kruger",
+    "text": "OPPOSITE PROBLEMS?"
+  },
+  "pinned_comment": "Homework: you get top marks, and think, they must have made a mistake. Your friend gets low marks, and thinks, the test was unfair, I am actually great. Which one is impostor syndrome, and which one might be Dunning-Kruger? Make your case below. The best answer gets pinned.",
+  "shorts_line": "Every pair in this lesson has its own 60-second Short on the channel: search the channel for What's the difference.",
+  "sources": [
+    "https://dictionary.apa.org/impostor-phenomenon",
+    "https://www.psychologytoday.com/us/basics/imposter-syndrome",
+    "https://www.psychologytoday.com/us/basics/dunning-kruger-effect",
+    "https://dictionary.apa.org/self-efficacy",
+    "https://dictionary.apa.org/self-confidence",
+    "https://www.psychologytoday.com/us/blog/the-big-questions/201111/the-spotlight-effect",
+    "https://dictionary.apa.org/self-consciousness",
+    "https://www.psychologytoday.com/us/articles/199809/in-the-spotlight"
+  ],
+  "scenes": [
+    {
+      "type": "question",
+      "q": "Fraud, or expert?",
+      "lines": [
+        {
+          "say": "A top student is sure they only got lucky. A beginner is sure they are an expert. Who is right?",
+          "emotion": "curious"
+        },
+        {
+          "say": "Often, neither. Psychologists have names for both mistakes, and they are mirror images.",
+          "emotion": "surprised"
+        },
+        {
+          "say": "Today we sort out impostor syndrome, the Dunning-Kruger effect, self-doubt, self-efficacy, and the spotlight effect.",
+          "emotion": "excited"
+        }
+      ]
+    },
+    {
+      "type": "pair",
+      "x": "Impostor syndrome",
+      "y": "Dunning-Kruger effect",
+      "lines": [
+        {
+          "say": "Here is the quick version people share online. Impostor syndrome is feeling like you are not smart enough.",
+          "focus": "x"
+        },
+        {
+          "say": "And Dunning-Kruger is when people who know little think they know it all.",
+          "focus": "y"
+        },
+        {
+          "say": "Both are a bit unfair. The real versions are more interesting, and they can happen to anyone."
+        }
+      ]
+    },
+    {
+      "type": "ex",
+      "label": "The new job",
+      "life": "an office on a first day where a new worker figure sits at a desk surrounded by busy colleagues, gripping a coffee mug and looking nervous",
+      "pan": 1,
+      "lines": [
+        {
+          "say": "You have seen this. First day at a new job, everyone looks so sure of themselves, and you think: any minute now, they will find out."
+        },
+        {
+          "say": "Hold on to that feeling. It has a name."
+        }
+      ]
+    },
+    {
+      "type": "title",
+      "kicker": "Chapter 1",
+      "text": "Impostor syndrome"
+    },
+    {
+      "type": "quote",
+      "quote": "highly accomplished, successful individuals paradoxically believe they are frauds",
+      "by": "APA Dictionary of Psychology",
+      "src": 0,
+      "lines": [
+        {
+          "say": "The APA calls it the impostor phenomenon: the situation in which highly accomplished, successful individuals paradoxically believe they are frauds.",
+          "fact": true,
+          "src": [
+            0
+          ]
+        },
+        {
+          "say": "It was introduced in 1978 by psychologists Pauline Rose Clance and Suzanne Imes.",
+          "fact": true,
+          "src": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "type": "talk",
+      "words": [
+        "Impostor syndrome",
+        "Very common",
+        "Not a diagnosis",
+        "Anyone can feel it"
+      ],
+      "at": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "lines": [
+        {
+          "say": "Psychology Today says people with impostor syndrome believe they are undeserving of their achievements.",
+          "fact": true,
+          "src": [
+            1
+          ]
+        },
+        {
+          "say": "Around 70 percent of adults may experience it at least once in their lifetime.",
+          "fact": true,
+          "src": [
+            1
+          ],
+          "emotion": "surprised"
+        },
+        {
+          "say": "It is not an official psychiatric diagnosis. It is a pattern of thinking.",
+          "fact": true,
+          "src": [
+            1
+          ]
+        },
+        {
+          "say": "And follow-up studies showed that men as well as women are susceptible to it.",
+          "fact": true,
+          "src": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "type": "art",
+      "label": "The costume",
+      "art": "a figure in a chef's hat cooking a beautiful meal for happy diners, while nervously glancing at the kitchen door as if expecting to be caught",
+      "lines": [
+        {
+          "say": "Picture a chef cooking a meal everyone loves, while secretly waiting for someone to shout: you are not a real chef!"
+        },
+        {
+          "say": "The food is real. The skill is real. Only the fear is wrong."
+        }
+      ]
+    },
+    {
+      "type": "duo",
+      "bit": "call",
+      "lines": [
+        {
+          "say": "Hello Prof Brainstein! Congratulations on the award.",
+          "who": "marie",
+          "via": "phone",
+          "emotion": "warm"
+        },
+        {
+          "say": "I think they made a mistake, dear.",
+          "who": "prof",
+          "emotion": "calm"
+        },
+        {
+          "say": "Impostor syndrome. Even you.",
+          "who": "marie",
+          "via": "phone",
+          "emotion": "warm",
+          "act": "[chuckle]"
+        }
+      ]
+    },
+    {
+      "type": "title",
+      "kicker": "Chapter 2",
+      "text": "The Dunning-Kruger effect"
+    },
+    {
+      "type": "quote",
+      "quote": "a cognitive bias in which people wrongly overestimate their knowledge or ability",
+      "by": "Psychology Today",
+      "src": 2,
+      "lines": [
+        {
+          "say": "Psychology Today defines the Dunning-Kruger effect as a cognitive bias in which people wrongly overestimate their knowledge or ability.",
+          "fact": true,
+          "src": [
+            2
+          ]
+        },
+        {
+          "say": "It is based on a 1999 paper by Cornell psychologists David Dunning and Justin Kruger.",
+          "fact": true,
+          "src": [
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "type": "diagram",
+      "lines": [
+        {
+          "say": "Here is the famous finding, in percentiles.",
+          "fact": true,
+          "src": [
+            2
+          ]
+        },
+        {
+          "say": "Take the people who scored in the 12th percentile on a test.",
+          "fact": true,
+          "src": [
+            2
+          ]
+        },
+        {
+          "say": "On average, they rated their own skill around the 62nd percentile. Way off.",
+          "fact": true,
+          "src": [
+            2
+          ]
+        }
+      ],
+      "diagram": {
+        "kind": "bars",
+        "unit": "",
+        "bars": [
+          {
+            "label": "Real score",
+            "value": 12
+          },
+          {
+            "label": "Self-rating",
+            "value": 62
+          }
+        ]
+      },
+      "at": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "type": "talk",
+      "words": [
+        "A dual burden",
+        "Lack the skill",
+        "And can't see it",
+        "Even experts overestimate"
+      ],
+      "at": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "lines": [
+        {
+          "say": "Psychology Today says those with limited knowledge suffer a dual burden.",
+          "fact": true,
+          "src": [
+            2
+          ]
+        },
+        {
+          "say": "They make mistakes, and they lack the skill to see their own mistakes.",
+          "fact": true,
+          "src": [
+            2
+          ]
+        },
+        {
+          "say": "But it is not only beginners.",
+          "fact": true,
+          "src": [
+            2
+          ]
+        },
+        {
+          "say": "Even people at the 80th percentile have been found to overestimate their performance.",
+          "fact": true,
+          "src": [
+            2
+          ],
+          "emotion": "surprised"
+        }
+      ]
+    },
+    {
+      "type": "ex",
+      "label": "The karaoke night",
+      "life": "a karaoke bar where one figure sings passionately into a microphone with eyes closed, while friend figures cover their ears and laugh kindly",
+      "pan": 1,
+      "lines": [
+        {
+          "say": "You know this one. A friend at karaoke, sure they sound like a star. Everyone else is covering their ears."
+        },
+        {
+          "say": "They are not being silly. They just cannot hear what we hear."
+        }
+      ]
+    },
+    {
+      "type": "pair",
+      "x": "Dunning-Kruger effect",
+      "y": "Impostor syndrome",
+      "lines": [
+        {
+          "say": "So Dunning-Kruger is overestimating yourself, often when you are new.",
+          "fact": true,
+          "src": [
+            2
+          ],
+          "focus": "x"
+        },
+        {
+          "say": "Impostor syndrome is underestimating yourself, often when you are actually good.",
+          "fact": true,
+          "src": [
+            0
+          ],
+          "focus": "y"
+        },
+        {
+          "say": "Mirror images. The more you learn, the more you see how much you do not know."
+        },
+        {
+          "say": "That is why real experts often sound less sure than beginners. They know where the hard parts are. So a little doubt can actually be a sign of skill."
+        }
+      ]
+    },
+    {
+      "type": "title",
+      "kicker": "Chapter 3",
+      "text": "Self-doubt and self-efficacy"
+    },
+    {
+      "type": "pair",
+      "x": "Impostor syndrome",
+      "y": "Self-doubt",
+      "lines": [
+        {
+          "say": "Impostor syndrome is a specific pattern: succeeding, and still feeling like a fraud.",
+          "fact": true,
+          "src": [
+            0
+          ],
+          "focus": "x"
+        },
+        {
+          "say": "Self-doubt is wider and more ordinary: wondering, can I do this?",
+          "focus": "y"
+        },
+        {
+          "say": "A little self-doubt is healthy. It makes you prepare. Impostor feelings ignore the evidence that you already did."
+        }
+      ]
+    },
+    {
+      "type": "card",
+      "term": "Self-efficacy",
+      "points": [
+        "Belief for one task",
+        "Bandura's idea",
+        "Drives behavior"
+      ],
+      "lines": [
+        {
+          "say": "The APA defines self-efficacy as a person's perception of their capability to perform in a given setting or attain desired results.",
+          "fact": true,
+          "src": [
+            3
+          ]
+        },
+        {
+          "say": "Psychologist Albert Bandura proposed it as a primary driver of motivation and behavior change.",
+          "fact": true,
+          "src": [
+            3
+          ]
+        },
+        {
+          "say": "Notice: a given setting. It is task by task.",
+          "fact": true,
+          "src": [
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "type": "ex",
+      "label": "The drawing class",
+      "life": "an art class where a student figure proudly holds up a sketch of a cat while a classmate figure gives a thumbs up, easels and paint pots all around",
+      "pan": 1,
+      "lines": [
+        {
+          "say": "Picture an art class. You are not sure you are good at much, but you know you can draw a cat."
+        },
+        {
+          "say": "That one small, solid belief is self-efficacy. And it is a great place to start."
+        }
+      ]
+    },
+    {
+      "type": "pair",
+      "x": "Self-confidence",
+      "y": "Self-efficacy",
+      "lines": [
+        {
+          "say": "Self-confidence is broader: trust in your abilities, capacities, and judgment.",
+          "fact": true,
+          "src": [
+            4
+          ],
+          "focus": "x"
+        },
+        {
+          "say": "Self-efficacy is specific. I can solve this kind of math problem.",
+          "fact": true,
+          "src": [
+            3
+          ],
+          "focus": "y"
+        },
+        {
+          "say": "You can have low general confidence and high efficacy at drawing. Building efficacy one skill at a time often lifts confidence too."
+        }
+      ]
+    },
+    {
+      "type": "duo",
+      "bit": "takeover",
+      "lines": [
+        {
+          "say": "My turn, dear. Psychology Today says praising effort, not outcome, may help with impostor feelings.",
+          "who": "marie",
+          "fact": true,
+          "src": [
+            1
+          ],
+          "emotion": "excited"
+        },
+        {
+          "say": "So, well done for trying to cook dinner, dear.",
+          "who": "marie",
+          "emotion": "warm"
+        },
+        {
+          "say": "Hey! It was edible!",
+          "who": "prof",
+          "emotion": "surprised"
+        }
+      ]
+    },
+    {
+      "type": "title",
+      "kicker": "Chapter 4",
+      "text": "Everyone is watching?"
+    },
+    {
+      "type": "quote",
+      "quote": "the tendency to think that more people notice something about you than they do",
+      "by": "Psychology Today",
+      "src": 5,
+      "lines": [
+        {
+          "say": "Last pair. Psychology Today describes the spotlight effect as the tendency to think that more people notice something about you than they do.",
+          "fact": true,
+          "src": [
+            5
+          ]
+        },
+        {
+          "say": "Dozens of studies in social psychology have supported it.",
+          "fact": true,
+          "src": [
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "type": "talk",
+      "words": [
+        "The embarrassing shirt",
+        "Wearers guessed many noticed",
+        "Less than half did"
+      ],
+      "at": [
+        0,
+        1,
+        2
+      ],
+      "lines": [
+        {
+          "say": "In a famous experiment, students wore an embarrassing t-shirt of a singer into a large class.",
+          "fact": true,
+          "src": [
+            5
+          ]
+        },
+        {
+          "say": "They greatly overestimated how many people noticed.",
+          "fact": true,
+          "src": [
+            5
+          ]
+        },
+        {
+          "say": "In fact, less than half the group recalled the shirt. Researcher Justin Kruger put it simply: we are just not as interesting to other people as we are to ourselves.",
+          "fact": true,
+          "src": [
+            7
+          ],
+          "emotion": "warm"
+        }
+      ]
+    },
+    {
+      "type": "art",
+      "label": "The spotlight",
+      "art": "a figure walking across a school stage under a giant spotlight, while the audience figures below chat with each other and look at their snacks",
+      "lines": [
+        {
+          "say": "Picture walking across a stage under a huge spotlight. You feel every eye on you."
+        },
+        {
+          "say": "Meanwhile, most of the audience is thinking about lunch."
+        }
+      ]
+    },
+    {
+      "type": "pair",
+      "x": "Spotlight effect",
+      "y": "Self-consciousness",
+      "lines": [
+        {
+          "say": "So the spotlight effect is a mistake about other people: thinking they notice you more than they do.",
+          "fact": true,
+          "src": [
+            5
+          ],
+          "focus": "x"
+        },
+        {
+          "say": "The APA defines self-consciousness, in one sense, as excessive concern about the impression you make on others.",
+          "fact": true,
+          "src": [
+            6
+          ],
+          "focus": "y"
+        },
+        {
+          "say": "In psychology, self-consciousness can also simply mean thinking about yourself, not embarrassment. The spotlight effect is what makes it feel worse.",
+          "fact": true,
+          "src": [
+            6
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "cols": [
+        "Impostor",
+        "Dunning-Kruger",
+        "Self-efficacy",
+        "Spotlight"
+      ],
+      "rows": [
+        [
+          "Mistake",
+          "Underrate yourself",
+          "Overrate yourself",
+          "Healthy belief",
+          "Overrate attention"
+        ],
+        [
+          "Who",
+          "Often the skilled",
+          "Often beginners",
+          "Anyone who practices",
+          "Everyone"
+        ],
+        [
+          "Fix",
+          "Look at evidence",
+          "Ask for feedback",
+          "One skill at a time",
+          "Others are busy"
+        ]
+      ],
+      "lines": [
+        {
+          "say": "Here are the four in one table, from the sources in the description.",
+          "fact": true,
+          "src": [
+            0,
+            2,
+            3,
+            5
+          ]
+        },
+        {
+          "say": "Impostor feelings underrate you. Dunning-Kruger overrates you. Self-efficacy grows with practice. And nobody is watching as closely as you think."
+        }
+      ]
+    },
+    {
+      "type": "ex",
+      "label": "Back to the new job",
+      "life": "an office on a first day where a new worker figure sits at a desk surrounded by busy colleagues, gripping a coffee mug and looking nervous",
+      "pan": 1,
+      "lines": [
+        {
+          "say": "So, back to the first day at work. Feeling like a fraud? Maybe that is impostor syndrome talking."
+        },
+        {
+          "say": "They hired you for a reason. Write down three things you did well this week. Evidence beats the fear.",
+          "emotion": "warm"
+        }
+      ]
+    },
+    {
+      "type": "duo",
+      "bit": "duo_outro",
+      "lines": [
+        {
+          "say": "And that is why he thinks everyone noticed his odd socks.",
+          "who": "marie",
+          "emotion": "warm"
+        },
+        {
+          "say": "See you next class!",
+          "who": "both",
+          "emotion": "excited"
+        }
+      ]
+    },
+    {
+      "type": "outro",
+      "words": [
+        "COMMENT",
+        "WATCH THE SHORTS",
+        "SUBSCRIBE"
+      ],
+      "lines": [
+        {
+          "say": "Write your answer in the comments. The best one gets pinned.",
+          "emotion": "warm"
+        },
+        {
+          "say": "Every pair from today has its own sixty-second Short on the channel, if you want a quick review."
+        },
+        {
+          "say": "And subscribe, because next class, we look at fixed and growth mindsets, and what really motivates us."
+        }
+      ]
+    }
+  ]
+}

@@ -16,7 +16,7 @@ def test_a1_is_registered_and_builder_loads():
 
 def test_every_fact_is_valid_checked_sourced_and_unique():
     rows = A.bank()
-    assert len(rows) >= 117                                                          # 3 videos a week for 3 months, 3 checked myths each
+    assert len(rows) >= 234                                                          # 3 videos a week for 26 weeks (6-month cooldown = a year), 3 myths each
     for f in rows:
         assert A.validate_fact(f) == [], (f["a"], f["b"], A.validate_fact(f))
     keys = [A.fact_key(f) for f in rows]

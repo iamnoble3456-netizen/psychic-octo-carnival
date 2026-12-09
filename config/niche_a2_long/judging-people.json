@@ -1,0 +1,638 @@
+{
+  "key": "judging-people",
+  "style": 2,
+  "title": "Halo Effect vs Horn Effect vs Confirmation Bias: Why We Judge People Wrong",
+  "cluster": "biases",
+  "hook_line": "We decide what someone is like in seconds, and then we stop looking. Here are the biases psychology has named for judging people unfairly, including the one that makes horoscopes feel true. Every source is listed below.",
+  "intro_chapter": "First impression, or bias?",
+  "rows": [
+    "confirmation-bias|halo-effect",
+    "halo-effect|horn-effect",
+    "barnum-effect|confirmation-bias",
+    "fundamental-attribution-error|self-serving-bias"
+  ],
+  "keys": [
+    "halo effect",
+    "horn effect",
+    "confirmation bias",
+    "barnum effect",
+    "fundamental attribution error",
+    "self-serving bias"
+  ],
+  "tags": [
+    "halo effect",
+    "horn effect",
+    "confirmation bias",
+    "barnum effect",
+    "attribution error",
+    "psychology"
+  ],
+  "thumb": {
+    "x": "Halo effect",
+    "y": "Horn effect",
+    "text": "FIRST IMPRESSIONS?"
+  },
+  "pinned_comment": "Homework: you are late to class. You blame the traffic. A classmate is late. You think, they are just disorganized. Which bias is that? And which one blamed the traffic? Make your case below. The best answer gets pinned.",
+  "shorts_line": "Every pair in this lesson has its own 60-second Short on the channel: search the channel for What's the difference.",
+  "sources": [
+    "https://dictionary.apa.org/confirmation-bias",
+    "https://dictionary.apa.org/halo-effect",
+    "https://www.psychologytoday.com/us/basics/the-halo-effect",
+    "https://dictionary.apa.org/barnum-effect",
+    "https://dictionary.apa.org/fundamental-attribution-error",
+    "https://dictionary.apa.org/self-serving-bias"
+  ],
+  "scenes": [
+    {
+      "type": "question",
+      "q": "First impression, or bias?",
+      "lines": [
+        {
+          "say": "You meet someone with a big smile. In two seconds you decide they are kind, smart, and honest. Are they?",
+          "emotion": "curious"
+        },
+        {
+          "say": "Your brain loves shortcuts when judging people. Psychologists have named a lot of them.",
+          "emotion": "surprised"
+        },
+        {
+          "say": "Today we sort out the halo effect, the horn effect, confirmation bias, the Barnum effect, and two ways we explain behavior unfairly.",
+          "emotion": "excited"
+        }
+      ]
+    },
+    {
+      "type": "pair",
+      "x": "Halo effect",
+      "y": "Confirmation bias",
+      "lines": [
+        {
+          "say": "Here is how most people would explain these. The halo effect is liking good-looking people.",
+          "focus": "x"
+        },
+        {
+          "say": "And confirmation bias is being stubborn.",
+          "focus": "y"
+        },
+        {
+          "say": "Both are a bit off. One spreads a single impression to everything. The other filters what you notice afterwards."
+        }
+      ]
+    },
+    {
+      "type": "ex",
+      "label": "The new kid",
+      "life": "a classroom on the first day where a new student figure walks in carrying a sports trophy-shaped backpack, classmates turning in their seats to look",
+      "pan": 1,
+      "lines": [
+        {
+          "say": "You have seen this. A new kid walks in, and within a minute, the whole class has decided who they are."
+        },
+        {
+          "say": "Hold that picture. Every bias today shows up in that one minute."
+        }
+      ]
+    },
+    {
+      "type": "title",
+      "kicker": "Chapter 1",
+      "text": "The halo effect"
+    },
+    {
+      "type": "quote",
+      "quote": "a rating bias in which a general evaluation (usually positive) of a person",
+      "by": "APA Dictionary of Psychology",
+      "src": 1,
+      "lines": [
+        {
+          "say": "The APA defines the halo effect as a rating bias in which a general evaluation of a person, usually positive, influences judgments on other specific dimensions.",
+          "fact": true,
+          "src": [
+            1
+          ]
+        },
+        {
+          "say": "Its example: a person who is generally liked might be judged as more intelligent, competent, and honest than they actually are.",
+          "fact": true,
+          "src": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "type": "talk",
+      "words": [
+        "Halo effect",
+        "One good trait",
+        "Colors everything",
+        "Even food labels"
+      ],
+      "at": [
+        0,
+        0,
+        1,
+        2
+      ],
+      "lines": [
+        {
+          "say": "Psychology Today puts it this way. An initial positive judgment unconsciously colors the perception of the person as a whole.",
+          "fact": true,
+          "src": [
+            2
+          ]
+        },
+        {
+          "say": "The term goes back to psychologist Thorndike in 1920.",
+          "fact": true,
+          "src": [
+            2
+          ]
+        },
+        {
+          "say": "And it is not only people. Dieters significantly underestimate calories when food is labeled healthy or organic.",
+          "fact": true,
+          "src": [
+            2
+          ],
+          "emotion": "surprised"
+        }
+      ]
+    },
+    {
+      "type": "art",
+      "label": "The glowing cookie",
+      "art": "a figure in a supermarket holding up a cookie box with a soft golden glow around it, a shopping cart full of snacks behind",
+      "lines": [
+        {
+          "say": "One study found a health halo even around organic cookies.",
+          "fact": true,
+          "src": [
+            2
+          ]
+        },
+        {
+          "say": "Same sugar. But the word organic made them feel lighter."
+        }
+      ]
+    },
+    {
+      "type": "title",
+      "kicker": "Chapter 2",
+      "text": "The horn effect"
+    },
+    {
+      "type": "pair",
+      "x": "Halo effect",
+      "y": "Horn effect",
+      "lines": [
+        {
+          "say": "So the halo effect lets one good trait shine on everything.",
+          "fact": true,
+          "src": [
+            1
+          ],
+          "focus": "x"
+        },
+        {
+          "say": "The horn effect is the reverse. One bad trait drags everything down.",
+          "focus": "y"
+        },
+        {
+          "say": "Psychology Today notes that horn effect is not a fully standard term. But you will recognize it instantly."
+        }
+      ]
+    },
+    {
+      "type": "ex",
+      "label": "The messy desk",
+      "life": "an office where one worker figure sits at a desk piled with papers and mugs, while a manager figure walks past frowning, neat desks all around",
+      "pan": 1,
+      "lines": [
+        {
+          "say": "Picture a messy desk at work. The boss walks by and thinks: this person must be lazy, and probably bad at the job too."
+        },
+        {
+          "say": "Maybe they are the best worker in the building. One messy desk put horns on them."
+        }
+      ]
+    },
+    {
+      "type": "duo",
+      "bit": "call",
+      "lines": [
+        {
+          "say": "Hello Prof Brainstein! The new neighbor wears socks with sandals.",
+          "who": "marie",
+          "via": "phone",
+          "emotion": "warm"
+        },
+        {
+          "say": "Careful, dear. That is the horn effect.",
+          "who": "prof",
+          "emotion": "calm"
+        },
+        {
+          "say": "He also brought us cake. Halo restored.",
+          "who": "marie",
+          "via": "phone",
+          "emotion": "warm",
+          "act": "[chuckle]"
+        }
+      ]
+    },
+    {
+      "type": "title",
+      "kicker": "Chapter 3",
+      "text": "Confirmation bias"
+    },
+    {
+      "type": "quote",
+      "quote": "the tendency to gather evidence that confirms preexisting expectations",
+      "by": "APA Dictionary of Psychology",
+      "src": 0,
+      "lines": [
+        {
+          "say": "The APA defines confirmation bias as the tendency to gather evidence that confirms preexisting expectations.",
+          "fact": true,
+          "src": [
+            0
+          ]
+        },
+        {
+          "say": "Typically by emphasizing or pursuing supporting evidence, while dismissing or failing to seek contradictory evidence.",
+          "fact": true,
+          "src": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pair",
+      "x": "Halo effect",
+      "y": "Confirmation bias",
+      "lines": [
+        {
+          "say": "So the halo effect is the first impression that spreads.",
+          "fact": true,
+          "src": [
+            1
+          ],
+          "focus": "x"
+        },
+        {
+          "say": "Confirmation bias is what keeps it alive. You only notice what fits.",
+          "fact": true,
+          "src": [
+            0
+          ],
+          "focus": "y"
+        },
+        {
+          "say": "Together they are a team. The halo sets the story, and confirmation bias guards it."
+        }
+      ]
+    },
+    {
+      "type": "art",
+      "label": "The magnifying glass",
+      "art": "a detective figure in a long coat holding a big magnifying glass over a path of footprints, walking past a clue lying right behind them",
+      "lines": [
+        {
+          "say": "Picture a detective who already knows who did it. Every clue that fits gets the magnifying glass."
+        },
+        {
+          "say": "And the clue that does not fit? It stays in the grass, unseen."
+        }
+      ]
+    },
+    {
+      "type": "title",
+      "kicker": "Chapter 4",
+      "text": "The Barnum effect"
+    },
+    {
+      "type": "card",
+      "term": "Barnum effect",
+      "points": [
+        "Vague descriptions",
+        "Feel personal",
+        "Studied in 1949"
+      ],
+      "lines": [
+        {
+          "say": "The APA defines the Barnum effect as the tendency to believe that vague predictions or general personality descriptions apply specifically to you.",
+          "fact": true,
+          "src": [
+            3
+          ]
+        },
+        {
+          "say": "Psychologist Bertram Forer first studied it in 1949, calling it the fallacy of personal validation.",
+          "fact": true,
+          "src": [
+            3
+          ]
+        },
+        {
+          "say": "The name comes from the showman P. T. Barnum, with the line, there's a sucker born every minute.",
+          "fact": true,
+          "src": [
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pair",
+      "x": "Barnum effect",
+      "y": "Confirmation bias",
+      "lines": [
+        {
+          "say": "So the Barnum effect makes vague words feel personal. You are sometimes shy, but can be outgoing. Wow, that is so me!",
+          "fact": true,
+          "src": [
+            3
+          ],
+          "focus": "x"
+        },
+        {
+          "say": "Confirmation bias then remembers the hits, and forgets the misses.",
+          "fact": true,
+          "src": [
+            0
+          ],
+          "focus": "y"
+        },
+        {
+          "say": "That is why horoscopes and personality quizzes can feel spookily accurate."
+        }
+      ]
+    },
+    {
+      "type": "ex",
+      "label": "The online quiz",
+      "life": "a teenager figure on a sofa with a tablet, gasping in surprise, a friend figure leaning over to look, a bowl of popcorn between them",
+      "pan": 1,
+      "lines": [
+        {
+          "say": "You know this. A quiz says: you are loyal, but you need time for yourself. You gasp. How did it know?"
+        },
+        {
+          "say": "It knew because that describes almost everyone. That is the Barnum effect at work."
+        }
+      ]
+    },
+    {
+      "type": "myth",
+      "myth": "If it fits me, it must be accurate.",
+      "fact": "Vague descriptions fit almost everyone.",
+      "flip": 1,
+      "lines": [
+        {
+          "say": "Which brings us to a myth. If a description fits me perfectly, it must be accurate.",
+          "emotion": "curious"
+        },
+        {
+          "say": "Not necessarily. The Barnum effect is exactly that feeling, from descriptions vague enough to fit most people.",
+          "fact": true,
+          "src": [
+            3
+          ]
+        },
+        {
+          "say": "A good test: would this also fit your best friend? And your grandma? Then it is not really about you."
+        }
+      ]
+    },
+    {
+      "type": "title",
+      "kicker": "Chapter 5",
+      "text": "Explaining behavior"
+    },
+    {
+      "type": "quote",
+      "quote": "the tendency to overestimate the degree to which an individual's behavior is determined by",
+      "by": "APA Dictionary of Psychology",
+      "src": 4,
+      "lines": [
+        {
+          "say": "Now two biases about explaining why people do things. The APA defines the fundamental attribution error as the tendency to overestimate how much someone's behavior comes from their personal traits.",
+          "fact": true,
+          "src": [
+            4
+          ]
+        },
+        {
+          "say": "And to underestimate the situation they were in. The term was coined by psychologist Lee Ross.",
+          "fact": true,
+          "src": [
+            4
+          ]
+        }
+      ]
+    },
+    {
+      "type": "card",
+      "term": "Self-serving bias",
+      "points": [
+        "My success: me",
+        "My failure: bad luck",
+        "Protects self-esteem"
+      ],
+      "lines": [
+        {
+          "say": "The APA describes the self-serving bias as the tendency to assign credit for success to oneself, and blame failure on external factors.",
+          "fact": true,
+          "src": [
+            5
+          ]
+        },
+        {
+          "say": "It is regarded as a form of self-deception, designed to maintain high self-esteem.",
+          "fact": true,
+          "src": [
+            5
+          ]
+        },
+        {
+          "say": "I aced the test because I am smart. I failed because the questions were unfair.",
+          "fact": true,
+          "src": [
+            5
+          ],
+          "emotion": "surprised"
+        }
+      ]
+    },
+    {
+      "type": "art",
+      "label": "The late arrival",
+      "art": "a busy classroom door where a student figure rushes in out of breath holding a broken umbrella, rain outside the window, classmates turning to look",
+      "lines": [
+        {
+          "say": "Picture a classmate rushing in late, soaked. Did they oversleep? Or did the bus break down in the rain?",
+          "sfx": "rain"
+        },
+        {
+          "say": "You do not know. And that is exactly the point."
+        }
+      ]
+    },
+    {
+      "type": "pair",
+      "x": "Fundamental attribution error",
+      "y": "Self-serving bias",
+      "lines": [
+        {
+          "say": "So the fundamental attribution error is how we judge others. They are late because they are careless.",
+          "fact": true,
+          "src": [
+            4
+          ],
+          "focus": "x"
+        },
+        {
+          "say": "The self-serving bias is how we judge ourselves. I am late because of traffic.",
+          "fact": true,
+          "src": [
+            5
+          ],
+          "focus": "y"
+        },
+        {
+          "say": "The APA adds that the attribution error is more common in some societies than others.",
+          "fact": true,
+          "src": [
+            4
+          ]
+        }
+      ]
+    },
+    {
+      "type": "duo",
+      "bit": "takeover",
+      "lines": [
+        {
+          "say": "My turn, dear. When he burns dinner, it is the oven.",
+          "who": "marie",
+          "emotion": "excited"
+        },
+        {
+          "say": "When I burn it, it is me. Two biases, one kitchen.",
+          "who": "marie",
+          "fact": true,
+          "src": [
+            4,
+            5
+          ],
+          "emotion": "warm"
+        },
+        {
+          "say": "Hey! The oven really is old!",
+          "who": "prof",
+          "emotion": "surprised"
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "cols": [
+        "What it does",
+        "Quick fix"
+      ],
+      "rows": [
+        [
+          "Halo effect",
+          "One good trait spreads",
+          "Judge traits one by one"
+        ],
+        [
+          "Confirmation bias",
+          "Notice only what fits",
+          "Look for the opposite"
+        ],
+        [
+          "Barnum effect",
+          "Vague feels personal",
+          "Would it fit anyone?"
+        ],
+        [
+          "Attribution error",
+          "Blame the person",
+          "Ask about the situation"
+        ]
+      ],
+      "lines": [
+        {
+          "say": "Here are four of them in one table, from the sources in the description.",
+          "fact": true,
+          "src": [
+            0,
+            1,
+            3,
+            4
+          ]
+        },
+        {
+          "say": "Each one has a simple fix. Slow down, and ask one more question."
+        },
+        {
+          "say": "None of these make you a bad person. Every brain uses shortcuts. The trick is knowing when to switch them off, especially when you are judging someone new."
+        }
+      ]
+    },
+    {
+      "type": "ex",
+      "label": "Back to the new kid",
+      "life": "a classroom on the first day where a new student figure walks in carrying a sports trophy-shaped backpack, classmates turning in their seats to look",
+      "pan": 1,
+      "lines": [
+        {
+          "say": "So, back to the new kid. Decided in one minute? That might be a halo, or horns."
+        },
+        {
+          "say": "Give it a week. Notice what does not fit your first guess. You might make a great friend.",
+          "emotion": "warm"
+        }
+      ]
+    },
+    {
+      "type": "duo",
+      "bit": "duo_outro",
+      "lines": [
+        {
+          "say": "And that is why he still thinks I am perfect.",
+          "who": "marie",
+          "emotion": "warm"
+        },
+        {
+          "say": "See you next class!",
+          "who": "both",
+          "emotion": "excited"
+        }
+      ]
+    },
+    {
+      "type": "outro",
+      "words": [
+        "COMMENT",
+        "WATCH THE SHORTS",
+        "SUBSCRIBE"
+      ],
+      "lines": [
+        {
+          "say": "Write your answer in the comments. The best one gets pinned.",
+          "emotion": "warm"
+        },
+        {
+          "say": "Every pair from today has its own sixty-second Short on the channel, if you want a quick review."
+        },
+        {
+          "say": "And subscribe, because next class, we look at the decision traps that cost us money, time, and sleep."
+        }
+      ]
+    }
+  ]
+}

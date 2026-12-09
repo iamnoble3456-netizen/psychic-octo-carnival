@@ -124,3 +124,5 @@ iche_a2.header / series_problems, checked after every build (a miss is FAILED QC
   - each Short's `meta.json` now keeps `"marie"`: her pop-in or tag with times, or `[]` for a solo Short
   - today's three meta files were backfilled with the windows the code computes
   - the five leftover render folders of today (`01_interrupted`, `01_overlap`, three `*_broken_run`) were moved to `work/_trash` (not queued; nothing deleted). `cli.py clean` only covers episodes/shorts, not niche folders.
+- 2026-12-09: Year bank fill: Niche A2 bank 312 rows (114 debate); A2 long-form 20 of 52 weekly scripts (18 new: empathy-sympathy ... mindset-motivation), all validated, every fact line sourced from pages read (APA, Greater Good, Psychology Today, NHS, Cleveland Clinic, Gottman); quotes verbatim. Remaining 32 planned.
+- 2026-12-09: Sealed after a direct full test run (270 passed in 17.7 min); doctor --tests hit its 900 s pytest timeout, so the seal rests on the direct run (human's choice).

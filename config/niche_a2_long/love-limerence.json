@@ -1,0 +1,746 @@
+{
+  "key": "love-limerence",
+  "style": 2,
+  "title": "Love vs Infatuation vs Limerence vs Love Bombing: What's the Real Difference?",
+  "cluster": "relationships",
+  "hook_line": "Butterflies, a crush, true love, or a red flag? Four things that can all feel like love at first. Here is what psychology says, with every source listed below.",
+  "intro_chapter": "Love or infatuation?",
+  "rows": [
+    "infatuation|love",
+    "crush|limerence",
+    "love|obsession",
+    "affection|love-bombing"
+  ],
+  "keys": [
+    "love",
+    "infatuation",
+    "crush",
+    "limerence",
+    "obsession",
+    "love bombing",
+    "affection"
+  ],
+  "tags": [
+    "love vs infatuation",
+    "limerence",
+    "love bombing",
+    "crush",
+    "psychology",
+    "whats the difference"
+  ],
+  "thumb": {
+    "x": "Love",
+    "y": "Infatuation",
+    "text": "WHICH IS IT?"
+  },
+  "pinned_comment": "Homework: someone you met two weeks ago is all you can think about. You check your phone every five minutes for their message. Love, infatuation, limerence, or a crush? Make your case below. The best answer gets pinned.",
+  "shorts_line": "Every pair in this lesson has its own 60-second Short on the channel: search the channel for What's the difference.",
+  "sources": [
+    "https://dictionary.apa.org/companionate-love",
+    "https://dictionary.apa.org/passionate-love",
+    "https://dictionary.apa.org/limerence",
+    "https://dictionary.apa.org/love",
+    "https://www.gottman.com/blog/what-is-love-bombing/",
+    "https://dictionary.apa.org/obsession"
+  ],
+  "scenes": [
+    {
+      "type": "question",
+      "q": "Love or infatuation?",
+      "lines": [
+        {
+          "say": "You cannot stop thinking about someone you just met. Is it love, or is it infatuation?",
+          "emotion": "curious"
+        },
+        {
+          "say": "Songs and movies use these words like twins. Psychologists treat them very differently.",
+          "emotion": "surprised"
+        },
+        {
+          "say": "Today we sort out love, infatuation, crushes, limerence, obsession, and a modern red flag: love bombing.",
+          "emotion": "excited"
+        }
+      ]
+    },
+    {
+      "type": "pair",
+      "x": "Love",
+      "y": "Infatuation",
+      "lines": [
+        {
+          "say": "Here is the version most people know. Love is a strong feeling for someone.",
+          "focus": "x"
+        },
+        {
+          "say": "Infatuation is a strong feeling for someone too, just a bit crazier.",
+          "focus": "y"
+        },
+        {
+          "say": "The real difference is not how strong the feeling is. It is what it is built on, and how long it lasts."
+        }
+      ]
+    },
+    {
+      "type": "ex",
+      "label": "The phone check",
+      "life": "a teenager on a bed staring at a phone screen glowing in a dark room, a clock showing late night on the wall, pillow hugged tight",
+      "pan": 1,
+      "lines": [
+        {
+          "say": "You have seen this. It is late, the phone is glowing, and someone is waiting for one little reply.",
+          "sfx": "clock"
+        },
+        {
+          "say": "Is that love? Hold that question. We will answer it at the end."
+        }
+      ]
+    },
+    {
+      "type": "title",
+      "kicker": "Chapter 1",
+      "text": "What love really is"
+    },
+    {
+      "type": "quote",
+      "quote": "a complex emotion involving strong feelings of affection and tenderness",
+      "by": "APA Dictionary of Psychology",
+      "src": 3,
+      "lines": [
+        {
+          "say": "The APA defines love as a complex emotion involving strong feelings of affection and tenderness for the love object.",
+          "fact": true,
+          "src": [
+            3
+          ]
+        },
+        {
+          "say": "Complex. Not one feeling, but a mix.",
+          "emotion": "calm"
+        }
+      ]
+    },
+    {
+      "type": "diagram",
+      "lines": [
+        {
+          "say": "Psychologists often use the triangular theory of love. It proposes three essential parts: passion, intimacy, and commitment.",
+          "fact": true,
+          "src": [
+            3
+          ]
+        },
+        {
+          "say": "Passion is the spark. Intimacy is the closeness.",
+          "fact": true,
+          "src": [
+            3
+          ]
+        },
+        {
+          "say": "And commitment is the decision to stay. Different loves mix them in different amounts.",
+          "fact": true,
+          "src": [
+            3
+          ]
+        }
+      ],
+      "diagram": {
+        "kind": "venn",
+        "left": "Passion",
+        "right": "Intimacy",
+        "both": "Love",
+        "left_notes": [
+          "Excitement",
+          "Attraction"
+        ],
+        "right_notes": [
+          "Closeness",
+          "Trust"
+        ]
+      },
+      "at": null
+    },
+    {
+      "type": "talk",
+      "words": [
+        "Two main types",
+        "Passionate love",
+        "Companionate love",
+        "Passion weak, commitment strong"
+      ],
+      "at": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "lines": [
+        {
+          "say": "Social psychologists describe two main types of love.",
+          "fact": true,
+          "src": [
+            1
+          ]
+        },
+        {
+          "say": "Passionate love, where emotional arousal is a prominent feature.",
+          "fact": true,
+          "src": [
+            1
+          ]
+        },
+        {
+          "say": "And companionate love, with strong feelings of intimacy and affection.",
+          "fact": true,
+          "src": [
+            0
+          ]
+        },
+        {
+          "say": "In companionate love, the APA says, passion is relatively weak and commitment is strong.",
+          "fact": true,
+          "src": [
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "type": "art",
+      "label": "The old couple",
+      "art": "an elderly couple figure sitting on a porch swing at sunset sharing a blanket, two mugs of tea on a small table, calm and close",
+      "lines": [
+        {
+          "say": "Picture a couple who have been together fifty years, sharing a blanket on the porch."
+        },
+        {
+          "say": "Less fireworks, maybe. But that is companionate love: high in intimacy and commitment.",
+          "fact": true,
+          "src": [
+            0
+          ],
+          "emotion": "warm"
+        }
+      ]
+    },
+    {
+      "type": "duo",
+      "bit": "call",
+      "lines": [
+        {
+          "say": "Hello Prof Brainstein! Is this passionate love or companionate love? You are late again.",
+          "who": "marie",
+          "via": "phone",
+          "emotion": "warm"
+        },
+        {
+          "say": "Companionate, dear. Very committed. Slightly slow.",
+          "who": "prof",
+          "emotion": "surprised"
+        },
+        {
+          "say": "Commitment means showing up.",
+          "who": "marie",
+          "via": "phone",
+          "emotion": "warm",
+          "act": "[chuckle]"
+        }
+      ]
+    },
+    {
+      "type": "title",
+      "kicker": "Chapter 2",
+      "text": "Infatuation and crushes"
+    },
+    {
+      "type": "talk",
+      "words": [
+        "Passionate lovers",
+        "Preoccupied with each other",
+        "Distressed when it goes wrong"
+      ],
+      "at": [
+        0,
+        1,
+        2
+      ],
+      "lines": [
+        {
+          "say": "Infatuation looks a lot like the start of passionate love.",
+          "fact": true,
+          "src": [
+            1
+          ]
+        },
+        {
+          "say": "The APA says passionate lovers typically are greatly preoccupied with each other.",
+          "fact": true,
+          "src": [
+            1
+          ]
+        },
+        {
+          "say": "And they are usually greatly distressed when the relationship seems to go wrong.",
+          "fact": true,
+          "src": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pair",
+      "x": "Infatuation",
+      "y": "Love",
+      "lines": [
+        {
+          "say": "So infatuation is the spark without the full triangle. Lots of passion, little real knowing.",
+          "fact": true,
+          "src": [
+            1
+          ],
+          "focus": "x"
+        },
+        {
+          "say": "Love adds intimacy and commitment. You know the person, flaws included, and you stay.",
+          "fact": true,
+          "src": [
+            3
+          ],
+          "focus": "y"
+        },
+        {
+          "say": "People argue about this one. Were Romeo and Juliet in love, or infatuated? They knew each other for about a week."
+        }
+      ]
+    },
+    {
+      "type": "ex",
+      "label": "The new crush",
+      "life": "a school library where one figure peeks over a book at another figure across the room, little hearts doodled in a notebook",
+      "pan": 1,
+      "lines": [
+        {
+          "say": "You know this one. Someone across the library, and suddenly your notebook is full of doodles."
+        },
+        {
+          "say": "You barely know their favorite food. That is a crush. Sweet, exciting, and mostly imagination."
+        }
+      ]
+    },
+    {
+      "type": "title",
+      "kicker": "Chapter 3",
+      "text": "Limerence"
+    },
+    {
+      "type": "card",
+      "term": "Limerence",
+      "points": [
+        "Coined in 1979",
+        "Intense longing",
+        "Fades in months"
+      ],
+      "lines": [
+        {
+          "say": "Now a word many people have never heard. Limerence was first described in 1979 by psychologist Dorothy Tennov.",
+          "fact": true,
+          "src": [
+            2
+          ]
+        },
+        {
+          "say": "The APA describes it as intense desire and a strong concern for the other person in a romantic relationship.",
+          "fact": true,
+          "src": [
+            2
+          ]
+        },
+        {
+          "say": "And here is the twist. Limerence typically diminishes in intensity a month or two after the relationship is formed.",
+          "fact": true,
+          "src": [
+            2
+          ],
+          "emotion": "surprised"
+        }
+      ]
+    },
+    {
+      "type": "pair",
+      "x": "Crush",
+      "y": "Limerence",
+      "lines": [
+        {
+          "say": "So a crush is a light, playful attraction.",
+          "focus": "x"
+        },
+        {
+          "say": "Limerence is the all-consuming version. Intense longing, constant thoughts.",
+          "fact": true,
+          "src": [
+            2
+          ],
+          "focus": "y"
+        },
+        {
+          "say": "A crush is a candle. Limerence is a bonfire. Both can burn down fast."
+        },
+        {
+          "say": "Maybe you recognize it already. Many of us felt it at fourteen and did not have a name for it."
+        }
+      ]
+    },
+    {
+      "type": "art",
+      "label": "The bonfire",
+      "art": "a figure warming their hands at a huge bonfire on a beach at night, sparks flying into the sky, while a small candle glows on a rock nearby",
+      "lines": [
+        {
+          "say": "Picture a bonfire next to a little candle. Both give light. One is a lot harder to ignore."
+        },
+        {
+          "say": "Limerence can be wonderful. But the APA says it does not stay that intense for long.",
+          "fact": true,
+          "src": [
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "type": "title",
+      "kicker": "Chapter 4",
+      "text": "Love or obsession?"
+    },
+    {
+      "type": "quote",
+      "quote": "a persistent thought, idea, image, or impulse that is experienced as intrusive",
+      "by": "APA Dictionary of Psychology",
+      "src": 5,
+      "lines": [
+        {
+          "say": "In psychology, obsession has a precise meaning. The APA defines it as a persistent thought, idea, image, or impulse that is experienced as intrusive or inappropriate.",
+          "fact": true,
+          "src": [
+            5
+          ]
+        },
+        {
+          "say": "Intrusive means it barges in when you do not want it to.",
+          "fact": true,
+          "src": [
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pair",
+      "x": "Love",
+      "y": "Obsession",
+      "lines": [
+        {
+          "say": "Love wants the other person to be happy, even when you are not around.",
+          "fact": true,
+          "src": [
+            3
+          ],
+          "focus": "x"
+        },
+        {
+          "say": "Obsession is about the thoughts that will not leave you alone.",
+          "fact": true,
+          "src": [
+            5
+          ],
+          "focus": "y"
+        },
+        {
+          "say": "In everyday speech, we say obsessed for a song we love. But in a relationship, it is a warning sign."
+        }
+      ]
+    },
+    {
+      "type": "myth",
+      "myth": "If it is constant, it must be true love.",
+      "fact": "Intensity is not the same as love.",
+      "flip": 1,
+      "lines": [
+        {
+          "say": "Which brings us to a myth. If you think about them every second, it must be true love.",
+          "emotion": "curious"
+        },
+        {
+          "say": "Not quite. That kind of preoccupation fits passionate love, and limerence, much better.",
+          "fact": true,
+          "src": [
+            1,
+            2
+          ]
+        },
+        {
+          "say": "Real love, the APA way, also needs intimacy and commitment. And those take time.",
+          "fact": true,
+          "src": [
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "type": "ex",
+      "label": "The song on repeat",
+      "life": "a figure in headphones dancing alone in a bedroom, a music player on the desk showing the same track looping, posters of bands on the wall",
+      "pan": 1,
+      "lines": [
+        {
+          "say": "You know this kind of obsessed. One song on repeat for a week, and you know every word."
+        },
+        {
+          "say": "That is harmless fun. Thinking about a person that way, when they are not thinking about you, can start to hurt."
+        },
+        {
+          "say": "If thoughts about someone feel intrusive, and you cannot switch them off, it is worth talking to someone you trust."
+        }
+      ]
+    },
+    {
+      "type": "duo",
+      "bit": "takeover",
+      "lines": [
+        {
+          "say": "My turn, dear. The APA notes the usual response to an obsession is trying to ignore or suppress the thought.",
+          "who": "marie",
+          "fact": true,
+          "src": [
+            5
+          ],
+          "emotion": "excited"
+        },
+        {
+          "say": "Like you with your dentist appointment.",
+          "who": "marie",
+          "emotion": "warm"
+        },
+        {
+          "say": "Hey! I am going next week!",
+          "who": "prof",
+          "emotion": "surprised"
+        }
+      ]
+    },
+    {
+      "type": "title",
+      "kicker": "Chapter 5",
+      "text": "Love bombing"
+    },
+    {
+      "type": "quote",
+      "quote": "a form of emotional manipulation where someone floods another person with affection, attention, or gifts",
+      "by": "The Gottman Institute",
+      "src": 4,
+      "lines": [
+        {
+          "say": "Last, a red flag. The Gottman Institute describes love bombing as a form of emotional manipulation where someone floods another person with affection, attention, or gifts.",
+          "fact": true,
+          "src": [
+            4
+          ]
+        },
+        {
+          "say": "Flooding. Way too much, way too fast.",
+          "emotion": "serious"
+        }
+      ]
+    },
+    {
+      "type": "talk",
+      "words": [
+        "Three phases",
+        "Idealization",
+        "Devaluation",
+        "Discard"
+      ],
+      "at": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "lines": [
+        {
+          "say": "The Gottman article describes three phases.",
+          "fact": true,
+          "src": [
+            4
+          ]
+        },
+        {
+          "say": "First, idealization: you are perfect, the best thing ever.",
+          "fact": true,
+          "src": [
+            4
+          ]
+        },
+        {
+          "say": "Then devaluation, when the warmth starts to disappear.",
+          "fact": true,
+          "src": [
+            4
+          ]
+        },
+        {
+          "say": "And discard. The person may ghost you, withdraw from you, or turn cold.",
+          "fact": true,
+          "src": [
+            4
+          ],
+          "emotion": "serious"
+        }
+      ]
+    },
+    {
+      "type": "ex",
+      "label": "Too much, too fast",
+      "life": "a doorstep piled high with flower bouquets, balloons and gift boxes, a surprised figure in the doorway holding one more bouquet, first week of dating",
+      "pan": 1,
+      "lines": [
+        {
+          "say": "Picture week one of dating. Flowers every day, gifts, you are my soulmate, already."
+        },
+        {
+          "say": "It feels amazing. But the speed is the clue. Real closeness takes time to build."
+        }
+      ]
+    },
+    {
+      "type": "pair",
+      "x": "Love bombing",
+      "y": "Affection",
+      "lines": [
+        {
+          "say": "So love bombing is affection used as a tool, piled on fast to win control.",
+          "fact": true,
+          "src": [
+            4
+          ],
+          "focus": "x"
+        },
+        {
+          "say": "Real affection is steady. It does not need to overwhelm you.",
+          "fact": true,
+          "src": [
+            3
+          ],
+          "focus": "y"
+        },
+        {
+          "say": "The article also notes that not all love bombing is intentional. But the effect can still hurt.",
+          "fact": true,
+          "src": [
+            4
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "cols": [
+        "Love",
+        "Infatuation",
+        "Limerence",
+        "Love bombing"
+      ],
+      "rows": [
+        [
+          "Built on",
+          "Passion, intimacy, commitment",
+          "Mostly passion",
+          "Intense longing",
+          "Manipulation"
+        ],
+        [
+          "Lasts",
+          "Can last decades",
+          "Often short",
+          "Fades in months",
+          "Until control"
+        ],
+        [
+          "Feels",
+          "Steady and warm",
+          "Exciting",
+          "All-consuming",
+          "Too much too fast"
+        ]
+      ],
+      "lines": [
+        {
+          "say": "Here are the four in one table, from the sources in the description.",
+          "fact": true,
+          "src": [
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        {
+          "say": "Love has all three sides of the triangle. Infatuation is mostly spark. Limerence is a bonfire. Love bombing is a trick."
+        }
+      ]
+    },
+    {
+      "type": "ex",
+      "label": "Back to the phone check",
+      "life": "a teenager on a bed staring at a phone screen glowing in a dark room, a clock showing late night on the wall, pillow hugged tight",
+      "pan": 1,
+      "lines": [
+        {
+          "say": "So, back to the glowing phone at midnight. Two weeks in, checking every five minutes? Most likely infatuation, or limerence."
+        },
+        {
+          "say": "That is not bad. It is often how love starts. Time, kindness, and knowing each other will tell the rest.",
+          "emotion": "warm"
+        }
+      ]
+    },
+    {
+      "type": "duo",
+      "bit": "duo_outro",
+      "lines": [
+        {
+          "say": "And that is why he still writes me poems. Badly.",
+          "who": "marie",
+          "emotion": "warm"
+        },
+        {
+          "say": "See you next class!",
+          "who": "both",
+          "emotion": "excited"
+        }
+      ]
+    },
+    {
+      "type": "outro",
+      "words": [
+        "COMMENT",
+        "WATCH THE SHORTS",
+        "SUBSCRIBE"
+      ],
+      "lines": [
+        {
+          "say": "Write your answer in the comments. The best one gets pinned.",
+          "emotion": "warm"
+        },
+        {
+          "say": "Every pair from today has its own sixty-second Short on the channel, if you want a quick review."
+        },
+        {
+          "say": "And subscribe, because next class, we find the line between persuasion and manipulation."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,752 @@
+{
+  "key": "introvert-extrovert",
+  "style": 2,
+  "title": "Introvert vs Extrovert vs Shy vs Ambivert: What's the Real Difference?",
+  "cluster": "social",
+  "hook_line": "Introvert does not mean shy, and it definitely does not mean antisocial. Here is what psychology actually says about the quiet ones and the loud ones, with every source listed below.",
+  "intro_chapter": "Introvert or just shy?",
+  "rows": [
+    "extrovert|introvert",
+    "introversion|shyness",
+    "ambivert|extrovert",
+    "antisocial|introvert"
+  ],
+  "keys": [
+    "introvert",
+    "extrovert",
+    "introversion",
+    "shyness",
+    "ambivert",
+    "antisocial"
+  ],
+  "tags": [
+    "introvert vs extrovert",
+    "introvert vs shy",
+    "ambivert",
+    "antisocial meaning",
+    "psychology",
+    "whats the difference"
+  ],
+  "thumb": {
+    "x": "Introvert",
+    "y": "Extrovert",
+    "text": "WHICH ARE YOU?"
+  },
+  "pinned_comment": "Homework: your friend loves people but goes home early from every party to recharge, and never feels nervous talking to strangers. Introvert, extrovert, shy, or ambivert? Make your case below. The best answer gets pinned.",
+  "shorts_line": "Every pair in this lesson has its own 60-second Short on the channel: search the channel for What's the difference.",
+  "sources": [
+    "https://dictionary.apa.org/introversion",
+    "https://dictionary.apa.org/extraversion",
+    "https://dictionary.apa.org/shyness",
+    "https://www.psychologytoday.com/us/blog/cutting-edge-leadership/201711/are-you-extravert-introvert-or-ambivert",
+    "https://www.psychologytoday.com/us/basics/introversion",
+    "https://greatergood.berkeley.edu/article/item/can_you_change_your_personality",
+    "https://www.nhs.uk/mental-health/conditions/antisocial-personality-disorder/"
+  ],
+  "scenes": [
+    {
+      "type": "question",
+      "q": "Introvert or just shy?",
+      "lines": [
+        {
+          "say": "You leave the party early and stay home all weekend. Are you an introvert, shy, or just antisocial?",
+          "emotion": "curious"
+        },
+        {
+          "say": "People throw these words around like they mean the same thing. In psychology, they are very different.",
+          "emotion": "surprised"
+        },
+        {
+          "say": "Today we sort out introvert, extrovert, shy, ambivert, and the most misused one of all, antisocial.",
+          "emotion": "excited"
+        }
+      ]
+    },
+    {
+      "type": "pair",
+      "x": "Introvert",
+      "y": "Extrovert",
+      "lines": [
+        {
+          "say": "Here is the version most people carry around. Introverts are quiet and do not like people.",
+          "focus": "x"
+        },
+        {
+          "say": "And extroverts are loud and love everybody.",
+          "focus": "y"
+        },
+        {
+          "say": "Half of that is a myth. The real question is not whether you like people. It is where your attention and energy go."
+        }
+      ]
+    },
+    {
+      "type": "ex",
+      "label": "Leaving the party early",
+      "life": "a lively house party at night with music and dancing, one figure quietly putting on a coat by the front door with a calm smile",
+      "pan": 1,
+      "lines": [
+        {
+          "say": "You have seen this. The party is just getting loud, and one person is already putting on their coat."
+        },
+        {
+          "say": "Shy? Rude? Antisocial? Or something else? Keep this person in mind."
+        }
+      ]
+    },
+    {
+      "type": "title",
+      "kicker": "Chapter 1",
+      "text": "What introversion really is"
+    },
+    {
+      "type": "quote",
+      "quote": "orientation toward the internal private world of one's self and one's inner thoughts and feelings",
+      "by": "APA Dictionary of Psychology",
+      "src": 0,
+      "lines": [
+        {
+          "say": "The APA defines introversion as orientation toward the internal private world of one's self and one's inner thoughts and feelings.",
+          "fact": true,
+          "src": [
+            0
+          ]
+        },
+        {
+          "say": "Psychology Today says it in plain words: a preference for the inner life of the mind over the outer world of other people.",
+          "fact": true,
+          "src": [
+            4
+          ],
+          "emotion": "calm"
+        }
+      ]
+    },
+    {
+      "type": "card",
+      "term": "Introvert",
+      "points": [
+        "Inner world first",
+        "Reserved, deliberate",
+        "Not afraid of people"
+      ],
+      "lines": [
+        {
+          "say": "The APA says introverts are relatively more withdrawn, retiring, reserved, quiet, and deliberate.",
+          "fact": true,
+          "src": [
+            0
+          ]
+        },
+        {
+          "say": "The idea comes from Carl Jung, who used it to study personality types.",
+          "fact": true,
+          "src": [
+            0
+          ]
+        },
+        {
+          "say": "And here is the part people miss. Psychology Today says introverts do not fear or dislike others.",
+          "fact": true,
+          "src": [
+            4
+          ],
+          "emotion": "serious"
+        }
+      ]
+    },
+    {
+      "type": "art",
+      "label": "The quiet reader",
+      "art": "a figure curled up in a window seat with a book and a cup of tea, rain on the window, soft lamp light",
+      "lines": [
+        {
+          "say": "Picture a rainy Saturday, a book, and nobody else. For an introvert, that is not lonely. That is a recharge.",
+          "sfx": "rain"
+        },
+        {
+          "say": "Psychology Today notes introverts are neither shy nor plagued by loneliness.",
+          "fact": true,
+          "src": [
+            4
+          ]
+        }
+      ]
+    },
+    {
+      "type": "duo",
+      "bit": "call",
+      "lines": [
+        {
+          "say": "Hello Prof Brainstein! The restaurant is very loud tonight. Lots of people.",
+          "who": "marie",
+          "via": "phone",
+          "emotion": "warm"
+        },
+        {
+          "say": "Wonderful, dear. Extroverts' paradise.",
+          "who": "prof",
+          "emotion": "excited"
+        },
+        {
+          "say": "You will be the introvert in the corner, as usual.",
+          "who": "marie",
+          "via": "phone",
+          "emotion": "warm",
+          "act": "[chuckle]"
+        }
+      ]
+    },
+    {
+      "type": "title",
+      "kicker": "Chapter 2",
+      "text": "And the extroverts"
+    },
+    {
+      "type": "quote",
+      "quote": "characterized by an orientation of one's interests and energies toward the outer world of people and things",
+      "by": "APA Dictionary of Psychology",
+      "src": 1,
+      "lines": [
+        {
+          "say": "Now extraversion. The APA describes it as an orientation of one's interests and energies toward the outer world of people and things.",
+          "fact": true,
+          "src": [
+            1
+          ]
+        },
+        {
+          "say": "Extraverts are relatively outgoing, gregarious, sociable, and openly expressive.",
+          "fact": true,
+          "src": [
+            1
+          ]
+        },
+        {
+          "say": "It is also one of the three main dimensions in Hans Eysenck's model of personality.",
+          "fact": true,
+          "src": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "type": "talk",
+      "words": [
+        "Extraversion",
+        "Part of the Big Five",
+        "A continuum, not a box",
+        "Most people are in between"
+      ],
+      "at": [
+        0,
+        0,
+        1,
+        2
+      ],
+      "lines": [
+        {
+          "say": "It is a big deal in research. Extraversion is one of the elements of the Big Five personality model.",
+          "fact": true,
+          "src": [
+            1
+          ]
+        },
+        {
+          "say": "And the APA says introversion, like extraversion, exists on a continuum. Not two boxes. One long line.",
+          "fact": true,
+          "src": [
+            0
+          ]
+        },
+        {
+          "say": "Psychology Today even reports studies suggesting there are just as many introverts as extroverts. They are just less noisy.",
+          "fact": true,
+          "src": [
+            4
+          ]
+        }
+      ]
+    },
+    {
+      "type": "ex",
+      "label": "The office chatterbox",
+      "life": "a bright office where one figure stands by a desk chatting and laughing with three coworkers at once, coffee cup in hand",
+      "pan": 1,
+      "lines": [
+        {
+          "say": "You know this one too. The coworker who knows everyone's name and lights up in a crowded room."
+        },
+        {
+          "say": "They are not showing off. Crowds actually give them energy."
+        }
+      ]
+    },
+    {
+      "type": "myth",
+      "myth": "Introverts are just shy.",
+      "fact": "Shy people want to connect but fear it.",
+      "flip": 1,
+      "lines": [
+        {
+          "say": "So here is the biggest myth. Introverts are just shy people.",
+          "emotion": "curious"
+        },
+        {
+          "say": "Psychology Today draws the line clearly. The shy person wants to engage with others but fears doing so.",
+          "fact": true,
+          "src": [
+            4
+          ],
+          "emotion": "serious"
+        },
+        {
+          "say": "An introvert may simply prefer quiet. No fear required.",
+          "fact": true,
+          "src": [
+            4
+          ]
+        },
+        {
+          "say": "And the APA adds that extremely shy people are at higher risk of developing social anxiety. Shyness can need support. Introversion does not.",
+          "fact": true,
+          "src": [
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "type": "title",
+      "kicker": "Chapter 3",
+      "text": "Shyness is different"
+    },
+    {
+      "type": "card",
+      "term": "Shyness",
+      "points": [
+        "Social anxiety and inhibition",
+        "Fear of being judged",
+        "Quiet, looks away"
+      ],
+      "lines": [
+        {
+          "say": "The APA defines shyness as anxiety and inhibition in social situations.",
+          "fact": true,
+          "src": [
+            2
+          ]
+        },
+        {
+          "say": "It involves acute self-consciousness and worries about being evaluated negatively by others.",
+          "fact": true,
+          "src": [
+            2
+          ]
+        },
+        {
+          "say": "And you can see it: quietness, gaze aversion, and social withdrawal.",
+          "fact": true,
+          "src": [
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pair",
+      "x": "Shyness",
+      "y": "Introversion",
+      "lines": [
+        {
+          "say": "So shyness is about fear. You want to join in, but something holds you back.",
+          "fact": true,
+          "src": [
+            2
+          ],
+          "focus": "x"
+        },
+        {
+          "say": "Introversion is about preference. You would simply rather be in your inner world.",
+          "fact": true,
+          "src": [
+            0
+          ],
+          "focus": "y"
+        },
+        {
+          "say": "That is why you can be a shy extrovert, or a confident introvert who never feels nervous at all."
+        }
+      ]
+    },
+    {
+      "type": "diagram",
+      "lines": [
+        {
+          "say": "Picture a balance. On one side, shyness: wanting to connect but afraid.",
+          "fact": true,
+          "src": [
+            2
+          ]
+        },
+        {
+          "say": "On the other, introversion: a calm preference for the inner world.",
+          "fact": true,
+          "src": [
+            0
+          ]
+        },
+        {
+          "say": "They can look the same from the outside. Inside, they are completely different."
+        },
+        {
+          "say": "And the good news: Psychology Today says introverts can learn to act more extroverted if they plan to change specific behaviors.",
+          "fact": true,
+          "src": [
+            4
+          ]
+        }
+      ],
+      "diagram": {
+        "kind": "scale",
+        "left": "Shy: wants in, fears it",
+        "right": "Introvert: prefers quiet",
+        "heavier": "even"
+      },
+      "at": null
+    },
+    {
+      "type": "art",
+      "label": "The nervous hello",
+      "art": "a figure at the edge of a group of chatting classmates, half raising a hand to wave, then pulling it back, school courtyard",
+      "lines": [
+        {
+          "say": "Picture the kid at the edge of the group, half raising a hand to say hi, then pulling it back."
+        },
+        {
+          "say": "That kid wants in. That is shyness, not introversion."
+        }
+      ]
+    },
+    {
+      "type": "title",
+      "kicker": "Chapter 4",
+      "text": "The ambivert"
+    },
+    {
+      "type": "card",
+      "term": "Ambivert",
+      "points": [
+        "In the middle",
+        "Likes people, not too much",
+        "Maybe most of us"
+      ],
+      "lines": [
+        {
+          "say": "Which brings us to the word many people have never heard. Ambivert.",
+          "emotion": "curious"
+        },
+        {
+          "say": "Psychology Today puts it simply. If you like the company of others, but not too much, then you are likely an ambivert.",
+          "fact": true,
+          "src": [
+            3
+          ]
+        },
+        {
+          "say": "If the trait is spread along a line, about two-thirds of people are in the middle and can be called ambiverts.",
+          "fact": true,
+          "src": [
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pair",
+      "x": "Ambivert",
+      "y": "Extrovert",
+      "lines": [
+        {
+          "say": "An ambivert can switch: chatty at lunch, quiet by evening.",
+          "fact": true,
+          "src": [
+            3
+          ],
+          "focus": "x"
+        },
+        {
+          "say": "An extrovert leans toward people most of the time.",
+          "fact": true,
+          "src": [
+            1
+          ],
+          "focus": "y"
+        },
+        {
+          "say": "And a 2013 study by Adam Grant found ambiverts, not extraverts, tended to make the best salespeople.",
+          "fact": true,
+          "src": [
+            3
+          ]
+        },
+        {
+          "say": "The same article warns not to put too much stock into personality types. Most of us are a mix.",
+          "fact": true,
+          "src": [
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "type": "art",
+      "label": "The dimmer switch",
+      "art": "a figure turning a big dimmer dial on a wall, one side of the room bright with chatting figures, the other side cozy and dim with a reading chair",
+      "lines": [
+        {
+          "say": "Picture a dimmer switch instead of an on and off button. Most of us sit somewhere in the middle."
+        },
+        {
+          "say": "Turned up for a birthday, turned down for a quiet Sunday. That is the ambivert life."
+        }
+      ]
+    },
+    {
+      "type": "duo",
+      "bit": "takeover",
+      "lines": [
+        {
+          "say": "My turn, dear. A review of over two hundred studies found personality can change, even after short stretches of therapy.",
+          "who": "marie",
+          "fact": true,
+          "src": [
+            5
+          ],
+          "emotion": "excited"
+        },
+        {
+          "say": "So there is still hope for you at parties.",
+          "who": "marie",
+          "emotion": "warm"
+        },
+        {
+          "say": "Hey! I am fun at parties!",
+          "who": "prof",
+          "emotion": "surprised"
+        }
+      ]
+    },
+    {
+      "type": "title",
+      "kicker": "Chapter 5",
+      "text": "Antisocial does not mean introvert"
+    },
+    {
+      "type": "talk",
+      "words": [
+        "Antisocial in psychology",
+        "Not skipping parties",
+        "Harming or ignoring others",
+        "A personality pattern"
+      ],
+      "at": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "lines": [
+        {
+          "say": "Now the most misused word. People say I am so antisocial when they mean I want to stay home.",
+          "emotion": "curious"
+        },
+        {
+          "say": "In psychology, antisocial is not about skipping parties. The NHS describes antisocial personality traits very differently.",
+          "fact": true,
+          "src": [
+            6
+          ]
+        },
+        {
+          "say": "A person with those traits will typically get easily frustrated and have difficulty controlling their anger, the NHS says.",
+          "fact": true,
+          "src": [
+            6
+          ],
+          "emotion": "serious"
+        },
+        {
+          "say": "They may also blame other people for problems in their life.",
+          "fact": true,
+          "src": [
+            6
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pair",
+      "x": "Introvert",
+      "y": "Antisocial",
+      "lines": [
+        {
+          "say": "So an introvert simply prefers quiet time and still cares about people.",
+          "fact": true,
+          "src": [
+            4
+          ],
+          "focus": "x"
+        },
+        {
+          "say": "Antisocial, in the psychology sense, is about a pattern of harming or disregarding others.",
+          "fact": true,
+          "src": [
+            6
+          ],
+          "focus": "y"
+        },
+        {
+          "say": "Calling yourself antisocial because you like your couch is like calling yourself a criminal because you skipped dessert."
+        }
+      ]
+    },
+    {
+      "type": "talk",
+      "words": [
+        "Help exists",
+        "Talking therapy",
+        "Many people recover"
+      ],
+      "at": [
+        0,
+        1,
+        2
+      ],
+      "lines": [
+        {
+          "say": "And the NHS stresses that treatment for a personality disorder usually involves a talking therapy.",
+          "fact": true,
+          "src": [
+            6
+          ]
+        },
+        {
+          "say": "Many people with a personality disorder recover over time.",
+          "fact": true,
+          "src": [
+            6
+          ],
+          "emotion": "warm"
+        },
+        {
+          "say": "So these are serious words. Worth using carefully."
+        }
+      ]
+    },
+    {
+      "type": "title",
+      "kicker": "Chapter 6",
+      "text": "Putting it all together"
+    },
+    {
+      "type": "table",
+      "cols": [
+        "Introvert",
+        "Extrovert",
+        "Shy",
+        "Ambivert"
+      ],
+      "rows": [
+        [
+          "Energy from",
+          "Inner world",
+          "People and things",
+          "Depends",
+          "Both"
+        ],
+        [
+          "Afraid of people?",
+          "No",
+          "No",
+          "Often, yes",
+          "No"
+        ],
+        [
+          "How common",
+          "Common",
+          "Common",
+          "Common",
+          "Maybe most"
+        ]
+      ],
+      "lines": [
+        {
+          "say": "Here are the four in one table, from the sources in the description.",
+          "fact": true,
+          "src": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "say": "Introverts prefer the inner world. Extroverts prefer the outer one. Shy people fear judgment. And ambiverts live in the middle."
+        }
+      ]
+    },
+    {
+      "type": "ex",
+      "label": "Back to the party",
+      "life": "a lively house party at night with music and dancing, one figure quietly putting on a coat by the front door with a calm smile",
+      "pan": 1,
+      "lines": [
+        {
+          "say": "So, back to the person leaving the party early with a calm smile. Not shy, and certainly not antisocial."
+        },
+        {
+          "say": "Most likely an introvert, or an ambivert who has had enough people for one night. And that is completely fine.",
+          "emotion": "warm"
+        }
+      ]
+    },
+    {
+      "type": "duo",
+      "bit": "duo_outro",
+      "lines": [
+        {
+          "say": "And that is why he talks to his chalkboard more than to me.",
+          "who": "marie",
+          "emotion": "warm"
+        },
+        {
+          "say": "See you next class!",
+          "who": "both",
+          "emotion": "excited"
+        }
+      ]
+    },
+    {
+      "type": "outro",
+      "words": [
+        "COMMENT",
+        "WATCH THE SHORTS",
+        "SUBSCRIBE"
+      ],
+      "lines": [
+        {
+          "say": "Write your answer in the comments. The best one gets pinned.",
+          "emotion": "warm"
+        },
+        {
+          "say": "Every pair from today has its own sixty-second Short on the channel, if you want a quick review."
+        },
+        {
+          "say": "And subscribe, because next class, we find out if happiness and joy are really the same thing."
+        }
+      ]
+    }
+  ]
+}

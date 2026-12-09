@@ -1,0 +1,694 @@
+{
+  "key": "decision-traps",
+  "style": 2,
+  "title": "Loss Aversion vs Sunk Cost vs Endowment Effect: The Traps in Every Decision",
+  "cluster": "biases",
+  "hook_line": "Why do we keep watching a boring movie because we paid for it? Why does a mug feel more valuable the moment it is ours? Here are the decision traps psychology has named, with every source listed below.",
+  "intro_chapter": "Smart choice, or trap?",
+  "rows": [
+    "loss-aversion|risk-aversion",
+    "endowment-effect|status-quo-bias",
+    "perseverance|sunk-cost-fallacy",
+    "availability-heuristic|representativeness-heuristic"
+  ],
+  "keys": [
+    "loss aversion",
+    "risk aversion",
+    "endowment effect",
+    "status quo bias",
+    "sunk cost fallacy",
+    "perseverance",
+    "availability heuristic",
+    "representativeness heuristic"
+  ],
+  "tags": [
+    "loss aversion",
+    "sunk cost fallacy",
+    "endowment effect",
+    "availability heuristic",
+    "decision making",
+    "psychology"
+  ],
+  "thumb": {
+    "x": "Sunk cost",
+    "y": "Perseverance",
+    "text": "QUIT OR KEEP GOING?"
+  },
+  "pinned_comment": "Homework: you are two hours into a video game level you hate. You have already spent so much time. Keep going, or quit? Is that perseverance or the sunk cost fallacy? Make your case below. The best answer gets pinned.",
+  "shorts_line": "Every pair in this lesson has its own 60-second Short on the channel: search the channel for What's the difference.",
+  "sources": [
+    "https://dictionary.apa.org/behavioral-economics",
+    "https://dictionary.apa.org/risk-aversion",
+    "https://dictionary.apa.org/prospect-theory",
+    "https://dictionary.apa.org/endowment-effect",
+    "https://dictionary.apa.org/default-bias",
+    "https://www.psychologytoday.com/au/blog/science-choice/201506/how-the-ownership-something-increases-our-valuations",
+    "https://dictionary.apa.org/availability-heuristic",
+    "https://dictionary.apa.org/representativeness-heuristic",
+    "https://www.psychologytoday.com/us/basics/heuristics"
+  ],
+  "scenes": [
+    {
+      "type": "question",
+      "q": "Smart choice, or trap?",
+      "lines": [
+        {
+          "say": "You paid for a movie. It is terrible. Do you walk out, or stay because you paid?",
+          "emotion": "curious"
+        },
+        {
+          "say": "Most people stay. Psychologists say that is a trap, and it has a name.",
+          "emotion": "surprised"
+        },
+        {
+          "say": "Today we sort out loss aversion, risk aversion, the endowment effect, status quo bias, sunk costs, and two mental shortcuts.",
+          "emotion": "excited"
+        }
+      ]
+    },
+    {
+      "type": "pair",
+      "x": "Loss aversion",
+      "y": "Risk aversion",
+      "lines": [
+        {
+          "say": "Here is how most people would explain the first pair. Loss aversion is not liking to lose.",
+          "focus": "x"
+        },
+        {
+          "say": "And risk aversion is not liking risks.",
+          "focus": "y"
+        },
+        {
+          "say": "Close, but they work differently. One is about how much losses hurt. The other is about which options you pick."
+        }
+      ]
+    },
+    {
+      "type": "ex",
+      "label": "The terrible movie",
+      "life": "a dark cinema where one figure slumps in a seat with an untouched bucket of popcorn, yawning, while the screen glows with a slow scene",
+      "pan": 1,
+      "lines": [
+        {
+          "say": "You have been here. The movie is dull, the popcorn is cold, and you keep thinking: but I paid for this."
+        },
+        {
+          "say": "Hold that thought. We will come back to this seat."
+        }
+      ]
+    },
+    {
+      "type": "title",
+      "kicker": "Chapter 1",
+      "text": "Why losses hurt more"
+    },
+    {
+      "type": "quote",
+      "quote": "the tendency to go to disproportionately great lengths to avoid perceived losses",
+      "by": "APA Dictionary of Psychology",
+      "src": 0,
+      "lines": [
+        {
+          "say": "The APA describes loss aversion as the tendency to go to disproportionately great lengths to avoid perceived losses.",
+          "fact": true,
+          "src": [
+            0
+          ]
+        },
+        {
+          "say": "It comes from behavioral economics, built mainly on the work of Daniel Kahneman and Amos Tversky.",
+          "fact": true,
+          "src": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "type": "talk",
+      "words": [
+        "Prospect theory",
+        "Fear of loss beats equal gain",
+        "About twice as strong"
+      ],
+      "at": [
+        0,
+        1,
+        2
+      ],
+      "lines": [
+        {
+          "say": "Their prospect theory explains how attitudes toward risk shape decisions.",
+          "fact": true,
+          "src": [
+            2
+          ]
+        },
+        {
+          "say": "The APA says people are motivated more strongly by the fear of loss than by the prospect of making the equivalent gain.",
+          "fact": true,
+          "src": [
+            2
+          ]
+        },
+        {
+          "say": "A Psychology Today article puts it roughly: losses hurt about twice as much as gains make you feel good.",
+          "fact": true,
+          "src": [
+            5
+          ],
+          "emotion": "surprised"
+        }
+      ]
+    },
+    {
+      "type": "art",
+      "label": "Lost and found",
+      "art": "two figures on a sidewalk, one finding a coin and smiling a little, the other dropping a coin down a drain and clutching their head in dismay",
+      "lines": [
+        {
+          "say": "Picture finding a coin on the sidewalk. Nice. Now picture dropping the same coin down a drain.",
+          "sfx": "coin"
+        },
+        {
+          "say": "The second feeling is much bigger. Same coin."
+        }
+      ]
+    },
+    {
+      "type": "card",
+      "term": "Risk aversion",
+      "points": [
+        "Avoid possible losses",
+        "Even small risks",
+        "Pick the safe option"
+      ],
+      "lines": [
+        {
+          "say": "The APA defines risk aversion as the tendency, when choosing between alternatives, to avoid options that carry a risk of loss.",
+          "fact": true,
+          "src": [
+            1
+          ]
+        },
+        {
+          "say": "Even if that risk is relatively small.",
+          "fact": true,
+          "src": [
+            1
+          ]
+        },
+        {
+          "say": "So loss aversion is the feeling. Risk aversion is the choice it pushes you toward.",
+          "fact": true,
+          "src": [
+            0,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "type": "duo",
+      "bit": "call",
+      "lines": [
+        {
+          "say": "Hello Prof Brainstein! Should we try the new restaurant tonight?",
+          "who": "marie",
+          "via": "phone",
+          "emotion": "warm"
+        },
+        {
+          "say": "What if it is bad, dear? Let's go to the usual place.",
+          "who": "prof",
+          "emotion": "calm"
+        },
+        {
+          "say": "Risk averse, as always.",
+          "who": "marie",
+          "via": "phone",
+          "emotion": "warm",
+          "act": "[chuckle]"
+        }
+      ]
+    },
+    {
+      "type": "title",
+      "kicker": "Chapter 2",
+      "text": "Mine is better"
+    },
+    {
+      "type": "quote",
+      "quote": "the tendency of people to place a higher value on items once they own them",
+      "by": "APA Dictionary of Psychology",
+      "src": 3,
+      "lines": [
+        {
+          "say": "The APA defines the endowment effect as the tendency of people to place a higher value on items once they own them.",
+          "fact": true,
+          "src": [
+            3
+          ]
+        },
+        {
+          "say": "So selling prices exceed buying prices. The term was coined in 1980 by economist Richard Thaler.",
+          "fact": true,
+          "src": [
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "type": "ex",
+      "label": "The old bike",
+      "life": "a garage sale where a figure stands proudly beside an old rusty bicycle, while a buyer figure scratches their head at the asking price",
+      "pan": 1,
+      "lines": [
+        {
+          "say": "You know this one. Someone selling an old bike asks a price no buyer would ever pay."
+        },
+        {
+          "say": "To them, it is not just a bike. It is their bike. Ownership made it feel worth more."
+        }
+      ]
+    },
+    {
+      "type": "card",
+      "term": "Status quo bias",
+      "points": [
+        "Stick with the default",
+        "Change feels like loss",
+        "Most accept defaults"
+      ],
+      "lines": [
+        {
+          "say": "Close cousin: the APA defines default bias, also called status quo bias, as the tendency to stick with a preestablished option.",
+          "fact": true,
+          "src": [
+            4
+          ]
+        },
+        {
+          "say": "When offered a default, the APA says, most people will accept the given default option.",
+          "fact": true,
+          "src": [
+            4
+          ]
+        },
+        {
+          "say": "That is why apps pre-tick boxes for you. Unticking feels like effort.",
+          "fact": true,
+          "src": [
+            4
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pair",
+      "x": "Endowment effect",
+      "y": "Status quo bias",
+      "lines": [
+        {
+          "say": "So the endowment effect makes things you own feel more valuable.",
+          "fact": true,
+          "src": [
+            3
+          ],
+          "focus": "x"
+        },
+        {
+          "say": "Status quo bias makes the current option feel safer. Whatever is already set up, we keep.",
+          "fact": true,
+          "src": [
+            4
+          ],
+          "focus": "y"
+        },
+        {
+          "say": "Both come back to loss aversion. Giving something up feels like losing.",
+          "fact": true,
+          "src": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "type": "title",
+      "kicker": "Chapter 3",
+      "text": "Sunk cost or perseverance?"
+    },
+    {
+      "type": "card",
+      "term": "Sunk cost fallacy",
+      "points": [
+        "Already spent",
+        "Keep going anyway",
+        "Even when it is bad"
+      ],
+      "lines": [
+        {
+          "say": "The APA lists the sunk costs effect as the tendency to continue a course of action in which one has already invested money, time, or effort.",
+          "fact": true,
+          "src": [
+            0
+          ]
+        },
+        {
+          "say": "The money is gone either way. That is what sunk means.",
+          "fact": true,
+          "src": [
+            0
+          ]
+        },
+        {
+          "say": "The fallacy is letting what is gone decide what you do next."
+        }
+      ]
+    },
+    {
+      "type": "pair",
+      "x": "Sunk cost fallacy",
+      "y": "Perseverance",
+      "lines": [
+        {
+          "say": "So the sunk cost fallacy keeps going because of the past.",
+          "fact": true,
+          "src": [
+            0
+          ],
+          "focus": "x"
+        },
+        {
+          "say": "Perseverance keeps going because of the future. It still believes in the goal.",
+          "focus": "y"
+        },
+        {
+          "say": "Same action, different reason. That is why this pair is so tricky."
+        }
+      ]
+    },
+    {
+      "type": "art",
+      "label": "The tower of blocks",
+      "art": "a child figure on a playroom floor beside a wobbly tower of wooden blocks leaning badly, holding one more block and thinking hard",
+      "lines": [
+        {
+          "say": "Picture a wobbly block tower, leaning badly. You have spent an hour on it."
+        },
+        {
+          "say": "Adding more blocks will not fix the base. Sometimes starting over is the brave move."
+        }
+      ]
+    },
+    {
+      "type": "myth",
+      "myth": "Quitting is always failure.",
+      "fact": "Quitting a bad path can be smart.",
+      "flip": 1,
+      "lines": [
+        {
+          "say": "Which brings us to a myth. Winners never quit, and quitting is always failure.",
+          "emotion": "curious"
+        },
+        {
+          "say": "Not according to this research. Sticking with something only because of what you already spent is a known trap.",
+          "fact": true,
+          "src": [
+            0
+          ],
+          "emotion": "serious"
+        },
+        {
+          "say": "A good test: if you were starting fresh today, would you still choose this? If yes, persevere. If no, it might be sunk cost."
+        }
+      ]
+    },
+    {
+      "type": "duo",
+      "bit": "takeover",
+      "lines": [
+        {
+          "say": "My turn, dear. He finished a terrible book last month. Six hundred pages.",
+          "who": "marie",
+          "emotion": "excited"
+        },
+        {
+          "say": "Because he had already read three hundred.",
+          "who": "marie",
+          "fact": true,
+          "src": [
+            0
+          ],
+          "emotion": "warm"
+        },
+        {
+          "say": "Hey! The ending was okay!",
+          "who": "prof",
+          "emotion": "surprised"
+        }
+      ]
+    },
+    {
+      "type": "title",
+      "kicker": "Chapter 4",
+      "text": "Mental shortcuts"
+    },
+    {
+      "type": "quote",
+      "quote": "a common strategy for making judgments about likelihood of occurrence",
+      "by": "APA Dictionary of Psychology",
+      "src": 6,
+      "lines": [
+        {
+          "say": "Last pair. The APA calls the availability heuristic a common strategy for making judgments about likelihood of occurrence.",
+          "fact": true,
+          "src": [
+            6
+          ]
+        },
+        {
+          "say": "The more information comes easily to mind, the more likely the event seems. It was described in 1973 by Tversky and Kahneman.",
+          "fact": true,
+          "src": [
+            6
+          ]
+        }
+      ]
+    },
+    {
+      "type": "talk",
+      "words": [
+        "Availability heuristic",
+        "Easy to remember",
+        "Feels more likely",
+        "Shark attacks"
+      ],
+      "at": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "lines": [
+        {
+          "say": "Psychology Today calls a heuristic a mental shortcut that lets you decide or judge quickly.",
+          "fact": true,
+          "src": [
+            8
+          ]
+        },
+        {
+          "say": "The availability heuristic uses what is easy to remember.",
+          "fact": true,
+          "src": [
+            6
+          ]
+        },
+        {
+          "say": "The APA warns this may lead to errors of judgment.",
+          "fact": true,
+          "src": [
+            6
+          ]
+        },
+        {
+          "say": "For example, people tend to overestimate the chance of plane crashes and shark attacks, because they make the news.",
+          "fact": true,
+          "src": [
+            8
+          ]
+        }
+      ]
+    },
+    {
+      "type": "ex",
+      "label": "The beach day",
+      "life": "a sunny beach where one figure stands at the water's edge hesitating, holding a surfboard, while other figures splash and swim happily",
+      "pan": 1,
+      "lines": [
+        {
+          "say": "Picture a sunny beach. Everyone is swimming. One person will not go in, after a scary movie about sharks."
+        },
+        {
+          "say": "The memory is vivid, so the danger feels huge. That is availability at work."
+        }
+      ]
+    },
+    {
+      "type": "card",
+      "term": "Representativeness heuristic",
+      "points": [
+        "Matches a type",
+        "Ignores how common",
+        "Base-rate fallacy"
+      ],
+      "lines": [
+        {
+          "say": "The APA defines the representativeness heuristic as a strategy for judging a person by how closely they match a typical example of a group.",
+          "fact": true,
+          "src": [
+            7
+          ]
+        },
+        {
+          "say": "The trouble is ignoring how common each group actually is.",
+          "fact": true,
+          "src": [
+            7
+          ]
+        },
+        {
+          "say": "The APA calls it a form of the base-rate fallacy.",
+          "fact": true,
+          "src": [
+            7
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pair",
+      "x": "Availability heuristic",
+      "y": "Representativeness heuristic",
+      "lines": [
+        {
+          "say": "So availability asks: how easily can I remember examples?",
+          "fact": true,
+          "src": [
+            6
+          ],
+          "focus": "x"
+        },
+        {
+          "say": "Representativeness asks: how much does this look like the typical case?",
+          "fact": true,
+          "src": [
+            7
+          ],
+          "focus": "y"
+        },
+        {
+          "say": "Both are fast. Both feel right. And both can lead you wrong."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "cols": [
+        "What it does",
+        "Quick fix"
+      ],
+      "rows": [
+        [
+          "Loss aversion",
+          "Losses hurt more",
+          "Count gains too"
+        ],
+        [
+          "Endowment effect",
+          "Mine feels better",
+          "Would I buy it now?"
+        ],
+        [
+          "Sunk cost",
+          "Past spending decides",
+          "Start fresh in your head"
+        ],
+        [
+          "Availability",
+          "Vivid feels likely",
+          "Check the real numbers"
+        ]
+      ],
+      "lines": [
+        {
+          "say": "Here are four of these traps in one table, from the sources in the description.",
+          "fact": true,
+          "src": [
+            0,
+            3,
+            6
+          ]
+        },
+        {
+          "say": "Each one has a simple fix. Most of them start with one question."
+        }
+      ]
+    },
+    {
+      "type": "ex",
+      "label": "Back to the movie",
+      "life": "a dark cinema where one figure slumps in a seat with an untouched bucket of popcorn, yawning, while the screen glows with a slow scene",
+      "pan": 1,
+      "lines": [
+        {
+          "say": "So, back to the terrible movie. The ticket money is gone whether you stay or not."
+        },
+        {
+          "say": "The only question is: what is the best use of the next hour? Sometimes that is the exit.",
+          "emotion": "warm"
+        }
+      ]
+    },
+    {
+      "type": "duo",
+      "bit": "duo_outro",
+      "lines": [
+        {
+          "say": "And that is why he still owns his first calculator.",
+          "who": "marie",
+          "emotion": "warm"
+        },
+        {
+          "say": "See you next class!",
+          "who": "both",
+          "emotion": "excited"
+        }
+      ]
+    },
+    {
+      "type": "outro",
+      "words": [
+        "COMMENT",
+        "WATCH THE SHORTS",
+        "SUBSCRIBE"
+      ],
+      "lines": [
+        {
+          "say": "Write your answer in the comments. The best one gets pinned.",
+          "emotion": "warm"
+        },
+        {
+          "say": "Every pair from today has its own sixty-second Short on the channel, if you want a quick review."
+        },
+        {
+          "say": "And subscribe, because next class, we look at self-esteem, and how it differs from confidence and pride."
+        }
+      ]
+    }
+  ]
+}

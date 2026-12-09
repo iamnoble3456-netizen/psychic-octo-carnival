@@ -1,0 +1,791 @@
+{
+  "key": "manipulation-persuasion",
+  "style": 2,
+  "title": "Persuasion vs Manipulation vs Gaslighting vs Guilt Trips: Where Is the Line?",
+  "cluster": "influence",
+  "hook_line": "Everybody tries to change minds. Some do it fairly, some do it with tricks. Here is where psychology draws the line between persuasion, manipulation, coercion and gaslighting, with every source listed below.",
+  "intro_chapter": "Persuading or manipulating?",
+  "rows": [
+    "manipulation|persuasion",
+    "coercion|persuasion",
+    "gaslighting|lying",
+    "guilt-trip|reverse-psychology"
+  ],
+  "keys": [
+    "persuasion",
+    "manipulation",
+    "coercion",
+    "lying",
+    "gaslighting",
+    "guilt trip",
+    "reverse psychology"
+  ],
+  "tags": [
+    "persuasion vs manipulation",
+    "gaslighting",
+    "guilt trip",
+    "reverse psychology",
+    "psychology",
+    "whats the difference"
+  ],
+  "thumb": {
+    "x": "Persuasion",
+    "y": "Manipulation",
+    "text": "WHERE IS THE LINE?"
+  },
+  "pinned_comment": "Homework: your friend wants you to skip practice and go to the movies. They say, fine, I guess I will just sit home alone, again, like always. Persuasion, guilt trip, or reverse psychology? Make your case below. The best answer gets pinned.",
+  "shorts_line": "Every pair in this lesson has its own 60-second Short on the channel: search the channel for What's the difference.",
+  "sources": [
+    "https://dictionary.apa.org/persuasion",
+    "https://dictionary.apa.org/manipulation",
+    "https://dictionary.apa.org/coercion",
+    "https://dictionary.apa.org/lie",
+    "https://dictionary.apa.org/gaslight",
+    "https://www.psychologytoday.com/ca/blog/the-science-influence/201104/do-you-use-reverse-psychology-stop-right-now",
+    "https://www.psychologytoday.com/us/blog/evolution-of-the-self/201109/the-true-spirit-of-reverse-psychology",
+    "https://www.psychologytoday.com/us/blog/stress-fracture/202406/3-signs-someone-is-using-guilt-to-manipulate-you",
+    "https://www.psychologytoday.com/us/blog/a-funny-bone-to-pick/202406/guilt-tripping-how-to-recognize-and-deal-with-it",
+    "https://www.psychologytoday.com/us/blog/leading-in-the-real-world/202102/the-ethical-edge-persuasion",
+    "https://greatergood.berkeley.edu/article/item/how_to_be_more_persuasive",
+    "https://www.psychologytoday.com/us/blog/webs-influence/201309/trust-persuasion-and-manipulation"
+  ],
+  "scenes": [
+    {
+      "type": "question",
+      "q": "Persuading or manipulating?",
+      "lines": [
+        {
+          "say": "A salesperson talks you into buying something. Were you persuaded, or were you manipulated?",
+          "emotion": "curious"
+        },
+        {
+          "say": "We use these words loosely. But there is a real line between them, and psychologists can tell you where it is.",
+          "emotion": "surprised"
+        },
+        {
+          "say": "Today we sort out persuasion, manipulation, coercion, lying, gaslighting, guilt trips, and reverse psychology.",
+          "emotion": "excited"
+        }
+      ]
+    },
+    {
+      "type": "pair",
+      "x": "Persuasion",
+      "y": "Manipulation",
+      "lines": [
+        {
+          "say": "Here is the version most people carry around. Persuasion is convincing someone.",
+          "focus": "x"
+        },
+        {
+          "say": "Manipulation is convincing someone, but evil.",
+          "focus": "y"
+        },
+        {
+          "say": "Close. But the line is not about how good you are at it. It is about intent, honesty, and choice."
+        }
+      ]
+    },
+    {
+      "type": "ex",
+      "label": "The pushy salesperson",
+      "life": "a phone shop where a salesperson leans over the counter talking fast, while a customer holds a wallet and looks unsure, bright store lights",
+      "pan": 1,
+      "lines": [
+        {
+          "say": "You have seen this. Talking fast, leaning in, only two left, decide now."
+        },
+        {
+          "say": "Did that shopper decide, or was the decision made for them? Hold that thought."
+        }
+      ]
+    },
+    {
+      "type": "title",
+      "kicker": "Chapter 1",
+      "text": "What persuasion really is"
+    },
+    {
+      "type": "quote",
+      "quote": "an active attempt by one person to change another person's attitudes, beliefs, or emotions",
+      "by": "APA Dictionary of Psychology",
+      "src": 0,
+      "lines": [
+        {
+          "say": "The APA defines persuasion as an active attempt by one person to change another person's attitudes, beliefs, or emotions.",
+          "fact": true,
+          "src": [
+            0
+          ]
+        },
+        {
+          "say": "That is neutral. Teachers persuade. Doctors persuade. Friends persuade.",
+          "emotion": "calm"
+        }
+      ]
+    },
+    {
+      "type": "card",
+      "term": "Persuasion",
+      "points": [
+        "Change a mind",
+        "Openly",
+        "They can still say no"
+      ],
+      "lines": [
+        {
+          "say": "A Psychology Today article on leadership calls persuasion an ethical form of influence.",
+          "fact": true,
+          "src": [
+            9
+          ]
+        },
+        {
+          "say": "Persuasion works out in the open. You give reasons, and the other person weighs them.",
+          "fact": true,
+          "src": [
+            0
+          ]
+        },
+        {
+          "say": "And they can still say no. That freedom is the whole point."
+        }
+      ]
+    },
+    {
+      "type": "art",
+      "label": "The open door",
+      "art": "a figure holding a door open and gesturing politely toward a sunny garden, while another figure decides whether to step through",
+      "lines": [
+        {
+          "say": "Picture an open door. Persuasion says, look, the garden is lovely, come see."
+        },
+        {
+          "say": "You can walk through. Or you can stay inside. Your call."
+        }
+      ]
+    },
+    {
+      "type": "duo",
+      "bit": "call",
+      "lines": [
+        {
+          "say": "Hello Prof Brainstein! The desserts here are amazing. Just saying.",
+          "who": "marie",
+          "via": "phone",
+          "emotion": "warm"
+        },
+        {
+          "say": "Is that persuasion, dear?",
+          "who": "prof",
+          "emotion": "curious"
+        },
+        {
+          "say": "Only two slices left.",
+          "who": "marie",
+          "via": "phone",
+          "emotion": "warm",
+          "act": "[chuckle]"
+        }
+      ]
+    },
+    {
+      "type": "title",
+      "kicker": "Chapter 2",
+      "text": "Manipulation"
+    },
+    {
+      "type": "quote",
+      "quote": "behavior designed to exploit, control, or otherwise influence others to one's advantage",
+      "by": "APA Dictionary of Psychology",
+      "src": 1,
+      "lines": [
+        {
+          "say": "Now manipulation. The APA defines it as behavior designed to exploit, control, or otherwise influence others to one's advantage.",
+          "fact": true,
+          "src": [
+            1
+          ]
+        },
+        {
+          "say": "To one's advantage. The manipulator's, not yours.",
+          "emotion": "serious"
+        }
+      ]
+    },
+    {
+      "type": "talk",
+      "words": [
+        "Persuasion vs manipulation",
+        "The difference is intent",
+        "Do they feel better after?",
+        "Or regret it?"
+      ],
+      "at": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "lines": [
+        {
+          "say": "In a Psychology Today interview, a former FBI behavior expert, Robin Dreeke, said it simply.",
+          "fact": true,
+          "src": [
+            11
+          ]
+        },
+        {
+          "say": "The difference between persuasion and manipulation is intent.",
+          "fact": true,
+          "src": [
+            11
+          ]
+        },
+        {
+          "say": "As long as people feel better for having met you, that is influence.",
+          "fact": true,
+          "src": [
+            11
+          ]
+        },
+        {
+          "say": "Manipulation, he said, is about feeling buyer's remorse the second they walk away.",
+          "fact": true,
+          "src": [
+            11
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pair",
+      "x": "Persuasion",
+      "y": "Coercion",
+      "lines": [
+        {
+          "say": "Then there is coercion. Persuasion offers reasons.",
+          "fact": true,
+          "src": [
+            0
+          ],
+          "focus": "x"
+        },
+        {
+          "say": "The APA defines coercion as attempting to influence someone through threats, punishment, force, or direct pressure.",
+          "fact": true,
+          "src": [
+            2
+          ],
+          "focus": "y"
+        },
+        {
+          "say": "One article calls coercion a persuasive offer you literally cannot refuse.",
+          "fact": true,
+          "src": [
+            9
+          ]
+        }
+      ]
+    },
+    {
+      "type": "ex",
+      "label": "Last chance, act now",
+      "life": "a laptop screen-shaped figure with a big flashing countdown clock and a cartoon fire around it, while a figure at a desk nervously reaches for a credit card",
+      "pan": 1,
+      "lines": [
+        {
+          "say": "You know this one. A website with a flashing countdown: offer ends in ten minutes."
+        },
+        {
+          "say": "Is the deal really ending? Often not. That pressure is a nudge toward manipulation."
+        }
+      ]
+    },
+    {
+      "type": "diagram",
+      "lines": [
+        {
+          "say": "So picture a road. Persuasion uses reasons, and you can still say no.",
+          "fact": true,
+          "src": [
+            0
+          ]
+        },
+        {
+          "say": "Manipulation uses tricks, often hiding what is really going on.",
+          "fact": true,
+          "src": [
+            1
+          ]
+        },
+        {
+          "say": "Coercion uses threats and force. The choice is gone.",
+          "fact": true,
+          "src": [
+            2
+          ]
+        }
+      ],
+      "diagram": {
+        "kind": "flow",
+        "boxes": [
+          "Persuasion: reasons",
+          "Manipulation: tricks",
+          "Coercion: threats"
+        ]
+      },
+      "at": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "type": "title",
+      "kicker": "Chapter 3",
+      "text": "Lying and gaslighting"
+    },
+    {
+      "type": "card",
+      "term": "Lying",
+      "points": [
+        "A false statement",
+        "Known to be untrue",
+        "Meant to deceive"
+      ],
+      "lines": [
+        {
+          "say": "The APA defines a lie as a false statement or false presentation, known to be untrue, that is made with the intention to deceive.",
+          "fact": true,
+          "src": [
+            3
+          ]
+        },
+        {
+          "say": "Kids learn this surprisingly early. Lying is a cognitive milestone usually reached around age 3.",
+          "fact": true,
+          "src": [
+            3
+          ]
+        },
+        {
+          "say": "And by age 4, children can reliably tell the difference between harmful lies and white lies.",
+          "fact": true,
+          "src": [
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "type": "quote",
+      "quote": "to manipulate another person into doubting their perceptions, experiences, or understanding of events",
+      "by": "APA Dictionary of Psychology",
+      "src": 4,
+      "lines": [
+        {
+          "say": "Now gaslighting. The APA defines it as to manipulate another person into doubting their perceptions, experiences, or understanding of events.",
+          "fact": true,
+          "src": [
+            4
+          ]
+        },
+        {
+          "say": "The name comes from Gaslight, a 1938 stage play, and two later films.",
+          "fact": true,
+          "src": [
+            4
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pair",
+      "x": "Lying",
+      "y": "Gaslighting",
+      "lines": [
+        {
+          "say": "So a lie tries to make you believe something false about the world.",
+          "fact": true,
+          "src": [
+            3
+          ],
+          "focus": "x"
+        },
+        {
+          "say": "Gaslighting tries to make you doubt yourself. Your memory, your senses, your judgment.",
+          "fact": true,
+          "src": [
+            4
+          ],
+          "focus": "y"
+        },
+        {
+          "say": "A liar says, I was home all night. A gaslighter says, you are imagining things again."
+        }
+      ]
+    },
+    {
+      "type": "art",
+      "label": "The moved picture frame",
+      "art": "a living room where one figure points at a picture frame hung crooked on the wall, while another figure shrugs and shakes their head, puzzled look",
+      "lines": [
+        {
+          "say": "Picture someone who moves things around the house, then insists they were always there."
+        },
+        {
+          "say": "After a while, you stop trusting your own eyes. That is what makes it so damaging."
+        }
+      ]
+    },
+    {
+      "type": "myth",
+      "myth": "Gaslighting just means lying.",
+      "fact": "It targets your trust in your own mind.",
+      "flip": 1,
+      "lines": [
+        {
+          "say": "Which brings us to a myth. Gaslighting is just a fancy word for lying.",
+          "emotion": "curious"
+        },
+        {
+          "say": "Not quite. The APA describes it as manipulating someone into doubting their own perceptions.",
+          "fact": true,
+          "src": [
+            4
+          ],
+          "emotion": "serious"
+        },
+        {
+          "say": "The APA also notes the word is usually considered a colloquialism, an everyday term. People sometimes stretch it to cover any disagreement.",
+          "fact": true,
+          "src": [
+            4
+          ]
+        }
+      ]
+    },
+    {
+      "type": "title",
+      "kicker": "Chapter 4",
+      "text": "Guilt trips and reverse psychology"
+    },
+    {
+      "type": "card",
+      "term": "Guilt trip",
+      "points": [
+        "More guilt than deserved",
+        "Poor me",
+        "You owe me"
+      ],
+      "lines": [
+        {
+          "say": "A Psychology Today article defines guilt-tripping as trying to make you feel more guilty than is merited, to get you to do something.",
+          "fact": true,
+          "src": [
+            8
+          ]
+        },
+        {
+          "say": "Another calls it emotional blackmail. One sign: the poor me mentality takes center stage.",
+          "fact": true,
+          "src": [
+            7
+          ]
+        },
+        {
+          "say": "Another sign: they hint that you owe them. It is like a debt no payment will ever be enough for.",
+          "fact": true,
+          "src": [
+            7,
+            8
+          ]
+        }
+      ]
+    },
+    {
+      "type": "card",
+      "term": "Reverse psychology",
+      "points": [
+        "Argue for the opposite",
+        "Push their freedom",
+        "Can backfire"
+      ],
+      "lines": [
+        {
+          "say": "Reverse psychology is when you intentionally and strongly argue for the opposite of what you want, hoping they will resist.",
+          "fact": true,
+          "src": [
+            5
+          ]
+        },
+        {
+          "say": "One survey of over 200 college students found more than two-thirds reported using it.",
+          "fact": true,
+          "src": [
+            5
+          ]
+        },
+        {
+          "say": "But the same author warns it can backfire. They might just agree with you.",
+          "fact": true,
+          "src": [
+            5
+          ],
+          "emotion": "surprised"
+        },
+        {
+          "say": "Psychologist Leon Seltzer argues it is mainly the reframing that makes such a move work, not just telling someone to resist.",
+          "fact": true,
+          "src": [
+            6
+          ]
+        }
+      ]
+    },
+    {
+      "type": "ex",
+      "label": "The vegetable standoff",
+      "life": "a family dinner table where a small child figure pushes away a plate of green vegetables with crossed arms, while a parent figure shrugs and smiles",
+      "pan": 1,
+      "lines": [
+        {
+          "say": "You may have seen this at dinner. A kid refuses the vegetables, so the parent says, fine, those are only for grown ups."
+        },
+        {
+          "say": "Suddenly the kid wants them. That is reverse psychology in action."
+        }
+      ]
+    },
+    {
+      "type": "pair",
+      "x": "Guilt trip",
+      "y": "Reverse psychology",
+      "lines": [
+        {
+          "say": "So a guilt trip pushes with bad feelings. Do this, or you are a bad friend.",
+          "fact": true,
+          "src": [
+            8
+          ],
+          "focus": "x"
+        },
+        {
+          "say": "Reverse psychology pushes with a fake opposite. Do not do this, wink.",
+          "fact": true,
+          "src": [
+            5
+          ],
+          "focus": "y"
+        },
+        {
+          "say": "Both are indirect. Neither says what the person actually wants out loud."
+        }
+      ]
+    },
+    {
+      "type": "duo",
+      "bit": "takeover",
+      "lines": [
+        {
+          "say": "My turn, dear. One article says the better trick is honest: remind people the choice is theirs.",
+          "who": "marie",
+          "fact": true,
+          "src": [
+            5
+          ],
+          "emotion": "excited"
+        },
+        {
+          "say": "So, dear, it is totally up to you whether you come to dinner. I cannot force you.",
+          "who": "marie",
+          "fact": true,
+          "src": [
+            5
+          ],
+          "emotion": "warm"
+        },
+        {
+          "say": "Hey! Now I really want to come!",
+          "who": "prof",
+          "emotion": "surprised"
+        }
+      ]
+    },
+    {
+      "type": "title",
+      "kicker": "Chapter 5",
+      "text": "Putting it all together"
+    },
+    {
+      "type": "talk",
+      "words": [
+        "The honest version",
+        "Give real choice",
+        "Even a little control helps"
+      ],
+      "at": [
+        0,
+        1,
+        2
+      ],
+      "lines": [
+        {
+          "say": "That honest approach has research behind it. Greater Good reports that giving away control, even a little, is a hugely effective way to influence.",
+          "fact": true,
+          "src": [
+            10
+          ]
+        },
+        {
+          "say": "In one lab study, people complied with a tax more after expressing their opinion about how the money should be spent.",
+          "fact": true,
+          "src": [
+            10
+          ]
+        },
+        {
+          "say": "Real choice beats tricks. And nobody walks away with regret."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "cols": [
+        "Persuasion",
+        "Manipulation",
+        "Coercion",
+        "Gaslighting"
+      ],
+      "rows": [
+        [
+          "Uses",
+          "Reasons",
+          "Tricks",
+          "Threats",
+          "Doubt"
+        ],
+        [
+          "Can you say no?",
+          "Yes",
+          "Hard to",
+          "No",
+          "You stop trusting yourself"
+        ],
+        [
+          "Who gains?",
+          "Often both",
+          "The manipulator",
+          "The one with power",
+          "The gaslighter"
+        ]
+      ],
+      "lines": [
+        {
+          "say": "Here are the four in one table, from the sources in the description.",
+          "fact": true,
+          "src": [
+            0,
+            1,
+            2,
+            4
+          ]
+        },
+        {
+          "say": "Persuasion gives reasons. Manipulation hides tricks. Coercion uses force. Gaslighting makes you doubt your own mind."
+        }
+      ]
+    },
+    {
+      "type": "talk",
+      "words": [
+        "If it happens to you",
+        "Name it calmly",
+        "Set a boundary",
+        "Step back if it continues"
+      ],
+      "at": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "lines": [
+        {
+          "say": "If someone keeps guilt-tripping you, one article suggests telling them such tactics are not constructive and should not be part of your relationship.",
+          "fact": true,
+          "src": [
+            8
+          ],
+          "emotion": "warm"
+        },
+        {
+          "say": "And guilt, it says, should not be the reason to do something nice for someone.",
+          "fact": true,
+          "src": [
+            7
+          ]
+        },
+        {
+          "say": "If it keeps happening, it may be time to step back from that relationship.",
+          "fact": true,
+          "src": [
+            8
+          ]
+        }
+      ]
+    },
+    {
+      "type": "ex",
+      "label": "Back to the shop",
+      "life": "a phone shop where a salesperson leans over the counter talking fast, while a customer holds a wallet and looks unsure, bright store lights",
+      "pan": 1,
+      "lines": [
+        {
+          "say": "So, back to the phone shop. If the salesperson explains the options and lets you walk away to think, that is persuasion."
+        },
+        {
+          "say": "If you feel regret the second you leave, the FBI expert's test says it was probably manipulation.",
+          "emotion": "warm"
+        }
+      ]
+    },
+    {
+      "type": "duo",
+      "bit": "duo_outro",
+      "lines": [
+        {
+          "say": "And that is why he never wins an argument with me.",
+          "who": "marie",
+          "emotion": "warm"
+        },
+        {
+          "say": "See you next class!",
+          "who": "both",
+          "emotion": "excited"
+        }
+      ]
+    },
+    {
+      "type": "outro",
+      "words": [
+        "COMMENT",
+        "WATCH THE SHORTS",
+        "SUBSCRIBE"
+      ],
+      "lines": [
+        {
+          "say": "Write your answer in the comments. The best one gets pinned.",
+          "emotion": "warm"
+        },
+        {
+          "say": "Every pair from today has its own sixty-second Short on the channel, if you want a quick review."
+        },
+        {
+          "say": "And subscribe, because next class, we look at the persuasion tricks hiding in every store and every app."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,700 @@
+{
+  "key": "loneliness-solitude",
+  "style": 2,
+  "title": "Loneliness vs Solitude vs Isolation vs Boredom: What's the Real Difference?",
+  "cluster": "social",
+  "hook_line": "Being alone and feeling lonely are not the same thing. You can be lonely in a crowd and perfectly happy on your own. Here is what psychology says, with every source listed below.",
+  "intro_chapter": "Alone or lonely?",
+  "rows": [
+    "loneliness|solitude",
+    "isolation|loneliness",
+    "boredom|loneliness"
+  ],
+  "keys": [
+    "loneliness",
+    "solitude",
+    "isolation",
+    "boredom"
+  ],
+  "tags": [
+    "loneliness vs solitude",
+    "loneliness vs isolation",
+    "boredom vs loneliness",
+    "being alone",
+    "psychology",
+    "whats the difference"
+  ],
+  "thumb": {
+    "x": "Loneliness",
+    "y": "Solitude",
+    "text": "NOT THE SAME?"
+  },
+  "pinned_comment": "Homework, a gentle one: what is your favorite thing to do alone? A walk, a book, a game, cooking? Share it below. Someone who feels lonely right now might find a new idea. The kindest answer gets pinned.",
+  "shorts_line": "Every pair in this lesson has its own 60-second Short on the channel: search the channel for What's the difference.",
+  "sources": [
+    "https://dictionary.apa.org/loneliness",
+    "https://greatergood.berkeley.edu/article/item/why_is_loneliness_so_bad_for_your_health",
+    "https://dictionary.apa.org/social-isolation",
+    "https://www.nhs.uk/every-mind-matters/lifes-challenges/loneliness/",
+    "https://greatergood.berkeley.edu/article/item/other_people_may_not_be_the_solution_to_loneliness",
+    "https://dictionary.apa.org/boredom"
+  ],
+  "scenes": [
+    {
+      "type": "question",
+      "q": "Alone or lonely?",
+      "lines": [
+        {
+          "say": "You spend a whole Saturday by yourself. Is that sad, or is it wonderful?",
+          "emotion": "curious"
+        },
+        {
+          "say": "Most people use alone and lonely as if they were the same word. Psychology says they can be opposites.",
+          "emotion": "surprised"
+        },
+        {
+          "say": "Today we gently sort out loneliness, solitude, isolation, and boredom.",
+          "emotion": "warm"
+        }
+      ]
+    },
+    {
+      "type": "pair",
+      "x": "Loneliness",
+      "y": "Solitude",
+      "lines": [
+        {
+          "say": "Here is the version most people carry around. Loneliness is being alone.",
+          "focus": "x"
+        },
+        {
+          "say": "And solitude is also being alone, just a fancier word.",
+          "focus": "y"
+        },
+        {
+          "say": "That misses the whole point. One is about how many people are around. The other is about how you feel about it."
+        }
+      ]
+    },
+    {
+      "type": "ex",
+      "label": "Lonely in a crowd",
+      "life": "a busy school cafeteria full of laughing students, one figure sitting at the end of a long table with a tray, looking down",
+      "pan": 1,
+      "lines": [
+        {
+          "say": "You have seen this. A crowded room, loud and happy, and one person who feels completely alone in it."
+        },
+        {
+          "say": "Surrounded by people. Still lonely. Keep this picture in mind."
+        }
+      ]
+    },
+    {
+      "type": "title",
+      "kicker": "Chapter 1",
+      "text": "What loneliness really is"
+    },
+    {
+      "type": "quote",
+      "quote": "affective and cognitive discomfort or uneasiness from being or perceiving oneself to be alone",
+      "by": "APA Dictionary of Psychology",
+      "src": 0,
+      "lines": [
+        {
+          "say": "The APA defines loneliness as discomfort or uneasiness from being, or perceiving oneself to be, alone or otherwise solitary.",
+          "fact": true,
+          "src": [
+            0
+          ]
+        },
+        {
+          "say": "Notice the word perceiving. Loneliness is about how it feels, not only about who is in the room.",
+          "fact": true,
+          "src": [
+            0
+          ],
+          "emotion": "calm"
+        }
+      ]
+    },
+    {
+      "type": "talk",
+      "words": [
+        "Loneliness",
+        "Needs not met",
+        "A gap you feel",
+        "Quality, not just quantity"
+      ],
+      "at": [
+        0,
+        0,
+        1,
+        2
+      ],
+      "lines": [
+        {
+          "say": "Social psychology, the APA says, sees it as the distress when our needs for intimacy and companionship are not met.",
+          "fact": true,
+          "src": [
+            0
+          ]
+        },
+        {
+          "say": "Another view describes a gap between the relationships you want and the ones you have.",
+          "fact": true,
+          "src": [
+            0
+          ]
+        },
+        {
+          "say": "And that gap can be about quantity or quality. You can have many friends and still feel unseen.",
+          "fact": true,
+          "src": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "type": "card",
+      "term": "Loneliness",
+      "points": [
+        "A feeling",
+        "Can happen in a crowd",
+        "Part of life"
+      ],
+      "lines": [
+        {
+          "say": "The NHS describes one kind as existential loneliness: being in a room of people you know and still feeling alone.",
+          "fact": true,
+          "src": [
+            3
+          ]
+        },
+        {
+          "say": "It also names emotional loneliness, a lack of a close bond with someone like a friend or partner.",
+          "fact": true,
+          "src": [
+            3
+          ]
+        },
+        {
+          "say": "And its message is kind. Loneliness is a part of life. Let's talk about it.",
+          "fact": true,
+          "src": [
+            3
+          ],
+          "emotion": "warm"
+        }
+      ]
+    },
+    {
+      "type": "art",
+      "label": "The empty bench",
+      "art": "a figure on a park bench in autumn, leaves falling, watching other figures walk by in pairs, soft golden light",
+      "lines": [
+        {
+          "say": "Picture a park bench, a crisp afternoon, and everyone walking by in pairs."
+        },
+        {
+          "say": "The NHS says try not to feel embarrassed or ashamed if you feel lonely. So many people do.",
+          "fact": true,
+          "src": [
+            3
+          ],
+          "emotion": "warm"
+        }
+      ]
+    },
+    {
+      "type": "duo",
+      "bit": "call",
+      "lines": [
+        {
+          "say": "Hello Prof Brainstein. The restaurant is lovely, but eating alone is a little lonely.",
+          "who": "marie",
+          "via": "phone",
+          "emotion": "warm"
+        },
+        {
+          "say": "I am on my way, dear. Promise.",
+          "who": "prof",
+          "emotion": "warm"
+        },
+        {
+          "say": "Good. The waiter is tired of my jokes.",
+          "who": "marie",
+          "via": "phone",
+          "emotion": "warm",
+          "act": "[chuckle]"
+        }
+      ]
+    },
+    {
+      "type": "title",
+      "kicker": "Chapter 2",
+      "text": "Solitude is different"
+    },
+    {
+      "type": "pair",
+      "x": "Solitude",
+      "y": "Loneliness",
+      "lines": [
+        {
+          "say": "Solitude is being alone, and being okay with it. Often enjoying it.",
+          "focus": "x"
+        },
+        {
+          "say": "Loneliness is the painful feeling that something is missing.",
+          "fact": true,
+          "src": [
+            0
+          ],
+          "focus": "y"
+        },
+        {
+          "say": "Same empty room. Completely different feeling inside."
+        }
+      ]
+    },
+    {
+      "type": "talk",
+      "words": [
+        "Solitude",
+        "Being alone can help",
+        "Calm your emotions",
+        "A choice, not a gap"
+      ],
+      "at": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "lines": [
+        {
+          "say": "Greater Good reports that research on solitude suggests being alone can be functional.",
+          "fact": true,
+          "src": [
+            4
+          ]
+        },
+        {
+          "say": "It can allow people to regulate their emotions. A quiet walk can calm a busy mind.",
+          "fact": true,
+          "src": [
+            4
+          ]
+        },
+        {
+          "say": "The key is choice. Solitude is time alone you chose. Loneliness is a gap you did not choose."
+        }
+      ]
+    },
+    {
+      "type": "ex",
+      "label": "The morning walk",
+      "life": "a figure walking alone along a misty lake at sunrise with headphones around their neck, ducks gliding on the water, peaceful",
+      "pan": 1,
+      "lines": [
+        {
+          "say": "You may know this one. An early walk, alone, no phone, just the lake and the birds.",
+          "sfx": "crickets"
+        },
+        {
+          "say": "Nobody is with you, and you do not feel lonely at all. That is solitude."
+        }
+      ]
+    },
+    {
+      "type": "myth",
+      "myth": "Being around people cures loneliness.",
+      "fact": "Very lonely people may not feel better in a crowd.",
+      "flip": 1,
+      "lines": [
+        {
+          "say": "So here is a surprising one. If you feel lonely, just go be around people.",
+          "emotion": "curious"
+        },
+        {
+          "say": "Greater Good reports that if we are very lonely, being around other people may not actually help us feel any better.",
+          "fact": true,
+          "src": [
+            4
+          ],
+          "emotion": "serious"
+        },
+        {
+          "say": "One study surveyed over three thousand people in Germany and the UK. For lonely people, the pattern was even stronger in social situations.",
+          "fact": true,
+          "src": [
+            4
+          ]
+        }
+      ]
+    },
+    {
+      "type": "talk",
+      "words": [
+        "Why the crowd does not help",
+        "Cynicism and distrust",
+        "Question negative thoughts"
+      ],
+      "at": [
+        0,
+        1,
+        2
+      ],
+      "lines": [
+        {
+          "say": "Why? Loneliness can lead people to approach social situations with cynicism and distrust, the researchers suggest.",
+          "fact": true,
+          "src": [
+            4
+          ]
+        },
+        {
+          "say": "So the room is full, but the walls stay up.",
+          "fact": true,
+          "src": [
+            4
+          ]
+        },
+        {
+          "say": "One idea from the research: teach ourselves to question our automatic negative thoughts.",
+          "fact": true,
+          "src": [
+            4
+          ],
+          "emotion": "warm"
+        }
+      ]
+    },
+    {
+      "type": "title",
+      "kicker": "Chapter 3",
+      "text": "Isolation"
+    },
+    {
+      "type": "quote",
+      "quote": "voluntary or involuntary absence of contact with others",
+      "by": "APA Dictionary of Psychology",
+      "src": 2,
+      "lines": [
+        {
+          "say": "Now isolation. The APA defines social isolation as voluntary or involuntary absence of contact with others.",
+          "fact": true,
+          "src": [
+            2
+          ]
+        },
+        {
+          "say": "That is a fact about your situation, not a feeling. You can count it: how many people did you talk to this week?",
+          "fact": true,
+          "src": [
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pair",
+      "x": "Loneliness",
+      "y": "Isolation",
+      "lines": [
+        {
+          "say": "So loneliness is the feeling of disconnection.",
+          "fact": true,
+          "src": [
+            0
+          ],
+          "focus": "x"
+        },
+        {
+          "say": "Isolation is the situation of having little contact.",
+          "fact": true,
+          "src": [
+            2
+          ],
+          "focus": "y"
+        },
+        {
+          "say": "You can be isolated and fine, like a lighthouse keeper who loves the quiet. Or surrounded and lonely, like the kid in the cafeteria."
+        }
+      ]
+    },
+    {
+      "type": "art",
+      "label": "The lighthouse keeper",
+      "art": "a figure in a cozy lighthouse room at night reading by a lamp, the beam sweeping over a calm sea outside the window",
+      "lines": [
+        {
+          "say": "Picture a lighthouse keeper, miles from anyone, reading by lamp light and perfectly content."
+        },
+        {
+          "say": "Isolated? Yes. Lonely? Maybe not at all."
+        }
+      ]
+    },
+    {
+      "type": "talk",
+      "words": [
+        "Why it matters",
+        "Linked to health",
+        "Real research, still growing"
+      ],
+      "at": [
+        0,
+        1,
+        2
+      ],
+      "lines": [
+        {
+          "say": "This matters for health. A Greater Good article on a large UK Biobank study looked at 42,062 people.",
+          "fact": true,
+          "src": [
+            1
+          ]
+        },
+        {
+          "say": "The researchers had earlier found social isolation in older people carried a 26 percent higher risk of dementia.",
+          "fact": true,
+          "src": [
+            1
+          ],
+          "emotion": "serious"
+        },
+        {
+          "say": "The NHS also says loneliness might increase the risk of some physical conditions. Connection is not a luxury.",
+          "fact": true,
+          "src": [
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "type": "duo",
+      "bit": "takeover",
+      "lines": [
+        {
+          "say": "My turn, dear. Face to face chats left people with more positive impressions.",
+          "who": "marie",
+          "fact": true,
+          "src": [
+            1
+          ],
+          "emotion": "excited"
+        },
+        {
+          "say": "So come in person. Now.",
+          "who": "marie",
+          "emotion": "warm"
+        },
+        {
+          "say": "Hey! I am on my way!",
+          "who": "prof",
+          "emotion": "surprised"
+        }
+      ]
+    },
+    {
+      "type": "title",
+      "kicker": "Chapter 4",
+      "text": "Bored or lonely?"
+    },
+    {
+      "type": "quote",
+      "quote": "a state of weariness or ennui resulting from a lack of engagement with stimuli",
+      "by": "APA Dictionary of Psychology",
+      "src": 5,
+      "lines": [
+        {
+          "say": "Last pair. The APA defines boredom as a state of weariness resulting from a lack of engagement with the things around you.",
+          "fact": true,
+          "src": [
+            5
+          ]
+        },
+        {
+          "say": "It is generally considered one of the least desirable conditions of daily life. Agreed.",
+          "fact": true,
+          "src": [
+            5
+          ]
+        },
+        {
+          "say": "And the APA calls it the opposite of interest and surprise.",
+          "fact": true,
+          "src": [
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pair",
+      "x": "Boredom",
+      "y": "Loneliness",
+      "lines": [
+        {
+          "say": "So boredom is missing something to do.",
+          "fact": true,
+          "src": [
+            5
+          ],
+          "focus": "x"
+        },
+        {
+          "say": "Loneliness is missing someone to be close to.",
+          "fact": true,
+          "src": [
+            0
+          ],
+          "focus": "y"
+        },
+        {
+          "say": "A great book can fix boredom. It cannot fully fix loneliness. That needs a person."
+        },
+        {
+          "say": "But they can feel alike on a long, empty afternoon. When you feel low, it helps to ask yourself: do I need something to do, or someone to talk to?"
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "cols": [
+        "Loneliness",
+        "Solitude",
+        "Isolation",
+        "Boredom"
+      ],
+      "rows": [
+        [
+          "What it is",
+          "A painful feeling",
+          "Chosen time alone",
+          "Little contact",
+          "Nothing engaging"
+        ],
+        [
+          "Missing",
+          "Closeness",
+          "Nothing",
+          "People around",
+          "Something to do"
+        ],
+        [
+          "Can feel good?",
+          "No",
+          "Often yes",
+          "Sometimes",
+          "Rarely"
+        ]
+      ],
+      "lines": [
+        {
+          "say": "Here are the four in one table, from the sources in the description.",
+          "fact": true,
+          "src": [
+            0,
+            2,
+            4,
+            5
+          ]
+        },
+        {
+          "say": "Loneliness is a feeling. Solitude is a choice. Isolation is a situation. Boredom is a lack of something to do."
+        }
+      ]
+    },
+    {
+      "type": "talk",
+      "words": [
+        "If you feel lonely",
+        "Talk about it",
+        "Free support lines",
+        "Small steps count"
+      ],
+      "at": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "lines": [
+        {
+          "say": "If you feel lonely right now, the NHS message is simple. It is part of life, and it helps to talk about it.",
+          "fact": true,
+          "src": [
+            3
+          ],
+          "emotion": "warm"
+        },
+        {
+          "say": "Its page lists free support lines, including ones for young people and for older people.",
+          "fact": true,
+          "src": [
+            3
+          ]
+        },
+        {
+          "say": "A message to one old friend, a club, a class. Small steps really do count.",
+          "emotion": "warm"
+        }
+      ]
+    },
+    {
+      "type": "ex",
+      "label": "Back to the cafeteria",
+      "life": "a busy school cafeteria full of laughing students, one figure sitting at the end of a long table with a tray, looking down",
+      "pan": 1,
+      "lines": [
+        {
+          "say": "So, back to the cafeteria. That student is not isolated. People are everywhere. But they may be lonely."
+        },
+        {
+          "say": "And if you are the one who sits down next to them, you might change their whole day.",
+          "emotion": "warm"
+        }
+      ]
+    },
+    {
+      "type": "duo",
+      "bit": "duo_outro",
+      "lines": [
+        {
+          "say": "And that is why he talks to his plants.",
+          "who": "marie",
+          "emotion": "warm"
+        },
+        {
+          "say": "See you next class!",
+          "who": "both",
+          "emotion": "excited"
+        }
+      ]
+    },
+    {
+      "type": "outro",
+      "words": [
+        "COMMENT",
+        "WATCH THE SHORTS",
+        "SUBSCRIBE"
+      ],
+      "lines": [
+        {
+          "say": "Write your answer in the comments. The best one gets pinned.",
+          "emotion": "warm"
+        },
+        {
+          "say": "Every pair from today has its own sixty-second Short on the channel, if you want a quick review."
+        },
+        {
+          "say": "And subscribe, because next class, we ask if it is love, a crush, or something else entirely."
+        }
+      ]
+    }
+  ]
+}

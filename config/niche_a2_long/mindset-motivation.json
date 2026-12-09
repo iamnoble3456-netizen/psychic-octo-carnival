@@ -1,0 +1,672 @@
+{
+  "key": "mindset-motivation",
+  "style": 2,
+  "title": "Growth vs Fixed Mindset, Intrinsic vs Extrinsic Motivation: What Really Drives Us?",
+  "cluster": "growth",
+  "hook_line": "Are you born good at things, or do you become good at them? And why can a reward make a fun hobby boring? Here is what psychology says about mindset, motivation, talent and nature versus nurture. Every source is listed below.",
+  "intro_chapter": "Born with it, or built it?",
+  "rows": [
+    "fixed-mindset|growth-mindset",
+    "extrinsic-motivation|intrinsic-motivation",
+    "aptitude|talent",
+    "nature|nurture"
+  ],
+  "keys": [
+    "growth mindset",
+    "fixed mindset",
+    "intrinsic motivation",
+    "extrinsic motivation",
+    "talent",
+    "aptitude",
+    "nature",
+    "nurture"
+  ],
+  "tags": [
+    "growth mindset",
+    "intrinsic motivation",
+    "talent vs aptitude",
+    "nature vs nurture",
+    "psychology",
+    "whats the difference"
+  ],
+  "thumb": {
+    "x": "Talent",
+    "y": "Practice",
+    "text": "BORN OR BUILT?"
+  },
+  "pinned_comment": "Homework: a kid loves drawing. Her parents start paying her a coin for every drawing. A month later, she has stopped drawing for fun. What happened? Which kind of motivation took over? Make your case below. The best answer gets pinned.",
+  "shorts_line": "Every pair in this lesson has its own 60-second Short on the channel: search the channel for What's the difference.",
+  "sources": [
+    "https://greatergood.berkeley.edu/article/item/tips_for_helping_kids_adopt_a_growth_mindset",
+    "https://dictionary.apa.org/intrinsic-motivation",
+    "https://dictionary.apa.org/extrinsic-motivation",
+    "https://dictionary.apa.org/overjustification-effect",
+    "https://dictionary.apa.org/talent",
+    "https://dictionary.apa.org/aptitude",
+    "https://dictionary.apa.org/nature-nurture",
+    "https://dictionary.apa.org/nurture"
+  ],
+  "scenes": [
+    {
+      "type": "question",
+      "q": "Born with it, or built it?",
+      "lines": [
+        {
+          "say": "A kid plays piano beautifully. Were they born with talent, or did they practice for years?",
+          "emotion": "curious"
+        },
+        {
+          "say": "Most of us have a quick answer. Psychology says the real story is more mixed, and more hopeful.",
+          "emotion": "surprised"
+        },
+        {
+          "say": "Today we sort out growth and fixed mindsets, intrinsic and extrinsic motivation, talent and aptitude, and nature and nurture.",
+          "emotion": "excited"
+        }
+      ]
+    },
+    {
+      "type": "pair",
+      "x": "Fixed mindset",
+      "y": "Growth mindset",
+      "lines": [
+        {
+          "say": "Here is the version most people know. A fixed mindset is being negative.",
+          "focus": "x"
+        },
+        {
+          "say": "And a growth mindset is being positive.",
+          "focus": "y"
+        },
+        {
+          "say": "Not quite. It is not about mood. It is about whether you believe abilities can change."
+        }
+      ]
+    },
+    {
+      "type": "ex",
+      "label": "The math test",
+      "life": "a classroom where a student figure stares at a math test with a low mark, while another student figure next to them circles the mistakes with a pencil, thinking",
+      "pan": 1,
+      "lines": [
+        {
+          "say": "You have seen this. Two students get the same low mark on a math test."
+        },
+        {
+          "say": "One says, I am just bad at math. The other says, I wonder what I got wrong. Hold that picture."
+        }
+      ]
+    },
+    {
+      "type": "title",
+      "kicker": "Chapter 1",
+      "text": "Fixed or growth?"
+    },
+    {
+      "type": "card",
+      "term": "Fixed mindset",
+      "points": [
+        "Born smart or not",
+        "Abilities set",
+        "Failure feels final"
+      ],
+      "lines": [
+        {
+          "say": "Greater Good describes the fixed mindset as the idea that people are born either smart or not, kind or not, strong or not.",
+          "fact": true,
+          "src": [
+            0
+          ]
+        },
+        {
+          "say": "If ability is set at birth, a low mark feels like a verdict.",
+          "fact": true,
+          "src": [
+            0
+          ]
+        },
+        {
+          "say": "So people with a fixed mindset may avoid challenges. Failing would prove the worst."
+        }
+      ]
+    },
+    {
+      "type": "card",
+      "term": "Growth mindset",
+      "points": [
+        "Abilities can grow",
+        "Effort and strategy",
+        "Failure is information"
+      ],
+      "lines": [
+        {
+          "say": "A growth mindset is believing you can improve. The terms come from psychologist Carol Dweck.",
+          "fact": true,
+          "src": [
+            0
+          ]
+        },
+        {
+          "say": "Greater Good reports that believing in the human capacity to change is linked to less depression, better health, and greater achievement.",
+          "fact": true,
+          "src": [
+            0
+          ]
+        },
+        {
+          "say": "In one program, students who learned this were even getting better grades seven months later.",
+          "fact": true,
+          "src": [
+            0
+          ],
+          "emotion": "excited"
+        }
+      ]
+    },
+    {
+      "type": "art",
+      "label": "The seedling",
+      "art": "a figure watering a small seedling in a pot on a windowsill, with a row of taller plants beside it showing the same plant growing bigger",
+      "lines": [
+        {
+          "say": "Picture a tiny seedling. Nobody looks at it and says, well, that will never be a tree."
+        },
+        {
+          "say": "A growth mindset sees people the same way."
+        }
+      ]
+    },
+    {
+      "type": "myth",
+      "myth": "You either have a growth mindset or you don't.",
+      "fact": "Everyone mixes both.",
+      "flip": 1,
+      "lines": [
+        {
+          "say": "Which brings us to a myth. You are either a growth mindset person, or a fixed mindset person.",
+          "emotion": "curious"
+        },
+        {
+          "say": "Greater Good says it is more a way of thinking, or a coping strategy, that we can apply in a given situation.",
+          "fact": true,
+          "src": [
+            0
+          ]
+        },
+        {
+          "say": "You might have a growth mindset about football and a fixed one about singing. Most of us mix both.",
+          "fact": true,
+          "src": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "type": "talk",
+      "words": [
+        "Mindset about people",
+        "Groups can change too"
+      ],
+      "at": [
+        0,
+        1
+      ],
+      "lines": [
+        {
+          "say": "Mindset is not only about skills. Greater Good describes a study with Israeli and Palestinian teens who were taught the simple idea that groups of people can also change.",
+          "fact": true,
+          "src": [
+            0
+          ]
+        },
+        {
+          "say": "Believing others can change makes it easier to give them a second chance.",
+          "fact": true,
+          "src": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "type": "duo",
+      "bit": "call",
+      "lines": [
+        {
+          "say": "Hello Prof Brainstein! Will you try dancing with me tonight?",
+          "who": "marie",
+          "via": "phone",
+          "emotion": "warm"
+        },
+        {
+          "say": "I am just not a dancer, dear.",
+          "who": "prof",
+          "emotion": "calm"
+        },
+        {
+          "say": "Fixed mindset! Say: not a dancer, yet.",
+          "who": "marie",
+          "via": "phone",
+          "emotion": "warm",
+          "act": "[chuckle]"
+        }
+      ]
+    },
+    {
+      "type": "title",
+      "kicker": "Chapter 2",
+      "text": "Why we do things"
+    },
+    {
+      "type": "quote",
+      "quote": "an incentive to engage in a specific activity that derives from pleasure in the activity itself",
+      "by": "APA Dictionary of Psychology",
+      "src": 1,
+      "lines": [
+        {
+          "say": "Now motivation. The APA defines intrinsic motivation as an incentive that comes from pleasure in the activity itself.",
+          "fact": true,
+          "src": [
+            1
+          ]
+        },
+        {
+          "say": "Rather than because of any external benefits that might be obtained.",
+          "fact": true,
+          "src": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pair",
+      "x": "Intrinsic motivation",
+      "y": "Extrinsic motivation",
+      "lines": [
+        {
+          "say": "So intrinsic motivation is doing it because you love it.",
+          "fact": true,
+          "src": [
+            1
+          ],
+          "focus": "x"
+        },
+        {
+          "say": "The APA defines extrinsic motivation as an external incentive, like completing a disliked chore in exchange for payment.",
+          "fact": true,
+          "src": [
+            2
+          ],
+          "focus": "y"
+        },
+        {
+          "say": "Reading for fun is intrinsic. Reading for a prize is extrinsic."
+        }
+      ]
+    },
+    {
+      "type": "ex",
+      "label": "The paid drawings",
+      "life": "a kitchen table where a child figure draws happily with crayons while a parent figure places a shiny coin next to the drawing",
+      "pan": 1,
+      "lines": [
+        {
+          "say": "Picture a kid who loves drawing. Her parents start paying a coin for each drawing.",
+          "sfx": "coin"
+        },
+        {
+          "say": "Sounds nice. But watch what happens next."
+        }
+      ]
+    },
+    {
+      "type": "talk",
+      "words": [
+        "Overjustification effect",
+        "Reward for fun things",
+        "Can weaken the fun"
+      ],
+      "at": [
+        0,
+        1,
+        2
+      ],
+      "lines": [
+        {
+          "say": "The APA describes the overjustification effect: a paradoxical effect in which rewarding a person for their performance can backfire.",
+          "fact": true,
+          "src": [
+            3
+          ]
+        },
+        {
+          "say": "The introduction of an extrinsic reward weakens the strong intrinsic motivation.",
+          "fact": true,
+          "src": [
+            3
+          ]
+        },
+        {
+          "say": "So when the coins stop, the drawing may stop too. The fun became a job.",
+          "fact": true,
+          "src": [
+            3
+          ],
+          "emotion": "surprised"
+        }
+      ]
+    },
+    {
+      "type": "talk",
+      "words": [
+        "Keeping the fun",
+        "Praise the effort",
+        "Choose your own goals"
+      ],
+      "at": [
+        0,
+        1,
+        2
+      ],
+      "lines": [
+        {
+          "say": "So how do you keep the love of something alive? Rewards are not evil. A paycheck is extrinsic, and that is fine."
+        },
+        {
+          "say": "But for hobbies, notice the fun itself. Ask, what did you enjoy about that, instead of, how many points did you get?"
+        },
+        {
+          "say": "And let people choose some of their own goals. Choice feeds intrinsic motivation."
+        }
+      ]
+    },
+    {
+      "type": "duo",
+      "bit": "takeover",
+      "lines": [
+        {
+          "say": "My turn, dear. I never pay him to cook. He does it for love.",
+          "who": "marie",
+          "emotion": "excited"
+        },
+        {
+          "say": "That explains the results.",
+          "who": "marie",
+          "emotion": "warm"
+        },
+        {
+          "say": "Hey! Intrinsic motivation is enough!",
+          "who": "prof",
+          "fact": true,
+          "src": [
+            1
+          ],
+          "emotion": "surprised"
+        }
+      ]
+    },
+    {
+      "type": "title",
+      "kicker": "Chapter 3",
+      "text": "Talent or aptitude?"
+    },
+    {
+      "type": "quote",
+      "quote": "an innate skill or ability, or an aptitude to excel in one or more specific activities",
+      "by": "APA Dictionary of Psychology",
+      "src": 4,
+      "lines": [
+        {
+          "say": "The APA defines talent as an innate skill or ability, or an aptitude to excel in one or more specific activities or subject areas.",
+          "fact": true,
+          "src": [
+            4
+          ]
+        },
+        {
+          "say": "But it adds that its nurturance requires time, energy, sacrifice, dedication, and resources. Even talent needs work.",
+          "fact": true,
+          "src": [
+            4
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pair",
+      "x": "Aptitude",
+      "y": "Talent",
+      "lines": [
+        {
+          "say": "The APA defines aptitude as the capacity to acquire competence or skill through training.",
+          "fact": true,
+          "src": [
+            5
+          ],
+          "focus": "x"
+        },
+        {
+          "say": "Talent is a skill that already shows, often early.",
+          "fact": true,
+          "src": [
+            4
+          ],
+          "focus": "y"
+        },
+        {
+          "say": "Aptitude is the potential. Talent is the spark that shows. And the APA notes both are different from ability, which is a skill you already have.",
+          "fact": true,
+          "src": [
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "type": "art",
+      "label": "The quick learner",
+      "art": "a music room where a beginner figure tries a violin for the first time with a surprised grin, while a teacher figure claps in delight",
+      "lines": [
+        {
+          "say": "Picture a first violin lesson. The beginner picks it up surprisingly fast."
+        },
+        {
+          "say": "That quick learning is aptitude. Years of practice will decide what it becomes."
+        }
+      ]
+    },
+    {
+      "type": "title",
+      "kicker": "Chapter 4",
+      "text": "Nature or nurture?"
+    },
+    {
+      "type": "quote",
+      "quote": "the dispute over the relative contributions of hereditary and constitutional factors",
+      "by": "APA Dictionary of Psychology",
+      "src": 6,
+      "lines": [
+        {
+          "say": "The APA describes nature versus nurture as the dispute over the relative contributions of heredity and environment to development.",
+          "fact": true,
+          "src": [
+            6
+          ]
+        },
+        {
+          "say": "The APA defines nurture as the totality of environmental factors that influence development, like family and parenting.",
+          "fact": true,
+          "src": [
+            7
+          ]
+        }
+      ]
+    },
+    {
+      "type": "diagram",
+      "lines": [
+        {
+          "say": "For a long time, people argued about which side wins.",
+          "fact": true,
+          "src": [
+            6
+          ]
+        },
+        {
+          "say": "The APA says most scientists now accept that there is a close interaction between hereditary and environmental factors.",
+          "fact": true,
+          "src": [
+            6
+          ]
+        },
+        {
+          "say": "So the real question is not which one. It is how they work together.",
+          "fact": true,
+          "src": [
+            6
+          ]
+        }
+      ],
+      "diagram": {
+        "kind": "scale",
+        "left": "Nature: genes",
+        "right": "Nurture: environment",
+        "heavier": "even"
+      },
+      "at": null
+    },
+    {
+      "type": "pair",
+      "x": "Nature",
+      "y": "Nurture",
+      "lines": [
+        {
+          "say": "So nature is what you are born with.",
+          "fact": true,
+          "src": [
+            6
+          ],
+          "focus": "x"
+        },
+        {
+          "say": "Nurture is everything around you that shapes you.",
+          "fact": true,
+          "src": [
+            7
+          ],
+          "focus": "y"
+        },
+        {
+          "say": "Your height comes mostly from genes, but food matters too. Your language comes entirely from where you grew up. Most things are somewhere in between."
+        }
+      ]
+    },
+    {
+      "type": "ex",
+      "label": "The family band",
+      "life": "a living room where a parent figure plays guitar while two child figures bang on a drum and shake a tambourine, everyone laughing",
+      "pan": 1,
+      "lines": [
+        {
+          "say": "Picture a family where everyone plays music. Is the kid's rhythm in their genes, or from hearing music every day?"
+        },
+        {
+          "say": "Probably both. That is nature and nurture, dancing together."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "cols": [
+        "Fixed vs growth",
+        "Intrinsic vs extrinsic",
+        "Talent vs aptitude",
+        "Nature vs nurture"
+      ],
+      "rows": [
+        [
+          "About",
+          "Can I change?",
+          "Why do I do it?",
+          "What shows vs potential",
+          "Genes vs environment"
+        ],
+        [
+          "Key idea",
+          "Abilities can grow",
+          "Love it or reward",
+          "Both need practice",
+          "Both work together"
+        ]
+      ],
+      "lines": [
+        {
+          "say": "Here are the four pairs in one table, from the sources in the description.",
+          "fact": true,
+          "src": [
+            0,
+            1,
+            4,
+            6
+          ]
+        },
+        {
+          "say": "Mindset asks if you can change. Motivation asks why you try. And talent and nature are only the start."
+        }
+      ]
+    },
+    {
+      "type": "ex",
+      "label": "Back to the math test",
+      "life": "a classroom where a student figure stares at a math test with a low mark, while another student figure next to them circles the mistakes with a pencil, thinking",
+      "pan": 1,
+      "lines": [
+        {
+          "say": "So, back to the two students with the same low mark."
+        },
+        {
+          "say": "The one circling mistakes is not smarter. They just believe they can get better. And that belief tends to come true.",
+          "emotion": "warm"
+        }
+      ]
+    },
+    {
+      "type": "duo",
+      "bit": "duo_outro",
+      "lines": [
+        {
+          "say": "And that is why he is still learning to dance. Slowly.",
+          "who": "marie",
+          "emotion": "warm"
+        },
+        {
+          "say": "See you next class!",
+          "who": "both",
+          "emotion": "excited"
+        }
+      ]
+    },
+    {
+      "type": "outro",
+      "words": [
+        "COMMENT",
+        "WATCH THE SHORTS",
+        "SUBSCRIBE"
+      ],
+      "lines": [
+        {
+          "say": "Write your answer in the comments. The best one gets pinned.",
+          "emotion": "warm"
+        },
+        {
+          "say": "Every pair from today has its own sixty-second Short on the channel, if you want a quick review."
+        },
+        {
+          "say": "And subscribe, because next class, we look at procrastination, laziness, and willpower."
+        }
+      ]
+    }
+  ]
+}

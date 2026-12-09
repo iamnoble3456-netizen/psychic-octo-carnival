@@ -33,7 +33,7 @@
    {"title": "PASS OR FAIL?", "keys": ["pass", "fail"],
     "lines": [["Report cards are in.", "bell"], ["Comment pass or fail.", "comment"], ["Subscribe to retake the test.", "subscribe"]]},
    {"title": "PICK ONE!", "keys": ["pick"],
-    "lines": [["Quick poll before you leave.", "bell"], ["{a} or {b}? Comment it.", "comment"], ["Subscribe, I'm watching you.", "subscribe"]]},
+    "lines": [["Quick poll before you leave.", "bell"], ["Team {a} or team {b}?", "comment"], ["Subscribe, I'm watching you.", "subscribe"]]},
    {"title": "FINAL EXAM!", "keys": ["exam", "again"],
     "lines": [["Final exam. No peeking.", "bell"], ["Watch again and name them all.", "replay"], ["Subscribe, or repeat the year.", "subscribe"]]},
    {"title": "TELL A FRIEND!", "keys": ["friend"],

@@ -14,7 +14,7 @@ import re
 from pathlib import Path
 
 from config import settings as S
-from production import niche_a as N, niches
+from production import cooldown, niche_a as N, niches
 
 BANK = S.ROOT / "config" / "niche_a1_facts.json"
 BASE = S.WORK / "niche_a1"
@@ -201,10 +201,12 @@ def make(count: int = 1, per_video: int | None = None, seed: int | None = None, 
         count = len(plan)
     rows = bank()
     by_key = {fact_key(f): f for f in rows}
-    pool = [f for f in rows if fact_key(f) not in used["pairs"] and not validate_fact(f)]
+    gone = cooldown.blocked(used, date)                           # a row comes back after the cooldown, see production/cooldown.py
+    pool = [f for f in rows if fact_key(f) not in gone and not validate_fact(f)]
     rng.shuffle(pool)
     planned = {k for v in plan for k in v} if plan else set()
     taken = set(used["photos"])
+    part = cooldown.partners(used)
     hooks = [h for h in cfg["hooks"] if not validate_hook(h)]
     ctas = [c for c in cfg["ctas"] if not validate_cta(c, rows)]
     videos = []
@@ -219,6 +221,8 @@ def make(count: int = 1, per_video: int | None = None, seed: int | None = None, 
             names = {N.slug(x) for q in pairs for x in (q["a"], q["b"])}
             if {N.slug(cand["a"]), N.slug(cand["b"])} & names:
                 spare.append(cand); continue                      # no animal twice in one video
+            if cooldown.clash(fact_key(cand), [p["key"] for p in pairs], part):
+                spare.append(cand); continue                      # never the same combination twice
             log(f"video {no:02d}: {cand['a']} / {cand['b']}")
             prep = N.prepare_pair(dict(a=cand["a"], b=cand["b"], fact_a=cand["trait_a"], fact_b=cand["trait_b"], joke="", qa=cand["qa"],
                                        qb=cand["qb"], sa=cand.get("sa", "body"), sb=cand.get("sb", "body"), bright=True), folder / "img", taken, log)

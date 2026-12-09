@@ -12,9 +12,10 @@ Per video (about 40-57 s, 1080x1920, 30 fps): hook ("Three things you believe ab
 - To add a row: research it (two or more reputable sources: a university, museum, journal, encyclopaedia or a science news outlet quoting a study), write it, set `checked: true` only after reading them, run `pytest tests/test_niche_a1.py` (every row is validated), then look at its photos in the first build.
 - Hooks (`{N}` = "Three", `{n}` = "three", the number of myths the video kept) and sign-offs (with a `takeaway` line each) live in `config/niches.json` under "a1" and rotate like Niche A's. Validation: `niche_a1.validate_hook`, `validate_cta`.
 
-## Volume (3 months of videos)
-- The bank has 119 checked rows (2026-12-06). `make` puts 3 rows in a video and never the same animal twice in one video, so it yields 39 full 3-myth videos plus one 2-myth video: 3 a week for 13 weeks. Simulated over 200 random orders, the bank always gave at least 39 full videos.
-- Hooks and sign-offs: 12 of each, rotated so the same one is not used twice in a row. Keep at least 12 of each when editing; `tests/test_niche_a1.py` fails below that, and below 117 rows.
+## Volume (a year of videos)
+- The bank has 234 checked rows (2026-12-08: 119 + 115 new). `make` puts 3 rows in a video and never the same animal twice in one video. Simulated over 200 random orders, the bank always gave at least 77 full 3-myth videos: 3 a week for 26 weeks. A row comes back only 182 days after its last use, and never with a past partner (`production/cooldown.py`), so the second half of the year reuses the first half.
+- The 115 rows added 2026-12-08 were checked against search-result text of the cited pages, not by opening every page. Rows with a caveat carry it in `note`; a human should skim them before their video goes out.
+- Hooks and sign-offs: 12 of each, rotated so the same one is not used twice in a row. Keep at least 12 of each when editing; `tests/test_niche_a1.py` fails below that, and below 234 rows.
 - To extend the bank: add rows the way the section above says, then build one video that uses them and look at `photos.jpg` (an animal with few good photos shows up as a `CHECK:` line or a skipped row). An animal may appear in at most 4 rows (the test enforces it).
 - Before adding a row, search for the claim and take the sources from the pages you actually read. If the sources disagree, narrow the sentence and put the caveat in `note`.
 - A row can still fail at build time if its animal has no good photo that day (the photo screen is strict about dark or washed-out shots); that row is skipped for the run and tried again next time.

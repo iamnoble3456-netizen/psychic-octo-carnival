@@ -21,7 +21,7 @@ import requests
 from PIL import Image
 
 from config import settings as S
-from production import niches
+from production import cooldown, niches
 
 BANK = S.ROOT / "config" / "niche_a_pairs.json"
 BASE = S.WORK / "niche_a"
@@ -93,7 +93,8 @@ def save_used(u: dict) -> None:
 def pick_pairs(pool: list[dict], used: dict, n: int, rng: random.Random) -> list[dict]:
     """n valid, unused pairs in random order; no animal appears twice in one pick."""
     seen_names, out = set(), []
-    cand = [p for p in pool if pair_key(p) not in used["pairs"] and not validate_pair(p)]
+    gone = cooldown.blocked(used, datetime.date.today().isoformat())
+    cand = [p for p in pool if pair_key(p) not in gone and not validate_pair(p)]
     rng.shuffle(cand)
     for p in cand:
         names = {slug(p["a"]), slug(p["b"])}
@@ -430,7 +431,8 @@ def _description(hook: str, pairs: list[dict]) -> str:
 
 
 def _pool(used: dict, need: int, rng: random.Random, log) -> list[dict]:
-    pool = [p for p in bank() if pair_key(p) not in used["pairs"] and not validate_pair(p)]
+    gone = cooldown.blocked(used, datetime.date.today().isoformat())   # back after the cooldown, see production/cooldown.py
+    pool = [p for p in bank() if pair_key(p) not in gone and not validate_pair(p)]
     if len(pool) < need:
         extra = generate_pairs(need - len(pool) + 4, {pair_key(p) for p in bank()} | set(used["pairs"]), log)
         if extra:
@@ -467,6 +469,7 @@ def make(count: int = 1, per_video: int | None = None, seed: int | None = None, 
     by_key = {pair_key(q): q for q in bank()}
     pool = _pool(used, count * per + 4, rng, log)
     taken = set(used["photos"])
+    part = cooldown.partners(used)
     batch_keys: set[str] = set()
     planned = {k for v in plan for k in v} if plan else set()
     videos = []
@@ -480,6 +483,8 @@ def make(count: int = 1, per_video: int | None = None, seed: int | None = None, 
             cand = pool.pop(0)
             if pair_key(cand) in batch_keys:
                 continue
+            if cooldown.clash(pair_key(cand), [p["key"] for p in pairs], part):
+                spare.append(cand); continue                      # never the same combination twice
             names = {slug(x) for q in pairs for x in (q["a"], q["b"])}
             if {slug(cand["a"]), slug(cand["b"])} & names:
                 spare.append(cand); continue                      # no animal twice in one video

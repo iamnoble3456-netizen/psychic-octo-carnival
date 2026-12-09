@@ -1,0 +1,796 @@
+{
+  "key": "empathy-sympathy",
+  "style": 2,
+  "title": "Empathy vs Sympathy vs Compassion vs Pity: What's the Real Difference?",
+  "cluster": "relationships",
+  "hook_line": "Empathy, sympathy, compassion, pity. Four ways to care, and one of them can quietly insult people. Here is what psychology actually says, with every source listed below.",
+  "intro_chapter": "Empathy or sympathy?",
+  "rows": [
+    "empathy|sympathy",
+    "compassion|empathy",
+    "compassion|pity",
+    "empathy|theory-of-mind"
+  ],
+  "keys": [
+    "empathy",
+    "sympathy",
+    "compassion",
+    "pity",
+    "theory of mind"
+  ],
+  "tags": [
+    "empathy vs sympathy",
+    "compassion vs pity",
+    "theory of mind",
+    "empathy",
+    "psychology",
+    "whats the difference"
+  ],
+  "thumb": {
+    "x": "Empathy",
+    "y": "Sympathy",
+    "text": "NOT THE SAME?"
+  },
+  "pinned_comment": "Homework: your friend's dog is sick. You feel a lump in your own throat, but you do nothing. Empathy, sympathy, or compassion? Now you bring them soup. Which one is it now? Make your case below. The best answer gets pinned.",
+  "shorts_line": "Every pair in this lesson has its own 60-second Short on the channel: search the channel for What's the difference.",
+  "sources": [
+    "https://dictionary.apa.org/empathy",
+    "https://dictionary.apa.org/sympathy",
+    "https://greatergood.berkeley.edu/topic/empathy/definition",
+    "https://greatergood.berkeley.edu/topic/compassion/definition",
+    "https://dictionary.apa.org/compassion",
+    "https://dictionary.apa.org/pity",
+    "https://dictionary.apa.org/theory-of-mind"
+  ],
+  "scenes": [
+    {
+      "type": "question",
+      "q": "Empathy or sympathy?",
+      "lines": [
+        {
+          "say": "Your friend just failed a big test. Do you feel sorry for them, or do you feel the sinking feeling yourself?",
+          "emotion": "curious"
+        },
+        {
+          "say": "Most people use empathy and sympathy as the same word. Psychology does not.",
+          "emotion": "surprised"
+        },
+        {
+          "say": "Today we sort out four ways of caring. Empathy, sympathy, compassion, and pity. Plus a bonus: theory of mind.",
+          "emotion": "excited"
+        }
+      ]
+    },
+    {
+      "type": "pair",
+      "x": "Empathy",
+      "y": "Sympathy",
+      "lines": [
+        {
+          "say": "Here is the version most people know. Empathy is feeling with someone.",
+          "focus": "x"
+        },
+        {
+          "say": "Sympathy is feeling for someone.",
+          "focus": "y"
+        },
+        {
+          "say": "That is a good start. But it hides a surprise. Neither one, on its own, means you will actually help. Keep that in mind."
+        }
+      ]
+    },
+    {
+      "type": "ex",
+      "label": "The friend who failed the test",
+      "life": "two teenagers sitting on school steps, one with head down holding a crumpled paper, the other sitting close with a hand on their shoulder",
+      "pan": 1,
+      "lines": [
+        {
+          "say": "You have seen this. Someone sits on the steps with a bad grade, and a friend sits down next to them."
+        },
+        {
+          "say": "Is the friend showing empathy, sympathy, or something else? We will answer that at the end."
+        }
+      ]
+    },
+    {
+      "type": "title",
+      "kicker": "Chapter 1",
+      "text": "What empathy really is"
+    },
+    {
+      "type": "quote",
+      "quote": "understanding a person from their frame of reference rather than one's own",
+      "by": "APA Dictionary of Psychology",
+      "src": 0,
+      "lines": [
+        {
+          "say": "The APA defines empathy as understanding a person from their frame of reference rather than one's own.",
+          "fact": true,
+          "src": [
+            0
+          ]
+        },
+        {
+          "say": "It goes further, too: vicariously experiencing that person's feelings, perceptions, and thoughts.",
+          "fact": true,
+          "src": [
+            0
+          ]
+        },
+        {
+          "say": "In plain words, you step out of your own head and into theirs.",
+          "emotion": "calm"
+        }
+      ]
+    },
+    {
+      "type": "talk",
+      "words": [
+        "Empathy",
+        "Sense their emotions",
+        "Imagine their thoughts",
+        "Feel it in your body too"
+      ],
+      "at": [
+        0,
+        0,
+        1,
+        2
+      ],
+      "lines": [
+        {
+          "say": "The Greater Good Science Center at Berkeley splits empathy into two abilities. First, sensing other people's emotions.",
+          "fact": true,
+          "src": [
+            2
+          ]
+        },
+        {
+          "say": "Second, imagining what someone else might be thinking or feeling.",
+          "fact": true,
+          "src": [
+            2
+          ]
+        },
+        {
+          "say": "Researchers call the gut part affective empathy: the sensations and feelings we get in response to others' emotions.",
+          "fact": true,
+          "src": [
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "type": "card",
+      "term": "Empathy",
+      "points": [
+        "Their frame, not yours",
+        "Sense and imagine",
+        "Can be trained"
+      ],
+      "lines": [
+        {
+          "say": "So empathy is about their point of view, not yours.",
+          "fact": true,
+          "src": [
+            0
+          ]
+        },
+        {
+          "say": "It means sensing feelings and imagining thoughts.",
+          "fact": true,
+          "src": [
+            2
+          ]
+        },
+        {
+          "say": "And it is not fixed. Research by Paul Ekman found we can improve our ability to identify other people's emotions.",
+          "fact": true,
+          "src": [
+            2
+          ],
+          "emotion": "warm"
+        }
+      ]
+    },
+    {
+      "type": "art",
+      "label": "In their shoes",
+      "art": "a small figure carefully stepping into a pair of oversized boots left by another figure, warm classroom light",
+      "lines": [
+        {
+          "say": "Picture it like this. Empathy is trying on someone else's shoes for a moment."
+        },
+        {
+          "say": "People higher in empathy are more likely to help others in need, Greater Good reports, citing studies by Batson and Eisenberg.",
+          "fact": true,
+          "src": [
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "type": "duo",
+      "bit": "call",
+      "lines": [
+        {
+          "say": "Hello Prof Brainstein! I am at the restaurant. I can feel how hungry you are from here.",
+          "who": "marie",
+          "via": "phone",
+          "emotion": "warm"
+        },
+        {
+          "say": "That is empathy, dear! Five more minutes.",
+          "who": "prof",
+          "emotion": "surprised"
+        },
+        {
+          "say": "Then feel how hungry I am.",
+          "who": "marie",
+          "via": "phone",
+          "emotion": "warm",
+          "act": "[chuckle]"
+        }
+      ]
+    },
+    {
+      "type": "title",
+      "kicker": "Chapter 2",
+      "text": "Sympathy and compassion"
+    },
+    {
+      "type": "card",
+      "term": "Sympathy",
+      "points": [
+        "Concern for their sorrow",
+        "Share in their feelings",
+        "Feeling alike"
+      ],
+      "lines": [
+        {
+          "say": "Now sympathy. The APA gives it three meanings.",
+          "fact": true,
+          "src": [
+            1
+          ]
+        },
+        {
+          "say": "The main one: feelings of concern or compassion resulting from an awareness of the suffering or sorrow of another.",
+          "fact": true,
+          "src": [
+            1
+          ]
+        },
+        {
+          "say": "Another is simply an affinity between people with similar feelings or temperament. That is why we say two people are in sympathy.",
+          "fact": true,
+          "src": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pair",
+      "x": "Empathy",
+      "y": "Sympathy",
+      "lines": [
+        {
+          "say": "So here is the cleanest line. Empathy understands from the inside.",
+          "fact": true,
+          "src": [
+            0
+          ],
+          "focus": "x"
+        },
+        {
+          "say": "Sympathy feels concern from the outside, looking at someone's sorrow.",
+          "fact": true,
+          "src": [
+            1
+          ],
+          "focus": "y"
+        },
+        {
+          "say": "You can feel sympathy for a stranger in the news without ever imagining their day."
+        }
+      ]
+    },
+    {
+      "type": "quote",
+      "quote": "the feeling that arises when you are confronted with another's suffering",
+      "by": "Greater Good Science Center",
+      "src": 3,
+      "lines": [
+        {
+          "say": "Now compassion. Greater Good defines it as the feeling that arises when you are confronted with another's suffering.",
+          "fact": true,
+          "src": [
+            3
+          ]
+        },
+        {
+          "say": "And the key part: you feel motivated to relieve that suffering.",
+          "fact": true,
+          "src": [
+            3
+          ],
+          "emotion": "serious"
+        }
+      ]
+    },
+    {
+      "type": "ex",
+      "label": "The stranded driver",
+      "life": "a car with its hood up on a rainy roadside, one driver passing slowly with a worried look, another pulled over and walking toward it with an umbrella",
+      "pan": 1,
+      "lines": [
+        {
+          "say": "Picture a car broken down in the rain. One driver slows down and thinks, that poor person.",
+          "sfx": "rain"
+        },
+        {
+          "say": "Another driver pulls over and walks back with an umbrella. Same feeling at first. Very different ending."
+        }
+      ]
+    },
+    {
+      "type": "talk",
+      "words": [
+        "Compassion",
+        "Means to suffer together",
+        "Adds the wish to help",
+        "Not the same as empathy"
+      ],
+      "at": [
+        0,
+        0,
+        1,
+        2
+      ],
+      "lines": [
+        {
+          "say": "The word itself is old. Compassion literally means to suffer together.",
+          "fact": true,
+          "src": [
+            3
+          ]
+        },
+        {
+          "say": "The APA adds that compassion usually involves a desire to help or comfort that person.",
+          "fact": true,
+          "src": [
+            4
+          ]
+        },
+        {
+          "say": "And Greater Good is clear. Compassion is not the same as empathy or altruism, though the concepts are related.",
+          "fact": true,
+          "src": [
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "type": "myth",
+      "myth": "Empathy always makes you help.",
+      "fact": "Empathy alone does not mean you will help.",
+      "flip": 1,
+      "lines": [
+        {
+          "say": "Which brings us to a myth. If you feel empathy, you will help.",
+          "emotion": "curious"
+        },
+        {
+          "say": "The APA says it directly. Empathy does not, of itself, entail motivation to be of assistance.",
+          "fact": true,
+          "src": [
+            0
+          ],
+          "emotion": "serious"
+        },
+        {
+          "say": "It may turn into sympathy, or into personal distress, and only then may it lead to action.",
+          "fact": true,
+          "src": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "type": "diagram",
+      "lines": [
+        {
+          "say": "So think of it as a chain. Empathy senses the feeling.",
+          "fact": true,
+          "src": [
+            2
+          ]
+        },
+        {
+          "say": "Compassion adds the wish to relieve the suffering.",
+          "fact": true,
+          "src": [
+            3
+          ]
+        },
+        {
+          "say": "And altruism, Greater Good says, is the kind, selfless behavior often prompted by feelings of compassion.",
+          "fact": true,
+          "src": [
+            3
+          ]
+        }
+      ],
+      "diagram": {
+        "kind": "flow",
+        "boxes": [
+          "Sense the feeling",
+          "Want to help",
+          "Do something kind"
+        ]
+      },
+      "at": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "type": "title",
+      "kicker": "Chapter 3",
+      "text": "The trouble with pity"
+    },
+    {
+      "type": "card",
+      "term": "Pity",
+      "points": [
+        "Sorrow for the unfortunate",
+        "Looking at them",
+        "Can feel one-way"
+      ],
+      "lines": [
+        {
+          "say": "Now pity. The APA defines it as a feeling of sorrow and compassion for people who are unhappy, suffering, or otherwise unfortunate.",
+          "fact": true,
+          "src": [
+            5
+          ]
+        },
+        {
+          "say": "On paper, that sounds kind. So why do so many people dislike being pitied?",
+          "emotion": "curious"
+        },
+        {
+          "say": "Because of where you stand. Pity looks at someone's misfortune. It does not step inside it."
+        }
+      ]
+    },
+    {
+      "type": "pair",
+      "x": "Compassion",
+      "y": "Pity",
+      "lines": [
+        {
+          "say": "Compassion stands beside you and wants to help.",
+          "fact": true,
+          "src": [
+            3
+          ],
+          "focus": "x"
+        },
+        {
+          "say": "Pity is sorrow for your bad luck, felt from a little further away.",
+          "fact": true,
+          "src": [
+            5
+          ],
+          "focus": "y"
+        },
+        {
+          "say": "Many people hear pity as looking down from above. That is why poor you can sting, even when it is meant kindly."
+        }
+      ]
+    },
+    {
+      "type": "ex",
+      "label": "The sad little head tilt",
+      "life": "an office break room where one person tilts their head with a sorry expression at a coworker holding a box of desk things, the coworker looking uncomfortable",
+      "pan": 1,
+      "lines": [
+        {
+          "say": "You know this one. Someone loses their job, and a coworker gives them the sad little head tilt."
+        },
+        {
+          "say": "It is meant well. But it can make the person feel smaller, not supported."
+        }
+      ]
+    },
+    {
+      "type": "title",
+      "kicker": "Chapter 4",
+      "text": "Theory of mind"
+    },
+    {
+      "type": "quote",
+      "quote": "the understanding that others have intentions, desires, beliefs, perceptions, and emotions different from one's own",
+      "by": "APA Dictionary of Psychology",
+      "src": 6,
+      "lines": [
+        {
+          "say": "Last, the bonus word. The APA defines theory of mind as the understanding that others have intentions, desires, beliefs, perceptions, and emotions different from one's own.",
+          "fact": true,
+          "src": [
+            6
+          ]
+        },
+        {
+          "say": "In short, knowing that other people have minds of their own, with different things inside.",
+          "emotion": "calm"
+        }
+      ]
+    },
+    {
+      "type": "diagram",
+      "lines": [
+        {
+          "say": "It grows in steps. Children show the rudiments of theory of mind as toddlers.",
+          "fact": true,
+          "src": [
+            6
+          ]
+        },
+        {
+          "say": "By age 3 they have a limited understanding of how beliefs drive actions.",
+          "fact": true,
+          "src": [
+            6
+          ]
+        },
+        {
+          "say": "And by around age 4 they can begin to infer false beliefs in others. They know you can believe something that is not true.",
+          "fact": true,
+          "src": [
+            6
+          ]
+        }
+      ],
+      "diagram": {
+        "kind": "timeline",
+        "points": [
+          {
+            "at": "Toddlers",
+            "label": "First signs"
+          },
+          {
+            "at": "Age 3",
+            "label": "Belief and action"
+          },
+          {
+            "at": "Age 4",
+            "label": "False beliefs"
+          }
+        ]
+      },
+      "at": [
+        0,
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "type": "pair",
+      "x": "Empathy",
+      "y": "Theory of mind",
+      "lines": [
+        {
+          "say": "So what is the difference? Empathy is about feelings. You sense what they feel.",
+          "fact": true,
+          "src": [
+            2
+          ],
+          "focus": "x"
+        },
+        {
+          "say": "Theory of mind is about knowing. You work out what they think, want, or believe.",
+          "fact": true,
+          "src": [
+            6
+          ],
+          "focus": "y"
+        },
+        {
+          "say": "A chess player needs theory of mind to guess your next move. They do not need to feel anything for you at all."
+        }
+      ]
+    },
+    {
+      "type": "art",
+      "label": "The hidden toy",
+      "art": "a small child figure watching a puppet figure hide a toy in a basket, while another puppet figure waits outside the door, cozy playroom",
+      "lines": [
+        {
+          "say": "Psychologists test it with a false-belief task, like a toy moved while someone is out of the room.",
+          "fact": true,
+          "src": [
+            6
+          ]
+        },
+        {
+          "say": "Where will they look for it? A four-year-old often knows. A younger child usually does not."
+        }
+      ]
+    },
+    {
+      "type": "duo",
+      "bit": "takeover",
+      "lines": [
+        {
+          "say": "My turn, dear. Scientists still argue about whether animals have theory of mind.",
+          "who": "marie",
+          "fact": true,
+          "src": [
+            6
+          ],
+          "emotion": "excited"
+        },
+        {
+          "say": "The APA calls it considerable controversy. But my cat always knows when I am about to leave.",
+          "who": "marie",
+          "fact": true,
+          "src": [
+            6
+          ],
+          "emotion": "warm"
+        },
+        {
+          "say": "Hey! That was my best fact!",
+          "who": "prof",
+          "emotion": "surprised"
+        }
+      ]
+    },
+    {
+      "type": "title",
+      "kicker": "Chapter 5",
+      "text": "Putting it all together"
+    },
+    {
+      "type": "table",
+      "cols": [
+        "Empathy",
+        "Sympathy",
+        "Compassion",
+        "Pity"
+      ],
+      "rows": [
+        [
+          "Core",
+          "Their frame of reference",
+          "Concern for their sorrow",
+          "Suffer together",
+          "Sorrow for misfortune"
+        ],
+        [
+          "Feels with them?",
+          "Yes",
+          "Not always",
+          "Yes",
+          "Not really"
+        ],
+        [
+          "Wants to help?",
+          "Not by itself",
+          "Maybe",
+          "Yes",
+          "Not always"
+        ]
+      ],
+      "lines": [
+        {
+          "say": "Here are all four in one table, from the sources in the description.",
+          "fact": true,
+          "src": [
+            0,
+            1,
+            3,
+            5
+          ]
+        },
+        {
+          "say": "Empathy understands. Sympathy is concerned. Compassion wants to help. And pity can feel like looking down."
+        }
+      ]
+    },
+    {
+      "type": "talk",
+      "words": [
+        "Empathy can grow",
+        "Training helped classrooms",
+        "Practice reading feelings"
+      ],
+      "at": [
+        0,
+        1,
+        2
+      ],
+      "lines": [
+        {
+          "say": "Good news to finish. Greater Good reports that students of teachers who took an empathy training program were half as likely to be suspended.",
+          "fact": true,
+          "src": [
+            2
+          ]
+        },
+        {
+          "say": "And Ekman's research suggests you can practice reading emotions better.",
+          "fact": true,
+          "src": [
+            2
+          ]
+        },
+        {
+          "say": "So empathy is less like eye color and more like a muscle.",
+          "emotion": "warm"
+        }
+      ]
+    },
+    {
+      "type": "ex",
+      "label": "The friend on the steps",
+      "life": "two teenagers sitting on school steps, one with head down holding a crumpled paper, the other sitting close with a hand on their shoulder",
+      "pan": 1,
+      "lines": [
+        {
+          "say": "So, back to the steps. The friend who sits down and feels the sting is showing empathy."
+        },
+        {
+          "say": "If they then say, let's study together for the retake, that is compassion. That is the one that helps.",
+          "emotion": "warm"
+        }
+      ]
+    },
+    {
+      "type": "duo",
+      "bit": "duo_outro",
+      "lines": [
+        {
+          "say": "And that is why he always cries at cartoons.",
+          "who": "marie",
+          "emotion": "warm"
+        },
+        {
+          "say": "See you next class!",
+          "who": "both",
+          "emotion": "excited"
+        }
+      ]
+    },
+    {
+      "type": "outro",
+      "words": [
+        "COMMENT",
+        "WATCH THE SHORTS",
+        "SUBSCRIBE"
+      ],
+      "lines": [
+        {
+          "say": "Write your answer in the comments. The best one gets pinned.",
+          "emotion": "warm"
+        },
+        {
+          "say": "Every pair from today has its own sixty-second Short on the channel, if you want a quick review."
+        },
+        {
+          "say": "And subscribe, because next class, we take on guilt and shame, two feelings that are not the same at all."
+        }
+      ]
+    }
+  ]
+}

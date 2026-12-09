@@ -1,0 +1,684 @@
+{
+  "key": "confidence-arrogance",
+  "style": 2,
+  "title": "Confidence vs Arrogance vs Pride vs Vanity: Where Is the Line?",
+  "cluster": "self",
+  "hook_line": "Everybody wants to be confident. Nobody wants to be arrogant. But where exactly is the line? Psychologists have found two kinds of pride, and only one of them is a problem. Every source is listed below.",
+  "intro_chapter": "Confident or arrogant?",
+  "rows": [
+    "arrogance|confidence",
+    "cocky|confident",
+    "arrogance|pride",
+    "pride|vanity"
+  ],
+  "keys": [
+    "confidence",
+    "arrogance",
+    "cocky",
+    "confident",
+    "pride",
+    "vanity"
+  ],
+  "tags": [
+    "confidence vs arrogance",
+    "pride vs arrogance",
+    "cocky",
+    "vanity",
+    "psychology",
+    "whats the difference"
+  ],
+  "thumb": {
+    "x": "Confidence",
+    "y": "Arrogance",
+    "text": "WHERE IS THE LINE?"
+  },
+  "pinned_comment": "Homework: a player scores the winning goal, then runs to the crowd and points at their own name on the shirt. Confidence, pride, arrogance, or vanity? Make your case below. The best answer gets pinned.",
+  "shorts_line": "Every pair in this lesson has its own 60-second Short on the channel: search the channel for What's the difference.",
+  "sources": [
+    "https://dictionary.apa.org/self-confidence",
+    "https://www.psychologytoday.com/us/basics/confidence",
+    "https://dictionary.apa.org/pride",
+    "https://greatergood.berkeley.edu/article/item/is_pride_really_a_sin",
+    "https://www.psychologytoday.com/us/blog/the-squeaky-wheel/201407/the-key-difference-between-pride-and-arrogance",
+    "https://www.psychologytoday.com/us/blog/hide-and-seek/201409/pride-vice-or-virtue"
+  ],
+  "scenes": [
+    {
+      "type": "question",
+      "q": "Confident or arrogant?",
+      "lines": [
+        {
+          "say": "Two students both say, I will ace this test. One sounds confident. The other sounds arrogant. Why?",
+          "emotion": "curious"
+        },
+        {
+          "say": "The words are almost the same. The difference is somewhere underneath. Psychologists have gone looking for it.",
+          "emotion": "surprised"
+        },
+        {
+          "say": "Today we sort out confidence, arrogance, being cocky, pride, and vanity.",
+          "emotion": "excited"
+        }
+      ]
+    },
+    {
+      "type": "pair",
+      "x": "Confidence",
+      "y": "Arrogance",
+      "lines": [
+        {
+          "say": "Here is the version most people know. Confidence is believing in yourself.",
+          "focus": "x"
+        },
+        {
+          "say": "And arrogance is believing in yourself, too much.",
+          "focus": "y"
+        },
+        {
+          "say": "That is part of it. But the bigger difference is what it is built on, and how it treats other people."
+        }
+      ]
+    },
+    {
+      "type": "ex",
+      "label": "The group project",
+      "life": "a library table where one student figure confidently explains a plan with a pen while three classmate figures lean in and nod along, books open",
+      "pan": 1,
+      "lines": [
+        {
+          "say": "You have seen this. In a group project, one person takes charge, and everyone feels better for it."
+        },
+        {
+          "say": "In another group, someone takes charge, and everyone feels smaller. Same job. Different feeling."
+        }
+      ]
+    },
+    {
+      "type": "title",
+      "kicker": "Chapter 1",
+      "text": "What confidence is"
+    },
+    {
+      "type": "quote",
+      "quote": "trust in one's abilities, capacities, and judgment",
+      "by": "APA Dictionary of Psychology",
+      "src": 0,
+      "lines": [
+        {
+          "say": "The APA defines self-confidence as self-assurance: trust in one's abilities, capacities, and judgment.",
+          "fact": true,
+          "src": [
+            0
+          ]
+        },
+        {
+          "say": "A belief that you are capable of successfully meeting the demands of a task.",
+          "fact": true,
+          "src": [
+            0
+          ],
+          "emotion": "calm"
+        }
+      ]
+    },
+    {
+      "type": "talk",
+      "words": [
+        "Confidence",
+        "Not fixed",
+        "Built from self-awareness",
+        "Too much tips over"
+      ],
+      "at": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "lines": [
+        {
+          "say": "Psychology Today calls confidence a belief in oneself, the conviction that one can meet life's challenges and succeed.",
+          "fact": true,
+          "src": [
+            1
+          ]
+        },
+        {
+          "say": "It says confidence is not an innate, fixed characteristic. You can build it.",
+          "fact": true,
+          "src": [
+            1
+          ]
+        },
+        {
+          "say": "It comes from self-awareness, and the ability to tolerate and reflect on your insecurities.",
+          "fact": true,
+          "src": [
+            1
+          ]
+        },
+        {
+          "say": "And it warns: too much confidence can come off as cockiness, arrogance, or narcissism.",
+          "fact": true,
+          "src": [
+            1
+          ],
+          "emotion": "serious"
+        }
+      ]
+    },
+    {
+      "type": "art",
+      "label": "The tightrope",
+      "art": "a circus figure walking a tightrope with arms out, steady and calm, while a safety net waits below and a small crowd watches",
+      "lines": [
+        {
+          "say": "Picture a tightrope walker. Confidence is the steady step, built from hours of practice."
+        },
+        {
+          "say": "It knows about the net. It is not pretending the drop does not exist."
+        }
+      ]
+    },
+    {
+      "type": "duo",
+      "bit": "call",
+      "lines": [
+        {
+          "say": "Hello Prof Brainstein! Are you sure you know the way to the restaurant?",
+          "who": "marie",
+          "via": "phone",
+          "emotion": "warm"
+        },
+        {
+          "say": "Completely sure, dear. I never get lost.",
+          "who": "prof",
+          "emotion": "excited"
+        },
+        {
+          "say": "You got lost last Tuesday.",
+          "who": "marie",
+          "via": "phone",
+          "emotion": "warm",
+          "act": "[chuckle]"
+        }
+      ]
+    },
+    {
+      "type": "title",
+      "kicker": "Chapter 2",
+      "text": "Confident or cocky?"
+    },
+    {
+      "type": "pair",
+      "x": "Confident",
+      "y": "Cocky",
+      "lines": [
+        {
+          "say": "So confident means your belief roughly matches your ability.",
+          "fact": true,
+          "src": [
+            0
+          ],
+          "focus": "x"
+        },
+        {
+          "say": "Cocky means your belief runs ahead of your ability, and you show it off.",
+          "fact": true,
+          "src": [
+            1
+          ],
+          "focus": "y"
+        },
+        {
+          "say": "Confident says, I prepared, I think I can do this. Cocky says, I did not prepare, and I will still win."
+        },
+        {
+          "say": "Confident people can still be nervous. Cocky people usually act like nerves are for other people."
+        }
+      ]
+    },
+    {
+      "type": "ex",
+      "label": "The penalty kick",
+      "life": "a soccer field at dusk where a player figure spins the ball on one finger before a penalty kick, while the goalkeeper figure crouches ready",
+      "pan": 1,
+      "lines": [
+        {
+          "say": "Picture a penalty kick. One player takes a breath, aims, and shoots."
+        },
+        {
+          "say": "Another spins the ball on a finger, waves at the crowd, and then misses. Cocky has a way of tripping itself."
+        }
+      ]
+    },
+    {
+      "type": "myth",
+      "myth": "Arrogant people are just very confident.",
+      "fact": "Arrogance can hide brittle self-esteem.",
+      "flip": 1,
+      "lines": [
+        {
+          "say": "Which brings us to a myth. Arrogant people simply have too much confidence.",
+          "emotion": "curious"
+        },
+        {
+          "say": "Psychologist Guy Winch writes that hubristic pride, the arrogant kind, is linked to brittle self-esteem and being prone to shame.",
+          "fact": true,
+          "src": [
+            4
+          ],
+          "emotion": "serious"
+        },
+        {
+          "say": "So the loud show can sometimes be armor. Real confidence usually does not need an audience.",
+          "fact": true,
+          "src": [
+            4
+          ]
+        },
+        {
+          "say": "That does not excuse arrogant behavior. But it can explain why the loudest person in the room is not always the most sure of themselves."
+        }
+      ]
+    },
+    {
+      "type": "title",
+      "kicker": "Chapter 3",
+      "text": "Two kinds of pride"
+    },
+    {
+      "type": "quote",
+      "quote": "a self-conscious emotion that occurs when a goal has been attained",
+      "by": "APA Dictionary of Psychology",
+      "src": 2,
+      "lines": [
+        {
+          "say": "Now pride. The APA defines it as a self-conscious emotion that occurs when a goal has been attained.",
+          "fact": true,
+          "src": [
+            2
+          ]
+        },
+        {
+          "say": "It differs from joy and happiness, the APA says, because pride needs the approval of others. It is social.",
+          "fact": true,
+          "src": [
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "type": "talk",
+      "words": [
+        "Pride",
+        "Chest puffed up",
+        "Seen everywhere",
+        "Helps us try harder"
+      ],
+      "at": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "lines": [
+        {
+          "say": "The APA describes the pride display: puffing up of the chest and directing attention to others or an audience.",
+          "fact": true,
+          "src": [
+            2
+          ]
+        },
+        {
+          "say": "Psychologist Jessica Tracy argues the pride display is recognizable in cultures around the world.",
+          "fact": true,
+          "src": [
+            3
+          ]
+        },
+        {
+          "say": "Another writer adds it is seen even in people who were born blind.",
+          "fact": true,
+          "src": [
+            5
+          ],
+          "emotion": "surprised"
+        },
+        {
+          "say": "And in one study, people told their scores were high worked twice as long on the next set of problems. Pride can push us forward.",
+          "fact": true,
+          "src": [
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "type": "art",
+      "label": "The finish line",
+      "art": "a runner figure crossing a finish line with arms raised high and chest out, family figures cheering from the side with a homemade flag",
+      "lines": [
+        {
+          "say": "Picture crossing a finish line after months of training. Arms up, chest out."
+        },
+        {
+          "say": "That pride was earned. Psychologists call it authentic pride.",
+          "fact": true,
+          "src": [
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "type": "card",
+      "term": "Pride",
+      "points": [
+        "Authentic: earned",
+        "Hubristic: assumed",
+        "Not one scale"
+      ],
+      "lines": [
+        {
+          "say": "Tracy splits pride in two. Authentic pride comes from real effort and achievement.",
+          "fact": true,
+          "src": [
+            3
+          ]
+        },
+        {
+          "say": "Hubristic pride, she says, is pride that has been falsely assumed without merit.",
+          "fact": true,
+          "src": [
+            3
+          ]
+        },
+        {
+          "say": "Winch adds that the two are not actually on the same continuum. They are different things.",
+          "fact": true,
+          "src": [
+            4
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pair",
+      "x": "Pride",
+      "y": "Arrogance",
+      "lines": [
+        {
+          "say": "So authentic pride is feeling good about something you really did.",
+          "fact": true,
+          "src": [
+            3
+          ],
+          "focus": "x"
+        },
+        {
+          "say": "Arrogance is the hubristic kind. Winch says it tends to involve egotism, and a focus on dominance.",
+          "fact": true,
+          "src": [
+            4
+          ],
+          "focus": "y"
+        },
+        {
+          "say": "And people notice. People showing authentic pride were seen as more likable.",
+          "fact": true,
+          "src": [
+            4
+          ]
+        },
+        {
+          "say": "In Tracy's research, leaders with authentic pride tended to be better liked, and their groups did better on creative tasks.",
+          "fact": true,
+          "src": [
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "type": "duo",
+      "bit": "takeover",
+      "lines": [
+        {
+          "say": "My turn, dear. Winch says worrying about becoming arrogant is a strong sign you probably will not.",
+          "who": "marie",
+          "fact": true,
+          "src": [
+            4
+          ],
+          "emotion": "excited"
+        },
+        {
+          "say": "He has never worried about it once.",
+          "who": "marie",
+          "emotion": "warm"
+        },
+        {
+          "say": "Hey! I am worrying right now!",
+          "who": "prof",
+          "emotion": "surprised"
+        }
+      ]
+    },
+    {
+      "type": "title",
+      "kicker": "Chapter 4",
+      "text": "Pride and vanity"
+    },
+    {
+      "type": "pair",
+      "x": "Pride",
+      "y": "Vanity",
+      "lines": [
+        {
+          "say": "Last pair. Pride is about what you achieved.",
+          "fact": true,
+          "src": [
+            2
+          ],
+          "focus": "x"
+        },
+        {
+          "say": "Psychiatrist Neel Burton describes vanity as an inflated sense of ourselves in the eyes of others.",
+          "fact": true,
+          "src": [
+            5
+          ],
+          "focus": "y"
+        },
+        {
+          "say": "Pride says, I did well. Vanity says, look at me. Mostly, look at how I look."
+        }
+      ]
+    },
+    {
+      "type": "card",
+      "term": "Vanity",
+      "points": [
+        "How others see you",
+        "Inflated",
+        "Needs a mirror"
+      ],
+      "lines": [
+        {
+          "say": "Burton traces proper pride back to Aristotle: thinking yourself worthy of great things, and being worthy of them.",
+          "fact": true,
+          "src": [
+            5
+          ]
+        },
+        {
+          "say": "Thinking yourself worthy of more than you warrant, he writes, makes you hubristic or vain.",
+          "fact": true,
+          "src": [
+            5
+          ]
+        },
+        {
+          "say": "And underestimating yourself has its own old word: pusillanimous. Fun to say, not fun to be.",
+          "fact": true,
+          "src": [
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "type": "ex",
+      "label": "The shop window",
+      "life": "a city street where a figure stops in front of every shop window to fix their hair, while a friend figure waits impatiently holding two ice creams",
+      "pan": 1,
+      "lines": [
+        {
+          "say": "You know this one. Someone who checks their reflection in every shop window on the street."
+        },
+        {
+          "say": "Their friend's ice cream is melting. That is vanity. A little is human. A lot leaves others waiting."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "cols": [
+        "Confidence",
+        "Arrogance",
+        "Pride",
+        "Vanity"
+      ],
+      "rows": [
+        [
+          "Built on",
+          "Real ability",
+          "Assumed greatness",
+          "Real achievement",
+          "Looks and image"
+        ],
+        [
+          "Focus",
+          "The task",
+          "Being on top",
+          "What you did",
+          "How you look"
+        ],
+        [
+          "Others feel",
+          "Safe",
+          "Smaller",
+          "Happy for you",
+          "Ignored"
+        ]
+      ],
+      "lines": [
+        {
+          "say": "Here are the four in one table, from the sources in the description.",
+          "fact": true,
+          "src": [
+            1,
+            2,
+            4,
+            5
+          ]
+        },
+        {
+          "say": "Confidence trusts your ability. Arrogance needs to be on top. Pride celebrates real work. Vanity needs an audience."
+        }
+      ]
+    },
+    {
+      "type": "talk",
+      "words": [
+        "Keeping it healthy",
+        "Prepare",
+        "Share the credit",
+        "Admit mistakes"
+      ],
+      "at": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "lines": [
+        {
+          "say": "So how do you stay confident without tipping over? Tracy's advice includes tempering somewhat your emotional display of pride.",
+          "fact": true,
+          "src": [
+            3
+          ],
+          "emotion": "warm"
+        },
+        {
+          "say": "Prepare, so your confidence is earned.",
+          "fact": true,
+          "src": [
+            1
+          ]
+        },
+        {
+          "say": "Share the credit with the people who helped."
+        },
+        {
+          "say": "And admit when you are wrong. Nothing shows real confidence like saying, I made a mistake.",
+          "emotion": "warm"
+        }
+      ]
+    },
+    {
+      "type": "ex",
+      "label": "Back to the group project",
+      "life": "a library table where one student figure confidently explains a plan with a pen while three classmate figures lean in and nod along, books open",
+      "pan": 1,
+      "lines": [
+        {
+          "say": "So, back to the group project. The leader everyone liked had confidence and earned pride."
+        },
+        {
+          "say": "The one who made everyone feel smaller? That was arrogance. You can be the first kind.",
+          "emotion": "warm"
+        }
+      ]
+    },
+    {
+      "type": "duo",
+      "bit": "duo_outro",
+      "lines": [
+        {
+          "say": "And that is why he never asks for directions.",
+          "who": "marie",
+          "emotion": "warm"
+        },
+        {
+          "say": "See you next class!",
+          "who": "both",
+          "emotion": "excited"
+        }
+      ]
+    },
+    {
+      "type": "outro",
+      "words": [
+        "COMMENT",
+        "WATCH THE SHORTS",
+        "SUBSCRIBE"
+      ],
+      "lines": [
+        {
+          "say": "Write your answer in the comments. The best one gets pinned.",
+          "emotion": "warm"
+        },
+        {
+          "say": "Every pair from today has its own sixty-second Short on the channel, if you want a quick review."
+        },
+        {
+          "say": "And subscribe, because next class, we look at humility and modesty, and why they are not the same."
+        }
+      ]
+    }
+  ]
+}

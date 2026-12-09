@@ -17,7 +17,7 @@ def test_a2_is_registered_next_to_a_and_a1():
 def test_every_pair_is_valid_checked_sourced_and_unique():
     rows = A.bank()
     chars = A.characters()
-    assert len(rows) >= 30
+    assert len(rows) >= 312
     for r in rows:
         assert A.validate_pair(r, chars) == [], (r["x"], r["y"], A.validate_pair(r, chars))
     keys = [A.pair_key(r) for r in rows]

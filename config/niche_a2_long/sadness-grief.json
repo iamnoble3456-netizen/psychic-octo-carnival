@@ -1,0 +1,758 @@
+{
+  "key": "sadness-grief",
+  "style": 2,
+  "title": "Sadness vs Depression vs Grief vs Mourning: What's the Real Difference?",
+  "cluster": "emotions",
+  "hook_line": "Sad, depressed, grieving, mourning. Four heavy words people use for a bad time, and knowing which one fits can tell you when to ask for help. Every source is listed below.",
+  "intro_chapter": "Sad or depressed?",
+  "rows": [
+    "depression|sadness",
+    "grief|sadness",
+    "grief|mourning",
+    "melancholy|sadness"
+  ],
+  "keys": [
+    "sadness",
+    "depression",
+    "grief",
+    "mourning",
+    "melancholy"
+  ],
+  "tags": [
+    "sadness vs depression",
+    "grief vs sadness",
+    "grief vs mourning",
+    "melancholy",
+    "psychology",
+    "whats the difference"
+  ],
+  "thumb": {
+    "x": "Sadness",
+    "y": "Depression",
+    "text": "NOT THE SAME?"
+  },
+  "pinned_comment": "Homework, a gentle one: think of a time you felt sad. What helped it pass? A person, a walk, a song, time? Share what helps you below. Someone else might need it. The kindest answer gets pinned.",
+  "shorts_line": "Every pair in this lesson has its own 60-second Short on the channel: search the channel for What's the difference.",
+  "sources": [
+    "https://dictionary.apa.org/sadness",
+    "https://dictionary.apa.org/depression",
+    "https://www.nhs.uk/mental-health/conditions/depression-in-adults/overview/",
+    "https://dictionary.apa.org/grief",
+    "https://www.nhs.uk/mental-health/feelings-symptoms-behaviours/feelings-and-symptoms/grief-bereavement-loss/",
+    "https://dictionary.apa.org/bereavement",
+    "https://dictionary.apa.org/mourning"
+  ],
+  "scenes": [
+    {
+      "type": "question",
+      "q": "Sad or depressed?",
+      "lines": [
+        {
+          "say": "You have had a rough week. Someone says, you seem depressed. Are you? Or are you sad?",
+          "emotion": "curious"
+        },
+        {
+          "say": "People swap these words all the time. In psychology, the difference really matters.",
+          "emotion": "serious"
+        },
+        {
+          "say": "Today we gently sort out sadness, depression, grief, mourning, and an old word, melancholy.",
+          "emotion": "warm"
+        }
+      ]
+    },
+    {
+      "type": "pair",
+      "x": "Sadness",
+      "y": "Depression",
+      "lines": [
+        {
+          "say": "Here is the version many people carry around. Sadness is feeling down.",
+          "focus": "x"
+        },
+        {
+          "say": "And depression is feeling really down.",
+          "focus": "y"
+        },
+        {
+          "say": "That is the trap. The difference is not only how strong it is. It is how long it lasts, and what it does to your whole life."
+        }
+      ]
+    },
+    {
+      "type": "ex",
+      "label": "A rainy Monday",
+      "life": "a figure sitting by a rainy window holding a warm mug, a cat curled up nearby, soft gray morning light",
+      "pan": 1,
+      "lines": [
+        {
+          "say": "You have had a day like this. Rain on the window, a heavy feeling, no real reason to smile.",
+          "sfx": "rain"
+        },
+        {
+          "say": "Is that sadness, or something more? We will come back to this window at the end."
+        }
+      ]
+    },
+    {
+      "type": "title",
+      "kicker": "Chapter 1",
+      "text": "What sadness really is"
+    },
+    {
+      "type": "quote",
+      "quote": "an emotional state of unhappiness, ranging in intensity from mild to extreme",
+      "by": "APA Dictionary of Psychology",
+      "src": 0,
+      "lines": [
+        {
+          "say": "The APA defines sadness as an emotional state of unhappiness, ranging in intensity from mild to extreme.",
+          "fact": true,
+          "src": [
+            0
+          ]
+        },
+        {
+          "say": "And it is usually aroused by the loss of something that is highly valued.",
+          "fact": true,
+          "src": [
+            0
+          ],
+          "emotion": "calm"
+        }
+      ]
+    },
+    {
+      "type": "card",
+      "term": "Sadness",
+      "points": [
+        "An emotion",
+        "Mild to extreme",
+        "Usually about a loss"
+      ],
+      "lines": [
+        {
+          "say": "So sadness is an emotion, a normal one.",
+          "fact": true,
+          "src": [
+            0
+          ]
+        },
+        {
+          "say": "It can be mild, like a cancelled trip, or very strong.",
+          "fact": true,
+          "src": [
+            0
+          ]
+        },
+        {
+          "say": "And it usually has a reason: something valued that was lost.",
+          "fact": true,
+          "src": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "type": "art",
+      "label": "The passing cloud",
+      "art": "a figure sitting on a hill under one gray cloud while sunlight breaks through behind it, wildflowers in the grass",
+      "lines": [
+        {
+          "say": "Picture a cloud passing over a hill. Sadness is real, it can be heavy, and it usually moves on."
+        },
+        {
+          "say": "That moving on is one of the big clues."
+        }
+      ]
+    },
+    {
+      "type": "duo",
+      "bit": "call",
+      "lines": [
+        {
+          "say": "Hello Prof Brainstein. You sound a little sad today.",
+          "who": "marie",
+          "via": "phone",
+          "emotion": "warm"
+        },
+        {
+          "say": "Just a long day, dear. Sad, not stuck.",
+          "who": "prof",
+          "emotion": "calm"
+        },
+        {
+          "say": "Then dinner will help. I ordered your favorite.",
+          "who": "marie",
+          "via": "phone",
+          "emotion": "warm"
+        }
+      ]
+    },
+    {
+      "type": "title",
+      "kicker": "Chapter 2",
+      "text": "When it is depression"
+    },
+    {
+      "type": "quote",
+      "quote": "a negative affective state, ranging from unhappiness and discontent to an extreme feeling of sadness",
+      "by": "APA Dictionary of Psychology",
+      "src": 1,
+      "lines": [
+        {
+          "say": "The APA gives depression two meanings. First, a negative affective state, ranging from unhappiness and discontent to an extreme feeling of sadness.",
+          "fact": true,
+          "src": [
+            1
+          ]
+        },
+        {
+          "say": "Second, any of the depressive disorders. That second meaning is the clinical one.",
+          "fact": true,
+          "src": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "type": "talk",
+      "words": [
+        "Depression",
+        "More than a few bad days",
+        "Changes sleep, eating, energy",
+        "Not a weakness"
+      ],
+      "at": [
+        0,
+        0,
+        1,
+        2
+      ],
+      "lines": [
+        {
+          "say": "The NHS puts it clearly. Depression is more than simply feeling unhappy or fed up for a few days.",
+          "fact": true,
+          "src": [
+            2
+          ]
+        },
+        {
+          "say": "The APA lists signs like altered eating or sleeping habits, and a lack of energy or motivation.",
+          "fact": true,
+          "src": [
+            1
+          ]
+        },
+        {
+          "say": "And the NHS stresses that depression is not a sign of weakness, or something you can snap out of.",
+          "fact": true,
+          "src": [
+            2
+          ],
+          "emotion": "serious"
+        }
+      ]
+    },
+    {
+      "type": "myth",
+      "myth": "Depression is just being very sad.",
+      "fact": "Depression is more than feeling sad.",
+      "flip": 1,
+      "lines": [
+        {
+          "say": "So here is a myth worth breaking. Depression is just being very sad.",
+          "emotion": "curious"
+        },
+        {
+          "say": "Sadness can be part of it. The APA says persistent sadness is one of the two defining symptoms of a major depressive episode.",
+          "fact": true,
+          "src": [
+            0
+          ]
+        },
+        {
+          "say": "But depression reaches into sleep, energy, and motivation too. It is more than a feeling. It can be a health condition.",
+          "fact": true,
+          "src": [
+            1,
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "type": "ex",
+      "label": "The friend who stopped coming",
+      "life": "an empty seat at a table of friends laughing at a cafe, one figure checking a phone with a worried look",
+      "pan": 1,
+      "lines": [
+        {
+          "say": "You may have seen this. A friend who stops coming out, stops answering, for weeks."
+        },
+        {
+          "say": "That is not just a sad day. That is a moment to check in, gently."
+        }
+      ]
+    },
+    {
+      "type": "title",
+      "kicker": "Chapter 3",
+      "text": "Grief"
+    },
+    {
+      "type": "quote",
+      "quote": "the anguish experienced after significant loss",
+      "by": "APA Dictionary of Psychology",
+      "src": 3,
+      "lines": [
+        {
+          "say": "Now grief. The APA defines grief as the anguish experienced after significant loss, usually the loss of a beloved person.",
+          "fact": true,
+          "src": [
+            3
+          ]
+        },
+        {
+          "say": "The NHS adds that most people experience grief when they lose something or someone important to them.",
+          "fact": true,
+          "src": [
+            4
+          ],
+          "emotion": "warm"
+        }
+      ]
+    },
+    {
+      "type": "pair",
+      "x": "Grief",
+      "y": "Sadness",
+      "lines": [
+        {
+          "say": "So grief is tied to a loss, and it can include many feelings at once.",
+          "fact": true,
+          "src": [
+            3
+          ],
+          "focus": "x"
+        },
+        {
+          "say": "Sadness is one of those feelings, and it can come from smaller losses too.",
+          "fact": true,
+          "src": [
+            0
+          ],
+          "focus": "y"
+        },
+        {
+          "say": "Grief can also bring anger, numbness, even moments of laughter. It is a whole weather system, not one cloud."
+        }
+      ]
+    },
+    {
+      "type": "talk",
+      "words": [
+        "Grief",
+        "No single timetable",
+        "Stages are a rough idea",
+        "Can last longer for some"
+      ],
+      "at": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "lines": [
+        {
+          "say": "The APA notes that not all losses lead to a strong grief response. People are different.",
+          "fact": true,
+          "src": [
+            3
+          ]
+        },
+        {
+          "say": "The NHS says people often talk about grief coming in stages.",
+          "fact": true,
+          "src": [
+            4
+          ]
+        },
+        {
+          "say": "And for some, it can last a very long time. The NHS calls this prolonged grief disorder, or complicated grief.",
+          "fact": true,
+          "src": [
+            4
+          ],
+          "emotion": "serious"
+        }
+      ]
+    },
+    {
+      "type": "art",
+      "label": "The empty chair",
+      "art": "a family dinner table with one chair left empty and a small vase of flowers on the place mat, warm evening light, figures holding hands",
+      "lines": [
+        {
+          "say": "Picture a family dinner, and one chair left empty. Everyone feels it, in their own way."
+        },
+        {
+          "say": "That is grief. Shared, but different for every person at the table."
+        }
+      ]
+    },
+    {
+      "type": "title",
+      "kicker": "Chapter 4",
+      "text": "Grief and mourning"
+    },
+    {
+      "type": "card",
+      "term": "Mourning",
+      "points": [
+        "Feeling and expressing grief",
+        "A process and a period",
+        "Not a disorder"
+      ],
+      "lines": [
+        {
+          "say": "The APA defines mourning as the process of feeling or expressing grief after losing a loved one, or the period during which this happens.",
+          "fact": true,
+          "src": [
+            6
+          ]
+        },
+        {
+          "say": "The APA notes these reactions can look similar to depression, but are less persistent and are not considered pathological.",
+          "fact": true,
+          "src": [
+            6
+          ]
+        },
+        {
+          "say": "In other words, mourning is a normal, healthy process.",
+          "fact": true,
+          "src": [
+            6
+          ],
+          "emotion": "warm"
+        }
+      ]
+    },
+    {
+      "type": "pair",
+      "x": "Grief",
+      "y": "Mourning",
+      "lines": [
+        {
+          "say": "So grief is the inner pain of the loss.",
+          "fact": true,
+          "src": [
+            3
+          ],
+          "focus": "x"
+        },
+        {
+          "say": "Mourning is the process of living through it, and often showing it.",
+          "fact": true,
+          "src": [
+            6
+          ],
+          "focus": "y"
+        },
+        {
+          "say": "Wearing black, gathering, telling stories. Those are ways people mourn."
+        }
+      ]
+    },
+    {
+      "type": "art",
+      "label": "The gathering",
+      "art": "a group of figures in a garden sharing a pot of tea, one figure telling a story while others smile softly, golden afternoon",
+      "lines": [
+        {
+          "say": "Picture people gathering, sharing stories, even laughing about the person they miss."
+        },
+        {
+          "say": "That is mourning too. It is not only tears. It is remembering together."
+        }
+      ]
+    },
+    {
+      "type": "talk",
+      "words": [
+        "Bereavement",
+        "The fact of the loss",
+        "Can change your role",
+        "Reactions vary"
+      ],
+      "at": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "lines": [
+        {
+          "say": "There is one more word you may hear: bereavement.",
+          "fact": true,
+          "src": [
+            5
+          ]
+        },
+        {
+          "say": "The APA defines bereavement as the condition of having lost a loved one. It is the situation, not the feeling.",
+          "fact": true,
+          "src": [
+            5
+          ]
+        },
+        {
+          "say": "It can even change your social role, like going from wife to widow.",
+          "fact": true,
+          "src": [
+            5
+          ]
+        },
+        {
+          "say": "And the APA adds that individual grief and mourning responses vary.",
+          "fact": true,
+          "src": [
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "type": "diagram",
+      "lines": [
+        {
+          "say": "So here is the order. Bereavement is the loss itself.",
+          "fact": true,
+          "src": [
+            5
+          ]
+        },
+        {
+          "say": "Grief is the anguish you feel.",
+          "fact": true,
+          "src": [
+            3
+          ]
+        },
+        {
+          "say": "Mourning is the process of living through it.",
+          "fact": true,
+          "src": [
+            6
+          ]
+        }
+      ],
+      "diagram": {
+        "kind": "flow",
+        "boxes": [
+          "Bereavement",
+          "Grief",
+          "Mourning"
+        ]
+      },
+      "at": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "type": "duo",
+      "bit": "takeover",
+      "lines": [
+        {
+          "say": "My turn, dear. The APA notes mourning can even include anger, at the person for leaving.",
+          "who": "marie",
+          "fact": true,
+          "src": [
+            6
+          ],
+          "emotion": "calm"
+        },
+        {
+          "say": "Feelings do not have to make sense to be normal.",
+          "who": "marie",
+          "emotion": "warm"
+        },
+        {
+          "say": "That was beautifully put, dear.",
+          "who": "prof",
+          "emotion": "warm"
+        }
+      ]
+    },
+    {
+      "type": "title",
+      "kicker": "Chapter 5",
+      "text": "Melancholy"
+    },
+    {
+      "type": "pair",
+      "x": "Melancholy",
+      "y": "Sadness",
+      "lines": [
+        {
+          "say": "Last, an old word with a soft sound. Melancholy.",
+          "focus": "x"
+        },
+        {
+          "say": "In everyday speech, melancholy is a quiet, thoughtful sadness, often without a clear cause.",
+          "focus": "y"
+        },
+        {
+          "say": "Sadness usually has a reason. Melancholy can just drift in, like a slow song on a gray afternoon. If a low mood lasts for weeks, though, it is time to talk to someone."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "cols": [
+        "Sadness",
+        "Depression",
+        "Grief",
+        "Mourning"
+      ],
+      "rows": [
+        [
+          "What it is",
+          "An emotion",
+          "A state or condition",
+          "Anguish after loss",
+          "Process of grief"
+        ],
+        [
+          "Cause",
+          "A loss",
+          "Often no single cause",
+          "A significant loss",
+          "A loved one lost"
+        ],
+        [
+          "Lasts",
+          "Usually passes",
+          "Weeks or more",
+          "Varies a lot",
+          "A period"
+        ]
+      ],
+      "lines": [
+        {
+          "say": "Here are the four in one table, from the sources in the description.",
+          "fact": true,
+          "src": [
+            0,
+            1,
+            3,
+            6
+          ]
+        },
+        {
+          "say": "Sadness is an emotion. Depression is more than a feeling. Grief is the pain of loss. And mourning is how we live through it."
+        }
+      ]
+    },
+    {
+      "type": "talk",
+      "words": [
+        "Where to get help",
+        "Talk to a GP or doctor",
+        "Most people recover",
+        "Reach out to someone"
+      ],
+      "at": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "lines": [
+        {
+          "say": "Here is the most important part. The NHS says it is important to seek help from a GP if you think you may be depressed.",
+          "fact": true,
+          "src": [
+            2
+          ],
+          "emotion": "warm"
+        },
+        {
+          "say": "And the good news: most people with depression can make a full recovery.",
+          "fact": true,
+          "src": [
+            2
+          ],
+          "emotion": "warm"
+        },
+        {
+          "say": "For grief, the NHS page lists support services, including routes for people under 18.",
+          "fact": true,
+          "src": [
+            4
+          ]
+        },
+        {
+          "say": "If you are struggling right now, tell someone you trust today. You do not have to carry it alone.",
+          "emotion": "warm"
+        }
+      ]
+    },
+    {
+      "type": "ex",
+      "label": "Back to the rainy window",
+      "life": "a figure sitting by a rainy window holding a warm mug, a cat curled up nearby, soft gray morning light",
+      "pan": 1,
+      "lines": [
+        {
+          "say": "So, back to the rainy window. One gray Monday is most likely sadness. It will pass."
+        },
+        {
+          "say": "Weeks of gray, with no energy and no sleep, is different. That is when you reach out. And that is a strong thing to do.",
+          "emotion": "warm"
+        }
+      ]
+    },
+    {
+      "type": "duo",
+      "bit": "duo_outro",
+      "lines": [
+        {
+          "say": "And that is why he always calls me when it rains.",
+          "who": "marie",
+          "emotion": "warm"
+        },
+        {
+          "say": "See you next class!",
+          "who": "both",
+          "emotion": "warm"
+        }
+      ]
+    },
+    {
+      "type": "outro",
+      "words": [
+        "COMMENT",
+        "WATCH THE SHORTS",
+        "SUBSCRIBE"
+      ],
+      "lines": [
+        {
+          "say": "Write your answer in the comments. The best one gets pinned.",
+          "emotion": "warm"
+        },
+        {
+          "say": "Every pair from today has its own sixty-second Short on the channel, if you want a quick review."
+        },
+        {
+          "say": "And subscribe, because next class, we look at loneliness and solitude, and why being alone is not always lonely."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,687 @@
+{
+  "key": "self-esteem",
+  "style": 2,
+  "title": "Self-Esteem vs Self-Confidence vs Ego vs Narcissism: What's the Real Difference?",
+  "cluster": "self",
+  "hook_line": "You can be confident at football and still have low self-esteem. And a big ego is not the same as narcissism. Here is what psychology says about how we see ourselves, with every source listed below.",
+  "intro_chapter": "Confident, or high self-esteem?",
+  "rows": [
+    "self-confidence|self-esteem",
+    "narcissism|self-esteem",
+    "ego|self-esteem",
+    "self-respect|self-worth"
+  ],
+  "keys": [
+    "self-esteem",
+    "self-confidence",
+    "narcissism",
+    "ego",
+    "self-worth",
+    "self-respect"
+  ],
+  "tags": [
+    "self-esteem vs confidence",
+    "narcissism",
+    "ego",
+    "self-worth",
+    "psychology",
+    "whats the difference"
+  ],
+  "thumb": {
+    "x": "Self-esteem",
+    "y": "Confidence",
+    "text": "NOT THE SAME?"
+  },
+  "pinned_comment": "Homework: think of someone who is great on stage but quiet about themselves afterward. High confidence, low self-esteem, or the other way round? Make your case below. The best answer gets pinned.",
+  "shorts_line": "Every pair in this lesson has its own 60-second Short on the channel: search the channel for What's the difference.",
+  "sources": [
+    "https://dictionary.apa.org/self-esteem",
+    "https://dictionary.apa.org/self-confidence",
+    "https://dictionary.apa.org/narcissism",
+    "https://my.clevelandclinic.org/health/diseases/9742-narcissistic-personality-disorder",
+    "https://dictionary.apa.org/ego",
+    "https://dictionary.apa.org/self-worth",
+    "https://dictionary.apa.org/self-respect",
+    "https://www.psychologytoday.com/us/basics/self-esteem",
+    "https://www.psychologytoday.com/us/basics/narcissism",
+    "https://www.psychologytoday.com/us/basics/confidence"
+  ],
+  "scenes": [
+    {
+      "type": "question",
+      "q": "Confident, or high self-esteem?",
+      "lines": [
+        {
+          "say": "A singer walks on stage and owns it. Then, backstage, they feel like a fraud. Confident? Yes. High self-esteem? Maybe not.",
+          "emotion": "curious"
+        },
+        {
+          "say": "We use these words as if they meant the same thing. In psychology, they really do not.",
+          "emotion": "surprised"
+        },
+        {
+          "say": "Today we sort out self-esteem, self-confidence, ego, narcissism, self-worth, and self-respect.",
+          "emotion": "excited"
+        }
+      ]
+    },
+    {
+      "type": "pair",
+      "x": "Self-esteem",
+      "y": "Self-confidence",
+      "lines": [
+        {
+          "say": "Here is the version most people know. Self-esteem is feeling good about yourself.",
+          "focus": "x"
+        },
+        {
+          "say": "And self-confidence is also feeling good about yourself, but louder.",
+          "focus": "y"
+        },
+        {
+          "say": "The real difference is what you are judging. Your whole self, or what you can do."
+        }
+      ]
+    },
+    {
+      "type": "ex",
+      "label": "The talent show",
+      "life": "a school stage with a spotlight where a student figure plays guitar boldly to a cheering crowd, then sits alone backstage hugging the guitar",
+      "pan": 1,
+      "lines": [
+        {
+          "say": "You have seen this. The star of the talent show, brilliant on stage, then quiet and doubtful backstage."
+        },
+        {
+          "say": "Hold that picture. By the end, you will know exactly what was going on."
+        }
+      ]
+    },
+    {
+      "type": "title",
+      "kicker": "Chapter 1",
+      "text": "Self-esteem"
+    },
+    {
+      "type": "quote",
+      "quote": "the degree to which the qualities and characteristics contained in one's self-concept are perceived to be positive",
+      "by": "APA Dictionary of Psychology",
+      "src": 0,
+      "lines": [
+        {
+          "say": "The APA defines self-esteem as the degree to which the qualities and characteristics in your self-concept are perceived to be positive.",
+          "fact": true,
+          "src": [
+            0
+          ]
+        },
+        {
+          "say": "In plain words: how good you think you are, overall, as a person.",
+          "fact": true,
+          "src": [
+            0
+          ],
+          "emotion": "calm"
+        }
+      ]
+    },
+    {
+      "type": "talk",
+      "words": [
+        "Self-esteem",
+        "Part of mental health",
+        "Low self-esteem hurts",
+        "Too much backfires"
+      ],
+      "at": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "lines": [
+        {
+          "say": "The APA says a reasonably high degree of self-esteem is considered an important ingredient of mental health.",
+          "fact": true,
+          "src": [
+            0
+          ]
+        },
+        {
+          "say": "And low self-esteem and feelings of worthlessness are common symptoms of depression.",
+          "fact": true,
+          "src": [
+            0
+          ],
+          "emotion": "serious"
+        },
+        {
+          "say": "But Psychology Today warns that too much self-love results in an off-putting sense of entitlement.",
+          "fact": true,
+          "src": [
+            7
+          ]
+        },
+        {
+          "say": "And here is a hopeful one: research suggests self-esteem grows, by varying degrees, until age 60.",
+          "fact": true,
+          "src": [
+            7
+          ],
+          "emotion": "warm"
+        }
+      ]
+    },
+    {
+      "type": "art",
+      "label": "The mirror",
+      "art": "a figure standing in front of a tall mirror, the reflection standing a little taller and smiling, soft morning light in a bedroom",
+      "lines": [
+        {
+          "say": "Picture looking in a mirror. Self-esteem is not what the mirror shows. It is how you feel about who is looking."
+        },
+        {
+          "say": "That feeling is built over years, not in a single day."
+        }
+      ]
+    },
+    {
+      "type": "card",
+      "term": "Self-confidence",
+      "points": [
+        "Trust in your abilities",
+        "Task by task",
+        "Can be learned"
+      ],
+      "lines": [
+        {
+          "say": "The APA defines self-confidence as trust in one's abilities, capacities, and judgment.",
+          "fact": true,
+          "src": [
+            1
+          ]
+        },
+        {
+          "say": "A belief that you are capable of successfully meeting the demands of a task.",
+          "fact": true,
+          "src": [
+            1
+          ]
+        },
+        {
+          "say": "Psychology Today adds that confidence is not an innate, fixed characteristic. It can grow.",
+          "fact": true,
+          "src": [
+            7
+          ]
+        }
+      ]
+    },
+    {
+      "type": "duo",
+      "bit": "call",
+      "lines": [
+        {
+          "say": "Hello Prof Brainstein! You sounded very confident in that lecture.",
+          "who": "marie",
+          "via": "phone",
+          "emotion": "warm"
+        },
+        {
+          "say": "Thank you, dear. Inside I was terrified.",
+          "who": "prof",
+          "emotion": "surprised"
+        },
+        {
+          "say": "Confident outside, nervous inside. Classic.",
+          "who": "marie",
+          "via": "phone",
+          "emotion": "warm",
+          "act": "[chuckle]"
+        }
+      ]
+    },
+    {
+      "type": "pair",
+      "x": "Self-esteem",
+      "y": "Self-confidence",
+      "lines": [
+        {
+          "say": "So self-esteem is your overall sense of your own value.",
+          "fact": true,
+          "src": [
+            0
+          ],
+          "focus": "x"
+        },
+        {
+          "say": "Self-confidence is trust that you can do a particular thing.",
+          "fact": true,
+          "src": [
+            1
+          ],
+          "focus": "y"
+        },
+        {
+          "say": "You can be confident at football and low in self-esteem. Or high in self-esteem and nervous about a test."
+        },
+        {
+          "say": "Confidence changes from task to task. Self-esteem is the ground you stand on while you try them all."
+        }
+      ]
+    },
+    {
+      "type": "title",
+      "kicker": "Chapter 2",
+      "text": "Ego and narcissism"
+    },
+    {
+      "type": "card",
+      "term": "Ego",
+      "points": [
+        "Latin for I",
+        "Your sense of self",
+        "Deals with the real world"
+      ],
+      "lines": [
+        {
+          "say": "The APA defines ego as the self, particularly the conscious sense of self. It is Latin for I.",
+          "fact": true,
+          "src": [
+            4
+          ]
+        },
+        {
+          "say": "In Freud's theory, the ego is the part of the personality that deals with the external world and its practical demands.",
+          "fact": true,
+          "src": [
+            4
+          ]
+        },
+        {
+          "say": "In everyday speech, a big ego means someone who thinks highly of themselves, maybe a bit too highly."
+        },
+        {
+          "say": "So the same little word means two very different things, depending on who is talking."
+        }
+      ]
+    },
+    {
+      "type": "pair",
+      "x": "Ego",
+      "y": "Self-esteem",
+      "lines": [
+        {
+          "say": "So in psychology, the ego is simply your sense of self. Everyone has one.",
+          "fact": true,
+          "src": [
+            4
+          ],
+          "focus": "x"
+        },
+        {
+          "say": "Self-esteem is how positive you feel about that self.",
+          "fact": true,
+          "src": [
+            0
+          ],
+          "focus": "y"
+        },
+        {
+          "say": "People argue about this one. When we say someone has a big ego, do we mean high self-esteem, or something less healthy?"
+        }
+      ]
+    },
+    {
+      "type": "ex",
+      "label": "The selfie stick",
+      "life": "a sunny tourist square where one figure holds a selfie stick high, posing dramatically, while friends behind wait with crossed arms",
+      "pan": 1,
+      "lines": [
+        {
+          "say": "Picture a trip with a friend who needs forty selfies at every stop."
+        },
+        {
+          "say": "Big ego? Maybe. But one trip does not make anyone a narcissist. Let's see why."
+        }
+      ]
+    },
+    {
+      "type": "quote",
+      "quote": "excessive self-love or egocentrism",
+      "by": "APA Dictionary of Psychology",
+      "src": 2,
+      "lines": [
+        {
+          "say": "The APA defines narcissism simply: excessive self-love or egocentrism.",
+          "fact": true,
+          "src": [
+            2
+          ]
+        },
+        {
+          "say": "Psychology Today adds that it is characterized by a grandiose sense of self-importance and a lack of empathy for others.",
+          "fact": true,
+          "src": [
+            8
+          ]
+        }
+      ]
+    },
+    {
+      "type": "myth",
+      "myth": "Narcissists have too much self-esteem.",
+      "fact": "Narcissism is not just high self-esteem.",
+      "flip": 1,
+      "lines": [
+        {
+          "say": "Which brings us to a myth. Narcissists just have too much self-esteem.",
+          "emotion": "curious"
+        },
+        {
+          "say": "Psychology Today says narcissism does not necessarily represent a surplus of self-esteem, or of insecurity.",
+          "fact": true,
+          "src": [
+            8
+          ],
+          "emotion": "serious"
+        },
+        {
+          "say": "Healthy self-esteem includes caring about others. Narcissism leaves little room for them.",
+          "fact": true,
+          "src": [
+            0,
+            8
+          ]
+        }
+      ]
+    },
+    {
+      "type": "art",
+      "label": "The peacock",
+      "art": "a cartoon peacock figure fanning huge bright feathers in a park while small bird figures around it try to speak and are ignored",
+      "lines": [
+        {
+          "say": "Picture a peacock with its feathers spread, so busy showing off that it never notices the other birds."
+        },
+        {
+          "say": "Pride is fine. Forgetting everyone else is the warning sign."
+        }
+      ]
+    },
+    {
+      "type": "talk",
+      "words": [
+        "Narcissistic personality disorder",
+        "A health condition",
+        "Rare",
+        "Only experts diagnose"
+      ],
+      "at": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "lines": [
+        {
+          "say": "There is also a clinical condition. Cleveland Clinic describes narcissistic personality disorder as a mental health condition.",
+          "fact": true,
+          "src": [
+            3
+          ]
+        },
+        {
+          "say": "It says between 0.5 and 5 percent of people in the US may have it.",
+          "fact": true,
+          "src": [
+            3
+          ]
+        },
+        {
+          "say": "And there are no lab or imaging tests for it. Only a trained professional can diagnose it.",
+          "fact": true,
+          "src": [
+            3
+          ],
+          "emotion": "serious"
+        },
+        {
+          "say": "So please do not diagnose your ex. Selfish and narcissistic are not the same thing.",
+          "emotion": "warm"
+        }
+      ]
+    },
+    {
+      "type": "duo",
+      "bit": "takeover",
+      "lines": [
+        {
+          "say": "My turn, dear. Cleveland Clinic says some people with this condition even fake humility.",
+          "who": "marie",
+          "fact": true,
+          "src": [
+            3
+          ],
+          "emotion": "excited"
+        },
+        {
+          "say": "He fakes humility only when he loses at chess.",
+          "who": "marie",
+          "emotion": "warm"
+        },
+        {
+          "say": "Hey! I let you win!",
+          "who": "prof",
+          "emotion": "surprised"
+        }
+      ]
+    },
+    {
+      "type": "title",
+      "kicker": "Chapter 3",
+      "text": "Self-worth and self-respect"
+    },
+    {
+      "type": "quote",
+      "quote": "an individual's evaluation of themself as a valuable, capable human being deserving of respect",
+      "by": "APA Dictionary of Psychology",
+      "src": 5,
+      "lines": [
+        {
+          "say": "Last pair. The APA defines self-worth as your evaluation of yourself as a valuable, capable human being deserving of respect and consideration.",
+          "fact": true,
+          "src": [
+            5
+          ]
+        },
+        {
+          "say": "Positive self-worth tends to go along with self-acceptance and self-esteem.",
+          "fact": true,
+          "src": [
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pair",
+      "x": "Self-respect",
+      "y": "Self-worth",
+      "lines": [
+        {
+          "say": "The APA describes self-respect as a feeling of self-worth, especially a proper regard for your values, character, and dignity.",
+          "fact": true,
+          "src": [
+            6
+          ],
+          "focus": "x"
+        },
+        {
+          "say": "Self-worth is believing you are valuable.",
+          "fact": true,
+          "src": [
+            5
+          ],
+          "focus": "y"
+        },
+        {
+          "say": "A common way to put it: self-worth is what you believe. Self-respect is how you act on it, like walking away from someone who treats you badly."
+        }
+      ]
+    },
+    {
+      "type": "art",
+      "label": "The open door",
+      "art": "a figure calmly walking out of a noisy party through an open door into a quiet starry night, a few figures behind still arguing",
+      "lines": [
+        {
+          "say": "Picture someone calmly leaving a party where people keep mocking them."
+        },
+        {
+          "say": "No drama, no shouting. That is self-respect in action."
+        }
+      ]
+    },
+    {
+      "type": "talk",
+      "words": [
+        "Growing healthy self-esteem",
+        "Know your insecurities",
+        "Not too much",
+        "Small wins"
+      ],
+      "at": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "lines": [
+        {
+          "say": "So how do you build the healthy kind? Psychology Today says confidence comes from self-awareness, and the ability to tolerate and reflect on your insecurities.",
+          "fact": true,
+          "src": [
+            9
+          ]
+        },
+        {
+          "say": "Not hiding them. Looking at them, calmly.",
+          "fact": true,
+          "src": [
+            9
+          ]
+        },
+        {
+          "say": "It also warns that too much confidence can come off as cockiness, arrogance, or narcissism.",
+          "fact": true,
+          "src": [
+            9
+          ]
+        },
+        {
+          "say": "A simple start: notice one thing you did well today, and one kind thing you did for someone. Small wins add up.",
+          "emotion": "warm"
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "cols": [
+        "Self-esteem",
+        "Confidence",
+        "Narcissism",
+        "Self-respect"
+      ],
+      "rows": [
+        [
+          "About",
+          "Your overall value",
+          "What you can do",
+          "Excessive self-love",
+          "Your dignity"
+        ],
+        [
+          "Healthy?",
+          "Yes, in balance",
+          "Yes, grows with practice",
+          "No, little empathy",
+          "Yes"
+        ],
+        [
+          "Sounds like",
+          "I am okay",
+          "I can do this",
+          "I am the best",
+          "I deserve better"
+        ]
+      ],
+      "lines": [
+        {
+          "say": "Here are four of them in one table, from the sources in the description.",
+          "fact": true,
+          "src": [
+            0,
+            1,
+            2,
+            6
+          ]
+        },
+        {
+          "say": "Self-esteem is your value. Confidence is your ability. Narcissism leaves others out. Self-respect protects your dignity."
+        }
+      ]
+    },
+    {
+      "type": "ex",
+      "label": "Back to the talent show",
+      "life": "a school stage with a spotlight where a student figure plays guitar boldly to a cheering crowd, then sits alone backstage hugging the guitar",
+      "pan": 1,
+      "lines": [
+        {
+          "say": "So, back to the talent show. Bold on stage means high confidence at playing guitar."
+        },
+        {
+          "say": "Doubting yourself backstage is about self-esteem. The good news? It can grow. Kind words from friends help more than you think.",
+          "emotion": "warm"
+        }
+      ]
+    },
+    {
+      "type": "duo",
+      "bit": "duo_outro",
+      "lines": [
+        {
+          "say": "And that is why he practices his lectures in the mirror.",
+          "who": "marie",
+          "emotion": "warm"
+        },
+        {
+          "say": "See you next class!",
+          "who": "both",
+          "emotion": "excited"
+        }
+      ]
+    },
+    {
+      "type": "outro",
+      "words": [
+        "COMMENT",
+        "WATCH THE SHORTS",
+        "SUBSCRIBE"
+      ],
+      "lines": [
+        {
+          "say": "Write your answer in the comments. The best one gets pinned.",
+          "emotion": "warm"
+        },
+        {
+          "say": "Every pair from today has its own sixty-second Short on the channel, if you want a quick review."
+        },
+        {
+          "say": "And subscribe, because next class, we find the line between confidence and arrogance."
+        }
+      ]
+    }
+  ]
+}

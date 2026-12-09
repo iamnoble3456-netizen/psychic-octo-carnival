@@ -1,0 +1,720 @@
+{
+  "key": "happiness-joy",
+  "style": 2,
+  "title": "Happiness vs Joy vs Contentment vs Fulfillment: What's the Real Difference?",
+  "cluster": "emotions",
+  "hook_line": "Happiness, joy, contentment, fulfillment. Four good feelings, and chasing the wrong one can make you less happy. Here is what psychology says, with every source listed below.",
+  "intro_chapter": "Happy or joyful?",
+  "rows": [
+    "happiness|joy",
+    "contentment|joy",
+    "fulfillment|satisfaction",
+    "cheerful|optimistic"
+  ],
+  "keys": [
+    "happiness",
+    "joy",
+    "contentment",
+    "satisfaction",
+    "fulfillment",
+    "cheerful",
+    "optimistic"
+  ],
+  "tags": [
+    "happiness vs joy",
+    "contentment",
+    "fulfillment vs satisfaction",
+    "cheerful vs optimistic",
+    "psychology",
+    "whats the difference"
+  ],
+  "thumb": {
+    "x": "Happiness",
+    "y": "Joy",
+    "text": "NOT THE SAME?"
+  },
+  "pinned_comment": "Homework: you finally finish a huge school project you worked on for months. Then you eat your favorite cake. Which one gave you joy, which gave you satisfaction, and which gave you fulfillment? Make your case below. The best answer gets pinned.",
+  "shorts_line": "Every pair in this lesson has its own 60-second Short on the channel: search the channel for What's the difference.",
+  "sources": [
+    "https://dictionary.apa.org/happiness",
+    "https://greatergood.berkeley.edu/topic/happiness/definition",
+    "https://dictionary.apa.org/joy",
+    "https://dictionary.apa.org/fulfillment",
+    "https://dictionary.apa.org/optimism"
+  ],
+  "scenes": [
+    {
+      "type": "question",
+      "q": "Happy or joyful?",
+      "lines": [
+        {
+          "say": "You hear your favorite song on the radio and start dancing. Is that happiness, or is that joy?",
+          "emotion": "curious"
+        },
+        {
+          "say": "We use these words like they are the same. Psychology says they work on different clocks.",
+          "emotion": "surprised"
+        },
+        {
+          "say": "Today we sort out happiness, joy, contentment, satisfaction, fulfillment, and two cousins, cheerful and optimistic.",
+          "emotion": "excited"
+        }
+      ]
+    },
+    {
+      "type": "pair",
+      "x": "Happiness",
+      "y": "Joy",
+      "lines": [
+        {
+          "say": "Here is the version most people know. Happiness is feeling good.",
+          "focus": "x"
+        },
+        {
+          "say": "And joy is feeling really good.",
+          "focus": "y"
+        },
+        {
+          "say": "Close, but there is more to it. One is a burst. The other is more like the weather of your whole life."
+        }
+      ]
+    },
+    {
+      "type": "ex",
+      "label": "The surprise party",
+      "life": "a living room full of balloons where a figure has just walked in, hands in the air, while friends jump out from behind the couch",
+      "pan": 1,
+      "lines": [
+        {
+          "say": "You have seen this. The lights come on, everyone jumps out, and someone screams with delight."
+        },
+        {
+          "say": "That moment is a big feeling. But does it make you a happy person? Keep that question in mind."
+        }
+      ]
+    },
+    {
+      "type": "title",
+      "kicker": "Chapter 1",
+      "text": "What happiness really is"
+    },
+    {
+      "type": "quote",
+      "quote": "an emotion of joy, gladness, satisfaction, and well-being",
+      "by": "APA Dictionary of Psychology",
+      "src": 0,
+      "lines": [
+        {
+          "say": "The APA defines happiness as an emotion of joy, gladness, satisfaction, and well-being.",
+          "fact": true,
+          "src": [
+            0
+          ]
+        },
+        {
+          "say": "Notice that joy is inside that definition. Happiness is the bigger box.",
+          "fact": true,
+          "src": [
+            0
+          ],
+          "emotion": "calm"
+        }
+      ]
+    },
+    {
+      "type": "talk",
+      "words": [
+        "Happiness",
+        "Joy, contentment, well-being",
+        "A sense of a good life",
+        "Studied as well-being"
+      ],
+      "at": [
+        0,
+        0,
+        1,
+        2
+      ],
+      "lines": [
+        {
+          "say": "The Greater Good Science Center quotes psychologist Sonja Lyubomirsky, from her 2007 book The How of Happiness.",
+          "fact": true,
+          "src": [
+            1
+          ]
+        },
+        {
+          "say": "She describes happiness as the experience of joy, contentment, or positive well-being.",
+          "fact": true,
+          "src": [
+            1
+          ]
+        },
+        {
+          "say": "In other words, happiness is not one moment. It looks at the whole picture of your life."
+        },
+        {
+          "say": "Greater Good also reports that happier people tend to make more money.",
+          "fact": true,
+          "src": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "type": "card",
+      "term": "Happiness",
+      "points": [
+        "The big umbrella",
+        "Includes joy and calm",
+        "Not constant"
+      ],
+      "lines": [
+        {
+          "say": "So happiness is an umbrella. It holds joy, calm, satisfaction, and well-being.",
+          "fact": true,
+          "src": [
+            0
+          ]
+        },
+        {
+          "say": "And here is a warning from Greater Good. Striving to feel constantly happy can actually diminish your overall happiness in life.",
+          "fact": true,
+          "src": [
+            1
+          ],
+          "emotion": "serious"
+        },
+        {
+          "say": "Even happy people have bad days. That is part of the deal."
+        }
+      ]
+    },
+    {
+      "type": "art",
+      "label": "The umbrella",
+      "art": "a figure holding a big bright umbrella, under which smaller figures dance, rest on a bench and read, sunny park",
+      "lines": [
+        {
+          "say": "Picture an umbrella. Underneath, one person is dancing, one is resting, one is reading. All of them are under happiness."
+        },
+        {
+          "say": "Joy is the one dancing."
+        }
+      ]
+    },
+    {
+      "type": "duo",
+      "bit": "call",
+      "lines": [
+        {
+          "say": "Hello Prof Brainstein! They just brought my dessert. I am so happy.",
+          "who": "marie",
+          "via": "phone",
+          "emotion": "warm"
+        },
+        {
+          "say": "Is that happiness or joy, dear?",
+          "who": "prof",
+          "emotion": "curious"
+        },
+        {
+          "say": "It is chocolate. Hurry, or it will be gone.",
+          "who": "marie",
+          "via": "phone",
+          "emotion": "warm",
+          "act": "[chuckle]"
+        }
+      ]
+    },
+    {
+      "type": "title",
+      "kicker": "Chapter 2",
+      "text": "Joy and contentment"
+    },
+    {
+      "type": "quote",
+      "quote": "a feeling of extreme gladness, delight, or exultation of the spirit",
+      "by": "APA Dictionary of Psychology",
+      "src": 2,
+      "lines": [
+        {
+          "say": "The APA defines joy as a feeling of extreme gladness, delight, or exultation of the spirit arising from a sense of well-being or satisfaction.",
+          "fact": true,
+          "src": [
+            2
+          ]
+        },
+        {
+          "say": "Extreme gladness. Joy is the peak, not the whole mountain.",
+          "emotion": "excited"
+        }
+      ]
+    },
+    {
+      "type": "talk",
+      "words": [
+        "Two kinds of joy",
+        "Passive: calm, content",
+        "Active: wants to share",
+        "Active is more intense"
+      ],
+      "at": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "lines": [
+        {
+          "say": "The APA even splits joy in two.",
+          "fact": true,
+          "src": [
+            2
+          ]
+        },
+        {
+          "say": "Passive joy involves tranquility and a feeling of contentment with things as they are.",
+          "fact": true,
+          "src": [
+            2
+          ]
+        },
+        {
+          "say": "Active joy involves a desire to share one's feelings with others.",
+          "fact": true,
+          "src": [
+            2
+          ]
+        },
+        {
+          "say": "And active joy is the more intense form.",
+          "fact": true,
+          "src": [
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pair",
+      "x": "Contentment",
+      "y": "Joy",
+      "lines": [
+        {
+          "say": "So contentment is the quiet one: things are fine as they are. It sits close to what the APA calls passive joy.",
+          "fact": true,
+          "src": [
+            2
+          ],
+          "focus": "x"
+        },
+        {
+          "say": "Joy is louder. It jumps up and wants to tell someone.",
+          "fact": true,
+          "src": [
+            2
+          ],
+          "focus": "y"
+        },
+        {
+          "say": "A cup of tea on a quiet morning is contentment. Your team scoring in the last minute is joy."
+        }
+      ]
+    },
+    {
+      "type": "ex",
+      "label": "The last-minute goal",
+      "life": "a living room where a family leaps off the couch cheering in front of a television, popcorn flying everywhere",
+      "pan": 1,
+      "lines": [
+        {
+          "say": "You know this one. The last-minute goal, the jump off the couch, the popcorn on the ceiling."
+        },
+        {
+          "say": "Nobody sits there quietly content. That is active joy. It needs to be shared."
+        },
+        {
+          "say": "And joy fades fast. By the next morning, you are back to your normal self. That is normal, not a problem."
+        }
+      ]
+    },
+    {
+      "type": "myth",
+      "myth": "Happy people feel joy all the time.",
+      "fact": "Happiness includes quiet, calm days.",
+      "flip": 1,
+      "lines": [
+        {
+          "say": "So here is a myth. Truly happy people feel joy all day long.",
+          "emotion": "curious"
+        },
+        {
+          "say": "Greater Good says striving to feel constantly happy can actually diminish your overall happiness.",
+          "fact": true,
+          "src": [
+            1
+          ],
+          "emotion": "serious"
+        },
+        {
+          "say": "Happiness includes plenty of quiet, ordinary, content days. Joy is the occasional firework.",
+          "fact": true,
+          "src": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "type": "title",
+      "kicker": "Chapter 3",
+      "text": "Satisfaction and fulfillment"
+    },
+    {
+      "type": "card",
+      "term": "Fulfillment",
+      "points": [
+        "Needs and desires met",
+        "Aspirations reached",
+        "A deeper sense"
+      ],
+      "lines": [
+        {
+          "say": "Now the long-term pair. The APA defines fulfillment as the actual or felt satisfaction of needs and desires, or the attainment of aspirations.",
+          "fact": true,
+          "src": [
+            3
+          ]
+        },
+        {
+          "say": "Aspirations. That is the big word. Dreams and goals, not just snacks.",
+          "fact": true,
+          "src": [
+            3
+          ]
+        },
+        {
+          "say": "Interesting, too: the APA uses the word satisfaction inside the definition of fulfillment.",
+          "fact": true,
+          "src": [
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pair",
+      "x": "Satisfaction",
+      "y": "Fulfillment",
+      "lines": [
+        {
+          "say": "So satisfaction is a need met. You were hungry, you ate, you are satisfied.",
+          "fact": true,
+          "src": [
+            3
+          ],
+          "focus": "x"
+        },
+        {
+          "say": "Fulfillment is reaching something you aspired to. It feels like part of who you are.",
+          "fact": true,
+          "src": [
+            3
+          ],
+          "focus": "y"
+        },
+        {
+          "say": "You can be satisfied by a sandwich. It takes a lot more than a sandwich to feel fulfilled. People do argue about where the line is."
+        }
+      ]
+    },
+    {
+      "type": "diagram",
+      "lines": [
+        {
+          "say": "Put them on a balance. On one side, satisfaction: a need or desire met.",
+          "fact": true,
+          "src": [
+            3
+          ]
+        },
+        {
+          "say": "On the other, fulfillment: the attainment of aspirations.",
+          "fact": true,
+          "src": [
+            3
+          ]
+        },
+        {
+          "say": "For most people, the fulfillment side weighs more over a lifetime."
+        }
+      ],
+      "diagram": {
+        "kind": "scale",
+        "left": "Satisfaction: need met",
+        "right": "Fulfillment: aim reached",
+        "heavier": "right"
+      },
+      "at": null
+    },
+    {
+      "type": "art",
+      "label": "The finished painting",
+      "art": "a figure stepping back from a large finished painting on an easel, paint-smeared hands on hips, late evening studio light",
+      "lines": [
+        {
+          "say": "Picture someone stepping back from a painting they worked on for a year."
+        },
+        {
+          "say": "They are tired, maybe hungry. Not exactly joyful. But deeply fulfilled."
+        }
+      ]
+    },
+    {
+      "type": "duo",
+      "bit": "takeover",
+      "lines": [
+        {
+          "say": "My turn, dear. Greater Good says exercise may be the most effective instant happiness booster of all.",
+          "who": "marie",
+          "fact": true,
+          "src": [
+            1
+          ],
+          "emotion": "excited"
+        },
+        {
+          "say": "So walk to the restaurant. Fast.",
+          "who": "marie",
+          "emotion": "warm"
+        },
+        {
+          "say": "Hey! That was my best fact!",
+          "who": "prof",
+          "emotion": "surprised"
+        }
+      ]
+    },
+    {
+      "type": "title",
+      "kicker": "Chapter 4",
+      "text": "Cheerful or optimistic?"
+    },
+    {
+      "type": "quote",
+      "quote": "the attitude that good things will happen",
+      "by": "APA Dictionary of Psychology",
+      "src": 4,
+      "lines": [
+        {
+          "say": "Last pair. The APA defines optimism as the attitude that good things will happen and that people's wishes or aims will ultimately be fulfilled.",
+          "fact": true,
+          "src": [
+            4
+          ]
+        },
+        {
+          "say": "Optimists anticipate positive outcomes, whether by luck or through perseverance and effort.",
+          "fact": true,
+          "src": [
+            4
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pair",
+      "x": "Cheerful",
+      "y": "Optimistic",
+      "lines": [
+        {
+          "say": "So cheerful is about right now. A bright mood you can see on someone's face.",
+          "focus": "x"
+        },
+        {
+          "say": "Optimistic is about the future. Expecting good things will happen.",
+          "fact": true,
+          "src": [
+            4
+          ],
+          "focus": "y"
+        },
+        {
+          "say": "You can be gloomy today and still optimistic about tomorrow. Or cheerful today with no plans at all."
+        }
+      ]
+    },
+    {
+      "type": "talk",
+      "words": [
+        "Optimism is a spectrum",
+        "Most people in the middle",
+        "Not pure either way"
+      ],
+      "at": [
+        0,
+        1,
+        2
+      ],
+      "lines": [
+        {
+          "say": "And the APA adds that most individuals lie somewhere on the spectrum between pure optimism and pure pessimism.",
+          "fact": true,
+          "src": [
+            4
+          ]
+        },
+        {
+          "say": "So nobody is a hundred percent sunshine.",
+          "fact": true,
+          "src": [
+            4
+          ]
+        },
+        {
+          "say": "Which is good news if you are reading this on a rainy Monday.",
+          "emotion": "warm"
+        }
+      ]
+    },
+    {
+      "type": "title",
+      "kicker": "Chapter 5",
+      "text": "Putting it all together"
+    },
+    {
+      "type": "table",
+      "cols": [
+        "Happiness",
+        "Joy",
+        "Contentment",
+        "Fulfillment"
+      ],
+      "rows": [
+        [
+          "What it is",
+          "Overall well-being",
+          "Extreme gladness",
+          "Fine as things are",
+          "Aims reached"
+        ],
+        [
+          "How long",
+          "Long-term",
+          "A moment",
+          "Calm stretch",
+          "Long-term"
+        ],
+        [
+          "Feels like",
+          "A good life",
+          "Fireworks",
+          "A warm cup",
+          "Meaning"
+        ]
+      ],
+      "lines": [
+        {
+          "say": "Here they are in one table, from the sources in the description.",
+          "fact": true,
+          "src": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "say": "Happiness is the umbrella. Joy is the burst. Contentment is the calm. And fulfillment is the deep one."
+        }
+      ]
+    },
+    {
+      "type": "talk",
+      "words": [
+        "When it fades",
+        "Talk to someone",
+        "Small steps help"
+      ],
+      "at": [
+        0,
+        1,
+        2
+      ],
+      "lines": [
+        {
+          "say": "And if happiness has felt far away for a long time, Greater Good's advice is to seek support from a friend or therapist.",
+          "fact": true,
+          "src": [
+            1
+          ],
+          "emotion": "warm"
+        },
+        {
+          "say": "That is not weakness. It is one of the smartest moves there is.",
+          "emotion": "warm"
+        },
+        {
+          "say": "Small things, like a walk outside, really do add up.",
+          "fact": true,
+          "src": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "type": "ex",
+      "label": "Back to the surprise party",
+      "life": "a living room full of balloons where a figure has just walked in, hands in the air, while friends jump out from behind the couch",
+      "pan": 1,
+      "lines": [
+        {
+          "say": "So, back to the surprise party. That scream of delight was joy, the active kind that wants to be shared."
+        },
+        {
+          "say": "But the friends who planned it for you, the people who care, that is what happiness is built on.",
+          "emotion": "warm"
+        }
+      ]
+    },
+    {
+      "type": "duo",
+      "bit": "duo_outro",
+      "lines": [
+        {
+          "say": "And that is why he hums when he finds his glasses.",
+          "who": "marie",
+          "emotion": "warm"
+        },
+        {
+          "say": "See you next class!",
+          "who": "both",
+          "emotion": "excited"
+        }
+      ]
+    },
+    {
+      "type": "outro",
+      "words": [
+        "COMMENT",
+        "WATCH THE SHORTS",
+        "SUBSCRIBE"
+      ],
+      "lines": [
+        {
+          "say": "Write your answer in the comments. The best one gets pinned.",
+          "emotion": "warm"
+        },
+        {
+          "say": "Every pair from today has its own sixty-second Short on the channel, if you want a quick review."
+        },
+        {
+          "say": "And subscribe, because next class, we take on anger, frustration, and rage, and the line where anger becomes aggression."
+        }
+      ]
+    }
+  ]
+}

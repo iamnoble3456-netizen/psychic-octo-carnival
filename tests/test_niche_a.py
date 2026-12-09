@@ -24,7 +24,7 @@ def test_niche_a_is_registered_and_builder_loads():
 
 def test_every_bank_pair_is_valid_and_unique():
     b = N.bank()
-    assert len(b) >= 25
+    assert len(b) >= 234
     assert all(N.validate_pair(p) == [] for p in b), {p["a"]: N.validate_pair(p) for p in b if N.validate_pair(p)}
     keys = [N.pair_key(p) for p in b]
     assert len(set(keys)) == len(keys)

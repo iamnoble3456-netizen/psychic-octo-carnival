@@ -1,0 +1,751 @@
+{
+  "key": "anger-rage",
+  "style": 2,
+  "title": "Anger vs Frustration vs Rage vs Aggression: What's the Real Difference?",
+  "cluster": "emotions",
+  "hook_line": "Anger is a feeling. Aggression is something you do. Mixing them up causes a lot of trouble. Here is what psychology says about anger, frustration, rage and hostility, with every source listed below.",
+  "intro_chapter": "Angry or aggressive?",
+  "rows": [
+    "aggression|anger",
+    "anger|frustration",
+    "anger|rage",
+    "aggression|hostility"
+  ],
+  "keys": [
+    "anger",
+    "aggression",
+    "frustration",
+    "rage",
+    "hostility"
+  ],
+  "tags": [
+    "anger vs aggression",
+    "frustration vs anger",
+    "rage",
+    "hostility",
+    "psychology",
+    "whats the difference"
+  ],
+  "thumb": {
+    "x": "Anger",
+    "y": "Aggression",
+    "text": "NOT THE SAME?"
+  },
+  "pinned_comment": "Homework: the vending machine eats your last coin. You groan and kick the machine. Which part was frustration, which part was anger, and which part was aggression? Make your case below. The best answer gets pinned.",
+  "shorts_line": "Every pair in this lesson has its own 60-second Short on the channel: search the channel for What's the difference.",
+  "sources": [
+    "https://dictionary.apa.org/anger",
+    "https://dictionary.apa.org/aggression",
+    "https://dictionary.apa.org/hostility",
+    "https://dictionary.apa.org/frustration",
+    "https://dictionary.apa.org/rage",
+    "https://www.nhs.uk/mental-health/feelings-symptoms-behaviours/feelings-and-symptoms/anger/"
+  ],
+  "scenes": [
+    {
+      "type": "question",
+      "q": "Angry or aggressive?",
+      "lines": [
+        {
+          "say": "Someone cuts in front of you in line. Your face gets hot. Are you angry, frustrated, or aggressive?",
+          "emotion": "curious"
+        },
+        {
+          "say": "People use these words as if they were one thing. Psychologists separate them very carefully.",
+          "emotion": "surprised"
+        },
+        {
+          "say": "Today we sort out anger, frustration, rage, hostility, and aggression. And where the line is between feeling and doing.",
+          "emotion": "excited"
+        }
+      ]
+    },
+    {
+      "type": "pair",
+      "x": "Anger",
+      "y": "Aggression",
+      "lines": [
+        {
+          "say": "Here is the version most people know. Anger is when you are mad.",
+          "focus": "x"
+        },
+        {
+          "say": "Aggression is when you are really mad.",
+          "focus": "y"
+        },
+        {
+          "say": "That is the mistake. The difference is not how strong it is. One happens inside you. The other is something you do."
+        }
+      ]
+    },
+    {
+      "type": "ex",
+      "label": "The vending machine",
+      "life": "a school hallway where a figure presses the buttons of a vending machine with a snack stuck behind the glass, shoulders up in frustration",
+      "pan": 1,
+      "lines": [
+        {
+          "say": "You have seen this. Your coin goes in, the snack gets stuck, and the machine just hums at you.",
+          "sfx": "coin"
+        },
+        {
+          "say": "What happens next tells us a lot. Hold on to this picture."
+        }
+      ]
+    },
+    {
+      "type": "title",
+      "kicker": "Chapter 1",
+      "text": "What anger really is"
+    },
+    {
+      "type": "quote",
+      "quote": "an emotion characterized by tension and hostility arising from frustration",
+      "by": "APA Dictionary of Psychology",
+      "src": 0,
+      "lines": [
+        {
+          "say": "The APA defines anger as an emotion characterized by tension and hostility arising from frustration, or from real or imagined injury by another.",
+          "fact": true,
+          "src": [
+            0
+          ]
+        },
+        {
+          "say": "An emotion. Something you feel. Not yet something you do.",
+          "emotion": "calm"
+        }
+      ]
+    },
+    {
+      "type": "card",
+      "term": "Anger",
+      "points": [
+        "An emotion",
+        "Tension and hostility",
+        "Often from frustration or unfairness"
+      ],
+      "lines": [
+        {
+          "say": "So anger is a feeling, with tension in the body.",
+          "fact": true,
+          "src": [
+            0
+          ]
+        },
+        {
+          "say": "It often grows from frustration, or from feeling hurt by someone.",
+          "fact": true,
+          "src": [
+            0
+          ]
+        },
+        {
+          "say": "And sometimes from something that just feels unfair."
+        }
+      ]
+    },
+    {
+      "type": "art",
+      "label": "The kettle",
+      "art": "a cartoon kettle figure on a stove with steam puffing from its spout, a small figure reaching to turn the heat down",
+      "lines": [
+        {
+          "say": "Picture a kettle. Anger is the water heating up. You can feel it, and you can still turn the heat down."
+        },
+        {
+          "say": "The NHS says most people feel angry sometimes. It is a normal human emotion.",
+          "fact": true,
+          "src": [
+            5
+          ],
+          "emotion": "warm"
+        }
+      ]
+    },
+    {
+      "type": "duo",
+      "bit": "call",
+      "lines": [
+        {
+          "say": "Hello Prof Brainstein! I have been waiting forty minutes.",
+          "who": "marie",
+          "via": "phone",
+          "emotion": "warm"
+        },
+        {
+          "say": "Are you angry, dear?",
+          "who": "prof",
+          "emotion": "surprised"
+        },
+        {
+          "say": "Not yet. But I am close to frustrated.",
+          "who": "marie",
+          "via": "phone",
+          "emotion": "warm",
+          "act": "[chuckle]"
+        }
+      ]
+    },
+    {
+      "type": "title",
+      "kicker": "Chapter 2",
+      "text": "Frustration comes first"
+    },
+    {
+      "type": "quote",
+      "quote": "the thwarting of impulses or actions that prevents individuals from obtaining something they have been led to expect",
+      "by": "APA Dictionary of Psychology",
+      "src": 3,
+      "lines": [
+        {
+          "say": "The APA gives frustration two meanings. First, the thwarting of impulses or actions that prevents people from getting something they have been led to expect.",
+          "fact": true,
+          "src": [
+            3
+          ]
+        },
+        {
+          "say": "Second, the emotional state you feel when that happens.",
+          "fact": true,
+          "src": [
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "type": "talk",
+      "words": [
+        "Frustration",
+        "Blocked from a goal",
+        "Like a hungry animal",
+        "Can lead to anger"
+      ],
+      "at": [
+        0,
+        0,
+        1,
+        2
+      ],
+      "lines": [
+        {
+          "say": "Frustration is about being blocked. You expected something, and something stopped you.",
+          "fact": true,
+          "src": [
+            3
+          ]
+        },
+        {
+          "say": "The APA's example is a hungry animal prevented from getting food it can see or smell.",
+          "fact": true,
+          "src": [
+            3
+          ]
+        },
+        {
+          "say": "And the APA lists frustration as one of the things anger can arise from.",
+          "fact": true,
+          "src": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pair",
+      "x": "Frustration",
+      "y": "Anger",
+      "lines": [
+        {
+          "say": "So frustration is the blocked road.",
+          "fact": true,
+          "src": [
+            3
+          ],
+          "focus": "x"
+        },
+        {
+          "say": "Anger is the heat that can rise because of it.",
+          "fact": true,
+          "src": [
+            0
+          ],
+          "focus": "y"
+        },
+        {
+          "say": "You can be frustrated with a puzzle without being angry at anyone. Anger usually has a target."
+        }
+      ]
+    },
+    {
+      "type": "ex",
+      "label": "The traffic jam",
+      "life": "a long line of cars stuck in traffic on a hot afternoon, one driver gripping the wheel and sighing loudly, heat shimmering over the road",
+      "pan": 1,
+      "lines": [
+        {
+          "say": "You know this one. Stuck in traffic, late for something important, and the line is not moving."
+        },
+        {
+          "say": "At first it is frustration. Then someone honks, and it turns into anger."
+        }
+      ]
+    },
+    {
+      "type": "title",
+      "kicker": "Chapter 3",
+      "text": "Rage and hostility"
+    },
+    {
+      "type": "card",
+      "term": "Rage",
+      "points": [
+        "Intense anger",
+        "Usually uncontrolled",
+        "Excessive expressions"
+      ],
+      "lines": [
+        {
+          "say": "Now the extreme end. The APA defines rage as intense, typically uncontrolled anger.",
+          "fact": true,
+          "src": [
+            4
+          ]
+        },
+        {
+          "say": "It is not necessarily accompanied by destructive actions, the APA notes, but rather by excessive expressions.",
+          "fact": true,
+          "src": [
+            4
+          ]
+        },
+        {
+          "say": "Think shouting, slamming, shaking. Anger with the volume turned all the way up.",
+          "fact": true,
+          "src": [
+            4
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pair",
+      "x": "Rage",
+      "y": "Anger",
+      "lines": [
+        {
+          "say": "So rage is anger that has lost its brakes.",
+          "fact": true,
+          "src": [
+            4
+          ],
+          "focus": "x"
+        },
+        {
+          "say": "Anger can still be calm enough to speak up clearly and fairly.",
+          "fact": true,
+          "src": [
+            0
+          ],
+          "focus": "y"
+        },
+        {
+          "say": "The APA also notes that rage appears to be a late stage of aggression.",
+          "fact": true,
+          "src": [
+            4
+          ]
+        }
+      ]
+    },
+    {
+      "type": "quote",
+      "quote": "the overt expression of intense animosity or antagonism in action, feeling, or attitude",
+      "by": "APA Dictionary of Psychology",
+      "src": 2,
+      "lines": [
+        {
+          "say": "And hostility. The APA defines it as the overt expression of intense animosity or antagonism in action, feeling, or attitude.",
+          "fact": true,
+          "src": [
+            2
+          ]
+        },
+        {
+          "say": "Overt means out in the open. Hostility is anger that shows in how you act and talk toward someone.",
+          "fact": true,
+          "src": [
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "type": "art",
+      "label": "The cold shoulder",
+      "art": "two figures at a dinner table, one with arms crossed and turned away, the other holding a fork mid-air looking confused, chilly blue light",
+      "lines": [
+        {
+          "say": "Picture a dinner where one person answers every question with a short, sharp word and turns away."
+        },
+        {
+          "say": "No shouting. But the hostility fills the room."
+        }
+      ]
+    },
+    {
+      "type": "title",
+      "kicker": "Chapter 4",
+      "text": "When it becomes aggression"
+    },
+    {
+      "type": "quote",
+      "quote": "behavior aimed at harming others physically or psychologically",
+      "by": "APA Dictionary of Psychology",
+      "src": 1,
+      "lines": [
+        {
+          "say": "Now the big one. The APA defines aggression as behavior aimed at harming others physically or psychologically.",
+          "fact": true,
+          "src": [
+            1
+          ]
+        },
+        {
+          "say": "Behavior. Not a feeling. Something you actually do, aimed at someone.",
+          "fact": true,
+          "src": [
+            1
+          ],
+          "emotion": "serious"
+        }
+      ]
+    },
+    {
+      "type": "myth",
+      "myth": "Anger always leads to aggression.",
+      "fact": "Anger is neither necessary nor sufficient.",
+      "flip": 1,
+      "lines": [
+        {
+          "say": "Which brings us to a myth. If you get angry, you will become aggressive.",
+          "emotion": "curious"
+        },
+        {
+          "say": "The APA says anger is distinct from, but a significant activator of, aggression.",
+          "fact": true,
+          "src": [
+            0
+          ],
+          "emotion": "serious"
+        },
+        {
+          "say": "And it says anger is neither necessary nor sufficient for aggression to occur. You can be angry and stay kind. And people can be aggressive without being angry at all.",
+          "fact": true,
+          "src": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "type": "talk",
+      "words": [
+        "Kinds of aggression",
+        "Anger: overcome, not harm",
+        "Instrumental: to get something"
+      ],
+      "at": [
+        0,
+        1,
+        2
+      ],
+      "lines": [
+        {
+          "say": "The APA also separates kinds of aggression.",
+          "fact": true,
+          "src": [
+            1
+          ]
+        },
+        {
+          "say": "Anger, the APA says, is oriented at overcoming the target, but not necessarily through harm.",
+          "fact": true,
+          "src": [
+            1
+          ]
+        },
+        {
+          "say": "Instrumental aggression is an action carried out mainly to achieve another goal, like shoving to get to the front.",
+          "fact": true,
+          "src": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "type": "art",
+      "label": "The shove in line",
+      "art": "a crowded bus stop where one figure pushes past others to get on first, while the others stumble back surprised, gray morning",
+      "lines": [
+        {
+          "say": "Picture someone shoving past everyone to get on the bus first. They are not even angry. They just want the seat."
+        },
+        {
+          "say": "That is instrumental aggression. Harmful behavior, used as a tool."
+        }
+      ]
+    },
+    {
+      "type": "pair",
+      "x": "Hostility",
+      "y": "Aggression",
+      "lines": [
+        {
+          "say": "So hostility is the attitude and the open antagonism.",
+          "fact": true,
+          "src": [
+            2
+          ],
+          "focus": "x"
+        },
+        {
+          "say": "Aggression is the act aimed at harm.",
+          "fact": true,
+          "src": [
+            1
+          ],
+          "focus": "y"
+        },
+        {
+          "say": "Hostility is the storm cloud. Aggression is the lightning strike."
+        }
+      ]
+    },
+    {
+      "type": "diagram",
+      "lines": [
+        {
+          "say": "So here is the chain, step by step. It can start with frustration, being blocked.",
+          "fact": true,
+          "src": [
+            3
+          ]
+        },
+        {
+          "say": "That can grow into anger, the feeling.",
+          "fact": true,
+          "src": [
+            0
+          ]
+        },
+        {
+          "say": "Then hostility, the open antagonism.",
+          "fact": true,
+          "src": [
+            2
+          ]
+        },
+        {
+          "say": "And at the end, aggression, behavior aimed at harm. You can step off this chain at any box.",
+          "fact": true,
+          "src": [
+            1
+          ]
+        }
+      ],
+      "diagram": {
+        "kind": "flow",
+        "boxes": [
+          "Frustration",
+          "Anger",
+          "Hostility",
+          "Aggression"
+        ]
+      },
+      "at": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "type": "duo",
+      "bit": "takeover",
+      "lines": [
+        {
+          "say": "My turn, dear. The NHS has a simple tip when anger rises. Try counting to ten.",
+          "who": "marie",
+          "fact": true,
+          "src": [
+            5
+          ],
+          "emotion": "excited"
+        },
+        {
+          "say": "I use it every time he is late. I am up to four thousand.",
+          "who": "marie",
+          "emotion": "warm"
+        },
+        {
+          "say": "Hey! That is not fair!",
+          "who": "prof",
+          "emotion": "surprised"
+        }
+      ]
+    },
+    {
+      "type": "title",
+      "kicker": "Chapter 5",
+      "text": "Putting it all together"
+    },
+    {
+      "type": "table",
+      "cols": [
+        "Frustration",
+        "Anger",
+        "Rage",
+        "Aggression"
+      ],
+      "rows": [
+        [
+          "What it is",
+          "Being blocked",
+          "An emotion",
+          "Uncontrolled anger",
+          "Behavior to harm"
+        ],
+        [
+          "Feeling or act?",
+          "Feeling",
+          "Feeling",
+          "Feeling, loudly",
+          "Act"
+        ],
+        [
+          "Normal?",
+          "Very common",
+          "Normal",
+          "A warning sign",
+          "Not okay"
+        ]
+      ],
+      "lines": [
+        {
+          "say": "Here are the four in one table, from the sources in the description.",
+          "fact": true,
+          "src": [
+            0,
+            1,
+            3,
+            4
+          ]
+        },
+        {
+          "say": "Frustration is being blocked. Anger is the feeling. Rage is anger out of control. And aggression is the act."
+        }
+      ]
+    },
+    {
+      "type": "talk",
+      "words": [
+        "When to get help",
+        "If it affects your life",
+        "Counting to ten helps",
+        "Avoid quick fixes"
+      ],
+      "at": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "lines": [
+        {
+          "say": "The NHS says most people feel angry sometimes, but if it is affecting your life, there are things that may help.",
+          "fact": true,
+          "src": [
+            5
+          ],
+          "emotion": "warm"
+        },
+        {
+          "say": "Its simple ideas include counting to ten before you react.",
+          "fact": true,
+          "src": [
+            5
+          ]
+        },
+        {
+          "say": "It also advises not to use alcohol, cigarettes, or gambling to relieve anger.",
+          "fact": true,
+          "src": [
+            5
+          ]
+        },
+        {
+          "say": "And if anger is making you act in an abusive or violent way, the NHS says to get help. Talking to a doctor is a strong first step.",
+          "fact": true,
+          "src": [
+            5
+          ],
+          "emotion": "serious"
+        }
+      ]
+    },
+    {
+      "type": "ex",
+      "label": "Back to the vending machine",
+      "life": "a school hallway where a figure presses the buttons of a vending machine with a snack stuck behind the glass, shoulders up in frustration",
+      "pan": 1,
+      "lines": [
+        {
+          "say": "So, back to the vending machine. The stuck snack is frustration. The hot face is anger."
+        },
+        {
+          "say": "And kicking the machine? That is the moment it became aggression. Even if the machine had it coming.",
+          "emotion": "warm"
+        }
+      ]
+    },
+    {
+      "type": "duo",
+      "bit": "duo_outro",
+      "lines": [
+        {
+          "say": "And that is why he apologizes to the printer.",
+          "who": "marie",
+          "emotion": "warm"
+        },
+        {
+          "say": "See you next class!",
+          "who": "both",
+          "emotion": "excited"
+        }
+      ]
+    },
+    {
+      "type": "outro",
+      "words": [
+        "COMMENT",
+        "WATCH THE SHORTS",
+        "SUBSCRIBE"
+      ],
+      "lines": [
+        {
+          "say": "Write your answer in the comments. The best one gets pinned.",
+          "emotion": "warm"
+        },
+        {
+          "say": "Every pair from today has its own sixty-second Short on the channel, if you want a quick review."
+        },
+        {
+          "say": "And subscribe, because next class, we take on sadness and grief, gently, and what makes them different."
+        }
+      ]
+    }
+  ]
+}

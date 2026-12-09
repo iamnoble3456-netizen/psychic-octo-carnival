@@ -1,0 +1,732 @@
+{
+  "key": "guilt-shame",
+  "style": 2,
+  "title": "Guilt vs Shame vs Embarrassment vs Humiliation: What's the Real Difference?",
+  "cluster": "emotions",
+  "hook_line": "Guilt, shame, embarrassment, humiliation. Four bad feelings people swap every day, and one of them is about who you are. Here is what psychology says, with every source listed below.",
+  "intro_chapter": "Guilty or ashamed?",
+  "rows": [
+    "guilt|shame",
+    "embarrassment|shame",
+    "embarrassment|humiliation",
+    "conscience|guilt"
+  ],
+  "keys": [
+    "guilt",
+    "shame",
+    "embarrassment",
+    "humiliation",
+    "conscience"
+  ],
+  "tags": [
+    "guilt vs shame",
+    "embarrassment vs humiliation",
+    "conscience",
+    "shame",
+    "psychology",
+    "whats the difference"
+  ],
+  "thumb": {
+    "x": "Guilt",
+    "y": "Shame",
+    "text": "NOT THE SAME?"
+  },
+  "pinned_comment": "Homework: you forget your best friend's birthday. You think, I am a terrible friend. Guilt or shame? Now you think, I messed up, I will make it right. Which one is it now? Make your case below. The best answer gets pinned.",
+  "shorts_line": "Every pair in this lesson has its own 60-second Short on the channel: search the channel for What's the difference.",
+  "sources": [
+    "https://dictionary.apa.org/guilt",
+    "https://dictionary.apa.org/shame",
+    "https://dictionary.apa.org/embarrassment",
+    "https://dictionary.apa.org/humiliation",
+    "https://dictionary.apa.org/conscience",
+    "https://www.psychologytoday.com/us/blog/ulterior-motives/202410/how-are-shame-guilt-and-embarrassment-different",
+    "https://www.psychologytoday.com/us/blog/hide-and-seek/201703/whats-the-difference-between-guilt-and-shame"
+  ],
+  "scenes": [
+    {
+      "type": "question",
+      "q": "Guilty or ashamed?",
+      "lines": [
+        {
+          "say": "You broke something that belongs to a friend. Do you feel guilty, or do you feel ashamed?",
+          "emotion": "curious"
+        },
+        {
+          "say": "Most people say they are the same feeling. Psychologists say they pull you in opposite directions.",
+          "emotion": "surprised"
+        },
+        {
+          "say": "Today we sort out four painful feelings. Guilt, shame, embarrassment, and humiliation. And the voice behind them, your conscience.",
+          "emotion": "excited"
+        }
+      ]
+    },
+    {
+      "type": "pair",
+      "x": "Guilt",
+      "y": "Shame",
+      "lines": [
+        {
+          "say": "Here is the version most people carry around. Guilt is feeling bad about something.",
+          "focus": "x"
+        },
+        {
+          "say": "And shame is feeling really bad about something.",
+          "focus": "y"
+        },
+        {
+          "say": "So shame is just a bigger guilt? Not quite. The real difference is not how much it hurts. It is what the feeling is about."
+        }
+      ]
+    },
+    {
+      "type": "ex",
+      "label": "The broken vase",
+      "life": "a living room with a broken vase on the floor and a young person kneeling beside the pieces, an adult standing in the doorway",
+      "pan": 1,
+      "lines": [
+        {
+          "say": "You have seen this. A vase on the floor, a kid kneeling next to the pieces, and footsteps coming."
+        },
+        {
+          "say": "What happens inside that kid in the next second decides almost everything. Keep this picture in mind."
+        }
+      ]
+    },
+    {
+      "type": "title",
+      "kicker": "Chapter 1",
+      "text": "What guilt really is"
+    },
+    {
+      "type": "quote",
+      "quote": "a painful appraisal of having done (or thought) something that is wrong",
+      "by": "APA Dictionary of Psychology",
+      "src": 0,
+      "lines": [
+        {
+          "say": "The APA calls guilt a self-conscious emotion characterized by a painful appraisal of having done, or thought, something that is wrong.",
+          "fact": true,
+          "src": [
+            0
+          ]
+        },
+        {
+          "say": "Notice the words. Having done something. Guilt points at an action.",
+          "emotion": "calm"
+        }
+      ]
+    },
+    {
+      "type": "card",
+      "term": "Guilt",
+      "points": [
+        "About an action",
+        "I did something bad",
+        "Your own standards"
+      ],
+      "lines": [
+        {
+          "say": "Psychiatrist Neel Burton puts it in one line. Guilt says, I did something bad.",
+          "fact": true,
+          "src": [
+            6
+          ]
+        },
+        {
+          "say": "He writes that guilt pertains to an action, and to blame and remorse.",
+          "fact": true,
+          "src": [
+            6
+          ]
+        },
+        {
+          "say": "And it is measured against your own standards. You let yourself down.",
+          "fact": true,
+          "src": [
+            6
+          ]
+        }
+      ]
+    },
+    {
+      "type": "art",
+      "label": "The action, not the person",
+      "art": "a small figure looking at a spilled cup of juice on a table, reaching for a cloth to wipe it up, bright kitchen",
+      "lines": [
+        {
+          "say": "Picture it like this. Guilt looks at the spill and reaches for the cloth."
+        },
+        {
+          "say": "It hurts, but it points somewhere useful: at the thing you can fix."
+        }
+      ]
+    },
+    {
+      "type": "duo",
+      "bit": "call",
+      "lines": [
+        {
+          "say": "Hello Prof Brainstein! You promised dinner at seven. It is half past.",
+          "who": "marie",
+          "via": "phone",
+          "emotion": "warm"
+        },
+        {
+          "say": "I know, dear. I feel terrible.",
+          "who": "prof",
+          "emotion": "surprised"
+        },
+        {
+          "say": "Guilt or shame, Professor?",
+          "who": "marie",
+          "via": "phone",
+          "emotion": "warm",
+          "act": "[chuckle]"
+        }
+      ]
+    },
+    {
+      "type": "title",
+      "kicker": "Chapter 2",
+      "text": "Shame: a feeling about you"
+    },
+    {
+      "type": "quote",
+      "quote": "a highly unpleasant self-conscious emotion arising from the sense of there being something dishonorable",
+      "by": "APA Dictionary of Psychology",
+      "src": 1,
+      "lines": [
+        {
+          "say": "Now shame. The APA describes it as a highly unpleasant self-conscious emotion arising from the sense of there being something dishonorable about you.",
+          "fact": true,
+          "src": [
+            1
+          ]
+        },
+        {
+          "say": "The APA adds that it is typically characterized by withdrawal from social intercourse. People want to hide.",
+          "fact": true,
+          "src": [
+            1
+          ],
+          "emotion": "serious"
+        }
+      ]
+    },
+    {
+      "type": "talk",
+      "words": [
+        "Shame",
+        "I am bad",
+        "About the whole self",
+        "Fear of being exposed"
+      ],
+      "at": [
+        0,
+        0,
+        1,
+        2
+      ],
+      "lines": [
+        {
+          "say": "Burton's one line for shame: I am bad.",
+          "fact": true,
+          "src": [
+            6
+          ]
+        },
+        {
+          "say": "Whereas guilt pertains to an action, he writes, shame pertains to a person.",
+          "fact": true,
+          "src": [
+            6
+          ]
+        },
+        {
+          "say": "And the APA adds one more ingredient. Shame carries a strong fear of one's deeds being publicly exposed.",
+          "fact": true,
+          "src": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "type": "ex",
+      "label": "Hiding in the bathroom",
+      "life": "a school hallway where one student hurries into a restroom with their hood up while classmates chat by the lockers, afternoon light",
+      "pan": 1,
+      "lines": [
+        {
+          "say": "You know this one. Something goes wrong in front of the class, and someone spends lunch hiding in the bathroom."
+        },
+        {
+          "say": "That urge to disappear is the signature of shame."
+        }
+      ]
+    },
+    {
+      "type": "myth",
+      "myth": "Shame makes people behave better.",
+      "fact": "Shame often leads to hiding or anger.",
+      "flip": 1,
+      "lines": [
+        {
+          "say": "Which brings us to a myth. Make someone feel ashamed, and they will do better next time.",
+          "emotion": "curious"
+        },
+        {
+          "say": "The APA says shame may motivate not only avoidant behavior but also defensive, retaliative anger.",
+          "fact": true,
+          "src": [
+            1
+          ],
+          "emotion": "serious"
+        },
+        {
+          "say": "And it notes that psychological research consistently links proneness to shame with a host of psychological symptoms.",
+          "fact": true,
+          "src": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "type": "diagram",
+      "lines": [
+        {
+          "say": "Put them side by side. Both are self-conscious emotions. Both are about you looking at yourself.",
+          "fact": true,
+          "src": [
+            0,
+            1
+          ]
+        },
+        {
+          "say": "Guilt is about what you did, measured against your own standards.",
+          "fact": true,
+          "src": [
+            6
+          ]
+        },
+        {
+          "say": "Shame is about who you are, with the fear that others will see it.",
+          "fact": true,
+          "src": [
+            0,
+            6
+          ]
+        }
+      ],
+      "diagram": {
+        "kind": "venn",
+        "left": "Guilt",
+        "right": "Shame",
+        "both": "Self-conscious",
+        "left_notes": [
+          "About an action",
+          "Your own standards"
+        ],
+        "right_notes": [
+          "About the self",
+          "Fear of exposure"
+        ]
+      },
+      "at": null
+    },
+    {
+      "type": "title",
+      "kicker": "Chapter 3",
+      "text": "Embarrassment"
+    },
+    {
+      "type": "quote",
+      "quote": "a self-conscious emotion in which a person feels awkward or flustered in other people's company",
+      "by": "APA Dictionary of Psychology",
+      "src": 2,
+      "lines": [
+        {
+          "say": "Now the lightest of the family. The APA calls embarrassment a self-conscious emotion in which a person feels awkward or flustered in other people's company.",
+          "fact": true,
+          "src": [
+            2
+          ]
+        },
+        {
+          "say": "It comes with nervous laughter, a shy smile, or blushing.",
+          "fact": true,
+          "src": [
+            2
+          ]
+        },
+        {
+          "say": "And it often has an element of self-deprecating humor.",
+          "fact": true,
+          "src": [
+            2
+          ],
+          "emotion": "warm"
+        }
+      ]
+    },
+    {
+      "type": "talk",
+      "words": [
+        "Embarrassment",
+        "Weaker than guilt or shame",
+        "Fades faster",
+        "Funny in the retelling"
+      ],
+      "at": [
+        0,
+        0,
+        1,
+        2
+      ],
+      "lines": [
+        {
+          "say": "Psychologist Art Markman summarizes the research. Embarrassment was judged to be less intense than guilt and shame.",
+          "fact": true,
+          "src": [
+            5
+          ]
+        },
+        {
+          "say": "And the feeling did not last as long.",
+          "fact": true,
+          "src": [
+            5
+          ]
+        },
+        {
+          "say": "Here is my favorite detail. Embarrassing stories were sometimes almost amusing in the retelling. Shame and guilt stories never were.",
+          "fact": true,
+          "src": [
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "type": "art",
+      "label": "The tripped waiter",
+      "art": "a waiter figure who has stumbled, catching a tray of glasses just in time, grinning sheepishly as other figures laugh kindly",
+      "lines": [
+        {
+          "say": "Picture a waiter who trips, saves the tray, and takes a little bow."
+        },
+        {
+          "say": "Everyone laughs, including him. That is embarrassment. Awkward, short, and survivable.",
+          "emotion": "warm"
+        }
+      ]
+    },
+    {
+      "type": "title",
+      "kicker": "Chapter 4",
+      "text": "Humiliation"
+    },
+    {
+      "type": "card",
+      "term": "Humiliation",
+      "points": [
+        "Shame from being put down",
+        "Done to you",
+        "Hurts self-esteem"
+      ],
+      "lines": [
+        {
+          "say": "Now humiliation. The APA defines it as a feeling of shame as a result of being disgraced or deprecated.",
+          "fact": true,
+          "src": [
+            3
+          ]
+        },
+        {
+          "say": "The key part is as a result of. Humiliation is usually something someone does to you.",
+          "fact": true,
+          "src": [
+            3
+          ]
+        },
+        {
+          "say": "And the APA warns it can wear down a person's sense of self-esteem.",
+          "fact": true,
+          "src": [
+            3
+          ],
+          "emotion": "serious"
+        }
+      ]
+    },
+    {
+      "type": "pair",
+      "x": "Embarrassment",
+      "y": "Humiliation",
+      "lines": [
+        {
+          "say": "So both happen in front of others. Embarrassment is awkward and mild, often a laugh.",
+          "fact": true,
+          "src": [
+            2
+          ],
+          "focus": "x"
+        },
+        {
+          "say": "Humiliation is shame that comes from being put down.",
+          "fact": true,
+          "src": [
+            3
+          ],
+          "focus": "y"
+        },
+        {
+          "say": "You can embarrass yourself. It usually takes someone else to humiliate you."
+        }
+      ]
+    },
+    {
+      "type": "ex",
+      "label": "The joke that went too far",
+      "life": "a group of coworkers in a meeting room, one figure pointing and laughing while another sits slumped and quiet, the others looking away",
+      "pan": 1,
+      "lines": [
+        {
+          "say": "You have seen this too. A teasing joke in a meeting that keeps going, and one person goes completely silent."
+        },
+        {
+          "say": "For the joker it was fun. For the target, it crossed from embarrassment into humiliation."
+        }
+      ]
+    },
+    {
+      "type": "title",
+      "kicker": "Chapter 5",
+      "text": "Your conscience"
+    },
+    {
+      "type": "card",
+      "term": "Conscience",
+      "points": [
+        "Sense of right and wrong",
+        "Partly learned",
+        "Sets off guilt"
+      ],
+      "lines": [
+        {
+          "say": "Last, the voice behind guilt. The APA defines conscience as an individual's sense of right and wrong or of transgression against moral values.",
+          "fact": true,
+          "src": [
+            4
+          ]
+        },
+        {
+          "say": "In Freud's theory it is the superego, the ethical part of personality.",
+          "fact": true,
+          "src": [
+            4
+          ]
+        },
+        {
+          "say": "Newer approaches stress learning, and some suggest the capacity may be partly neurological.",
+          "fact": true,
+          "src": [
+            4
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pair",
+      "x": "Conscience",
+      "y": "Guilt",
+      "lines": [
+        {
+          "say": "So here is the difference. Conscience is the judge. It holds your sense of right and wrong.",
+          "fact": true,
+          "src": [
+            4
+          ],
+          "focus": "x"
+        },
+        {
+          "say": "Guilt is the verdict. The painful feeling when you did something wrong.",
+          "fact": true,
+          "src": [
+            0
+          ],
+          "focus": "y"
+        },
+        {
+          "say": "A working conscience is what makes guilt possible in the first place."
+        }
+      ]
+    },
+    {
+      "type": "duo",
+      "bit": "takeover",
+      "lines": [
+        {
+          "say": "My turn, dear. In one study, ten percent of guilt experiences happened when a person was alone.",
+          "who": "marie",
+          "fact": true,
+          "src": [
+            5
+          ],
+          "emotion": "excited"
+        },
+        {
+          "say": "So you can feel guilty with nobody watching. Like eating my dessert.",
+          "who": "marie",
+          "emotion": "warm"
+        },
+        {
+          "say": "Hey! That was my best fact!",
+          "who": "prof",
+          "emotion": "surprised"
+        }
+      ]
+    },
+    {
+      "type": "title",
+      "kicker": "Chapter 6",
+      "text": "Putting it all together"
+    },
+    {
+      "type": "table",
+      "cols": [
+        "Guilt",
+        "Shame",
+        "Embarrassment",
+        "Humiliation"
+      ],
+      "rows": [
+        [
+          "About",
+          "What you did",
+          "Who you are",
+          "An awkward moment",
+          "Being put down"
+        ],
+        [
+          "Strength",
+          "Strong",
+          "Strong",
+          "Mild",
+          "Strong"
+        ],
+        [
+          "Urge",
+          "Fix it",
+          "Hide",
+          "Laugh it off",
+          "Withdraw"
+        ]
+      ],
+      "lines": [
+        {
+          "say": "Here are all four in one table, from the sources in the description.",
+          "fact": true,
+          "src": [
+            0,
+            1,
+            2,
+            3,
+            5
+          ]
+        },
+        {
+          "say": "Guilt is about an action. Shame is about the self. Embarrassment is a mild, awkward moment. Humiliation is shame someone puts on you."
+        }
+      ]
+    },
+    {
+      "type": "talk",
+      "words": [
+        "Self-esteem matters",
+        "High: more guilt",
+        "Low: more shame",
+        "Talk to someone"
+      ],
+      "at": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "lines": [
+        {
+          "say": "One last finding. Burton writes that people with high self-esteem are more prone to guilt than to shame.",
+          "fact": true,
+          "src": [
+            6
+          ]
+        },
+        {
+          "say": "People with low self-esteem, being harsher on themselves, are more given to shame.",
+          "fact": true,
+          "src": [
+            6
+          ]
+        },
+        {
+          "say": "If shame sticks around and starts to shape how you see yourself, talking to someone you trust, or a counselor, really helps.",
+          "emotion": "warm"
+        }
+      ]
+    },
+    {
+      "type": "ex",
+      "label": "Back to the broken vase",
+      "life": "a living room with a broken vase on the floor and a young person kneeling beside the pieces, an adult standing in the doorway",
+      "pan": 1,
+      "lines": [
+        {
+          "say": "So, back to the vase. If the kid thinks, I broke it, I will tell them and help fix it, that is guilt."
+        },
+        {
+          "say": "If the kid thinks, I am a bad kid, and hides the pieces, that is shame. Same vase. Very different future.",
+          "emotion": "warm"
+        }
+      ]
+    },
+    {
+      "type": "duo",
+      "bit": "duo_outro",
+      "lines": [
+        {
+          "say": "And that is why he hides when he burns the toast.",
+          "who": "marie",
+          "emotion": "warm"
+        },
+        {
+          "say": "See you next class!",
+          "who": "both",
+          "emotion": "excited"
+        }
+      ]
+    },
+    {
+      "type": "outro",
+      "words": [
+        "COMMENT",
+        "WATCH THE SHORTS",
+        "SUBSCRIBE"
+      ],
+      "lines": [
+        {
+          "say": "Write your answer in the comments. The best one gets pinned.",
+          "emotion": "warm"
+        },
+        {
+          "say": "Every pair from today has its own sixty-second Short on the channel, if you want a quick review."
+        },
+        {
+          "say": "And subscribe, because next class, we take on envy and jealousy, two green monsters that are not the same."
+        }
+      ]
+    }
+  ]
+}
