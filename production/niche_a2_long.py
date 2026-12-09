@@ -14,6 +14,7 @@ import datetime
 import hashlib
 import json
 import math
+import os
 import re
 import subprocess
 from functools import lru_cache
@@ -24,6 +25,41 @@ from production import niche_a as N
 
 SCRIPTS = S.ROOT / "config" / "niche_a2_long"
 BASE = S.WORK / "niche_a2_long"
+
+
+# ---- resume (2026-12-09, the human: "when the PC goes off, don't start afresh") --------------------------------------------------
+def resume_dir(key: str) -> Path | None:
+    """This video's newest folder, if its render did not finish (scene chunks there, no video.mp4), else None. Only the newest one:
+    once a later render finished, an older half-done folder is left alone."""
+    ds = sorted(d for d in BASE.glob(f"*/{key}") if re.fullmatch(r"\d{4}-\d{2}-\d{2}", d.parent.name))
+    if ds and not (ds[-1] / "video.mp4").exists() and any((ds[-1] / "chunks").glob("c*.key")):
+        return ds[-1]
+    return None
+
+
+@lru_cache(maxsize=1)
+def code_hash() -> str:
+    """Hash of every production / config Python file: any code change re-renders every scene (never reuse a stale picture)."""
+    h = hashlib.sha1()
+    for f in sorted([*(S.ROOT / "production").rglob("*.py"), *(S.ROOT / "config").glob("*.py")]):
+        h.update(f.name.encode()); h.update(f.read_bytes())
+    return h.hexdigest()
+
+
+def chunk_key(spec: dict, si: int, f0: int, f1: int, nfr: int, code: str) -> str:
+    """What scene si's chunk is made of: the scene and its neighbours, this scene's slice of every per-frame track, the other settings
+    and the code. Same key = the same pictures."""
+    part = {"si": si, "f0": f0, "f1": f1, "code": code, "scenes": spec["scenes"][max(0, si - 1):si + 2]}
+    for k, v in spec.items():
+        if k == "scenes":
+            continue
+        part[k] = v[f0:f1 + 1] if isinstance(v, list) and len(v) in (nfr, nfr + 1) else v
+    return hashlib.sha1(json.dumps(part, sort_keys=True, default=str).encode()).hexdigest()
+
+
+def chunk_done(chunk: Path, key: str) -> bool:
+    k = chunk.with_suffix(".key")
+    return chunk.exists() and chunk.stat().st_size > 1000 and k.exists() and k.read_text(encoding="utf-8").strip() == key
 W, H, FPS = 1920, 1080, 30
 EXPRESSIVE = True                            # long-form voice = Chatterbox (commentary/expressive.py), Kokoro fallback
 SPEED = 1.0                                  # Kokoro speed: calm explainer pace (references: TED-Ed 133 wpm, Sprouts 123 wpm)
@@ -1633,7 +1669,9 @@ def make(key: str, log=print, workers: int = 6, uhd: bool = False) -> dict:
     if bad:
         raise SystemExit("script problems:\n  " + "\n  ".join(bad))
     date = datetime.date.today().isoformat()
-    out = BASE / date / key
+    out = resume_dir(key) or BASE / date / key                       # 2026-12-09: an unfinished render (PC off) carries on in its own folder
+    if out.parent.name != date:
+        log(f"long {key}: resuming the unfinished render in {out}")
     out.mkdir(parents=True, exist_ok=True)
     log(f"long {key}: cards and drawings")
     cards, credits, flags = cards_for(sc, rows, out, log)
@@ -1772,10 +1810,18 @@ def make(key: str, log=print, workers: int = 6, uhd: bool = False) -> dict:
     chunk_dir = out / "chunks"
     chunk_dir.mkdir(exist_ok=True)
     listing = []
+    code = code_hash()
+    kept = 0
     with ProcessPoolExecutor(max_workers=workers) as ex:
         for si in range(len(scenes)):
             f0, f1 = bounds[si], bounds[si + 1]
             if f1 <= f0:
+                continue
+            chunk = chunk_dir / f"c{si:03d}.mp4"
+            ck = chunk_key(spec, si, f0, f1, nfr, code)
+            if chunk_done(chunk, ck):                                  # finished before the PC went off, and nothing in it changed
+                listing.append(f"file '{chunk.as_posix()}'")
+                kept += 1
                 continue
             fdir = out / "frames"
             if fdir.exists():
@@ -1784,9 +1830,13 @@ def make(key: str, log=print, workers: int = 6, uhd: bool = False) -> dict:
             fdir.mkdir(exist_ok=True)
             jobs = [{"spec": str(spec_path), "f0": a, "f1": min(a + 45, f1), "base": f0, "dir": str(fdir)} for a in range(f0, f1, 45)]
             list(ex.map(render_frames, jobs))
-            chunk = chunk_dir / f"c{si:03d}.mp4"
-            _ff(["ffmpeg", "-y", "-framerate", str(FPS), "-i", str(fdir / "f%05d.jpg"), *ENC, "-an", str(chunk)], f"chunk {si}")
+            part = chunk.with_name(chunk.stem + ".part.mp4")              # written aside, then renamed: a power cut never leaves half a chunk
+            _ff(["ffmpeg", "-y", "-framerate", str(FPS), "-i", str(fdir / "f%05d.jpg"), *ENC, "-an", str(part)], f"chunk {si}")
+            os.replace(part, chunk)
+            chunk.with_suffix(".key").write_text(ck, encoding="utf-8")
             listing.append(f"file '{chunk.as_posix()}'")
+    if kept:
+        log(f"  resumed: kept {kept} finished scene(s), rendered {len(listing) - kept}")
     (out / "chunks.txt").write_text("\n".join(listing) + "\n", encoding="utf-8")
     silent = out / "silent.mp4"
     _ff(["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", str(out / "chunks.txt"), "-c", "copy", str(silent)], "concat")
@@ -1848,7 +1898,7 @@ def make(key: str, log=print, workers: int = 6, uhd: bool = False) -> dict:
     (out / "credits.txt").write_text("\n".join(credits), encoding="utf-8")
     for x in (silent, raw, bed, bed_raw, out / "voice.wav", spec_path, out / "chunks.txt"):
         x.unlink(missing_ok=True)
-    for x in chunk_dir.glob("*.mp4"):
+    for x in [*chunk_dir.glob("*.mp4"), *chunk_dir.glob("*.key")]:
         x.unlink()
     for d in (chunk_dir, out / "frames"):
         if d.exists():
