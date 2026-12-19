@@ -1,0 +1,322 @@
+[
+ {
+  "a": "Minimum payment",
+  "b": "Full balance",
+  "qa": "credit card payment",
+  "qb": "paying credit card bill",
+  "sa": "body",
+  "sb": "body",
+  "trait_a": "a small payment on a credit card",
+  "trait_b": "paying a credit card bill in full",
+  "belief": "You think paying the minimum keeps you out of trouble.",
+  "truth": "It does not. Interest piles up on what you skip.",
+  "proof": "Pay more than the minimum to cut interest and clear the balance.",
+  "sources": [
+   "https://www.consumerfinance.gov/ask-cfpb/what-is-a-minimum-payment-en-51",
+   "https://www.consumerfinance.gov/consumer-tools/credit-cards/answers/key-terms",
+   "https://files.consumerfinance.gov/f/documents/cfpb_consumer-credit-card-market-report_2023.pdf"
+  ],
+  "checked": true,
+  "note": "CFPB: minimum payments mostly cover interest first; paying only the minimum can take years."
+ },
+ {
+  "a": "Credit score",
+  "b": "Credit report",
+  "qa": "checking credit score phone",
+  "qb": "credit report document",
+  "sa": "body",
+  "sb": "body",
+  "trait_a": "a person checking a credit score on a phone",
+  "trait_b": "a printed credit report or score sheet",
+  "belief": "You think checking your own credit score lowers it.",
+  "truth": "It does not. Looking at your own score is a soft check.",
+  "proof": "Soft inquiries from checking yourself do not hit your score.",
+  "sources": [
+   "https://consumer.ftc.gov/consumer-alerts/2020/01/reading-your-credit-report",
+   "https://www.consumer.ftc.gov/articles/0152-credit-scores",
+   "https://consumer.ftc.gov/articles/credit-scores"
+  ],
+  "checked": true,
+  "note": "FTC: soft inquiries (including checking your own score) do not impact the score; hard inquiries from new applications can."
+ },
+ {
+  "a": "20% down",
+  "b": "FHA loan",
+  "qa": "house keys down payment",
+  "qb": "first time home buyer",
+  "sa": "body",
+  "sb": "body",
+  "trait_a": "keys to a new house with money or a piggy bank",
+  "trait_b": "a couple or person with keys to a first home",
+  "belief": "You think you need 20 percent down to buy a home.",
+  "truth": "You do not. FHA loans can start at 3.5 percent down.",
+  "proof": "HUD lists 3.5 percent as the FHA minimum in most cases.",
+  "sources": [
+   "https://www.hud.gov/helping-americans/loans",
+   "https://answers.hud.gov/FHA/s/article/What-is-the-minimum-down-payment-requirement-for-FHA",
+   "https://www.hud.gov/national-homeownership-month-2025"
+  ],
+  "checked": true,
+  "note": "HUD/FHA: minimum required investment is 3.5% in most cases; conventional loans can also go below 20% with PMI."
+ },
+ {
+  "a": "Tax refund",
+  "b": "Tax bill",
+  "qa": "tax refund money",
+  "qb": "paying taxes calculator",
+  "sa": "body",
+  "sb": "body",
+  "trait_a": "cash or a check that looks like a refund",
+  "trait_b": "a person doing taxes with a calculator",
+  "belief": "You think your tax refund is free money from the government.",
+  "truth": "It is not. A refund returns tax you already overpaid.",
+  "proof": "The IRS defines a refund as money you get back after paying too much.",
+  "sources": [
+    "https://www.irs.gov/refunds/about-refunds",
+    "https://www.irs.gov/refunds",
+    "https://www.irs.gov/refunds/get-your-refund-faster-tell-irs-to-direct-deposit-your-refund-to-one-two-or-three-accounts"
+  ],
+  "checked": true,
+  "note": "IRS: a refund is money you get back if you paid more tax than you owe during the year."
+ },
+ {
+  "a": "Start investing",
+  "b": "Brokerage",
+  "qa": "person investing money growth",
+  "qb": "opening investment account laptop",
+  "sa": "body",
+  "sb": "body",
+  "trait_a": "coins or plants growing as a savings metaphor",
+  "trait_b": "a laptop or app used to open an investment account",
+  "belief": "You think you need a lot of money to start investing.",
+  "truth": "You do not. Small, regular amounts can begin a plan.",
+  "proof": "The SEC says no amount is too small to start saving and investing.",
+  "sources": [
+   "https://www.sec.gov/investor/pubs/roadmap.htm",
+   "https://www.sec.gov/investor/pubs/savings-investing-for-students.pdf",
+   "https://www.sec.gov/investor/pubs/takingstock.htm"
+  ],
+  "checked": true,
+  "note": "SEC Investor Education: time and consistency matter more than a large starting sum; all investments carry risk."
+ },
+ {
+  "a": "Debit card",
+  "b": "Credit card",
+  "qa": "debit card payment",
+  "qb": "credit card shopping",
+  "sa": "body",
+  "sb": "body",
+  "trait_a": "a debit card used at a terminal",
+  "trait_b": "a credit card used for a purchase",
+  "belief": "You think a debit card builds credit like a credit card.",
+  "truth": "It does not. Debit and cash are not reported as credit.",
+  "proof": "CFPB: debit and cash do not prove you repay borrowed money.",
+  "sources": [
+   "https://www.consumerfinance.gov/ask-cfpb/what-are-some-ways-to-start-or-rebuild-a-good-credit-history-en-2155",
+   "https://consumerfinance.gov/consumer-tools/credit-reports-and-scores/how-to-rebuild-your-credit",
+   "https://www.consumerfinance.gov/about-us/blog/good-credit-i-want-that"
+  ],
+  "checked": true,
+  "note": "CFPB: using a debit card or paying cash does not establish a credit repayment history reported to bureaus."
+ },
+ {
+  "a": "Carry a balance",
+  "b": "Pay in full",
+  "qa": "credit card statement balance",
+  "qb": "paying credit card online",
+  "sa": "body",
+  "sb": "body",
+  "trait_a": "a carried credit card balance on a statement",
+  "trait_b": "paying a credit card bill online in full",
+  "belief": "You think you must carry a balance to build credit.",
+  "truth": "You do not. Paying in full every month builds credit too.",
+  "proof": "On-time payments matter; carrying a balance only adds interest.",
+  "sources": [
+   "https://consumerfinance.gov/consumer-tools/credit-reports-and-scores/how-to-rebuild-your-credit",
+   "https://files.consumerfinance.gov/f/documents/cfpb_how-to-rebuild-your-credit.pdf",
+   "https://www.consumerfinance.gov/about-us/blog/good-credit-i-want-that"
+  ],
+  "checked": true,
+  "note": "CFPB: you can build credit by using a card and paying the balance in full each month; interest is not required."
+ },
+ {
+  "a": "401k match",
+  "b": "Retirement plan",
+  "qa": "retirement savings jar",
+  "qb": "office retirement plan paperwork",
+  "sa": "body",
+  "sb": "body",
+  "trait_a": "a jar or jar labeled for retirement savings",
+  "trait_b": "workplace benefits or retirement paperwork",
+  "belief": "You think the employer 401k match is optional free choice.",
+  "truth": "It is not optional money you already earned by contributing.",
+  "proof": "The SEC calls an employer match free money when you contribute.",
+  "sources": [
+   "https://www.sec.gov/investor/pubs/sec-guide-to-savings-and-investing.pdf",
+   "https://www.sec.gov/investor/pubs/roadmap.htm",
+   "https://www.irs.gov/retirement-plans/retirement-plans-faqs-regarding-401k-contribution-limits"
+  ],
+  "checked": true,
+  "note": "SEC: many employer plans match some or all of your contribution - that match is free money you forfeit if you skip it. Not financial advice."
+ },
+ {
+  "a": "Emergency fund",
+  "b": "Credit card debt",
+  "qa": "savings emergency fund jar",
+  "qb": "worried person credit card debt",
+  "sa": "body",
+  "sb": "body",
+  "trait_a": "a savings jar or emergency fund",
+  "trait_b": "a stressed person with bills or cards",
+  "belief": "You think an emergency fund is optional if you have cards.",
+  "truth": "Cards are expensive debt. Cash for true emergencies wins.",
+  "proof": "High card APRs make every emergency cost more over time.",
+  "sources": [
+   "https://www.consumerfinance.gov/data-research/credit-card-data/know-you-owe-credit-cards/",
+   "https://www.sec.gov/investor/pubs/takingstock.htm",
+   "https://consumer.ftc.gov/articles/credit-scores"
+  ],
+  "checked": true,
+  "note": "General consumer guidance: high-interest revolving debt is a poor emergency buffer; keep a small cash buffer when possible. Not financial advice."
+ },
+ {
+  "a": "Rent vs buy",
+  "b": "Home equity",
+  "qa": "renting apartment keys",
+  "qb": "home equity house model",
+  "sa": "body",
+  "sb": "body",
+  "trait_a": "an apartment or rented home interior",
+  "trait_b": "a house model or keys with a home for sale sign",
+  "belief": "You think renting is always money thrown away.",
+  "truth": "It is not always. Time horizon and costs decide it.",
+  "proof": "HUD says ownership often wins after about four to five years.",
+  "sources": [
+    "https://www.hud.gov/sites/dfiles/SFH/documents/MO_DispellingMythsAffording_English.pdf",
+   "https://www.hud.gov/helping-americans/loans",
+   "https://www.hud.gov/national-homeownership-month-2025"
+  ],
+  "checked": true,
+  "note": "HUD myth-buster: rent vs buy depends on how long you stay (often 4-5 years) plus taxes, insurance and maintenance. Not financial advice."
+ },
+ {
+  "a": "Cash advance",
+  "b": "Regular purchase",
+  "qa": "atm cash withdrawal card",
+  "qb": "store purchase credit card",
+  "sa": "body",
+  "sb": "body",
+  "trait_a": "an ATM taking cash from a card",
+  "trait_b": "a normal card purchase at a shop",
+  "belief": "You think a credit-card cash advance is like a normal purchase.",
+  "truth": "It is not. Cash advances usually cost more, right away.",
+  "proof": "CFPB warns to avoid cash advances because of high APRs.",
+  "sources": [
+   "https://www.consumerfinance.gov/ask-cfpb/what-is-a-minimum-payment-en-51",
+   "https://www.consumerfinance.gov/consumer-tools/credit-cards/answers/key-terms",
+   "https://www.consumerfinance.gov/data-research/credit-card-data/know-you-owe-credit-cards/"
+  ],
+  "checked": true,
+  "note": "CFPB: cash advances often carry a higher APR and may start interest immediately; grace periods usually do not apply."
+ },
+ {
+  "a": "Budget",
+  "b": "Spend plan",
+  "qa": "budget notebook planning money",
+  "qb": "shopping list household budget",
+  "sa": "body",
+  "sb": "body",
+  "trait_a": "a notebook or app used to plan a budget",
+  "trait_b": "a household shopping or spending list",
+  "belief": "You think a budget means never spending on anything fun.",
+  "truth": "It does not. A budget decides what you spend on purpose.",
+  "proof": "A plan sets limits; it does not ban every small joy.",
+  "sources": [
+   "https://www.consumerfinance.gov/paying-for-college/financial-intuition/managing-your-money-part-3",
+   "https://files.consumerfinance.gov/f/documents/cfpb_your-money-your-goals_credit_booklet_cobrand.pdf",
+   "https://www.sec.gov/investor/pubs/roadmap.htm"
+  ],
+  "checked": true,
+  "note": "CFPB/SEC consumer education: budgeting is intentional spending and saving, not a ban on discretionary costs."
+ },
+ {
+  "a": "APR",
+  "b": "Interest rate",
+  "qa": "loan interest rate paperwork",
+  "qb": "calculator loan apr",
+  "sa": "body",
+  "sb": "body",
+  "trait_a": "loan or credit paperwork with rates",
+  "trait_b": "a calculator working out interest",
+  "belief": "You think APR and the simple interest rate are the same.",
+  "truth": "They are not. APR folds fees into a yearly cost.",
+  "proof": "CFPB: APR lets you compare loan prices apples to apples.",
+  "sources": [
+   "https://www.consumerfinance.gov/consumer-tools/credit-cards/answers/key-terms",
+   "https://www.consumerfinance.gov/data-research/credit-card-data/know-you-owe-credit-cards/",
+   "https://www.consumerfinance.gov/ask-cfpb/what-is-a-minimum-payment-en-51"
+  ],
+  "checked": true,
+  "note": "CFPB key terms: APR is the standard way to compare how much loans cost, combining interest and fees over a year."
+ },
+ {
+  "a": "Credit limit",
+  "b": "Balance owed",
+  "qa": "credit card limit concept",
+  "qb": "paying down credit card balance",
+  "sa": "body",
+  "sb": "body",
+  "trait_a": "a credit card near its spending limit",
+  "trait_b": "someone paying down a card balance",
+  "belief": "You think maxing out a card is fine if you pay on time.",
+  "truth": "Utilization still hurts. High balances can lower scores.",
+  "proof": "CFPB: experts advise using no more than about 30 percent.",
+  "sources": [
+   "https://consumerfinance.gov/consumer-tools/credit-reports-and-scores/how-to-rebuild-your-credit",
+   "https://files.consumerfinance.gov/f/documents/cfpb_how-to-rebuild-your-credit.pdf",
+   "https://www.consumerfinance.gov/about-us/blog/good-credit-i-want-that"
+  ],
+  "checked": true,
+  "note": "CFPB: credit scores consider how close you are to your limit; keep utilization low (often under 30%)."
+ },
+ {
+  "a": "Payday loan",
+  "b": "Credit builder",
+  "qa": "fast cash loan concept",
+  "qb": "savings building credit",
+  "sa": "body",
+  "sb": "body",
+  "trait_a": "a quick-cash or short-term loan advertisement vibe",
+  "trait_b": "a person saving or building credit carefully",
+  "belief": "You think a payday loan with on-time payments builds credit.",
+  "truth": "Often not. Many payday lenders do not report to bureaus.",
+  "proof": "CFPB: payday loan payments are usually not reported.",
+  "sources": [
+   "https://www.consumerfinance.gov/ask-cfpb/what-are-some-ways-to-start-or-rebuild-a-good-credit-history-en-2155",
+   "https://consumerfinance.gov/consumer-tools/credit-reports-and-scores/how-to-rebuild-your-credit",
+   "https://files.consumerfinance.gov/f/documents/cfpb_how-to-rebuild-your-credit.pdf"
+  ],
+  "checked": true,
+  "note": "CFPB: even on-time payday loan payments often do not help credit history because they are not reported to nationwide bureaus."
+ },
+ {
+  "a": "Compound growth",
+  "b": "Time in market",
+  "qa": "compound interest growth chart",
+  "qb": "long term investing calendar",
+  "sa": "body",
+  "sb": "body",
+  "trait_a": "an upward growth chart or stacked coins",
+  "trait_b": "a calendar or timeline suggesting long-term saving",
+  "belief": "You think you must time the market to get ahead.",
+  "truth": "Time in the market usually beats perfect timing.",
+  "proof": "SEC: long-term saving and investing is the reliable path.",
+  "sources": [
+   "https://www.sec.gov/investor/pubs/takingstock.htm",
+   "https://www.sec.gov/investor/pubs/roadmap.htm",
+   "https://www.sec.gov/investor/pubs/savings-investing-for-students.pdf"
+  ],
+  "checked": true,
+  "note": "SEC investor education emphasizes long-term habits over market timing; past performance does not guarantee future results. Not financial advice."
+ }
+]

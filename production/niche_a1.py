@@ -185,9 +185,11 @@ def _pick(items: list, recent: list, key, rng: random.Random):
     return rng.choice(fresh)
 
 
-def make(count: int = 1, per_video: int | None = None, seed: int | None = None, log=print, plan: list[list[str]] | None = None) -> dict:
+def make(count: int = 1, per_video: int | None = None, seed: int | None = None, log=print, plan: list[list[str]] | None = None,
+         music_gain: float | None = None, hook: str | None = None) -> dict:
     """Build `count` Niche A1 review videos. Returns {'date', 'videos': [...], 'summary': path}. Nothing is queued or published.
-    plan = explicit fact keys per video (see plan_from): those facts are used as given, ignoring the used list."""
+    plan = explicit fact keys per video (see plan_from): those facts are used as given, ignoring the used list.
+    music_gain overrides the bed level (0 = no BGM); hook overrides the spoken hook for every video in the run."""
     from production import diffshort as D
     cfg = niches.load("a1")
     per = per_video or cfg["pairs_per_video"]
@@ -236,14 +238,15 @@ def make(count: int = 1, per_video: int | None = None, seed: int | None = None, 
                    else "not enough facts with good photos")
             videos.append({"no": no, "folder": str(folder), "status": "FAILED", "why": why})
             continue
-        hook = _pick(hooks, used["hooks"], lambda x: x, rng)
+        hook = hook if hook is not None else _pick(hooks, used["hooks"], lambda x: x, rng)
         cta = _pick(ctas, used["ctas"], lambda c: c["title"], rng)
         try:
             from review import watcher
             watcher.unload()                                      # free the GPU before voice + render
         except Exception:
             pass
-        r = D.build_v2(f"niche_a1_{date}_{no:02d}", pairs, hook, brand=cfg["brand"], music_gain=MUSIC_GAIN, max_sec=cfg["max_sec"],
+        mg = MUSIC_GAIN if music_gain is None else music_gain
+        r = D.build_v2(f"niche_a1_{date}_{no:02d}", pairs, hook, brand=cfg["brand"], music_gain=mg, max_sec=cfg["max_sec"],
                        out_dir=folder, cta=cta, timeline=timeline, wall=cfg.get("wall", "MYTH OR FACT?"), speeds=SPEEDS, badge=None,
                        marie="pop")                                # Marie: a sceptical pop-in on the first myth
         built = pairs[:r["pairs_used"]]
@@ -258,6 +261,8 @@ def make(count: int = 1, per_video: int | None = None, seed: int | None = None, 
                 "marie": r.get("marie") or []}
         (folder / "meta.json").write_text(json.dumps(meta, indent=1, ensure_ascii=False), encoding="utf-8")
         N._tidy(folder); N._contact(folder); N._photo_sheet(folder, built)
+        meta["file"] = N.save_as_title(folder, meta["title"])
+        (folder / "meta.json").write_text(json.dumps(meta, indent=1, ensure_ascii=False), encoding="utf-8")
         if status == "OK":
             used["pairs"] += [p["key"] for p in built if p["key"] not in used["pairs"]]
             used["photos"] += [i for p in built for i in p["photo_ids"]]
@@ -265,7 +270,8 @@ def make(count: int = 1, per_video: int | None = None, seed: int | None = None, 
             used["ctas"].append(cta["title"])
             used["videos"].append({"date": date, "no": no, "pairs": [p["key"] for p in built]})
             save_used(used)
-        videos.append({"no": no, "folder": str(folder), "status": status, "seconds": r["seconds"], "title": meta["title"], "hook": spoken_hook,
+        videos.append({"no": no, "folder": str(folder), "status": status, "seconds": r["seconds"], "title": meta["title"],
+                       "file": meta.get("file", "short.mp4"), "hook": spoken_hook,
                        "cta": meta["cta"], "pairs": [f"{p['a']} / {p['b']}" for p in built], "notes": notes,
                        "flags": [f for p in built for f in p["flags"]], "qc_fails": [i["detail"] for i in fails]})
     summary = day / "summary.md"
@@ -281,7 +287,8 @@ def _all_videos(day: Path, this_run: list[dict]) -> list[dict]:
         m = d / "meta.json"
         if d.is_dir() and d.name.isdigit() and int(d.name) not in have and m.exists():
             x = json.loads(m.read_text(encoding="utf-8"))
-            out.append({"no": x["no"], "folder": str(d), "status": x["status"], "seconds": x["seconds"], "title": x["title"], "hook": x.get("hook", ""),
+            out.append({"no": x["no"], "folder": str(d), "status": x["status"], "seconds": x["seconds"], "title": x["title"],
+                        "file": x.get("file", "short.mp4"), "hook": x.get("hook", ""),
                         "cta": x.get("cta") or {}, "pairs": [f"{q['a']} / {q['b']}" for q in x["pairs"]], "notes": x.get("notes", []),
                         "flags": [f for q in x["pairs"] for f in q["flags"]], "qc_fails": [i["detail"] for i in x["qc"] if i.get("severity") == "fail"]})
     return sorted(out, key=lambda v: v["no"])
@@ -294,7 +301,7 @@ def _summary(date: str, videos: list[dict]) -> str:
         if v["status"] == "FAILED":
             out += [f"- {v['why']}", ""]
             continue
-        out += [f"- file: {v['folder']}/short.mp4 ({v['seconds']} s)", f"- title: {v['title']}", f"- myths: {'; '.join(v['pairs'])}"]
+        out += [f"- file: {v['folder']}/{v.get('file', 'short.mp4')} ({v['seconds']} s)", f"- title: {v['title']}", f"- myths: {'; '.join(v['pairs'])}"]
         if v.get("hook"):
             out.append(f"- hook: {v['hook']}")
         if v.get("cta"):

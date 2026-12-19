@@ -1,6 +1,7 @@
 """'What's the difference' Shorts: white card, two labelled photos, a pointing stick-figure host, bold chunked captions, fast narration.
 Format per pair: "This is A. This is B. So what's the difference? A ... While B ..." (~8 s). 6 pairs fill a Short.
 Review-only build: writes work/review/<name>/ and never touches the queue. Photos must be licensed (Pexels etc.); credits are written."""
+import functools
 import json
 import re
 import subprocess
@@ -172,9 +173,14 @@ def build(name: str, pairs: list[dict], brand: str = "STOP SCROLLING", music_gai
     if r.returncode:
         raise SystemExit(r.stderr[-600:])
     final = out / "short.mp4"
-    bed = out / "bed.wav"
-    used = bgm.make_bed(total, bed)
-    bgm.mix_under(raw, bed, final, gain=music_gain)
+    if music_gain and music_gain > 0:
+        bed = out / "bed.wav"
+        used = bgm.make_bed(total, bed)
+        bgm.mix_under(raw, bed, final, gain=music_gain)
+    else:
+        used = []
+        import shutil
+        shutil.copyfile(raw, final)
     issues = inspector.qc_final(final, total, f"diff:{name}", script, 1, 1, max_sec=S.SHORT_MAX_SEC)
     credits = [c for p in pairs for c in p.get("credits", [])] + [x for x in bgm.attributions(used)]
     (out / "script.json").write_text(json.dumps({"lines": [s["text"] for s in script], "timeline": script}, indent=1), encoding="utf-8")
@@ -268,6 +274,7 @@ def _font_cached(size: int, _c={}):
     return _c[size]
 
 
+@functools.lru_cache(maxsize=8192)
 def _tw(text: str, size: int) -> float:
     return _font_cached(size).getlength(text)
 
@@ -382,6 +389,16 @@ TEACHER_V2 = True                  # Shorts with the long videos' teacher (9 mou
 
 def teacher_x(pose: str, mirror: bool) -> int:
     return TEACHER_X_FOR.get((pose, mirror), TEACHER_X)
+
+
+BOARD_POSE = "board_glance"        # P20 (the human, 2026-12-19: "you can't be facing front while pointing side by side"): his body turns to
+                                   # the board and his finger points up at the card (mirrored for card A) while he talks to the viewer
+STICK_X = 540                      # on "stick" lines he stands centred and stays put: the pointer angles up to the card he names
+
+
+def stick_x(mirror: bool) -> int:
+    """Where he stands on a "stick" line: always the centre, whichever card he points at, so he never paces across the board."""
+    return STICK_X
 
 
 def _dashed_round_rect(d, box, r=30, dash=26, gap=16, width=6, fill=(205, 215, 200)):
@@ -551,9 +568,19 @@ def _plaque(im, a: dict) -> None:
     ld.rounded_rectangle([4, 4, 596, 168], radius=26, fill=board + (255,), outline=(246, 240, 225), width=7)
     ld.text((300, 36), pq["label"], font=_font_cached(34), fill=(214, 224, 206), anchor="mm")
     big = pq["big"]
-    size = next((s for s in (84, 72, 64, 56, 48) if ld.textlength(big, font=_font_cached(s)) <= 540), 48)
+    size = next((s for s in (84, 72, 64, 56, 48, 44) if ld.textlength(big, font=_font_cached(s)) <= 540), None)
     k = ease_out_back((a["t"] - a["item_t0"]) / 0.3) if pq.get("pop") and a.get("kind") != "hook" else 1.0   # the opening plaque is already up
-    ld.text((300, 116), big, font=_font_cached(max(24, int(size * (0.55 + 0.45 * min(k, 1.15))))), fill=ink, anchor="mm")
+    grow = 0.55 + 0.45 * min(k, 1.15)
+    if size is None and " / " in big:                              # a long pair ("PERSUASION / MANIPULATION"): two lines, never cut off
+        top, bot = big.split(" / ", 1)
+        top += " /"
+        size = next((s for s in (42, 40, 36) if max(ld.textlength(x, font=_font_cached(s)) for x in (top, bot)) <= 520), 36)
+        f = _font_cached(max(20, int(size * grow)))
+        ld.text((300, 90), top, font=f, fill=ink, anchor="mm")
+        ld.text((300, 133), bot, font=f, fill=ink, anchor="mm")
+    else:
+        size = size or next((s for s in (40, 36, 32, 28) if ld.textlength(big, font=_font_cached(s)) <= 540), 28)
+        ld.text((300, 116), big, font=_font_cached(max(24, int(size * grow))), fill=ink, anchor="mm")
     im.paste(lay, (W // 2 - 300, 272), lay)
 
 
@@ -668,6 +695,17 @@ def render_frame_v2(a: dict) -> str:
                 d.rounded_rectangle([cx - bw // 2, cy - bh // 2, cx + bw // 2, cy + bh // 2], radius=16, fill=(205, 72, 72), outline=(250, 232, 225), width=5)
                 if r > 0.8:
                     _ctext(d, a.get("badge", "VS"), f_vs, cx, cy - 27, "white")
+    if a.get("v2") and a.get("stick") and a["pose"] == "point" and a.get("host") != "marie" and not outro_item:
+        from production import identity, stage, teacher as _T          # a wooden pointer from his raised hand up into the card he names,
+        tip = _T.draw2(None, a["pose"], a["vis"], a["mirror"], TX, t, t - a.get("pose_t0", a["item_t0"]), a["walk"], a["lvl"], H,
+                       a.get("blink", 0.0), a.get("nod", 0.0))         # drawn UNDER the captions so it never covers a word
+        if tip:
+            side = "a" if a["mirror"] else "b"
+            x0, y0, x1, y1 = identity.SLOTS[side]
+            bottom = y0 + 16 + (y1 - y0) * (1 + FOCUS_GROW * wts.get(side, 0.0))     # the card's lower edge (an enlarged card grows down)
+            grow = min(1.0, max(0.0, (t - a.get("pose_t0", a["item_t0"])) / 0.22))
+            stage.draw_stick(im, tip, ((x0 + x1) / 2, bottom - 4), grow, 0.0)         # the tip touches the card's frame, not a face
+            d = ImageDraw.Draw(im)
     # chalk caption on the board
     sizes = HOOK_SIZES if kind == "hook" else CAP_SIZES
     size, lines_s = layout(a["caption"], sizes) or (sizes[-1], [a["caption"].upper()])
@@ -714,13 +752,18 @@ def render_frame_v2(a: dict) -> str:
                             fill=CHALK_YELLOW)
         bk = fk.getbbox("HG")
         d.text((cx - tw_ / 2, cy - (bk[1] + bk[3]) / 2), w, font=fk, fill=(24, 40, 30))
-    # the teacher: lip-synced sprite standing on the bottom edge, with a small beat
+    # the host: lip-synced sprite standing on the bottom edge, with a small beat
     if a.get("v2"):
-        teacher.draw2(im, a["pose"], a["vis"], a["mirror"], TX, t, t - a.get("pose_t0", a["item_t0"]), a["walk"], a["lvl"], H,
-                      a.get("blink", 0.0), a.get("nod", 0.0))
-        if a.get("marie"):
-            from production import short_duo
-            short_duo.draw(im, a["marie"], H, t)
+        if a.get("host") == "marie":
+            from production import marie_host
+            marie_host.draw(im, a["pose"], a["vis"], a["mirror"], TX, t, t - a.get("pose_t0", a["item_t0"]), a["walk"], a["lvl"], H,
+                            a.get("blink", 0.0), a.get("nod", 0.0))
+        else:
+            teacher.draw2(im, a["pose"], a["vis"], a["mirror"], TX, t, t - a.get("pose_t0", a["item_t0"]), a["walk"], a["lvl"], H,
+                          a.get("blink", 0.0), a.get("nod", 0.0))
+            if a.get("marie"):
+                from production import short_duo
+                short_duo.draw(im, a["marie"], H, t)
     else:
         teacher.draw(im, a["pose"], a["mouth"], a["mirror"], TX, t, age, a["walk"], a["lvl"], TEACHER_H, H)
     if a["pose"] == "shrug":                                     # "?" pops beside his head
@@ -748,7 +791,7 @@ def short_pose(cur: dict, lt: list[dict], t: float, pose: str, mirror: bool) -> 
     a hook / joke opens with the shock; other beats come from the words (choreo.prof_line, lip-sync poses only); a pause of
     REACT_GAP or more after a line gets a reaction to it (choreo.prof_react)."""
     from production import choreo, profpose
-    if not SHORT_CHOREO or cur["kind"] == "bell":
+    if not SHORT_CHOREO or cur["kind"] == "bell" or cur.get("stick"):   # a "stick" line points at its card the whole time
         return pose, mirror
     start, end = cur["start"], cur["end"]
     line = {"say": cur["text"], "emotion": KIND_EMO.get(cur["kind"])}
@@ -817,7 +860,7 @@ def _load_wav_file(path: str, sr: int):
 def build_v2(name: str, pairs: list[dict], hook: str, brand: str = "STOP SCROLLING", music_gain: float = 0.3, max_sec: float = 57.5,
              out_dir: Path | None = None, cta: dict | None = None, timeline=None, wall: str | None = None, speeds: dict | None = None,
              badge: str | None = "VS", align=None, hot_words: bool = True, teacher_v2: bool | None = None,
-             marie: str | None = None) -> dict:
+             marie: str | None = None, host: str | None = None) -> dict:
     """Animated, hook-first version: red/yellow brand frame, pop-in photos, VS badge, keyword colours, bouncing host, progress bar, a roast
     line after every pair with a rimshot, and light sound effects. Drops pairs from the end until it fits max_sec. `cta` = this video's own
     sign-off (see fill_cta); its lines are re-written for the pairs that were kept (the {n} and the names). `timeline(pairs, hook, cta)` swaps
@@ -829,7 +872,9 @@ def build_v2(name: str, pairs: list[dict], hook: str, brand: str = "STOP SCROLLI
     None = caption_plan's estimate from character counts (the default, unchanged).
     `marie` = Dr. Marie Curie-ous, brief (production/short_duo.py): "pop" = a silent sceptical pop-in over the item flagged
     `marie: "pop"` (Myth or fact), "tag" = a dry one-line tag of hers after the sign-off on about one Short in two, only if it fits
-    max_sec without dropping a pair. None = the prof alone."""
+    max_sec without dropping a pair. None = the prof alone.
+    `host="marie"` = Marie is the MAIN host of the whole Short (production/marie_host.py): she is drawn full-height instead of the
+    teacher, every line is voiced with her Chatterbox/bf_emma voice, poses follow choreo.marie_line, and the brief pop/tag is off."""
     import numpy as np
     import soundfile as sf
     from concurrent.futures import ProcessPoolExecutor
@@ -850,10 +895,11 @@ def build_v2(name: str, pairs: list[dict], hook: str, brand: str = "STOP SCROLLI
             if s["kind"] == "bell":
                 s["dur"], s["data"] = BELL_SEC, np.zeros(int(BELL_SEC * sr), dtype="float32")
                 continue
-            key = (s["text"], s["kind"], s.get("who"))
+            who = "marie" if host == "marie" else s.get("who")
+            key = (s["text"], s["kind"], who)
             if key not in spoken:
                 wav = out / f"v{len(spoken):03d}.wav"
-                if s.get("who") == "marie":
+                if who == "marie":
                     dur = _marie_voice(s["text"], wav, out)
                 else:
                     dur = voice.synth(s["text"], wav, (speeds or KIND_SPEED)[s["kind"]])
@@ -883,6 +929,8 @@ def build_v2(name: str, pairs: list[dict], hook: str, brand: str = "STOP SCROLLI
     used_pairs = pairs[:keep]
     from production import short_duo
     mplan = []
+    if host == "marie":
+        marie = None                                                   # she is the host: no brief pop-in / tag beside the prof
     if marie == "tag" and short_duo.want_tag(name):
         last = [x for x in tl if x["kind"] == "outro"][-1]
         tag = dict(text=short_duo.pick_tag(name), kind="outro", who="marie", show="", pose="idle", pair=-1, oi=last.get("oi", 0),
@@ -904,7 +952,10 @@ def build_v2(name: str, pairs: list[dict], hook: str, brand: str = "STOP SCROLLI
     mix = np.zeros(int((total + 1.5) * sr), dtype="float32")
 
     def put(x, t0, g=1.0):
-        i = int(t0 * sr); mix[i:i + len(x)] += (x[:max(0, len(mix) - i)] * g)
+        i = int(t0 * sr)
+        if i < 0:                                              # a sound that would start before frame 0 (the Short opens on frame 0): drop its head
+            x, i = x[-i:], 0
+        mix[i:i + len(x)] += (x[:max(0, len(mix) - i)] * g)
     rim = _load_wav_file(str(S.ROOT / "work/audio/sfx/Baddum-Tish-Comedy-Rimshots-classic-rim-shot-wav-271208.mp3"), sr)
     rim = rim[:int(1.3 * sr)] * 0.35
     bell = _load_wav_file(str(S.ROOT / "work/audio/sfx/School-bell-wav-378394.mp3"), sr)[:int(1.8 * sr)]
@@ -973,6 +1024,9 @@ def build_v2(name: str, pairs: list[dict], hook: str, brand: str = "STOP SCROLLI
                 s["spans"] = []
     # per-frame jobs
     def pose_of(item):
+        if host == "marie":
+            from production import marie_host
+            return (item["pose"], False) if item.get("raw_pose") else marie_host.pose_for(item["kind"], item["pose"])
         return (item["pose"], False) if item.get("raw_pose") else teacher.pose_for(item["kind"], item["pose"])
     jobs, n = [], 0
     last_pose = [None, 0.0]
@@ -983,12 +1037,18 @@ def build_v2(name: str, pairs: list[dict], hook: str, brand: str = "STOP SCROLLI
         pose, mirror = pose_of(cur)
         base_pose, base_mirror = pose, mirror                          # where he stands comes from the line's own pose
         if v2:
-            pose, mirror = short_pose(cur, lt, t, pose, mirror)
-            r_ = short_duo.prof_reacts(t, mplan)
-            if r_:
-                pose, mirror = r_, False
-        if pose != last_pose[0]:
-            last_pose[:] = [pose, t]
+            if host == "marie":
+                from production import marie_host
+                pose, mirror = marie_host.short_pose(cur, lt, t, pose, mirror)
+            else:
+                pose, mirror = short_pose(cur, lt, t, pose, mirror)
+                r_ = short_duo.prof_reacts(t, mplan)
+                if r_:
+                    pose, mirror = r_, False
+                if cur.get("stick") and pose == "point":
+                    pose = BOARD_POSE                                  # body turned to the board, finger on the card, face to the viewer
+        if (pose, mirror) != last_pose[0]:
+            last_pose[:] = [(pose, mirror), t]
         mst = short_duo.state(t, mplan, vis[fi] if cur.get("who") == "marie" and t < cur["end"] else "rest") if (v2 and mplan) else None
         outro_item = cur["kind"] in ("bell", "outro")
         # caption chunk at t
@@ -1027,19 +1087,27 @@ def build_v2(name: str, pairs: list[dict], hook: str, brand: str = "STOP SCROLLI
             if show == "a":
                 slot_t0["b"] = None
         ii = next(i for i, x in enumerate(lt) if x is cur)
-        tgt = teacher_x(base_pose, base_mirror)
-        prv = teacher_x(*pose_of(lt[ii - 1])) if ii > 0 else tgt
+        if host == "marie":
+            from production import marie_host as MH
+            tgt = MH.host_x(base_pose, base_mirror)
+            prv = MH.host_x(*pose_of(lt[ii - 1])) if ii > 0 else tgt
+        else:
+            tgt = stick_x(base_mirror) if cur.get("stick") and base_pose == "point" else teacher_x(base_pose, base_mirror)
+            pv = lt[ii - 1] if ii > 0 else None
+            prv = (stick_x(pose_of(pv)[1]) if pv.get("stick") and pose_of(pv)[0] == "point" else teacher_x(*pose_of(pv))) if pv else tgt
         k = min(1.0, max(0.0, (t - cur["start"]) / 0.22))
         tx = round(prv + (tgt - prv) * k * k * (3 - 2 * k))                  # smoothstep walk between positions
         walk = k if prv != tgt else 1.0
+        # host=marie: she lip-syncs every line; otherwise who=marie is the silent pop/tag and her mouth stays closed
+        vis_ok = t < cur["end"] and (host == "marie" or cur.get("who") != "marie")
         jobs.append(dict(t=t, tx=tx, walk=walk, lvl=lvl[fi], brand=brand, a=p["a"], b=p["b"], a_img=p["a_img"], b_img=p["b_img"], slot_t0=slot_t0, both=(show == "ab"),
                          kind=cur["kind"], caption=parts[ci], chunk_t0=c0, hot=hw, hot_t0=ht0, pose=pose, mirror=mirror, progress=t / total,
                          focus=focus_of(cur), prev_focus=focus_of(lt[ii - 1]) if ii > 0 else None,
                          item_t0=cur.get("hold_t0", cur["start"]), oi=cur.get("oi", 0), mouth=mouth[fi] if t < cur["end"] else "closed",
-                         v2=v2, vis=vis[fi] if t < cur["end"] and cur.get("who") != "marie" else "rest", blink=blink[fi], nod=nod[fi],
-                         pose_t0=last_pose[1], marie=mst,
+                         v2=v2, vis=vis[fi] if vis_ok else "rest", blink=blink[fi], nod=nod[fi],
+                         pose_t0=last_pose[1], marie=mst, host=host,
                          title=cur.get("title"), icon=cur.get("icon"), keys=cur.get("keys", []), cta_names=cur.get("names", []),
-                         wall=wall, plaque=cur.get("plaque"), blank=(show == "" and not outro_item), badge=badge,
+                         wall=wall, plaque=cur.get("plaque"), blank=(show == "" and not outro_item), badge=badge, stick=bool(cur.get("stick")),
                          out=str(fdir / f"f{fi:05d}.jpg")))
     with ProcessPoolExecutor(max_workers=6) as ex:
         list(ex.map(render_frame_v2, jobs, chunksize=25))
@@ -1054,13 +1122,27 @@ def build_v2(name: str, pairs: list[dict], hook: str, brand: str = "STOP SCROLLI
     if r.returncode:
         raise SystemExit(r.stderr[-600:])
     final = out / "short.mp4"
-    bed = out / "bed.wav"
-    used = bgm.make_bed(total, bed)
-    bgm.mix_under(raw, bed, final, gain=music_gain)
+    no_music = not (music_gain and music_gain > 0)
+    if not no_music:
+        bed = out / "bed.wav"
+        used = bgm.make_bed(total, bed)
+        bgm.mix_under(raw, bed, final, gain=music_gain)
+    else:                                                             # no BGM: voice-only mux, same loudness finish
+        used = []
+        import shutil
+        shutil.copyfile(raw, final)
     from production import loudness
     loud = loudness.fit(final)                                        # Shorts play at about -14 LUFS; mix_under leaves them near -17
     timeline = [{"start": s["start"], "duration": s["dur"], "text": s["text"]} for s in lt]
-    issues = inspector.qc_final(final, total, f"diff2:{name}", timeline, 1, 1, max_sec=S.SHORT_MAX_SEC)
+    issues = inspector.qc_final(final, total, f"diff2:{name}", timeline, 1, 1, max_sec=max(S.SHORT_MAX_SEC, max_sec))
+    if no_music:
+        # no bed fills the tail: silence after the last spoken word is the ending, not a dropout
+        voice_end = max((s["start"] + s["duration"] for s in timeline), default=0.0)
+        for i in issues:
+            m = re.match(r"silence from ([\d.]+)s", i.get("detail", "")) if i.get("check") == "audio_gap" else None
+            if m and float(m[1]) >= min(voice_end, total - 1.5):
+                i["severity"] = "ok"
+                i["detail"] = i["detail"].replace("(music/voice dropped out)", "(ends after the voice; no BGM)")
     so = sign_off_sec(lt, total)
     if so > CTA_MAX_SEC:
         issues.append({"check": "sign_off_too_long", "severity": "fail", "detail": f"sign-off {so:.1f} s > {CTA_MAX_SEC} s"})

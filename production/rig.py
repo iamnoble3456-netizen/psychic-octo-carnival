@@ -54,7 +54,8 @@ PROF_HIDDEN = {"facepalm", "mug_sip", "drink_sip", "drink_raise", "clip_read", "
 PROF_DRAWN = {"shock", "sneeze", "laugh", "yawn", "mug_hot", "jump_2"}
 # head turned or tilted: the front-view mouth leaves his own moustache tip showing beside it (a double moustache)
 PROF_TURNED = {"think", "point_up", "bow_2", "stumble_2", "listen", "clip_tick", "wave_big", "hand_heart", "salute", "sad",
-               "stumble_5", "explain2"}
+               "stumble_5", "explain2",
+               "board_point", "board_present"}   # P20 (2026-12-19): the front mouth swaps his turned moustache for a front one
 PROF_MANUAL = {}                     # pose -> moustache box (x0, y0, x1, y1) read by eye when the match misses
 
 

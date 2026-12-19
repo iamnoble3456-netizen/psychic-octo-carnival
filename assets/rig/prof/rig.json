@@ -584,6 +584,25 @@
     294
    ],
    "match": 0.56
+  },
+  "board_point": {
+   "moustache": null,
+   "match": 0.462,
+   "no_lipsync": "turned"
+  },
+  "board_present": {
+   "moustache": null,
+   "match": 0.519,
+   "no_lipsync": "turned"
+  },
+  "board_glance": {
+   "moustache": [
+    108,
+    266,
+    263,
+    314
+   ],
+   "match": 0.705
   }
  }
 }

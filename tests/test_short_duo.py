@@ -99,7 +99,7 @@ def test_niches_ask_for_the_right_marie():
     import inspect
     from production import niche_a, niche_a1, niche_a2
     assert 'marie="pop"' in inspect.getsource(niche_a1) and 'marie="tag"' in inspect.getsource(niche_a)
-    assert 'marie="tag"' in inspect.getsource(niche_a2)
+    assert 'marie=None if ref else "tag"' in inspect.getsource(niche_a2)        # the reference format has no Marie tag
     tl = niche_a1.timeline([{"belief": "b1", "truth": "t1", "proof": "p1", "a": "Owl", "b": "Hawk"}, {"belief": "b2", "truth": "t2", "proof": "p2", "a": "Bat", "b": "Bird"}], "Hook {n}", {})
     assert [x.get("marie") for x in tl if x.get("marie")] == ["pop"]                     # only the first myth
 

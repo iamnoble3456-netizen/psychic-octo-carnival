@@ -1,0 +1,12 @@
+{
+ "_note": "One spoken sentence per pair for the reference format (config/niches.json a2 format=ref): '<X> ..., while <Y> ...'. Built only from the row's own sourced def_x/def_y. A pair without an entry speaks def_x then def_y.",
+ "one": {
+  "psychopath|sociopath": "Psychopaths are usually more calm and controlled, while sociopaths tend to be more impulsive and hot-headed.",
+  "egoist|narcissist": "Narcissists need constant admiration from others, while egoists just put their own interests first.",
+  "arrogance|confidence": "Confidence is believing in yourself, while arrogance is believing you're better than everyone else.",
+  "manipulation|persuasion": "Persuasion is convincing someone honestly, while manipulation is controlling someone for your own gain.",
+  "love|obsession": "Love is caring about the other person, while obsession is not being able to let them go.",
+  "fear|respect": "Respect is earned by someone's qualities, while fear is a reaction to a threat.",
+  "antisocial|introvert": "Introverts just enjoy being alone, while antisocial behavior means harming or disregarding others."
+ }
+}

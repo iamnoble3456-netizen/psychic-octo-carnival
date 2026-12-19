@@ -7,7 +7,7 @@ from production import niche_a as N, niche_a2 as A, niches
 
 def test_a2_is_registered_next_to_a_and_a1():
     cfg = niches.load("a2")
-    assert cfg["key"] == "a2" and cfg["builder"] == "production.niche_a2" and cfg["pairs_per_video"] == 4
+    assert cfg["key"] == "a2" and cfg["builder"] == "production.niche_a2" and cfg["pairs_per_video"] == 7 and cfg["format"] == "ref"
     mod = niches.builder("a2")
     assert all(callable(getattr(mod, n)) for n in ("make", "plan_from", "reset"))
     assert (Path(__file__).resolve().parents[1] / cfg["skill"]).exists()
@@ -172,7 +172,7 @@ def test_art_is_generated_once_per_card_and_the_gpu_is_freed(monkeypatch, tmp_pa
     calls, freed = [], []
     monkeypatch.setattr(A, "ART_DIR", tmp_path)
     monkeypatch.setattr(G, "available", lambda: (True, ""))
-    monkeypatch.setattr(G, "generate", lambda subject, dest, attempt=0: calls.append((subject, attempt)) or Path(dest))
+    monkeypatch.setattr(G, "generate", lambda subject, dest, attempt=0, size=None, style="chalk": calls.append((subject, attempt)) or Path(dest))
     monkeypatch.setattr(G, "free", lambda: freed.append(1))
     rows = A.bank()[:2]
     arts = A.draw_arts(rows, log=lambda *a: None)
@@ -257,15 +257,16 @@ def test_make_builds_with_sources_debate_last_and_marks_pairs_used(monkeypatch, 
     seen = []
     def fake_build(name, pairs, hook, brand, music_gain, max_sec, out_dir, cta=None, timeline=None, wall=None, speeds=None, badge="VS", align=None, marie=None):
         tl = timeline(pairs, hook, cta)
-        seen.append(dict(n=len(pairs), wall=wall, speeds=speeds, tl=tl, cta=cta, pairs=pairs))
+        seen.append(dict(n=len(pairs), wall=wall, speeds=speeds, tl=tl, cta=cta, pairs=pairs, gain=music_gain))
         Path(out_dir).mkdir(parents=True, exist_ok=True)
         return {"path": "x", "seconds": 55.0, "qc": [], "pairs_used": len(pairs), "cta": {"title": cta["title"], "lines": []}}
     _patch(monkeypatch, tmp_path, fake_build)
     before = store.conn().execute("SELECT COUNT(*) FROM posts").fetchone()[0]
     res = A.make(1, seed=3)
     v = res["videos"][0]
-    assert v["status"] == "OK" and seen[0]["n"] == 4 and seen[0]["wall"] == "WHAT'S THE DIFFERENCE?"
+    assert v["status"] == "OK" and seen[0]["n"] == A.niches.load("a2")["pairs_per_video"] and seen[0]["wall"] == "WHAT'S THE DIFFERENCE?"
     assert seen[0]["pairs"][0]["debate"]
+    assert seen[0]["gain"] == 0                                                      # reference format: no background music
     meta = json.loads((tmp_path / res["date"] / "01" / "meta.json").read_text(encoding="utf-8"))
     assert meta["marie"] == []                                                       # a solo Short says so
     assert meta["pairs"][-1]["debate"] and len(meta["title"]) <= 100 and meta["category"] == "Education"
@@ -274,7 +275,7 @@ def test_make_builds_with_sources_debate_last_and_marks_pairs_used(monkeypatch, 
         assert p["sources"][0] in meta["description"]
     assert "not diagnoses" in meta["description"]
     used = json.loads((tmp_path / "used.json").read_text(encoding="utf-8"))
-    assert len(used["pairs"]) == 4 and len(used["hooks"]) == 1
+    assert len(used["pairs"]) == A.niches.load("a2")["pairs_per_video"] and len(used["hooks"]) == 1
     res2 = A.make(1, seed=4)
     meta2 = json.loads((tmp_path / res["date"] / "02" / "meta.json").read_text(encoding="utf-8"))
     assert not set(used["pairs"]) & {p["key"] for p in meta2["pairs"]}
@@ -300,7 +301,53 @@ def test_plan_from_reuses_the_same_pairs(monkeypatch, tmp_path):
     _patch(monkeypatch, tmp_path / "new", ok_build)
     first = A.make(1, seed=1)
     plan = A.plan_from(Path(first["summary"]).parent)
-    assert len(plan) == 1 and len(plan[0]) == 4
+    assert len(plan) == 1 and len(plan[0]) == A.niches.load("a2")["pairs_per_video"]
     monkeypatch.setattr(A, "BASE", tmp_path / "again"); monkeypatch.setattr(A, "USED", tmp_path / "again" / "used.json")
     second = A.make(1, seed=9, plan=plan)
     assert sorted(A.plan_from(Path(second["summary"]).parent)[0]) == sorted(plan[0])
+
+
+def test_reference_format_has_no_hook_no_signoff_one_sentence_per_pair():
+    """The reference Short (65 s, 7 pairs): frame 0 is 'This is a X.', then Y, 'So what's the difference?', ONE sentence; nothing else."""
+    chars = A.characters()
+    rows = {(r["x"], r["y"]): r for r in A.bank()}
+    r = rows[("Psychopath", "Sociopath")]
+    assert A.intro(r, "x", chars, like=False) == "This is a psychopath." and A.intro(r, "y", chars, like=False) == "This is a sociopath."
+    pairs = [dict(r, key=A.pair_key(r), a="Psychopath", b="Sociopath", say_x="This is a psychopath.", say_y="This is a sociopath.", debate=False)]
+    tl = A.timeline_ref(pairs, "ignored", None)
+    assert [x["kind"] for x in tl] == ["setup", "setup", "setup", "fact", "fact"]           # no hook, no outro
+    assert [x["show"] for x in tl] == ["a", "ab", "ab", "ab", "ab"] and tl[2]["text"] == A.CATCH
+    assert tl[3]["text"].startswith("Psychopaths are usually") and tl[4]["text"].startswith("while sociopaths")   # one sentence, split at ", while"
+    from production import diffshort as D
+    assert D.focus_of(tl[3]) == "a" and D.focus_of(tl[4]) == "b"                         # card A is up for its half, then card B pops up
+    for k in ("psychopath|sociopath", "egoist|narcissist", "arrogance|confidence", "manipulation|persuasion", "love|obsession",
+              "fear|respect", "antisocial|introvert"):
+        assert ", while " in A.one_sentence({"key": k, "def_x": "a.", "def_y": "b."})
+
+
+def test_reference_format_points_with_the_turned_pose_and_writes_4k():
+    """2026-12-19 (the human): he cannot face the front while pointing; the Short must come in 4K quality."""
+    from production import diffshort as D, profpose
+    assert D.BOARD_POSE == "board_glance" and profpose.has(D.BOARD_POSE) and profpose.talks(D.BOARD_POSE)   # turned body, lip-synced face
+    assert not profpose.talks("board_point") and not profpose.talks("board_present")                     # turned faces: no pasted mouth
+    r = next(r for r in A.bank() if (r["x"], r["y"]) == ("Psychopath", "Sociopath"))
+    pairs = [dict(r, key=A.pair_key(r), a="Psychopath", b="Sociopath", say_x="This is a psychopath.", say_y="This is a sociopath.")]
+    tl = A.timeline_ref(pairs, "", None)
+    assert [x.get("stick", False) for x in tl] == [True, True, False, True, True]          # every line about a card points at it
+    assert [x["pose"] for x in tl if x.get("stick")] == ["left", "right", "left", "right"]
+    assert A.niches.load("a2").get("uhd") and A.UHD_SHORT == (2160, 3840)
+
+
+def test_a_character_card_never_falls_back_to_a_stranger_photo(tmp_path, monkeypatch):
+    """2026-12-19: the vision check read Draco's tie crest as a logo and the card became a stock photo of a real man labelled Draco."""
+    from production import a2_art, a2_gen
+    monkeypatch.setattr(a2_gen, "screen_character", lambda c, who: {"checked": True, "ok": False, "why": "a logo"})
+    monkeypatch.setattr(a2_art, "still_for", lambda who: None)
+    monkeypatch.setattr(a2_art, "make_still_card", lambda src, dst: dst)
+    monkeypatch.setattr(A, "pick_photo", lambda *a, **k: (_ for _ in ()).throw(AssertionError("photo used")), raising=False)
+    r = next(r for r in A.bank() if (r["x"], r["y"]) == ("Confidence", "Arrogance"))
+    p = dict(r, key=A.pair_key(r))
+    arts = {(A.pair_key(r), "yc"): [tmp_path / "draco.png"], (A.pair_key(r), "xc"): [tmp_path / "rocky.png"]}
+    out = A.prepare_pair(p, tmp_path, set(), A.characters(), log=lambda *_: None, arts=arts)
+    assert out["a_img"].endswith("_card.jpg") and out["b_img"].endswith("_card.jpg")
+    assert any("eyeball it" in f for f in out["flags"])

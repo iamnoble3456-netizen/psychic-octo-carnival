@@ -1,0 +1,20 @@
+{
+ "char": "prof",
+ "id": "board_glance",
+ "size": [
+  454,
+  833
+ ],
+ "foot": [
+  185,
+  830
+ ],
+ "source": {
+  "provider": "nano_banana",
+  "sheet": "P20",
+  "figure": 3,
+  "sequence": false
+ },
+ "raw": "assets/raw/prof/sheet_P20.png",
+ "approved": false
+}

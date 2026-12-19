@@ -35,6 +35,7 @@ REAL_TYPES = {"public_domain"}                           # real people (historic
 CLUSTERS = {"dark traits", "social", "emotions", "influence", "relationships", "self"}
 NUM = {1: ("One", "one"), 2: ("Two", "two"), 3: ("Three", "three"), 4: ("Four", "four"), 5: ("Five", "five")}
 SPEEDS = {"hook": 1.12, "setup": 1.22, "fact": 1.18, "joke": 1.1, "outro": 1.15}   # brisk, like the 175-wpm references
+REF_SPEEDS = {"setup": 1.3, "fact": 1.3}          # the reference Short talks faster (about 3 words a second): rapid, no time wasted
 MUSIC_GAIN = 0.22
 CATCH = "So what's the difference?"
 HOOK_TOKENS = re.compile(r"\{(?!(?:n|N)\})[^}]*\}")
@@ -44,7 +45,7 @@ DIAG = re.compile(r"\b(psychopath\w*|sociopath\w*|narcissis\w*|disorder\w*|aspd|
 BAD_ALT = re.compile(r"\b(illustration|drawing|cartoon|3d|render|logo|sign|signs|text|quote|letters?|words?|neon|poster|banner|"
                      r"screenshot|meme|collage|statue|mannequin)\b", re.I)
 ART_DIR = BASE / "art"                                   # generated drawings, cached across runs (one set per pair and side)
-ART_TRIES = 2                                            # drawings per card; the first the vision check passes is used
+ART_TRIES = 3                                            # drawings per card; the first the vision check passes is used
 ART_MAX = 200
 ART_BAD = re.compile(r"\b(text|words?|letters?|writing|written|sign|signs|logo|brand\w*|label\w*|poster|banner|caption|title|"
                      r"face|faces|portrait|photo\w*|realistic|statuette|trophy statue|oscar)\b", re.I)
@@ -83,14 +84,15 @@ def display(name: str, chars: dict | None = None) -> str:
     return (chars or characters())[name.lower()]["display"]
 
 
-def intro(p: dict, side: str, chars: dict | None = None) -> str:
+def intro(p: dict, side: str, chars: dict | None = None, like: bool = True) -> str:
     """The spoken line that shows a card: "This is a psychopath, like Hannibal Lecter." (kind trait: "This is confidence, like ...")."""
     term = p[side]
     who = display(p["char_" + side], chars)
+    tail = f", like {who}." if like else "."                       # like=False: the reference format, just "This is a psychopath."
     if kind(p, side) == "trait":
-        return f"This is {term.lower()}, like {who}."
+        return f"This is {term.lower()}{tail}"
     from production import diffshort as D
-    return f"This is {D.article(term)} {term.lower()}, like {who}."
+    return f"This is {D.article(term)} {term.lower()}{tail}"
 
 
 def kind(p: dict, side: str) -> str:
@@ -225,9 +227,10 @@ def reset() -> None:
 
 
 # ---- photos: an everyday scene for each card ---------------------------------------------------------------------------------------
-def screen_photo(path: Path, term: str, scene: str) -> dict:
+def screen_photo(path: Path, term: str, scene: str, allow_text: bool = False) -> dict:
     """Local vision model: does the photo plausibly show the scene, with no text, logo, celebrity or cheesy stock acting? ok=False rejects it.
-    When the model is unavailable the photo is accepted but flagged."""
+    When the model is unavailable the photo is accepted but flagged.
+    allow_text=True (money/abstract concepts, where readable text is almost unavoidable): text alone does not reject; it is reported in `why`."""
     from PIL import Image
     from review import watcher
     try:
@@ -251,11 +254,14 @@ def screen_photo(path: Path, term: str, scene: str) -> dict:
     for k, why in (("text_or_watermark", "text or watermark"), ("logo_or_brand", "a logo"), ("famous_person", "a famous person"),
                    ("staged_gesture", "cheesy staged gesture")):
         if ans.get(k) is True:
+            if k == "text_or_watermark" and allow_text:
+                return {**base, "ok": True, "why": "approved (has readable text)"}
             return {**base, "ok": False, "why": why}
     return {**base, "ok": True, "why": "model approved the scene"}
 
 
-def fetch_scene(term: str, query: str, dest: Path, taken: set[str], log=print, tries: int = 5) -> dict | None:
+def fetch_scene(term: str, query: str, dest: Path, taken: set[str], log=print, tries: int = 5,
+                allow_text: bool = False) -> dict | None:
     """Best usable Pexels photo for one card: {file, id, credit, checked, why}; None when none passes (the card then uses the chalk version)."""
     try:
         cands = [c for c in N.search_photos(query) if c["id"] not in taken and c.get("w", 0) >= 800 and not BAD_ALT.search(c["alt"])]
@@ -270,7 +276,7 @@ def fetch_scene(term: str, query: str, dest: Path, taken: set[str], log=print, t
         if not N._download(c["src"], tmp):
             continue
         tried += 1
-        v = screen_photo(tmp, term, query)
+        v = screen_photo(tmp, term, query, allow_text=allow_text)
         if not v["ok"] or N.is_grayscale(tmp) or N.is_dull(tmp):
             log(f"  skipped a '{term}' photo: {v['why'] if not v['ok'] else 'grey, dark or washed out'}")
             tmp.unlink(missing_ok=True)
@@ -296,6 +302,19 @@ def art_file(p: dict, side: str, attempt: int) -> Path:
     return ART_DIR / f"{N.slug(pair_key(p))}_{side}{attempt}.png"
 
 
+def char_look(name: str, chars: dict | None = None) -> str:
+    """What the character drawing is told to draw: the character's visual description (costume, hair, props) when the bank has one,
+    else just the name. A name alone gives a generic face for most characters."""
+    c = (chars or characters())[name.lower()]
+    return c.get("look") or c["display"]
+
+
+def char_file(p: dict, side: str, attempt: int) -> Path:
+    import hashlib
+    tag = hashlib.sha1(char_look(p["char_" + side]).encode()).hexdigest()[:6]   # a new description draws a new picture
+    return ART_DIR / f"{N.slug(pair_key(p))}_{side}_char{attempt}_{tag}.png"
+
+
 def draw_arts(rows: list[dict], log=print) -> dict:
     """Generate the chalk drawings for every card of a video in one GPU session, then free the GPU. Returns {(pair key, side): [png, ...]}.
     Empty when ComfyUI or the model is missing (the cards then use photos)."""
@@ -304,8 +323,21 @@ def draw_arts(rows: list[dict], log=print) -> dict:
         return {}
     arts = {}
     try:
+        from production import a2_art
         for r in rows:
             for side in ("x", "y"):
+                if a2_art.still_for(display(r["char_" + side])):
+                    continue                                            # the human's picture is used: no drawing needed
+                who = display(r["char_" + side])
+                for i in range(ART_TRIES):                              # the famous character itself (cartoon), one card per side
+                    try:
+                        arts.setdefault((pair_key(r), side + "c"), []).append(
+                            G.generate(char_look(r["char_" + side]), char_file(r, side, i), i, size=G.CHAR_SIZE, style="character"))
+                    except Exception as e:
+                        log(f"  drawing of {who} failed: {str(e)[:90]}")
+                        break
+                if arts.get((pair_key(r), side + "c")):
+                    continue
                 got = arts.setdefault((pair_key(r), side), [])
                 for i in range(ART_TRIES):
                     try:
@@ -338,6 +370,30 @@ def prepare_pair(p: dict, img_dir: Path, taken: set[str], chars: dict, log=print
     out = dict(a=label(p, "x"), b=label(p, "y"), key=pair_key(p), credits=[], flags=[], photo_ids=[])
     for side, slot in (("x", "a"), ("y", "b")):
         term, who = p[side], display(p["char_" + side], chars)
+        still = a2_art.still_for(who)
+        if still:                                                       # the human's picture of the character: the reference-Short card
+            out[slot + "_img"] = str(a2_art.make_still_card(still, img_dir / f"{N.slug(term)}_card.jpg"))
+            out["flags"].append(f"{term}: picture of {who} supplied by the human ({still.name}); check the rights before posting")
+            continue
+        for c in (arts or {}).get((pair_key(p), side + "c"), []):       # the cartoon of the famous character (the reference-Short card)
+            v = a2_gen.screen_character(c, who)
+            if v["ok"]:
+                if a2_gen.LICENSE not in out["credits"]:
+                    out["credits"].append(a2_gen.LICENSE)
+                out["flags"].append(f"{term}: cartoon of {who}" + ("" if v["checked"] else f" not machine-checked ({v['why']}), eyeball it"))
+                out[slot + "_img"] = str(a2_art.make_still_card(c, img_dir / f"{N.slug(term)}_card.jpg"))
+                break
+            log(f"  skipped a cartoon of {who}: {v['why']}")
+            if v["why"] in ("a logo", "readable words") and not out.get(slot + "_near"):
+                out[slot + "_near"] = (c, v["why"])                    # right character, small doubt (a tie crest read as a logo)
+        near = out.pop(slot + "_near", None)
+        if not out.get(slot + "_img") and near and p.get("char_" + side):
+            # a card named after a character never falls back to a stock photo of a stranger (a real person labelled "Draco Malfoy",
+            # 2026-12-19): the cartoon that only tripped the logo/words check is used and flagged for an eyeball instead
+            out["flags"].append(f"{term}: cartoon of {who} used although the vision check saw {near[1]}; eyeball it")
+            out[slot + "_img"] = str(a2_art.make_still_card(near[0], img_dir / f"{N.slug(term)}_card.jpg"))
+        if out.get(slot + "_img"):
+            continue
         art = pick_art(p, side, (arts or {}).get((pair_key(p), side), []), img_dir / f"{N.slug(term)}_art.png", log)
         if art:
             if a2_gen.LICENSE not in out["credits"]:
@@ -360,9 +416,12 @@ def prepare_pair(p: dict, img_dir: Path, taken: set[str], chars: dict, log=print
 
 
 # ---- the video -----------------------------------------------------------------------------------------------------------------
-def order(pairs: list[dict]) -> list[int]:
-    """Spoken order: the debate pair last (it is the one the sign-off asks about), the rest as picked."""
+def order(pairs: list[dict], ref: bool = False) -> list[int]:
+    """Spoken order: the debate pair last (it is the one the sign-off asks about), the rest as picked. ref = the reference Short's format:
+    the pairs in the order given (it has no sign-off)."""
     idx = list(range(len(pairs)))
+    if ref:
+        return idx
     deb = [i for i in idx if pairs[i].get("debate")]
     return [i for i in idx if i not in deb[:1]] + deb[:1]
 
@@ -415,6 +474,42 @@ def timeline(pairs: list[dict], hook: str, cta: dict | None = None) -> list[dict
                 dict(text=p["def_y"], kind="fact", show="ab", pose="right", pair=i,
                      plaque=dict(label=label, big=p["b"].upper(), tone="green", pop=False))]
     return out + D.outro_items([pairs[i] for i in seq], cta)
+
+
+def one_sentence(p: dict) -> str:
+    """The reference format's single spoken definition: config/niche_a2_one.json, else def_x then def_y."""
+    try:
+        got = json.loads((S.ROOT / "config" / "niche_a2_one.json").read_text(encoding="utf-8"))["one"].get(p["key"])
+    except Exception:
+        got = None
+    return got or f"{p['def_x']} {p['def_y']}"
+
+
+def halves(sentence: str) -> list[str]:
+    """"<X> ..., while <Y> ..." -> ["<X> ...,", "while <Y> ..."], so card A is up while A is talked about and card B pops up for B.
+    A sentence without ", while" stays whole (about card A)."""
+    i = sentence.find(", while ")
+    return [sentence] if i < 0 else [sentence[:i + 1], sentence[i + 2:]]
+
+
+def timeline_ref(pairs: list[dict], hook: str, cta: dict | None = None) -> list[dict]:
+    """The reference Short's format (the human, 2026-12-18; watched https://youtube.com/shorts/lUpsVOM0UxI, 65 s, 7 pairs): no hook, no sign-off,
+    no joke. Frame 0 is already "This is a psychopath." Per pair: "This is a X." (card A) / "This is a Y." (card B) / "So what's the
+    difference?" / ONE sentence "<X> ..., while <Y> ...". The last sentence ends the video."""
+    out = []
+    for k, i in enumerate(order(pairs, ref=True)):
+        p = pairs[i]
+        label = header(k + 1, len(pairs), False)
+        out += [dict(text=p["say_x"], kind="setup", show="a", pose="left", stick=True, pair=i,      # points at card A the whole line
+                     plaque=dict(label=label, big=p["a"].upper(), tone="gold", pop=k > 0)),
+                dict(text=p["say_y"], kind="setup", show="ab", pose="right", stick=True, pair=i,     # points at card B
+                     plaque=dict(label=label, big=p["b"].upper(), tone="gold", pop=True)),
+                dict(text=CATCH, kind="setup", show="ab", pose="shrug", raw_pose=True, pair=i,
+                     plaque=dict(label=label, big="?", tone="red", pop=True)),
+                *[dict(text=half, kind="fact", show="ab", pose=side, stick=True, pair=i,           # each half enlarges the card it talks about:
+                       plaque=dict(label=label, big=f"{p['a']} / {p['b']}".upper(), tone="green", pop=False))   # A pops, then B
+                  for half, side in zip(halves(one_sentence(p)), ("left", "right"))]]
+    return out
 
 
 def make_title(pairs: list[dict]) -> str:
@@ -488,9 +583,24 @@ def overlaps(r: dict, chosen: list[dict]) -> bool:
     return bool({stem(r["x"]), stem(r["y"])} & words or {r["char_x"].lower(), r["char_y"].lower()} & who)
 
 
-def make(count: int = 1, per_video: int | None = None, seed: int | None = None, log=print, plan: list[list[str]] | None = None) -> dict:
+UHD_SHORT = (2160, 3840)
+
+
+def make_4k(src: Path, dst: Path) -> Path:
+    """The Short's 4K upload copy, 2160x3840: the finished 1080x1920 video upscaled once (Lanczos + light sharpening, the same recipe as
+    the long-form `niche_a2_long.make_4k`), HEVC, audio copied as is. YouTube serves 4K uploads with its higher-bitrate codec, which keeps
+    the line art and captions crisp. Review, QC and the frame sheets stay on the 1080p file."""
+    from production.niche_a2_long import ENC_4K, _ff
+    _ff(["ffmpeg", "-y", "-i", str(src), "-vf", f"scale={UHD_SHORT[0]}:{UHD_SHORT[1]}:flags=lanczos,unsharp=5:5:0.35:5:5:0.0", *ENC_4K,
+         "-c:a", "copy", "-movflags", "+faststart", str(dst)], "4k")
+    return dst
+
+
+def make(count: int = 1, per_video: int | None = None, seed: int | None = None, log=print, plan: list[list[str]] | None = None,
+         music_gain: float | None = None, hook: str | None = None) -> dict:
     """Build `count` Niche A2 review Shorts. Returns {'date', 'videos': [...], 'summary': path}. Nothing is queued or published.
-    plan = explicit pair keys per video (see plan_from): those pairs are used as given, ignoring the used list."""
+    plan = explicit pair keys per video (see plan_from): those pairs are used as given, ignoring the used list.
+    music_gain overrides the bed level (0 = no BGM); hook overrides the spoken hook for every video in the run."""
     from production import diffshort as D
     cfg = niches.load("a2")
     per = per_video or cfg["pairs_per_video"]
@@ -512,6 +622,8 @@ def make(count: int = 1, per_video: int | None = None, seed: int | None = None, 
     taken = set(used["photos"])
     hooks = [h for h in cfg["hooks"] if not validate_hook(h)]
     ctas = [c for c in cfg["ctas"] if not validate_cta(c, rows)]
+    ref = cfg.get("format") == "ref"                               # the reference Short's format: no hook, no sign-off, one sentence per pair
+    tl_fn = timeline_ref if ref else timeline
     videos = []
     for v in range(count):
         no = first + v
@@ -531,10 +643,10 @@ def make(count: int = 1, per_video: int | None = None, seed: int | None = None, 
             log(f"video {no:02d}: {r['x']} / {r['y']}")
             prep = prepare_pair(r, folder / "img", taken, chars, log, arts=arts)
             taken |= set(prep["photo_ids"])
-            pairs.append(dict(prep, x=r["x"], y=r["y"], say_x=intro(r, "x", chars), say_y=intro(r, "y", chars), def_x=r["def_x"], def_y=r["def_y"], diff=r["diff"],
+            pairs.append(dict(prep, x=r["x"], y=r["y"], say_x=intro(r, "x", chars, like=not ref), say_y=intro(r, "y", chars, like=not ref), def_x=r["def_x"], def_y=r["def_y"], diff=r["diff"],
                               debate=bool(r.get("debate")), sources=list(r["sources"]), note=r.get("note", ""),
                               who_x=display(r["char_x"], chars), who_y=display(r["char_y"], chars)))
-        hook = _pick(hooks, used["hooks"], lambda x: x, rng)
+        hook = hook if hook is not None else _pick(hooks, used["hooks"], lambda x: x, rng)
         cta = _pick(ctas, used["ctas"], lambda c: c["title"], rng)
         try:
             from review import watcher
@@ -544,30 +656,35 @@ def make(count: int = 1, per_video: int | None = None, seed: int | None = None, 
         from production import a2_sync
         a2_sync.report.clear()
         try:
-            r = D.build_v2(f"niche_a2_{date}_{no:02d}", pairs, hook, brand=cfg["brand"], music_gain=MUSIC_GAIN, max_sec=cfg["max_sec"],
-                           out_dir=folder, cta=cta, timeline=timeline, wall=cfg.get("wall"), speeds=SPEEDS, badge="VS", align=a2_sync.align,
-                           marie="tag")                            # solo comparison; Marie may tag the very end
+            mg = (0.0 if ref else MUSIC_GAIN) if music_gain is None else music_gain   # the reference format: NO background music, voice + sfx only (the human, 2026-12-18)
+            r = D.build_v2(f"niche_a2_{date}_{no:02d}", pairs, hook, brand=cfg["brand"], music_gain=mg, max_sec=cfg["max_sec"],
+                           out_dir=folder, cta=cta, timeline=tl_fn, wall=cfg.get("wall"), speeds=REF_SPEEDS if ref else SPEEDS, badge="VS", align=a2_sync.align,
+                           marie=None if ref else "tag")                            # solo comparison; Marie may tag the very end
         finally:
             a2_sync.release()
         built = pairs[:r["pairs_used"]]
-        r["qc"] = list(r["qc"]) + [{"severity": "fail", "detail": f"series rule: {b}"} for b in series_problems(built, timeline(built, hook, cta))]
+        r["qc"] = list(r["qc"]) + [{"severity": "fail", "detail": f"series rule: {b}"} for b in ([] if ref else series_problems(built, timeline(built, hook, cta)))]
         sync = {"lines_split": len(a2_sync.report), "unmatched": sum(1 for x in a2_sync.report if not x["ok"]), "lines": list(a2_sync.report)}
         if sync["unmatched"]:
             for p in built[:1]:
                 p["flags"].append(f"captions: {sync['unmatched']} line(s) could not be matched to the voice, timed by estimate")
         fails = [i for i in r["qc"] if i.get("severity") == "fail"]
-        status = "OK" if not fails and r["seconds"] <= 58 else "FAILED QC"
+        status = "OK" if not fails and r["seconds"] <= max(58, cfg["max_sec"]) else "FAILED QC"
         spoken_hook = fill_hook(hook, len(built))
         notes = [f"{p['x']} / {p['y']}: {p['note']}" for p in built if p["note"]]
         meta = {"no": no, "date": date, "status": status, "seconds": r["seconds"], "hook": spoken_hook, "cta": r.get("cta") or {"title": cta["title"]},
                 "title": make_title(built), "description": _description(spoken_hook, built), "pinned_comment": pinned_comment(built),
                 "category": "Education", "qc": r["qc"], "notes": notes, "caption_sync": sync,
                 "pairs": [{k: p[k] for k in ("x", "y", "a", "b", "key", "say_x", "say_y", "def_x", "def_y", "diff", "debate", "sources", "credits", "flags")}
-                          for p in (built[i] for i in order(built))],
+                          for p in (built[i] for i in order(built, ref))],
                 "unused_pairs": [p["key"] for p in pairs[r["pairs_used"]:]],
                 "marie": r.get("marie") or []}
         (folder / "meta.json").write_text(json.dumps(meta, indent=1, ensure_ascii=False), encoding="utf-8")
         N._tidy(folder); N._contact(folder); N._photo_sheet(folder, built)
+        meta["file"] = N.save_as_title(folder, meta["title"])
+        if cfg.get("uhd") and (folder / meta["file"]).exists():         # the 4K upload copy (the human, 2026-12-19: "it must produce 4k quality")
+            meta["file_4k"] = make_4k(folder / meta["file"], folder / (Path(meta["file"]).stem + " 4K.mp4")).name
+        (folder / "meta.json").write_text(json.dumps(meta, indent=1, ensure_ascii=False), encoding="utf-8")
         if status == "OK":
             used["pairs"] += [p["key"] for p in built if p["key"] not in used["pairs"]]
             used["photos"] += [i for p in built for i in p["photo_ids"]]
@@ -577,8 +694,9 @@ def make(count: int = 1, per_video: int | None = None, seed: int | None = None, 
             save_used(used)
         else:
             pool = [x for x in chosen if pair_key(x) not in cooldown.blocked(used, date)] + pool    # a failed video does not use up its pairs
-        videos.append({"no": no, "folder": str(folder), "status": status, "seconds": r["seconds"], "title": meta["title"], "hook": spoken_hook,
-                       "cta": meta["cta"], "pairs": [f"{p['x']} / {p['y']}" for p in (built[i] for i in order(built))], "notes": notes,
+        videos.append({"no": no, "folder": str(folder), "status": status, "seconds": r["seconds"], "title": meta["title"],
+                       "file": meta.get("file", "short.mp4"), "hook": spoken_hook,
+                       "cta": meta["cta"], "pairs": [f"{p['x']} / {p['y']}" for p in (built[i] for i in order(built, ref))], "notes": notes,
                        "flags": [f for p in built for f in p["flags"]], "qc_fails": [i["detail"] for i in fails]})
     summary = day / "summary.md"
     summary.write_text(_summary(date, _all_videos(day, videos)), encoding="utf-8")
@@ -592,7 +710,8 @@ def _all_videos(day: Path, this_run: list[dict]) -> list[dict]:
         m = d / "meta.json"
         if d.is_dir() and d.name.isdigit() and int(d.name) not in have and m.exists():
             x = json.loads(m.read_text(encoding="utf-8"))
-            out.append({"no": x["no"], "folder": str(d), "status": x["status"], "seconds": x["seconds"], "title": x["title"], "hook": x.get("hook", ""),
+            out.append({"no": x["no"], "folder": str(d), "status": x["status"], "seconds": x["seconds"], "title": x["title"],
+                        "file": x.get("file", "short.mp4"), "hook": x.get("hook", ""),
                         "cta": x.get("cta") or {}, "pairs": [f"{q['x']} / {q['y']}" for q in x["pairs"]], "notes": x.get("notes", []),
                         "flags": [f for q in x["pairs"] for f in q["flags"]], "qc_fails": [i["detail"] for i in x["qc"] if i.get("severity") == "fail"]})
     return sorted(out, key=lambda v: v["no"])
@@ -606,7 +725,7 @@ def _summary(date: str, videos: list[dict]) -> str:
         if v["status"] == "FAILED":
             out += [f"- {v['why']}", ""]
             continue
-        out += [f"- file: {v['folder']}/short.mp4 ({v['seconds']} s)", f"- title: {v['title']}", f"- pairs: {'; '.join(v['pairs'])}"]
+        out += [f"- file: {v['folder']}/{v.get('file', 'short.mp4')} ({v['seconds']} s)", f"- title: {v['title']}", f"- pairs: {'; '.join(v['pairs'])}"]
         if v.get("hook"):
             out.append(f"- hook: {v['hook']}")
         if v.get("cta"):

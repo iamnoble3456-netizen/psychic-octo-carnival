@@ -99,8 +99,8 @@
  "a2": {
   "title": "What's the difference? (psychology) - the teacher explains words people mix up, sourced, with familiar characters named (never shown)",
   "builder": "production.niche_a2",
-  "pairs_per_video": 4,
-  "max_sec": 57.5,
+  "pairs_per_video": 7, "format": "ref",
+  "max_sec": 68, "uhd": true,
   "brand": "STOP SCROLLING",
   "wall": "WHAT'S THE DIFFERENCE?",
   "hooks": [
@@ -132,5 +132,55 @@
    {"title": "WATCH AGAIN", "keys": ["again"], "lines": [["Watch again and test a friend.", "replay"]]}
   ],
   "skill": "skills/niche-a2.md"
+ },
+ "b": {
+  "title": "Money myths - Dr. Marie Curie-ous corrects what you believe about money (sourced, not financial advice)",
+  "builder": "production.niche_b",
+  "pairs_per_video": 3,
+  "max_sec": 57.5,
+  "brand": "STOP SCROLLING",
+  "wall": "MONEY MYTHS",
+  "host": "marie",
+  "hooks": [
+   "{N} money myths you still believe.",
+   "You were taught these {n} money facts wrong.",
+   "{N} money facts that are not what you were told.",
+   "Think you know money? Check these {n}.",
+   "Nobody told you the truth about these {n}.",
+   "{N} money myths that keep people broke.",
+   "Stop repeating these {n} money myths.",
+   "Everything you know about these {n} money rules is off.",
+   "These {n} money facts are not true.",
+   "You have believed these {n} money myths for years.",
+   "Fact check: {n} things you believed about money.",
+   "{N} money myths. Can you spot them?"
+  ],
+  "ctas": [
+   {"title": "THINK AGAIN", "keys": ["think", "again"], "takeaway": "Most of what we repeat about money is never checked.",
+    "lines": [["Comment the myth that surprised you.", "comment"]]},
+   {"title": "FACT CHECKED", "keys": ["checked", "myth"], "takeaway": "Familiar does not mean true. Check it.",
+    "lines": [["Which myth did you believe? Comment it.", "comment"]]},
+   {"title": "NOW YOU KNOW", "keys": ["share", "better"], "takeaway": "What everyone repeats is not always what is true.",
+    "lines": [["Share this with someone who got it wrong.", "share"]]},
+   {"title": "QUESTION IT", "keys": ["question"], "takeaway": "Question what you were taught. Even the easy money facts.",
+    "lines": [["Comment a money myth to check next.", "comment"]]},
+   {"title": "STILL SURE?", "keys": ["sure", "check"], "takeaway": "The most familiar money rules are the easiest to get wrong.",
+    "lines": [["Still sure about the rest?", "bell"]]},
+   {"title": "SOURCES BELOW", "keys": ["sources"], "takeaway": "Every fact here has sources. Check them yourself.",
+    "lines": [["The sources are in the description.", "bell"]]},
+   {"title": "WHICH ONE?", "keys": ["which", "believe"], "takeaway": "Believing is easy. Checking takes a minute.",
+    "lines": [["Which myth fooled you? Comment its number.", "comment"]]},
+   {"title": "SHARE THE TRUTH", "keys": ["truth", "share"], "takeaway": "A myth spreads fast. The truth has to catch up.",
+    "lines": [["Share this with someone who needs it.", "share"]]},
+   {"title": "SAVE THIS", "keys": ["save", "replay"], "takeaway": "Know the fact, not just the story.",
+    "lines": [["Replay it. Which one did you miss?", "replay"]]},
+   {"title": "WHAT ELSE?", "keys": ["else", "wrong"], "takeaway": "If these were wrong, what else is?",
+    "lines": [["Comment a money fact you doubt.", "comment"]]},
+   {"title": "PROOF FIRST", "keys": ["proof"], "takeaway": "Good sources beat good stories.",
+    "lines": [["Comment the myth you hear most.", "comment"]]},
+   {"title": "TEST A FRIEND", "keys": ["friend", "test"], "takeaway": "Ask a friend. They may believe these too.",
+    "lines": [["Send it. See how many they get.", "share"]]}
+  ],
+  "skill": "skills/niche-b.md"
  }
 }

@@ -17,7 +17,7 @@ Each sheet has its own page with its own prompt. Do them in this order (wave 1 f
 | [P09](P09.md) | Desk phone call (animation) | Prof Brainstein | 5 | **REDO** `dphone_1`, `dphone_2` (combined redo) |
 | [P10](P10.md) | Drinking water (animation) | Prof Brainstein | 5 | done |
 | [P11](P11.md) | Bow and goodbye (animation) | Prof Brainstein | 5 | **REDO** `bow_3` (combined redo) |
-| [P12](P12.md) | Nudged aside (animation) | Prof Brainstein | 5 | **REDO** `stumble_1` (combined redo) |
+| [P12](P12.md) | Nudged aside (animation) | Prof Brainstein | 5 | done |
 | [P13](P13.md) | At the board (animation) | Prof Brainstein | 5 | **REDO** `turn_3q`, `back`, `write_1`, `write_2`, `chalk_dust` (combined redo) |
 | [M01](M01.md) | Teaching hands | Dr. Marie Curie-ous | 5 | done |
 | [M02](M02.md) | Thinking | Dr. Marie Curie-ous | 5 | done |
@@ -28,7 +28,7 @@ Each sheet has its own page with its own prompt. Do them in this order (wave 1 f
 | [M07](M07.md) | Run (animation) | Dr. Marie Curie-ous | 4 | done |
 | [M08](M08.md) | Phone call (animation) | Dr. Marie Curie-ous | 5 | done |
 | [M09](M09.md) | Bringing water (animation) | Dr. Marie Curie-ous | 5 | **REDO** `tray_walk_1`, `tray_walk_2`, `tray_walk_3` (combined redo) |
-| [M10](M10.md) | Playful nudge (animation) | Dr. Marie Curie-ous | 5 | **REDO** `bump` (combined redo) |
+| [M10](M10.md) | Playful nudge (animation) | Dr. Marie Curie-ous | 5 | done |
 | [M11](M11.md) | Bow and goodbye (animation) | Dr. Marie Curie-ous | 4 | done |
 | [X01](X01.md) | Props | props | 5 | **REDO** `mug` (combined redo) |
 
@@ -48,7 +48,13 @@ Each sheet has its own page with its own prompt. Do them in this order (wave 1 f
 | [M15](M15.md) | Celebrate (animation) | Dr. Marie Curie-ous | 4 | done |
 | [X02](X02.md) | More props | props | 5 | done |
 
-## Noted for the combined redo (28 figures)
+## Wave 3 (1 sheets)
+
+| Sheet | What | Who | Figures | Status |
+|---|---|---|---|---|
+| [P20](P20.md) | Points at the board | Prof Brainstein | 3 | **REDO**: twice the pointing hand stopped at forehead height ("raised high" ignored; fingertip above the hair is impossible for his short arms: now 'arm almost straight up, hand beside the top of his head'); figure 3 was neutral, not smiling; board_present is done |
+
+## Noted for the combined redo (26 figures)
 
 Wrong figures are not made again one sheet at a time: when all the sheets are done, `python cli.py assets redo` puts them together on combined redo sheets (fewer credits). Figures marked *later* wait for a later round.
 
@@ -61,7 +67,6 @@ Wrong figures are not made again one sheet at a time: when all the sheets are do
 | [P09](P09.md) | `dphone_1` | ring lines around the phone and an exclamation mark by his head | *later* |
 | [P09](P09.md) | `dphone_2` | his hand already gripped the receiver; it must be just about to grab it | *later* |
 | [P11](P11.md) | `bow_3` | R8: one lens hung out past his face and showed the green through it; still not a full 45-degree bend | next |
-| [P12](P12.md) | `stumble_1` | R8: right pose, but the glasses are only slightly tilted (asked: keep as it is?) | next |
 | [P13](P13.md) | `turn_3q` | a faded copy of his head was drawn above him and fused with the figure (and touched the top edge) | *later* |
 | [P13](P13.md) | `back` | a faded copy of his head was drawn above him and fused with the figure (and touched the top edge) | *later* |
 | [P13](P13.md) | `write_1` | a faded copy of his head was drawn above him and fused with the figure (and touched the top edge) | *later* |
@@ -70,7 +75,6 @@ Wrong figures are not made again one sheet at a time: when all the sheets are do
 | [M09](M09.md) | `tray_walk_1` | the three walking steps came out as the same step (98% the same outline) | *later* |
 | [M09](M09.md) | `tray_walk_2` | the three walking steps came out as the same step (98% the same outline) | *later* |
 | [M09](M09.md) | `tray_walk_3` | the three walking steps came out as the same step (98% the same outline) | *later* |
-| [M10](M10.md) | `bump` | R8/R9: drawn facing the viewer with her hips out to the LEFT; mirrored it would be a hip bump to the right (asked: keep it mirrored?) | next |
 | [X01](X01.md) | `mug` | the steam was misty, greenish and see-through | *later* |
 | [P14](P14.md) | `run_1` | a long stride with the knee low; the knee must be lifted high | *later* |
 | [P14](P14.md) | `run_3` | a hand stuck out behind him; the knee was low | *later* |
@@ -88,4 +92,4 @@ Wrong figures are not made again one sheet at a time: when all the sheets are do
 | Sheet | Who | Figures | Status |
 |---|---|---|---|
 | [R8](R8.md) | Prof Brainstein | `drink_ahh`, `drink_offer`, `bow_3`, `stumble_1`, `stumble_4` | to make |
-| [R9](R9.md) | Dr. Marie Curie-ous | `bump`, `shopping`, `dance_1` | to make |
+| [R9](R9.md) | Dr. Marie Curie-ous | `bump`, `shopping`, `dance_1` | done |

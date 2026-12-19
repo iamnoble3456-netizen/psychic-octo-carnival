@@ -37,7 +37,16 @@ LIFE_STYLE = ("simple rounded cartoon people with plain blank faces (no eyes, no
               "a clear easy-to-read moment, centred, plain simple background, no text, no letters, no words, no numbers, no logo, no brand")
 
 
+# the famous character itself (2026-12-18, the human: the card shows a recognisable character like the reference Short): a clean colour cartoon
+CHAR_LEAD = "Flat 2D colour cartoon illustration, clean thick outlines, not a photo, not 3D. A head-and-shoulders portrait of"
+CHAR_STYLE = ("instantly recognisable, facing the viewer, plain dark green background, centred, no text, no letters, no words, no numbers, "
+              "no logo, no frame")
+CHAR_SIZE = (1152, 976)                         # the card slot's shape (812 x 692) at about 1.4x
+
+
 def prompt_for(subject: str, style: str = "chalk") -> str:
+    if style == "character":
+        return f"{CHAR_LEAD} {subject.strip().rstrip('.')}. {CHAR_STYLE}"
     if style == "life":
         return f"{LIFE_LEAD} {subject.strip().rstrip('.')}. {LIFE_STYLE}"
     return f"{LEAD} {subject.strip().rstrip('.')}. {STYLE}"
@@ -248,3 +257,40 @@ def screen_art(path: Path, term: str, subject: str) -> dict:
         if ans.get(k) is True:
             return {**base, "ok": False, "why": why}
     return {**base, "ok": True, "why": "model approved the drawing"}
+
+
+def screen_character(path: Path, who: str) -> dict:
+    """Local vision model: is this a clean cartoon of `who` with no readable words or logo? (A famous likeness is the point here, so that
+    rule of screen_art does not apply.) When the model is unavailable the drawing is accepted but flagged."""
+    from PIL import Image
+    from review import watcher
+    seen = Path(path).with_suffix(".verdict.json")                     # one verdict per picture: the model is not deterministic, and a
+    key = hashlib.sha1(Path(path).read_bytes()).hexdigest() + "|" + who  # card that passed once must not flip to a photo on the next build
+    if seen.exists():
+        old = json.loads(seen.read_text(encoding="utf-8"))
+        if old.get("key") == key and old.get("ok"):
+            return {k: old[k] for k in ("checked", "ok", "why")}
+    v = _screen_character(path, who, Image, watcher)
+    if v["checked"] and v["ok"]:
+        seen.write_text(json.dumps({"key": key, **v}), encoding="utf-8")
+    return v
+
+
+def _screen_character(path: Path, who: str, Image, watcher) -> dict:
+    try:
+        im = Image.open(path).convert("RGB")
+        im.thumbnail((768, 768))
+        buf = io.BytesIO(); im.save(buf, "JPEG", quality=88)
+        ans = watcher.ask([base64.b64encode(buf.getvalue()).decode()],
+                          f"This cartoon portrait should show {who}. Reply ONLY JSON: "
+                          '{"fits": true/false, "words": true/false, "logo_or_brand": true/false, "view": "clear"|"cluttered"|"dark"}. '
+                          "fits = it plausibly shows that character (one character, face visible). words = readable words or letters. "
+                          "logo_or_brand = any brand logo. view = clear if easy to read at a small size.", keep="20m")
+    except Exception as e:
+        return {"checked": False, "ok": True, "why": f"vision check unavailable: {str(e)[:60]}"}
+    if ans.get("fits") is not True:
+        return {"checked": True, "ok": False, "why": "does not look like the character"}
+    for k, why in (("words", "readable words"), ("logo_or_brand", "a logo")):
+        if ans.get(k) is True:
+            return {"checked": True, "ok": False, "why": why}
+    return {"checked": True, "ok": True, "why": "model approved the drawing"}

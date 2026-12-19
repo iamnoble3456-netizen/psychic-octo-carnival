@@ -399,8 +399,37 @@ def _tidy(folder: Path) -> None:
             f.unlink(missing_ok=True)
 
 
+def save_as_title(folder: Path, title: str) -> str:
+    """Rename short.mp4 to a filesystem-safe copy of the video's title. Returns the file name (meta['file']).
+    Idempotent: if short.mp4 is already gone and the titled file exists, returns that name (never clobbers meta with 'short.mp4')."""
+    name = re.sub(r'[<>:"/\\|?*\n\r\t]', "", title)
+    name = re.sub(r"\s+", " ", name).strip(" .")
+    if len(name) > 90:
+        name = name[:90].rstrip(" .")
+    name = name or "short"
+    dst = folder / f"{name}.mp4"
+    src = folder / "short.mp4"
+    if src.exists():
+        if dst.resolve() != src.resolve():
+            if dst.exists():
+                dst.unlink()
+            src.rename(dst)
+        return dst.name
+    if dst.exists():
+        return dst.name
+    # already renamed under a different sanitisation, or the video is gone: keep an existing mp4 name if any
+    vids = [p for p in folder.glob("*.mp4") if p.name not in ("raw.mp4", "silent.mp4")]
+    return vids[0].name if vids else "short.mp4"
+
+
 def _contact(folder: Path) -> None:
-    subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(folder / "short.mp4"), "-vf", "fps=1/3,scale=180:-1,tile=9x2",
+    src = folder / "short.mp4"
+    if not src.exists():
+        vids = [p for p in folder.glob("*.mp4") if p.name not in ("raw.mp4", "silent.mp4")]
+        if not vids:
+            return
+        src = vids[0]
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(src), "-vf", "fps=1/3,scale=180:-1,tile=9x2",
                     "-frames:v", "1", str(folder / "contact.jpg")], capture_output=True)
 
 
@@ -452,9 +481,11 @@ def plan_from(day: Path) -> list[list[str]]:
     return out
 
 
-def make(count: int = 1, per_video: int | None = None, seed: int | None = None, log=print, plan: list[list[str]] | None = None) -> dict:
+def make(count: int = 1, per_video: int | None = None, seed: int | None = None, log=print, plan: list[list[str]] | None = None,
+         music_gain: float | None = None, hook: str | None = None) -> dict:
     """Build `count` Niche A review videos. Returns {'date', 'videos': [...], 'summary': path}. Nothing is queued or published.
-    plan = explicit pair keys per video (see plan_from): those pairs are used as given, ignoring the used list."""
+    plan = explicit pair keys per video (see plan_from): those pairs are used as given, ignoring the used list.
+    music_gain overrides the bed level (0 = no BGM); hook overrides the spoken hook for every video in the run."""
     from production import diffshort as D
     cfg = niches.load("a")
     per = per_video or cfg["pairs_per_video"]
@@ -496,14 +527,15 @@ def make(count: int = 1, per_video: int | None = None, seed: int | None = None, 
         if len(pairs) < 2:
             videos.append({"no": no, "folder": str(folder), "status": "FAILED", "why": "not enough pairs with good photos"})
             continue
-        hook = pick_hook(cfg["hooks"], used, rng)
+        hook = hook if hook is not None else pick_hook(cfg["hooks"], used, rng)
         cta = pick_cta(cfg["ctas"], used, rng)
         try:
             from review import watcher
             watcher.unload()                                      # free the GPU before voice + render
         except Exception:
             pass
-        r = D.build_v2(f"niche_a_{date}_{no:02d}", pairs, hook, brand=cfg["brand"], max_sec=cfg["max_sec"], out_dir=folder, cta=cta,
+        mg = 0.3 if music_gain is None else music_gain
+        r = D.build_v2(f"niche_a_{date}_{no:02d}", pairs, hook, brand=cfg["brand"], music_gain=mg, max_sec=cfg["max_sec"], out_dir=folder, cta=cta,
                        marie="tag")                                # solo comparison; Marie may tag the very end
         built = pairs[:r["pairs_used"]]
         fails = [i for i in r["qc"] if i.get("severity") == "fail"]
@@ -516,6 +548,8 @@ def make(count: int = 1, per_video: int | None = None, seed: int | None = None, 
                 "marie": r.get("marie") or []}
         (folder / "meta.json").write_text(json.dumps(meta, indent=1, ensure_ascii=False), encoding="utf-8")
         _tidy(folder); _contact(folder); _photo_sheet(folder, built)
+        meta["file"] = save_as_title(folder, meta["title"])
+        (folder / "meta.json").write_text(json.dumps(meta, indent=1, ensure_ascii=False), encoding="utf-8")
         if status == "OK":
             used["pairs"] += [p["key"] for p in built if p["key"] not in used["pairs"]]
             used["photos"] += [i for p in built for i in p["photo_ids"]]
@@ -524,7 +558,7 @@ def make(count: int = 1, per_video: int | None = None, seed: int | None = None, 
             used["videos"].append({"date": date, "no": no, "pairs": [p["key"] for p in built]})
             save_used(used)
         videos.append({"no": no, "folder": str(folder), "status": status, "seconds": r["seconds"], "title": meta["title"],
-                       "hook": hook, "cta": meta["cta"],
+                       "file": meta.get("file", "short.mp4"), "hook": hook, "cta": meta["cta"],
                        "pairs":[f"{p['a']} vs {p['b']}" for p in built], "flags": [f for p in built for f in p["flags"]],
                        "qc_fails": [i["detail"] for i in fails]})
     summary = day / "summary.md"
@@ -541,6 +575,7 @@ def _all_videos(day: Path, this_run: list[dict]) -> list[dict]:
         if d.is_dir() and d.name.isdigit() and int(d.name) not in have and m.exists():
             x = json.loads(m.read_text(encoding="utf-8"))
             out.append({"no": x["no"], "folder": str(d), "status": x["status"], "seconds": x["seconds"], "title": x["title"],
+                        "file": x.get("file", "short.mp4"),
                         "hook": x.get("hook", ""), "cta": x.get("cta") or {},
                         "pairs": [f"{q['a']} vs {q['b']}" for q in x["pairs"]], "flags": [f for q in x["pairs"] for f in q["flags"]],
                         "qc_fails": [i["detail"] for i in x["qc"] if i.get("severity") == "fail"]})
@@ -554,7 +589,7 @@ def _summary(date: str, videos: list[dict]) -> str:
         if v["status"] == "FAILED":
             out += [f"- {v['why']}", ""]
             continue
-        out += [f"- file: {v['folder']}/short.mp4 ({v['seconds']} s)", f"- title: {v['title']}", f"- pairs: {'; '.join(v['pairs'])}"]
+        out += [f"- file: {v['folder']}/{v.get('file', 'short.mp4')} ({v['seconds']} s)", f"- title: {v['title']}", f"- pairs: {'; '.join(v['pairs'])}"]
         if v.get("hook"):
             out.append(f"- hook: {v['hook']}")
         if v.get("cta"):

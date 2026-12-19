@@ -1,7 +1,8 @@
 """NICHE A2 card art: the picture that sits in each photo slot of the classroom board (diffshort.build_v2 draws it like a photo).
 A card = a licensed everyday photo (Pexels) or, without one, a dark chalkboard panel; a colour icon badge (Segoe UI Emoji, the same Windows
-font licence as the Arial Black captions); and the yellow chip "think: <character>" that names a familiar character in text only. No film
-frame, poster or celebrity photo is ever drawn: the famous character is only named (the channel's copyright rule for A2)."""
+font licence as the Arial Black captions); and the yellow chip "think: <character>" that names a familiar character in text only. Without
+a picture of the character in assets/a2_stills/ the famous character is only named. 2026-12-16 (the human): when the human has put a
+picture there (a film still, like the reference Short), the card is that picture alone; the human supplies and owns those files."""
 from __future__ import annotations
 
 from pathlib import Path
@@ -85,6 +86,31 @@ def _art_layer(art: str | Path) -> Image.Image:
         fd.line([(0, h - band + i), (CARD_W, h - band + i)], fill=int(255 * (1 - i / band)))
     im.paste(top, (0, 0), fade)
     return im
+
+
+STILLS = Path(__file__).resolve().parent.parent / "assets" / "a2_stills"      # the human's own pictures of famous characters
+
+
+def still_for(display: str) -> Path | None:
+    """The human's picture of this character (assets/a2_stills/<name>.jpg|png|webp, name lowercase with dashes), or None."""
+    import re
+    slug = re.sub(r"[^a-z0-9]+", "-", display.lower()).strip("-")
+    slug = slug[4:] if slug.startswith("the-") else slug
+    for stem in dict.fromkeys((slug, "the-" + slug)):
+        for ext in (".jpg", ".jpeg", ".png", ".webp"):
+            f = STILLS / (stem + ext)
+            if f.exists():
+                return f
+    return None
+
+
+def make_still_card(still: str | Path, out: Path) -> Path:
+    """The reference-Short card: the character's picture alone, cover-cropped to the slot (no chip, no badge; the word is printed above it)."""
+    im = _cover(Image.open(still).convert("RGB"), CARD_W, CARD_H)
+    out = Path(out)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    im.save(out, "JPEG", quality=92)
+    return out
 
 
 def make_card(display: str, icon: str, photo: str | Path | None, out: Path, art: str | Path | None = None) -> Path:

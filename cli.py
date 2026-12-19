@@ -410,10 +410,13 @@ def cmd_niche(a):
     if a.count < 1 or a.count > 20:
         raise SystemExit("--count must be 1-20")
     plan = mod.plan_from(Path(a.like)) if a.like else None
-    res = mod.make(a.count, plan=plan)
+    mg = 0.0 if getattr(a, "no_music", False) else None
+    res = mod.make(a.count, plan=plan, music_gain=mg, hook=getattr(a, "hook", None))
     print(f"niche {cfg['key']}: {len(res['videos'])} video(s) -> {res['summary']}")
     for v in res["videos"]:
         print(f"  {v['no']:02d} {v['status']:9s} {v.get('seconds', '-')} s  {v.get('title', v.get('why', ''))}")
+        if v.get("file"):
+            print(f"       file: {Path(v['folder']) / v['file']}")
         for f in v.get("flags", []) + [f"QC FAIL: {d}" for d in v.get("qc_fails", [])]:
             print(f"      check: {f}")
     print("review only: nothing queued or published")
@@ -560,7 +563,7 @@ def main():
     sp = p.add_subparsers(dest="cmd", required=True)
     i = sp.add_parser("ingest"); i.add_argument("query", nargs="?", default=""); i.add_argument("--source", default="all", choices=["all", *sources.ADAPTERS]); i.add_argument("-n", type=int, default=2); i.add_argument("--page", type=int, default=1); i.add_argument("--portrait", action="store_true"); i.add_argument("--plan", action="store_true", help="print the next best queries"); i.set_defaults(f=cmd_ingest)
     mk = sp.add_parser("make"); mk.add_argument("--brief"); mk.add_argument("--format"); mk.add_argument("--max-clips", type=int, default=None); mk.set_defaults(f=cmd_make)
-    nc = sp.add_parser("niche"); nc.add_argument("key", help="niche key (a) or list"); nc.add_argument("--count", type=int, default=1); nc.add_argument("--reset", action="store_true", help="forget used pairs/photos/hooks"); nc.add_argument("--like", help="rebuild the same pairs as an earlier day folder"); nc.add_argument("--long", help="a2 only: build the long-form video from config/niche_a2_long/<key>.json"); nc.add_argument("--4k", dest="uhd", action="store_true", help="long only: also write video_4k.mp4 (3840x2160 HEVC upload copy)"); nc.add_argument("--allow-photos", dest="allow_photos", action="store_true", help="a2: if ComfyUI cannot start, accept photos instead of stopping");  nc.set_defaults(f=cmd_niche)
+    nc = sp.add_parser("niche"); nc.add_argument("key", help="niche key (a) or list"); nc.add_argument("--count", type=int, default=1); nc.add_argument("--reset", action="store_true", help="forget used pairs/photos/hooks"); nc.add_argument("--like", help="rebuild the same pairs as an earlier day folder"); nc.add_argument("--long", help="a2 only: build the long-form video from config/niche_a2_long/<key>.json"); nc.add_argument("--4k", dest="uhd", action="store_true", help="long only: also write video_4k.mp4 (3840x2160 HEVC upload copy)"); nc.add_argument("--allow-photos", dest="allow_photos", action="store_true", help="a2: if ComfyUI cannot start, accept photos instead of stopping"); nc.add_argument("--no-music", dest="no_music", action="store_true", help="no BGM bed (voice only)"); nc.add_argument("--hook", help="override the spoken hook text for this run"); nc.set_defaults(f=cmd_niche)
     tr = sp.add_parser("trending"); tr.add_argument("--regions", nargs="*"); tr.add_argument("--per", type=int, default=5); tr.add_argument("--fetch", nargs="*", help="video ids to download into RIGHTS_HOLD"); tr.add_argument("--no-charts", action="store_true", help="skip the trending charts, search raw-footage queries only"); tr.add_argument("--any", action="store_true", help="include edited/captioned videos (default: raw only)"); tr.add_argument("--screen", action="store_true", help="after --fetch, reject clips with burned-in text/watermarks"); tr.set_defaults(f=cmd_trending)
     tg = sp.add_parser("triage"); tg.add_argument("ids", type=int, nargs="*"); tg.set_defaults(f=cmd_triage)
     sp.add_parser("status").set_defaults(f=cmd_status)

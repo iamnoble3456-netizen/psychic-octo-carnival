@@ -1644,6 +1644,38 @@
    "takes": {
     "stool lunchbox cake parcel plant": "X02.png"
    }
+  },
+  {
+   "id": "P20",
+   "char": "prof",
+   "wave": 3,
+   "name": "Points at the board",
+   "view": "right",
+   "goal": "Prof Brainstein teaching at a chalkboard that hangs ABOVE him on the RIGHT side of the picture: he turns his body and head toward it and points up at a picture on it.",
+   "frames": [
+    [
+     "board_point",
+     "Body and face turned toward the RIGHT side of the picture, chin raised, both eyes looking UP toward the upper RIGHT corner of the picture. The near arm (on the RIGHT side of the picture) is raised and stretched out toward the upper RIGHT corner, index finger pointing there. The other hand hangs relaxed by his side. Mouth closed."
+    ],
+    [
+     "board_present",
+     "Body and face turned toward the RIGHT side of the picture, chin raised, eyes looking UP toward the upper RIGHT corner. The near hand (on the RIGHT side of the picture) is lifted to shoulder height with the palm open and facing up, presenting something up there on the RIGHT. The other hand hangs relaxed. Mouth slightly open, mid-word."
+    ],
+    [
+     "board_glance",
+     "Body turned toward the RIGHT side of the picture, the near arm (on the RIGHT side of the picture) raised, index finger pointing to the upper RIGHT corner, but his HEAD is turned back so his face and both eyes look straight at the viewer. Mouth closed."
+    ]
+   ],
+   "check": [
+    "In figures 1 and 3 the arm points to the upper RIGHT corner.",
+    "Figure 1 and 2: eyes look up to the upper RIGHT; figure 3 looks at the viewer.",
+    "He holds nothing."
+   ],
+   "note": "2026-12-19: the human: he cannot face the front while pointing to the side, it looks unrealistic. For the A2 reference-format Shorts: he points at card B with these poses and at card A with the same poses mirrored (--flip is allowed). 2026-12-19: the human accepted the third take as usable (\"use what's usable\"): the pointing arm slants up at about 55 degrees rather than straight up, and figure 3 is neutral rather than smiling. The take came through chat at 1344x756, so the importer enlarges it (Real-ESRGAN).",
+   "status": "done",
+   "takes": {
+    "board_point board_present board_glance": "P20.png"
+   }
   }
  ],
  "touchups": {

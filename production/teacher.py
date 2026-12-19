@@ -205,5 +205,12 @@ def draw2(im: Image.Image, pose: str, vis: str, mirror: bool, cx: int, t: float,
     ify = profpose.info("idle")["foot"][1]
     foot_y = frame_h - int(h * V2_SHOW) + ify * k + int(round(dy + nod))
     x, y = int(round(foot_x - fx)), int(round(foot_y - fy))
-    im.paste(sh, (x + 4, y + 10), sh)
-    im.paste(sp, (x, y), sp)
+    if im is not None:                                            # im=None: only where his fingertip will be (nothing drawn)
+        im.paste(sh, (x + 4, y + 10), sh)
+        im.paste(sp, (x, y), sp)
+    inf = profpose.info(V2_POSE.get(pose, pose))
+    if inf.get("tip"):                                            # the pointing fingertip on screen (for a pointer stick to the card)
+        kk = fy / inf["foot"][1]
+        tx_ = inf["tip"][0] * kk
+        return (x + (sp.width - tx_ if mirror else tx_), y + inf["tip"][1] * kk)
+    return None
