@@ -114,6 +114,8 @@ def test_description_carries_sources_and_not_financial_advice():
 
 
 def test_make_builds_with_marie_host_and_sources(monkeypatch, tmp_path):
+    from production import uhd
+    monkeypatch.setattr(uhd, "upload_copy", lambda src: uhd.name_for(src))   # the fake build writes no real video
     from production import diffshort as D
     from db import store
     monkeypatch.setattr(B, "BASE", tmp_path); monkeypatch.setattr(B, "USED", tmp_path / "used.json")

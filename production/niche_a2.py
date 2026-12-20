@@ -583,19 +583,6 @@ def overlaps(r: dict, chosen: list[dict]) -> bool:
     return bool({stem(r["x"]), stem(r["y"])} & words or {r["char_x"].lower(), r["char_y"].lower()} & who)
 
 
-UHD_SHORT = (2160, 3840)
-
-
-def make_4k(src: Path, dst: Path) -> Path:
-    """The Short's 4K upload copy, 2160x3840: the finished 1080x1920 video upscaled once (Lanczos + light sharpening, the same recipe as
-    the long-form `niche_a2_long.make_4k`), HEVC, audio copied as is. YouTube serves 4K uploads with its higher-bitrate codec, which keeps
-    the line art and captions crisp. Review, QC and the frame sheets stay on the 1080p file."""
-    from production.niche_a2_long import ENC_4K, _ff
-    _ff(["ffmpeg", "-y", "-i", str(src), "-vf", f"scale={UHD_SHORT[0]}:{UHD_SHORT[1]}:flags=lanczos,unsharp=5:5:0.35:5:5:0.0", *ENC_4K,
-         "-c:a", "copy", "-movflags", "+faststart", str(dst)], "4k")
-    return dst
-
-
 def make(count: int = 1, per_video: int | None = None, seed: int | None = None, log=print, plan: list[list[str]] | None = None,
          music_gain: float | None = None, hook: str | None = None) -> dict:
     """Build `count` Niche A2 review Shorts. Returns {'date', 'videos': [...], 'summary': path}. Nothing is queued or published.
@@ -682,8 +669,7 @@ def make(count: int = 1, per_video: int | None = None, seed: int | None = None, 
         (folder / "meta.json").write_text(json.dumps(meta, indent=1, ensure_ascii=False), encoding="utf-8")
         N._tidy(folder); N._contact(folder); N._photo_sheet(folder, built)
         meta["file"] = N.save_as_title(folder, meta["title"])
-        if cfg.get("uhd") and (folder / meta["file"]).exists():         # the 4K upload copy (the human, 2026-12-19: "it must produce 4k quality")
-            meta["file_4k"] = make_4k(folder / meta["file"], folder / (Path(meta["file"]).stem + " 4K.mp4")).name
+        N.save_4k(folder, meta)                                         # the 4K upload copy (every niche, 2026-12-19)
         (folder / "meta.json").write_text(json.dumps(meta, indent=1, ensure_ascii=False), encoding="utf-8")
         if status == "OK":
             used["pairs"] += [p["key"] for p in built if p["key"] not in used["pairs"]]

@@ -335,7 +335,7 @@ def test_reference_format_points_with_the_turned_pose_and_writes_4k():
     tl = A.timeline_ref(pairs, "", None)
     assert [x.get("stick", False) for x in tl] == [True, True, False, True, True]          # every line about a card points at it
     assert [x["pose"] for x in tl if x.get("stick")] == ["left", "right", "left", "right"]
-    assert A.niches.load("a2").get("uhd") and A.UHD_SHORT == (2160, 3840)
+    import inspect; assert "N.save_4k(folder, meta)" in inspect.getsource(A.make)                    # 4K copy for every Short
 
 
 def test_a_character_card_never_falls_back_to_a_stranger_photo(tmp_path, monkeypatch):

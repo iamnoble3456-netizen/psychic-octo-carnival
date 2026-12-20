@@ -54,6 +54,8 @@ def make_short(clips: list[dict], name: str | None = None, brief: dict | None = 
     used = bgm.make_bed(total, bed)
     final = sdir / "short.mp4"
     bgm.mix_under(raw, bed, final)
+    from production import uhd
+    uhd.upload_copy(final)                                           # short_4k.mp4: the upload file (4K only, 2026-12-19)
     first = segs[0][0]["text"]
     title = f"{first} #Shorts"
     attrs = [cl["row"]["attribution"] for cl in clips]

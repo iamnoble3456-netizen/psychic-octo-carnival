@@ -45,6 +45,10 @@ def preflight(folder: Path, meta: dict) -> list[str]:
     for f in ("episode.mp4" if meta["kind"] == "episode" else "short.mp4", "thumbnail.jpg"):
         if not (folder / f).exists():
             errs.append(f"missing {f}")
+    from production import uhd                                        # 4K only (the human, 2026-12-19)
+    main = folder / ("episode.mp4" if meta["kind"] == "episode" else "short.mp4")
+    if main.exists() and uhd.for_upload(main) is None:
+        errs.append(f"missing the 4K upload copy {uhd.name_for(main).name}")
     if "<" in meta["title"] or ">" in meta["title"]:
         errs.append("title contains < or >")
     return errs
@@ -68,7 +72,8 @@ def upload(folder: str, meta: dict, publish_at) -> str:
     }
     if publish_at is None:   # publish immediately (only when the human asked for "now" in chat)
         body["status"] = {"privacyStatus": "public", "selfDeclaredMadeForKids": False, "embeddable": True}
-    video = f / ("episode.mp4" if meta["kind"] == "episode" else "short.mp4")
+    from production import uhd
+    video = uhd.for_upload(f / ("episode.mp4" if meta["kind"] == "episode" else "short.mp4"))   # the 4K copy, never the 1080p review file
     req = yt.videos().insert(part="snippet,status", body=body, media_body=MediaFileUpload(str(video), chunksize=4 * 1024 * 1024, resumable=True))
     resp, fails = None, 0
     import socket

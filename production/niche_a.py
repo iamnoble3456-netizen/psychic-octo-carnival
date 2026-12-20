@@ -399,6 +399,15 @@ def _tidy(folder: Path) -> None:
             f.unlink(missing_ok=True)
 
 
+def save_4k(folder: Path, meta: dict) -> None:
+    """Every niche Short also gets its 4K upload copy `<title> 4K.mp4` (production/uhd.py; the human, 2026-12-19: 4K only, all
+    niches). meta['file_4k'] names it; upload that file, review and QC stay on the 1080p one."""
+    from production import uhd
+    src = folder / meta.get("file", "short.mp4")
+    if src.exists():
+        meta["file_4k"] = uhd.upload_copy(src).name
+
+
 def save_as_title(folder: Path, title: str) -> str:
     """Rename short.mp4 to a filesystem-safe copy of the video's title. Returns the file name (meta['file']).
     Idempotent: if short.mp4 is already gone and the titled file exists, returns that name (never clobbers meta with 'short.mp4')."""
@@ -549,6 +558,7 @@ def make(count: int = 1, per_video: int | None = None, seed: int | None = None, 
         (folder / "meta.json").write_text(json.dumps(meta, indent=1, ensure_ascii=False), encoding="utf-8")
         _tidy(folder); _contact(folder); _photo_sheet(folder, built)
         meta["file"] = save_as_title(folder, meta["title"])
+        save_4k(folder, meta)
         (folder / "meta.json").write_text(json.dumps(meta, indent=1, ensure_ascii=False), encoding="utf-8")
         if status == "OK":
             used["pairs"] += [p["key"] for p in built if p["key"] not in used["pairs"]]

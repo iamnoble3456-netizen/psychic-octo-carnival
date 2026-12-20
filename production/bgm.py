@@ -89,7 +89,14 @@ def tracks_matching(names: list[str] | None) -> list | None:
 def make_bed(duration: float, out: Path, tracks_override: list | None = None) -> list[Path]:
     """Concatenate tracks (repeating) to cover `duration`, with fade in/out. Returns tracks used.
     Track order rotates (least recently used first) so consecutive videos do not open on the same song;
-    `tracks_override` = [(Path, dur)] lets a brief pick the music."""
+    `tracks_override` = [(Path, dur)] lets a brief pick the music.
+    With S.NO_MUSIC (the human, 2026-12-19: no background music in any video) the bed is silence and no track is used or credited."""
+    if getattr(S, "NO_MUSIC", False):
+        r = subprocess.run(["ffmpeg", "-y", "-f", "lavfi", "-i", "anullsrc=r=48000:cl=stereo", "-t", f"{max(duration, 0.1):.3f}",
+                            "-c:a", "pcm_s16le", str(out)], capture_output=True, text=True, encoding="utf-8", errors="replace")
+        if r.returncode or not out.exists():
+            raise SystemExit("silent bed failed:\n" + r.stderr[-600:])
+        return []
     ts = order_tracks(tracks_override or tracks(), history())
     if not ts:
         raise SystemExit("no valid BGM tracks in work/audio/bgm (run: cli.py audio ... --kind bgm)")

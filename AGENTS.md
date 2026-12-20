@@ -66,6 +66,10 @@ Uniqueness and formats: `production/novelty.py` blocks any clip reuse across epi
 
 Music loudness is `BGM_GAIN` in `config/settings.py` (default 0.82).
 
+**Standing rules for EVERY video, every niche (the human, 2026-12-19):**
+- **4K only.** Each builder renders and checks at 1080p, then `production/uhd.py` writes the upload copy at 4K (2160x3840 Shorts, 3840x2160 long-form; `short_4k.mp4`, `episode_4k.mp4`, `<title> 4K.mp4`, `video_4k.mp4`). Upload the 4K file; `publish/youtube.py` refuses a folder without it. A new builder must call `uhd.upload_copy` on its final video.
+- **No background music.** `NO_MUSIC = True` in `config/settings.py`: `bgm.make_bed` returns silence and credits no track, so every video is voice + sound effects only. Do not turn it back on unless the human asks.
+
 ## Round 3 additions (2026-12-03)
 | Command | Does |
 |---|---|

@@ -100,7 +100,7 @@
   "title": "What's the difference? (psychology) - the teacher explains words people mix up, sourced, with familiar characters named (never shown)",
   "builder": "production.niche_a2",
   "pairs_per_video": 7, "format": "ref",
-  "max_sec": 68, "uhd": true,
+  "max_sec": 68,
   "brand": "STOP SCROLLING",
   "wall": "WHAT'S THE DIFFERENCE?",
   "hooks": [

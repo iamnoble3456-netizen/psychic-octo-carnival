@@ -96,6 +96,8 @@ def test_vision_check_verdicts(monkeypatch, tmp_path):
 
 
 def test_make_builds_n_videos_marks_used_and_never_queues(monkeypatch, tmp_path):
+    from production import uhd
+    monkeypatch.setattr(uhd, "upload_copy", lambda src: uhd.name_for(src))   # the fake build writes no real video
     from production import diffshort as D
     from db import store
     monkeypatch.setattr(N, "BASE", tmp_path); monkeypatch.setattr(N, "USED", tmp_path / "used.json")

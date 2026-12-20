@@ -192,6 +192,8 @@ def assemble(max_clips: int | None = None, rebuild: bool = False, brief: dict | 
     used = bgm.make_bed(total, bed, bgm.tracks_matching(pol.get("music_tracks")))
     final = edir / "episode.mp4"
     bgm.mix_under(raw, bed, final, gain=pol["music_gain"])
+    from production import uhd
+    uhd.upload_copy(final)                                           # episode_4k.mp4: the upload file (4K only, 2026-12-19)
     if pol["music"] != "none":
         bgm.record(used, str(edir))
     music = bgm.attributions(used) if pol["music"] != "none" else []

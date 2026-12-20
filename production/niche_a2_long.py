@@ -1653,7 +1653,7 @@ def pose_check(tk: dict, nfr: int) -> dict:
                       f"that cannot lip-sync", "used": sorted(used), "new_used": sorted(used & new)}
 
 
-def make(key: str, log=print, workers: int = 6, uhd: bool = False) -> dict:
+def make(key: str, log=print, workers: int = 6, uhd: bool = True) -> dict:   # 4K always (2026-12-19)
     """Build one long review video from config/niche_a2_long/<key>.json. Returns {'status', 'folder', 'seconds', 'qc', ...}."""
     global GESTURE_SEC
     from production import choreo

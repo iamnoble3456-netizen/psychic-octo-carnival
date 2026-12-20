@@ -66,6 +66,9 @@ SHORT_MAX_SEC = 58
 
 # Music bed gain under speech (linear). 0.65 was +~4 dB over the old 0.3 baseline; 0.82 is +~6 dB. Default for ALL future videos.
 BGM_GAIN = 0.82
+# NO background music in ANY video (the human, 2026-12-19: "no bgm", all niches): bgm.make_bed writes silence and credits no
+# track, so every builder mixes voice + sound effects only, through the same loudness finish.
+NO_MUSIC = True
 
 # Voice backend: "kokoro" (local, natural) or "piper" (fallback)
 VOICE_BACKEND = "kokoro"

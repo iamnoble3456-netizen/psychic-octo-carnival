@@ -399,7 +399,7 @@ def cmd_niche(a):
         if a.key != "a2":
             raise SystemExit("--long is only for niche a2")
         from production import niche_a2_long
-        r = niche_a2_long.make(a.long, uhd=a.uhd)
+        r = niche_a2_long.make(a.long, uhd=True)                      # 4K always (2026-12-19); --4k kept as a no-op
         print(f"niche a2 long {a.long}: {r['status']} {r['seconds']} s ({r['wpm']} wpm) -> {r['folder']}")
         for c in r["chapters"]:
             print(f"  {c['t']} {c['title']}")

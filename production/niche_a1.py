@@ -262,6 +262,7 @@ def make(count: int = 1, per_video: int | None = None, seed: int | None = None, 
         (folder / "meta.json").write_text(json.dumps(meta, indent=1, ensure_ascii=False), encoding="utf-8")
         N._tidy(folder); N._contact(folder); N._photo_sheet(folder, built)
         meta["file"] = N.save_as_title(folder, meta["title"])
+        N.save_4k(folder, meta)
         (folder / "meta.json").write_text(json.dumps(meta, indent=1, ensure_ascii=False), encoding="utf-8")
         if status == "OK":
             used["pairs"] += [p["key"] for p in built if p["key"] not in used["pairs"]]

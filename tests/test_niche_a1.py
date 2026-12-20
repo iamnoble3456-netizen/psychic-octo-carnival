@@ -115,6 +115,8 @@ def test_plaque_is_red_for_myth_and_green_for_fact():
 
 
 def test_make_builds_with_sources_and_marks_facts_used(monkeypatch, tmp_path):
+    from production import uhd
+    monkeypatch.setattr(uhd, "upload_copy", lambda src: uhd.name_for(src))   # the fake build writes no real video
     from production import diffshort as D
     from db import store
     monkeypatch.setattr(A, "BASE", tmp_path); monkeypatch.setattr(A, "USED", tmp_path / "used.json")
