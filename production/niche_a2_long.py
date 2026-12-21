@@ -157,7 +157,17 @@ def apply_style(sc: dict) -> dict:
             if s["type"] == "outro":
                 for l in s.get("lines", []):
                     l.setdefault("pace", OUTRO_PACE)
+            if s["type"] == "title" and not s.get("lines") and getattr(S, "NO_MUSIC", False):
+                s["lines"] = [title_line(s)]
     return sc
+
+
+def title_line(s: dict) -> dict:
+    """No music (2026-12-19) left every chapter card as 2.6 s of dead air (QC audio_gap x5 in manipulation-persuasion, 2026-12-20):
+    the teacher reads the chapter out instead, "Chapter 2. Manipulation." """
+    text = s.get("text", "").strip().rstrip(".!?:")
+    kick = s.get("kicker", "").strip().rstrip(".!?:")
+    return {"say": (f"{kick}. {text}." if kick else f"{text}."), "emotion": "excited"}
 
 
 def validate_script(sc: dict, rows: list[dict] | None = None, chars: dict | None = None) -> list[str]:
@@ -263,6 +273,66 @@ def validate_script(sc: dict, rows: list[dict] | None = None, chars: dict | None
     worst = max(break_gaps(durs, [s["type"] in BREAKS for s in sc["scenes"]]))
     if worst > MAX_BREAK_GAP * 1.1:
         bad.append(f"about {worst:.0f} s of panel without a full-canvas break (max {MAX_BREAK_GAP:.0f})")
+    bad += loop_problems(sc)
+    return bad
+
+
+LOOP_HOOK_SEC = 20.0                   # the first question must be planted in the cold open
+LOOP_MAIN_LATE = 0.8                   # the first loop (the big question) is answered in the last 20 % of the video
+LOOP_MIN = 3
+
+
+def loops(sc: dict) -> list[dict]:
+    """Open and closed loops of a script (the human, 2026-12-20: "use open and close loop"): a line with `"loop": "open:<id>"` plants a
+    question the video promises to answer, `"loop": "close:<id>"` answers it out loud. Returns [{id, open, close, open_t, close_t}]
+    with the estimated seconds, in the order the loops were opened."""
+    t, got = 0.0, {}
+    for s in sc["scenes"]:
+        lines = s.get("lines", [])
+        per = scene_est(s) / max(1, len(lines)) if lines else scene_est(s)
+        for l in lines:
+            tag = l.get("loop", "")
+            if tag:
+                kind, _, lid = tag.partition(":")
+                e = got.setdefault(lid, {"id": lid, "open": 0, "close": 0, "open_t": None, "close_t": None})
+                e[kind] = e.get(kind, 0) + 1
+                e[kind + "_t"] = e[kind + "_t"] if e[kind + "_t"] is not None else t
+            t += per
+        if not lines:
+            t += per
+    return sorted(got.values(), key=lambda e: e["open_t"] if e["open_t"] is not None else 1e9)
+
+
+def loop_problems(sc: dict) -> list[str]:
+    """Checked only on scripts that use loops: every question planted is answered later, exactly once; the cold open plants the first
+    one; the big first question stays open until near the end; at every chapter title a loop is still open (a reason to keep watching)."""
+    tags = [l.get("loop") for s in sc["scenes"] for l in s.get("lines", []) if l.get("loop")]
+    if not tags and not sc.get("loops"):
+        return []
+    bad = [f"loop tag '{x}' must be open:<id> or close:<id>" for x in tags if not re.fullmatch(r"(open|close):[a-z0-9_-]+", x)]
+    if bad:
+        return bad
+    ls = loops(sc)
+    total = sum(scene_est(s) for s in sc["scenes"])
+    for e in ls:
+        if e["open"] != 1 or e["close"] != 1:
+            bad.append(f"loop '{e['id']}': opened {e['open']}x and closed {e['close']}x (needs exactly one of each)")
+        elif e["close_t"] <= e["open_t"]:
+            bad.append(f"loop '{e['id']}' is closed before it is opened")
+    if len(ls) < LOOP_MIN:
+        bad.append(f"only {len(ls)} loops (at least {LOOP_MIN})")
+    if bad:
+        return bad
+    if ls[0]["open_t"] > LOOP_HOOK_SEC:
+        bad.append(f"the first loop opens at about {ls[0]['open_t']:.0f} s (plant it in the first {LOOP_HOOK_SEC:.0f} s)")
+    if ls[0]["close_t"] < LOOP_MAIN_LATE * total:
+        bad.append(f"the first loop '{ls[0]['id']}' closes at {ls[0]['close_t'] / total:.0%} of the video (keep it open past "
+                   f"{LOOP_MAIN_LATE:.0%})")
+    t = 0.0
+    for s in sc["scenes"]:
+        if s["type"] == "title" and not any(e["open_t"] <= t < e["close_t"] for e in ls):
+            bad.append(f"chapter '{s.get('text')}' starts with no loop open (open the next question before closing the last)")
+        t += scene_est(s)
     return bad
 
 
@@ -1578,6 +1648,39 @@ def end_fade_ok(qc: list[dict], secs: float, voice_end: float) -> list[dict]:
     return out
 
 
+DEAD_AIR = 1.6                                 # s: with no music, a pause longer than this is dead air (viewers leave)
+INSIDE = 0.25                                  # s: silence this far inside a spoken line is the voice dropping out
+
+
+def silences(path: Path, db: int = -50, min_sec: float = 0.7) -> list[tuple[float, float]]:
+    err = _ff(["ffmpeg", "-i", str(path), "-af", f"silencedetect=n={db}dB:d={min_sec}", "-f", "null", "-"], "silences")
+    st = [float(x) for x in re.findall(r"silence_start: ([\d.]+)", err)]
+    en = [float(x) for x in re.findall(r"silence_end: ([\d.]+)", err)]
+    return [(a, en[i] if i < len(en) else None) for i, a in enumerate(st)]
+
+
+def judge_gaps(gaps: list[tuple[float, float | None]], timeline: list[dict], secs: float) -> list[dict]:
+    """No music under the voice (2026-12-19), so the pauses between lines are real silence. The shared checker calls every silence
+    'music/voice dropped out'. Here a silence fails only when it is (a) inside a spoken line (the voice dropped out) or (b) longer
+    than DEAD_AIR mid-video (dead air); a normal pause between lines passes."""
+    out = []
+    for a, b in gaps:
+        b = secs if b is None else b
+        hit = next((l for l in timeline if a < l["start"] + l["duration"] - INSIDE and b > l["start"] + INSIDE), None)
+        if hit:
+            out.append({"check": "audio_gap", "severity": "fail", "detail": f"silence {a:.2f}-{b:.2f}s inside a spoken line "
+                        f"(voice dropped out): {hit['text'][:40]!r}"})
+        elif b - a > DEAD_AIR and b < secs - END_FADE:
+            out.append({"check": "audio_gap", "severity": "fail", "detail": f"dead air {a:.2f}-{b:.2f}s ({b - a:.1f} s, max {DEAD_AIR})"})
+        else:
+            out.append({"check": "audio_gap", "severity": "ok", "detail": f"pause {a:.2f}-{b:.2f}s between lines (no music)"})
+    return out
+
+
+def quiet_gaps(qc: list[dict], final: Path, timeline: list[dict], secs: float) -> list[dict]:
+    return [i for i in qc if i.get("check") != "audio_gap"] + judge_gaps(silences(final), timeline, secs)
+
+
 def trim_audio(path: Path, secs: float, down_db: float = 0.0) -> None:
     """The music mix and the loudness pass each re-encode AAC, which pads the end (measured +69 ms on an 8.9 min video): cut the audio
     to the exact picture length so the streams end together (one AAC frame, 21 ms, of rounding remains). down_db > 0 also lowers the
@@ -1854,6 +1957,8 @@ def make(key: str, log=print, workers: int = 6, uhd: bool = True) -> dict:   # 4
     timeline = [{"start": l["start"], "duration": l["dur"], "text": l["say"]} for s in scenes for l in s.get("lines", [])]
     qc = end_fade_ok(inspector.qc_final(final, nfr / FPS, f"a2long:{key}", timeline, 1, 1, min_sec=MIN_SEC), nfr / FPS,
                      max(l["start"] + l["duration"] for l in timeline))
+    if getattr(S, "NO_MUSIC", False):
+        qc = quiet_gaps(qc, final, timeline, nfr / FPS)
     if nfr / FPS > MAX_SEC:
         qc.append({"check": "too_long", "severity": "fail", "detail": f"{nfr / FPS:.0f}s > {MAX_SEC}s"})
     st = stream_secs(final)
@@ -1925,3 +2030,61 @@ def _contact(out: Path, scenes: list[dict], video: Path) -> None:
         sheet.paste(Image.open(f), (480 * (i % cols), 270 * (i // cols)))
         f.unlink()
     sheet.save(out / "contact.jpg", quality=85)
+
+
+def newest_done(key: str) -> Path | None:
+    ds = sorted(d for d in BASE.glob(f"*/{key}") if re.fullmatch(r"\d{4}-\d{2}-\d{2}", d.parent.name) and (d / "video.mp4").exists())
+    return ds[-1] if ds else None
+
+
+ORIGINAL_MUSIC_GAIN = 1.4      # the human, 2026-12-20: "i cant hear the music at all": 0.16 sat ~31 dB under the voice. Measured on a
+                               # 30 s clip: 1.4 = the ducked bed ~12 dB under speech, ~-28 dB in the pauses (voice about -19)
+
+
+def with_music(folder: Path, log=print, gain: float = ORIGINAL_MUSIC_GAIN, kind: str = "tension") -> dict:
+    """The same finished video with a quiet ORIGINAL music bed under it (the human, 2026-12-20: "build another one with bgm ... copyright
+    free and it won't affect the trend"): `<folder>-music/`. The picture, voice and sound effects are the finished video's own (a fair A/B
+    test against the no-music version); the bed is made by code for this video (production/music_gen.py), so no one else owns it and
+    Content ID has nothing to match. Mixed like before (ducks under the voice, MUSIC_GAIN), loudness fitted and measured on the last
+    encode, QC'd again, 4K copy written."""
+    import shutil
+    from production import bgm, loudness, music_gen, tension_score
+    from qc import inspector
+    folder = Path(folder)
+    src = folder / "video.mp4"
+    meta = json.loads((folder / "meta.json").read_text(encoding="utf-8"))
+    secs = float(meta["seconds"])
+    out = folder.with_name(folder.name + "-music")
+    out.mkdir(exist_ok=True)
+    for f in ("thumbnail.jpg", "contact.jpg", "credits.txt", "script.json"):
+        if (folder / f).exists():
+            shutil.copy2(folder / f, out / f)
+    timeline = json.loads((folder / "script.json").read_text(encoding="utf-8"))["timeline"]
+    if kind == "tension":                     # the human, 2026-12-20: the music must command attention: a score that follows the loops
+        log(f"long {meta['key']}: tension score (loops, chapters, duo bits)")
+        sc = apply_style(load_script(meta["key"]))
+        events = tension_score.events_from(sc["scenes"], timeline)
+        bed = tension_score.make_bed(secs + 1.0, out / "bed.wav", events)
+        meta["music_events"] = {k: sum(1 for e in events if e["kind"] == k) for k in ("open", "close", "chapter", "duo", "resolve")}
+    else:
+        log(f"long {meta['key']}: original music bed")
+        bed = music_gen.make_bed(secs + 1.0, out / "bed.wav", seed=meta["key"])
+    final = out / "video.mp4"
+    bgm.mix_under(src, bed, final, gain=gain)
+    loud = finish_audio(final, secs, loudness.fit(final))
+    qc = end_fade_ok(inspector.qc_final(final, secs, f"a2long:{meta['key']}:music", timeline, 1, 1, min_sec=MIN_SEC), secs,
+                     max(l["start"] + l["duration"] for l in timeline))
+    st = stream_secs(final)
+    drift = abs(st.get("video", 0) - st.get("audio", 0))
+    qc.append({"check": "av_drift", "severity": "fail" if drift >= 0.05 else "ok", "detail": f"audio vs video {drift * 1000:.0f} ms"})
+    keep = [q for q in meta.get("qc", []) if q.get("check") not in {q2.get("check") for q2 in qc}]   # picture checks carry over
+    meta.update(qc=keep + qc, loudness=loud, music_gain=gain, music_kind=kind, folder=str(out),
+                music=f"original {'tension score' if kind == 'tension' else 'bed'} made by code for this video "
+                      f"(production/{'tension_score' if kind == 'tension' else 'music_gen'}.py): no third-party rights, nothing for Content ID to match")
+    fails = [q for q in meta["qc"] if q.get("severity") == "fail"]
+    meta["status"] = "OK" if not fails else "FAILED QC"
+    log(f"long {meta['key']}: 4K upload copy (music)")
+    make_4k(final, out / "video_4k.mp4")
+    bed.unlink(missing_ok=True)
+    (out / "meta.json").write_text(json.dumps(meta, indent=1, ensure_ascii=False), encoding="utf-8")
+    return {"status": meta["status"], "folder": str(out), "seconds": secs, "qc_fails": [q["detail"] for q in fails], "loudness": loud}

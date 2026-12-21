@@ -23,6 +23,8 @@ BITS = ("call", "visit", "cameo", "takeover", "duo_outro")
 WHO = ("prof", "marie", "both")
 LEAD = {"call": 2.4, "visit": 2.1, "cameo": 1.2, "takeover": 3.1, "duo_outro": 1.5}   # s of action before the first line
 TAIL = {"call": 0.7, "visit": 1.6, "cameo": 1.6, "takeover": 2.0, "duo_outro": 2.0}   # s of action after the last line
+# no music (2026-12-19): the silent laugh-bow-wave after the last duo line was 2.6 s of dead air (manipulation-persuasion, 2026-12-20)
+OUTRO_TAIL_QUIET = 0.8                 # 1.0 still left 1.62 s of quiet (QC dead air, 2026-12-20)
 MAX_SCENES = 4
 MAX_SPOKEN = 20.0                     # s of speech in one duo scene
 MAX_SHARE = 0.10                      # of the runtime
@@ -237,11 +239,18 @@ def give_word_time(l: dict, spans: dict) -> float | None:
     return (m.end() / max(1, len(l["say"]))) * 0.9 if m else None
 
 
+def _quiet() -> bool:
+    from config import settings as S
+    return bool(getattr(S, "NO_MUSIC", False))
+
+
 def lead(s: dict) -> float:
     return LEAD.get(s.get("bit"), 0.0)
 
 
 def tail(s: dict) -> float:
+    if s.get("bit") == "duo_outro" and _quiet():
+        return OUTRO_TAIL_QUIET
     if s.get("bit") == "visit" and any(GIVE.search(l.get("say", "")) or l.get("give") for l in s.get("lines", [])):
         return WATER_TAIL
     return TAIL.get(s.get("bit"), 0.0)
@@ -329,6 +338,8 @@ def track(scenes: list[dict], voiced: dict, spans: dict, nfr: int, tk: dict, cue
         if bit in ("cameo", "duo_outro"):
             tk["steps"] += [s0 + 0.1, s0 + 0.7]
         if bit == "takeover":
+            if _quiet():                                             # no music under her sneak: her tiptoes are heard (not dead air)
+                tk["steps"] += [s0 + 0.35, s0 + 0.85, s0 + 1.35]
             sfx.append(("bump", s0 + 1.95, 0.55))
             tk["steps"] += [l1 + 0.3, l1 + 0.8]
         if bit in ("visit", "cameo"):
@@ -412,7 +423,8 @@ def track(scenes: list[dict], voiced: dict, spans: dict, nfr: int, tk: dict, cue
                 elif spk is None:
                     p_pose = "hands_hips"
             elif bit == "duo_outro" and t > l1 + 0.1:
-                p_pose = "laugh" if t < l1 + 0.8 else "bow_2" if t < l1 + 1.4 else "wave_big"   # laughs, bows, waves goodbye
+                kq = tail(s) / TAIL["duo_outro"]                    # a shorter tail (no music) plays the same beats faster
+                p_pose = "laugh" if t < l1 + 0.8 * kq else "bow_2" if t < l1 + 1.4 * kq else "wave_big"   # laughs, bows, waves goodbye
             if p_pose:
                 p_pose = prof_pose(p_pose)
                 if spk in ("prof", "both") and p_walk < 0 and not _talks("prof", p_pose):

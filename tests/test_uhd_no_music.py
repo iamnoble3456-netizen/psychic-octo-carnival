@@ -40,3 +40,40 @@ def test_no_background_music_anywhere(tmp_path):
     assert used == [] and list(bgm.attributions(used)) == []
     r = subprocess.run(["ffmpeg", "-i", str(tmp_path / "bed.wav"), "-af", "volumedetect", "-f", "null", "-"], capture_output=True, text=True)
     assert "max_volume: -91" in r.stderr or "max_volume: -inf" in r.stderr
+
+
+def test_original_music_bed_is_made_here_and_sits_low(tmp_path):
+    """2026-12-20: the A/B music version uses a bed made by code (no third-party rights, nothing for Content ID to match)."""
+    import numpy as np
+    import soundfile as sf
+    from production import music_gen
+    a = music_gen.render(8.0, "k1")
+    assert a.shape == (int(8.0 * music_gen.SR), 2) and np.abs(a).max() <= 0.81
+    assert np.array_equal(a, music_gen.render(8.0, "k1"))                     # deterministic per video
+    assert not np.array_equal(a, music_gen.render(8.0, "k2"))                 # another video, another bed
+    p = music_gen.make_bed(12.0, tmp_path / "bed.wav", "k1")
+    x, sr = sf.read(str(p))
+    assert sr == 48000 and abs(len(x) / sr - 12.0) < 0.2                 # + the room echo tail
+    X = np.abs(np.fft.rfft(x.mean(1))) ** 2
+    f = np.fft.rfftfreq(len(x), 1 / sr)
+    assert X[(f >= 250) & (f < 1500)].sum() > 3 * X[f < 120].sum()          # chords lead, no boomy bass under speech
+
+
+def test_tension_score_follows_the_loops():
+    """2026-12-20: the music version must command attention: it rises at a planted question, drops then hits at the answer."""
+    import numpy as np
+    from production import tension_score as T
+    scenes = [{"type": "question", "lines": [{"say": "a", "loop": "open:x"}, {"say": "b"}]},
+              {"type": "title", "lines": [{"say": "Chapter 1. One."}]},
+              {"type": "talk", "lines": [{"say": "c"}, {"say": "d", "loop": "close:x"}]}]
+    tl = [{"start": 1.0, "duration": 3.0}, {"start": 4.5, "duration": 3.0}, {"start": 9.0, "duration": 2.0},
+          {"start": 12.0, "duration": 3.0}, {"start": 16.0, "duration": 3.0}]
+    ev = T.events_from(scenes, tl)
+    assert [e["kind"] for e in ev] == ["open", "chapter", "close", "resolve"]
+    k = T.tension(int(22 * T.SR), ev)
+    at = lambda s: k[int(s * T.SR)]
+    assert at(3.9) > at(1.1) + 0.4                     # climbs across the planted question
+    assert at(15.5) < 0.1                              # the breath before the answer
+    x = T.render(22.0, ev)
+    rms = lambda a, b: float(np.sqrt((x[int(a * T.SR):int(b * T.SR)] ** 2).mean()))
+    assert rms(15.8, 16.5) > 4 * rms(15.3, 15.6)       # the impact lands after the drop

@@ -212,3 +212,42 @@ def test_4k_upload_copy(tmp_path):
                        capture_output=True, text=True).stdout.split()
     assert any("hevc" in x and "3840" in x and "2160" in x for x in p)
     assert any(x.startswith("aac") for x in p)                             # the measured audio is copied, not re-encoded
+
+
+def test_open_and_closed_loops_are_checked():
+    """2026-12-20 (the human): long-form uses open and closed loops; a question planted must be answered later, the big one near the end."""
+    import copy, json
+    sc = json.loads(open("config/niche_a2_long/manipulation-persuasion.json", encoding="utf-8").read())
+    assert L.loop_problems(sc) == []
+    ids = [e["id"] for e in L.loops(sc)]
+    assert ids[0] == "shop" and len(ids) >= L.LOOP_MIN
+    bad = copy.deepcopy(sc)
+    for s in bad["scenes"]:
+        for l in s.get("lines", []):
+            if l.get("loop") == "close:test":
+                l.pop("loop")
+    assert any("loop 'test'" in x for x in L.loop_problems(bad))          # opened, never answered
+    early = copy.deepcopy(sc)
+    early["scenes"][1]["lines"][0]["loop"] = "close:shop"
+    for s in early["scenes"][2:]:
+        for l in s.get("lines", []):
+            if l.get("loop") == "close:shop":
+                l.pop("loop")
+    assert any("first loop 'shop' closes" in x for x in L.loop_problems(early))
+    old = json.loads(open("config/niche_a2_long/anger-rage.json", encoding="utf-8").read())
+    assert L.loop_problems(old) == []                                     # scripts without loops are not affected
+
+
+def test_no_music_pauses_are_judged_not_failed():
+    """2026-12-20: with no music, a pause between lines is fine; silence inside a line or dead air over 1.6 s still fails."""
+    tl = [{"start": 0.0, "duration": 4.0, "text": "one"}, {"start": 5.0, "duration": 4.0, "text": "two"}]
+    got = L.judge_gaps([(4.05, 4.9), (6.0, 7.5), (9.1, 12.0)], tl, 30.0)
+    assert [g["severity"] for g in got] == ["ok", "fail", "fail"]
+    assert "inside a spoken line" in got[1]["detail"] and "dead air" in got[2]["detail"]
+    assert L.judge_gaps([(28.9, None)], tl, 30.0)[0]["severity"] == "ok"           # the ending
+
+
+def test_chapter_cards_are_read_out_when_there_is_no_music():
+    assert L.title_line({"kicker": "Chapter 2", "text": "Manipulation"})["say"] == "Chapter 2. Manipulation."
+    sc = L.apply_style({"style": 2, "scenes": [{"type": "title", "kicker": "Chapter 1", "text": "What it is"}]})
+    assert sc["scenes"][0]["lines"][0]["say"] == "Chapter 1. What it is."
