@@ -251,3 +251,15 @@ def test_chapter_cards_are_read_out_when_there_is_no_music():
     assert L.title_line({"kicker": "Chapter 2", "text": "Manipulation"})["say"] == "Chapter 2. Manipulation."
     sc = L.apply_style({"style": 2, "scenes": [{"type": "title", "kicker": "Chapter 1", "text": "What it is"}]})
     assert sc["scenes"][0]["lines"][0]["say"] == "Chapter 1. What it is."
+
+
+def test_narrator_is_sped_up_a_little(tmp_path):
+    """2026-12-21: the human asked for the narrator a little faster: the teacher's take plays 8 % faster, cached beside it."""
+    import numpy as np, soundfile as sf
+    from production import niche_a2_long as L
+    src = tmp_path / "take.wav"
+    sf.write(str(src), (0.2 * np.sin(np.linspace(0, 2000, 48000))).astype("float32"), 48000)
+    assert 1.03 <= L.NARRATOR_TEMPO <= 1.15
+    fast = L.narrator_fast(str(src))
+    assert fast != str(src) and abs(sf.info(fast).duration - 1.0 / L.NARRATOR_TEMPO) < 0.02
+    assert L.narrator_fast(str(src), 1.0) == str(src)

@@ -64,6 +64,19 @@ W, H, FPS = 1920, 1080, 30
 EXPRESSIVE = True                            # long-form voice = Chatterbox (commentary/expressive.py), Kokoro fallback
 SPEED = 1.0                                  # Kokoro speed: calm explainer pace (references: TED-Ed 133 wpm, Sprouts 123 wpm)
 WPM_EST = 150                                # for planning before voicing
+NARRATOR_TEMPO = 1.08                        # the human, 2026-12-21: "increase the speed of narrator little": the teacher's takes
+                                             # (capped at 150 wpm when voiced) are played 8 % faster, pitch kept (atempo). Marie untouched
+
+
+def narrator_fast(wav: str, tempo: float = NARRATOR_TEMPO) -> str:
+    """The teacher's take sped up by `tempo` (pitch kept), cached beside it. 1.0 returns the take itself."""
+    if abs(tempo - 1.0) < 1e-3:
+        return wav
+    src = Path(wav)
+    out = src.with_name(f"{src.stem}_x{round(tempo * 100)}.wav")
+    if not out.exists() or out.stat().st_mtime < src.stat().st_mtime:
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(src), "-filter:a", f"atempo={tempo:.4f}", str(out)], check=True)
+    return str(out)
 LINE_GAP, SCENE_GAP, TITLE_SEC = 0.28, 0.55, 2.6
 MAX_BREAK_GAP = 60.0                         # seconds of teacher-and-panel before a full-canvas break is due
 MIN_SEC, MAX_SEC = 480, 780                  # 8-13 min
@@ -1536,10 +1549,12 @@ def voice_lines(sc: dict, vdir: Path, log=print) -> dict:
             uniq.setdefault(expressive.voice_key(l), l)
         got = expressive.synth_lines(list(uniq.values()), vdir, log)
         for say, g in got.items():
-            data, sr = sf.read(g["wav"], dtype="float32")
+            line = uniq.get(say)
+            wav = narrator_fast(g["wav"]) if line is not None and expressive.who_of(line) == "prof" else g["wav"]
+            data, sr = sf.read(wav, dtype="float32")
             if data.ndim > 1:
                 data = data.mean(axis=1)
-            out[say] = {"wav": g["wav"], "dur": len(data) / sr, "data": data, "sr": sr, "engine": g["engine"]}
+            out[say] = {"wav": wav, "dur": len(data) / sr, "data": data, "sr": sr, "engine": g["engine"]}
         return duo.finish_voices(sc["scenes"], out)
     for l in parts:
         say, vk = l["say"], expressive.voice_key(l)
@@ -1550,6 +1565,8 @@ def voice_lines(sc: dict, vdir: Path, log=print) -> dict:
         wav = vdir / f"{hashlib.sha1(tag.encode()).hexdigest()[:12]}.wav"
         if not wav.exists():
             voice.synth(say, wav, SPEED, name)
+        if name is None:
+            wav = Path(narrator_fast(str(wav)))
         data, sr = sf.read(str(wav), dtype="float32")
         out[vk] = {"wav": str(wav), "dur": len(data) / sr, "data": data, "sr": sr}
     return duo.finish_voices(sc["scenes"], out)
