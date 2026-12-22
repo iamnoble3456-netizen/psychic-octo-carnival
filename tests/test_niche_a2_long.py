@@ -263,3 +263,22 @@ def test_narrator_is_sped_up_a_little(tmp_path):
     fast = L.narrator_fast(str(src))
     assert fast != str(src) and abs(sf.info(fast).duration - 1.0 / L.NARRATOR_TEMPO) < 0.02
     assert L.narrator_fast(str(src), 1.0) == str(src)
+
+
+def test_a_word_in_two_pairs_keeps_its_first_card(tmp_path, monkeypatch):
+    """2026-12-21: Persuasion is in two pairs; the second pair's card file overwrote Morpheus. Each pair now draws into its own folder."""
+    from pathlib import Path
+    from production import niche_a2 as A, niche_a2_long as L
+    rows = [{"x": "Persuasion", "y": "Manipulation"}, {"x": "Persuasion", "y": "Coercion"}]
+    monkeypatch.setattr(A, "characters", lambda: {})
+    monkeypatch.setattr(A, "draw_arts", lambda use, log: {})
+    def fake(r, img_dir, taken, chars, log, arts=None):
+        img_dir.mkdir(parents=True, exist_ok=True)
+        a, b = img_dir / "persuasion_card.jpg", img_dir / f"{r['y'].lower()}_card.jpg"
+        a.write_text(r["y"]); b.write_text(r["y"])
+        return {"a_img": str(a), "b_img": str(b), "credits": [], "flags": []}
+    monkeypatch.setattr(A, "prepare_pair", fake)
+    sc = {"rows": [A.pair_key(r) for r in rows]}
+    cards, _, _ = L.cards_for(sc, rows, tmp_path)
+    assert Path(cards["persuasion"]).read_text() == "Manipulation"      # still the first pair's card after the second is drawn
+    assert Path(cards["coercion"]).parent != Path(cards["persuasion"]).parent

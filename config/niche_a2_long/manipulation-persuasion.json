@@ -31,7 +31,9 @@
  "thumb": {
   "x": "Persuasion",
   "y": "Manipulation",
-  "text": "THE 1-QUESTION TEST"
+  "text": "THE 1-QUESTION TEST",
+  "label_x": "Honest",
+  "label_y": "Manipulator"
  },
  "pinned_comment": "Homework: your friend wants you to skip practice and go to the movies. They say, fine, I guess I will just sit home alone, again, like always. Persuasion, guilt trip, or reverse psychology? Make your case below. The best answer gets pinned.",
  "shorts_line": "Every pair in this lesson has its own 60-second Short on the channel: search the channel for What's the difference.",

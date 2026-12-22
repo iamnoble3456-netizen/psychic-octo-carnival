@@ -1063,14 +1063,16 @@ def _spec(path: str) -> dict:
 # ---- assets -------------------------------------------------------------------------------------------------------------------------
 def cards_for(sc: dict, rows: list[dict], out: Path, log=print) -> tuple[dict, list[str], list[str]]:
     """Drawn cards for every word of the script's rows (the Shorts' cards, from the same cache). -> ({term: path}, credits, flags)."""
-    from production import niche_a2 as A
+    from production import niche_a2 as A, niche_a as N
     chars = A.characters()
     by_key = {A.pair_key(r): r for r in rows}
     use = [by_key[k] for k in sc["rows"]]
     arts = A.draw_arts(use, log)
     cards, credits, flags = {}, [], []
     for r in use:
-        p = A.prepare_pair(r, out / "img", set(), chars, log, arts=arts)
+        # each pair in its own folder: a word in two pairs (Persuasion vs Manipulation, Persuasion vs Coercion) used to overwrite the
+        # first pair's card file with the second's (Morpheus never appeared, 2026-12-21). The first pair's card is the word's card.
+        p = A.prepare_pair(r, out / "img" / N.slug(A.pair_key(r)), set(), chars, log, arts=arts)
         cards.setdefault(r["x"].lower(), p["a_img"]); cards.setdefault(r["y"].lower(), p["b_img"])
         credits += [c for c in p["credits"] if c not in credits]; flags += p["flags"]
     return cards, credits, flags
@@ -1601,14 +1603,26 @@ def thumbnail(sc: dict, cards: dict, bg: Path, out: Path) -> Path:
     from PIL import Image, ImageDraw
     im = _img(str(bg)).copy()
     th = sc["thumb"]
-    paste_card(im, cards[th["x"].lower()], 760, 560, 640, tilt=5)
-    paste_card(im, cards[th["y"].lower()], 1430, 580, 640, tilt=-5)
+    # 2026-12-21 (the human: "make stronger one"): the hook on ONE line clear of the cards, a label plate under each card
+    # (thumb label_x / label_y, e.g. HONEST vs MANIPULATOR: green = the fair side, red = the trick)
+    cx1, cx2, cy, cw = 860, 1530, 590, 600
+    paste_card(im, cards[th["x"].lower()], cx1, cy, cw, tilt=4)
+    paste_card(im, cards[th["y"].lower()], cx2, cy + 10, cw, tilt=-4)
     d = ImageDraw.Draw(im)
-    d.ellipse([1020, 470, 1180, 630], fill=(200, 40, 40), outline=(255, 255, 255), width=8)
+    d.ellipse([1115, 515, 1275, 675], fill=(200, 40, 40), outline=(255, 255, 255), width=8)
     vs = text_layer("VS", F_HEAD, 84, (255, 255, 255), 200)
-    im.paste(vs, (1100 - vs.width // 2, 545 - vs.height // 2), vs)
-    lay = text_layer(th["text"], F_HEAD, 150, YELLOW, 1500, stroke=10)
-    im.paste(lay, (W // 2 + 120 - lay.width // 2, 40), lay)
+    im.paste(vs, (1195 - vs.width // 2, 590 - vs.height // 2), vs)
+    for cx, lab, col in ((cx1, th.get("label_x", th["x"]), (40, 150, 70)), (cx2, th.get("label_y", th["y"]), (200, 40, 40))):
+        t = text_layer(lab.upper(), F_HEAD, 66, (255, 255, 255), 640)
+        x0, y0 = cx - t.width // 2 - 30, 905
+        d.rounded_rectangle([x0, y0, x0 + t.width + 60, y0 + t.height + 30], 22, fill=col, outline=(255, 255, 255), width=6)
+        im.paste(t, (cx - t.width // 2, y0 + 15), t)
+    size = 156
+    lay = text_layer(th["text"], F_HEAD, size, YELLOW, 1500, stroke=10)
+    while lay.height > size * 1.6 and size > 90:                        # keep the hook on one line
+        size -= 8
+        lay = text_layer(th["text"], F_HEAD, size, YELLOW, 1500, stroke=10)
+    im.paste(lay, (1165 - lay.width // 2, 60), lay)
     from production import teacher2 as T2
     tch = T2.compose("shock", "o")                                      # the full-body teacher, hands on head, mouth "oh"
     k = 980 / tch.height
