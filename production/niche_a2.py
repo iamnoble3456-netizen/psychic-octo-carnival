@@ -402,6 +402,13 @@ def prepare_pair(p: dict, img_dir: Path, taken: set[str], chars: dict, log=print
                 out["flags"].append(f"{term}: drawing not machine-checked ({art['why']}), eyeball it")
             out[slot + "_img"] = str(a2_art.make_card(who, p["icon_" + side], None, img_dir / f"{N.slug(term)}_card.jpg", art=art["file"]))
             continue
+        if (arts or {}).get((pair_key(p), side + "c")):
+            # the character was drawn but no cartoon passed: never a stock photo of real people under its name (three such cards on
+            # 2026-12-21: McGonagall, Mr. Burns, the Sneetches). The chalk icon card stands in, and the build is told what to fix
+            out["flags"].append(f"{term}: no cartoon of {who} passed, chalk icon card used; give {who} a clearer look in "
+                                "config/niche_a2_characters.json and rebuild")
+            out[slot + "_img"] = str(a2_art.make_card(who, p["icon_" + side], None, img_dir / f"{N.slug(term)}_card.jpg"))
+            continue
         if arts:
             out["flags"].append(f"{term}: no drawing passed, photo used instead")
         ph = fetch_scene(term, p["scene_" + side], img_dir / f"{N.slug(term)}_photo.jpg", taken | set(out["photo_ids"]), log)
@@ -487,9 +494,16 @@ def one_sentence(p: dict) -> str:
 
 def halves(sentence: str) -> list[str]:
     """"<X> ..., while <Y> ..." -> ["<X> ...,", "while <Y> ..."], so card A is up while A is talked about and card B pops up for B.
-    A sentence without ", while" stays whole (about card A)."""
+    A sentence without ", while" stays whole (about card A); definitions_ref never hands such a one over."""
     i = sentence.find(", while ")
     return [sentence] if i < 0 else [sentence[:i + 1], sentence[i + 2:]]
+
+
+def definitions_ref(p: dict) -> list[str]:
+    """Always two spoken parts, one per card. A pair with no hand-written "..., while ..." sentence speaks def_x over card A then def_y over
+    card B: glued into one line, card A stayed up and pointed at while B was explained (2026-12-22, all 7 pairs of a Short)."""
+    two = halves(one_sentence(p))
+    return two if len(two) == 2 else [p["def_x"], p["def_y"]]
 
 
 def timeline_ref(pairs: list[dict], hook: str, cta: dict | None = None) -> list[dict]:
@@ -508,7 +522,7 @@ def timeline_ref(pairs: list[dict], hook: str, cta: dict | None = None) -> list[
                      plaque=dict(label=label, big="?", tone="red", pop=True)),
                 *[dict(text=half, kind="fact", show="ab", pose=side, stick=True, pair=i,           # each half enlarges the card it talks about:
                        plaque=dict(label=label, big=f"{p['a']} / {p['b']}".upper(), tone="green", pop=False))   # A pops, then B
-                  for half, side in zip(halves(one_sentence(p)), ("left", "right"))]]
+                  for half, side in zip(definitions_ref(p), ("left", "right"))]]
     return out
 
 

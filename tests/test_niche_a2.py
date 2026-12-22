@@ -351,3 +351,27 @@ def test_a_character_card_never_falls_back_to_a_stranger_photo(tmp_path, monkeyp
     out = A.prepare_pair(p, tmp_path, set(), A.characters(), log=lambda *_: None, arts=arts)
     assert out["a_img"].endswith("_card.jpg") and out["b_img"].endswith("_card.jpg")
     assert any("eyeball it" in f for f in out["flags"])
+
+
+def test_a_named_character_never_becomes_a_stock_photo(tmp_path, monkeypatch):
+    """2026-12-21: no cartoon of McGonagall passed, so a stock photo of real students was labelled with that name. Icon card instead."""
+    from production import a2_art, a2_gen, niche_a2 as A
+    r = A.bank()[0]
+    monkeypatch.setattr(a2_art, "still_for", lambda who: None)
+    monkeypatch.setattr(a2_gen, "screen_character", lambda c, who: {"checked": True, "ok": False, "why": "does not look like the character"})
+    monkeypatch.setattr(A, "fetch_scene", lambda *a, **k: (_ for _ in ()).throw(AssertionError("a stock photo was fetched")))
+    photos = []
+    monkeypatch.setattr(a2_art, "make_card", lambda who, icon, photo, dest, art=None: photos.append(photo) or dest)
+    arts = {(A.pair_key(r), s + "c"): [tmp_path / "x.png"] for s in "xy"}
+    p = A.prepare_pair(r, tmp_path, set(), A.characters(), lambda *a: None, arts=arts)
+    assert photos == [None, None] and p["photo_ids"] == []
+    assert all("clearer look" in f for f in p["flags"])
+
+
+def test_reference_format_always_pops_the_second_card():
+    """2026-12-22: pairs without a hand-written sentence kept card A up while B was explained. Every bank pair must point at A, then B."""
+    from production import niche_a2 as A
+    for r in A.bank():
+        p = dict(r, key=A.pair_key(r), a=r["x"], b=r["y"], say_x="This is x.", say_y="This is y.")
+        facts = [i for i in A.timeline_ref([p], "") if i["kind"] == "fact"]
+        assert [f["pose"] for f in facts] == ["left", "right"], A.pair_key(r)
